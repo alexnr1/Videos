@@ -246,7 +246,10 @@ function drawFridge(f, t) {
   ctx.beginPath(); ctx.moveTo(hx, yT); ctx.lineTo(ox, yT - hh * (grow - 1) / 2); ctx.lineTo(ox, yB + hh * (grow - 1) / 2); ctx.lineTo(hx, yB); ctx.closePath();
   fs(a > PI / 2 ? '#dfe7ee' : '#e6edf3', 4);
   if (a < PI / 2) { const hxx = lerp(hx, ox, 0.9); rr(hxx - 4, FMID + 30, 8, 70, 4); fs('#b9c1cc', 3);
-    ctx.save(); ctx.globalAlpha = Math.cos(a); dot(lerp(hx, ox, 0.45), 700, 9, '#ff6b81'); dot(lerp(hx, ox, 0.6), 742, 8, '#ffd166'); ctx.restore(); }
+    ctx.save(); ctx.globalAlpha = Math.cos(a); dot(lerp(hx, ox, 0.45), 700, 9, '#ff6b81'); dot(lerp(hx, ox, 0.6), 742, 8, '#ffd166');
+    const lx = lerp(hx, ox, 0.2), sx = Math.cos(a); ctx.save(); ctx.translate(lx, 668); ctx.scale(sx, 1); ctx.rotate(0.06); rr(-28, -26, 56, 58, 2); fs('#fffdf6', 2.5); dot(0, -24, 4, '#e8413c');
+    ctx.fillStyle = OUT; ctx.textAlign = 'center'; ctx.font = `900 9px ${FONT}`; ctx.fillText('LIST:', 0, -10); ctx.font = `700 8px ${FONT}`; ['cheese', 'cheese', 'MORE cheese'].forEach((l, i) => ctx.fillText(l, 0, 2 + i * 10)); ctx.restore();
+    ctx.restore(); }
   else { ctx.strokeStyle = '#b9c1cc'; ctx.lineWidth = 4; for (const y of [660, 720]) { ctx.beginPath(); ctx.moveTo(hx + 6, y); ctx.lineTo(ox - 4, y); ctx.stroke(); } }
   ctx.restore();
   if (f.open > 0.05) glow([FX, 700], 170, 0.35 * f.open, '255,240,180');
@@ -278,6 +281,9 @@ function kitchen(mode, t) {
   // counter
   rr(-10, 470, 215, 330, 4); fs(night ? '#6e5a8a' : '#d98c5f', 4); rr(-14, 460, 225, 18, 4); fs(night ? '#cfd3e6' : '#fff3df', 4);
   for (const x of [20, 115]) { rr(x, 500, 80, 120, 6); ctx.strokeStyle = night ? '#4e3f66' : '#b86a44'; ctx.lineWidth = 3; ctx.stroke(); dot(x + (x < 100 ? 70 : 10), 560, 4, night ? '#cfd3e6' : '#fff3df'); }
+  // counter props: toaster, plant
+  rr(70, 424, 50, 36, 9); fs(night ? '#aab0c4' : '#d9dee8', 4); ctx.strokeStyle = OUT; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(82, 428); ctx.lineTo(100, 428); ctx.stroke(); rr(118, 436, 8, 5, 2); fs('#55606c', 2);
+  rr(14, 434, 30, 26, 4); fs('#d9774b', 3.5); for (const [lx, la] of [[22, -0.5], [29, 0], [36, 0.5]]) { ctx.save(); ctx.translate(lx, 434); ctx.rotate(la); ctx.beginPath(); ctx.ellipse(0, -16, 7, 16, 0, 0, 2 * PI); fs('#4caf50', 3); ctx.restore(); }
   // clock
   ctx.beginPath(); ctx.arc(262, 300, 34, 0, 2 * PI); fs('#fffdf6', 5);
   const hr = night ? 3 : 8, ha = -PI / 2 + hr / 12 * 2 * PI;
@@ -289,6 +295,37 @@ function kitchen(mode, t) {
   ctx.strokeStyle = night ? 'rgba(0,0,0,.2)' : 'rgba(120,70,30,.25)'; ctx.lineWidth = 3; for (let x = -80; x < W + 100; x += 70) { ctx.beginPath(); ctx.moveTo(x, G); ctx.lineTo(x - 60, H); ctx.stroke(); }
   ctx.strokeStyle = OUT; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-100, G); ctx.lineTo(W + 100, G); ctx.stroke();
   if (night) { ctx.fillStyle = 'rgba(10,14,40,.18)'; ctx.fillRect(-100, -100, W + 200, H + 200); }
+}
+function drawCat(x, y, mode, t, s) {
+  const C = '#f4a259', D = '#c96f2b'; ctx.save(); ctx.translate(x, y); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const ear = (ex, ey, a) => { ctx.save(); ctx.translate(ex, ey); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(-7, 4); ctx.lineTo(0, -12); ctx.lineTo(7, 4); ctx.closePath(); fs(C, 3); ctx.restore(); };
+  const head = (hx, hy, eyes) => { ear(hx - 8, hy - 9, -0.25); ear(hx + 8, hy - 9, 0.25); ctx.beginPath(); ctx.arc(hx, hy, 15, 0, 2 * PI); fs(C, 3.5);
+    ctx.strokeStyle = D; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(hx - 4, hy - 14); ctx.lineTo(hx - 3, hy - 8); ctx.moveTo(hx + 3, hy - 14); ctx.lineTo(hx + 2, hy - 8); ctx.stroke();
+    ctx.strokeStyle = OUT; ctx.lineWidth = 2.5;
+    if (eyes === 'closed') { for (const e of [-6, 6]) { ctx.beginPath(); ctx.arc(hx + e, hy, 3.5, 0.15 * PI, 0.85 * PI); ctx.stroke(); } }
+    else if (eyes === 'happy') { for (const e of [-6, 6]) { ctx.beginPath(); ctx.arc(hx + e, hy + 2, 3.5, 1.15 * PI, 1.85 * PI); ctx.stroke(); } }
+    else { for (const e of [-6, 6]) { dot(hx + e, hy - 1, eyes === 'wide' ? 5.5 : 4.5, '#fffdf6'); ctx.beginPath(); ctx.arc(hx + e, hy - 1, eyes === 'wide' ? 5.5 : 4.5, 0, 2 * PI); ctx.lineWidth = 2; ctx.stroke(); dot(hx + e + 1.5, hy - 1, eyes === 'wide' ? 2 : 3, OUT); } }
+    dot(hx, hy + 5, 2.2, '#e8738a'); ctx.lineWidth = 1.5; for (const sd of [-1, 1]) for (const k of [-1, 1]) { ctx.beginPath(); ctx.moveTo(hx + sd * 9, hy + 5); ctx.lineTo(hx + sd * 20, hy + 5 + k * 3); ctx.stroke(); } };
+  if (mode === 'sleep') { const br = 1 + 0.04 * Math.sin(t * 2.2);
+    ctx.strokeStyle = OUT; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(-26, -6); ctx.quadraticCurveTo(-10, 6, 18, 0); ctx.stroke(); ctx.strokeStyle = C; ctx.lineWidth = 6; ctx.stroke();
+    ctx.save(); ctx.scale(1, br); ctx.beginPath(); ctx.ellipse(-4, -15, 30, 16, 0, 0, 2 * PI); fs(C, 3.5); ctx.restore();
+    ctx.strokeStyle = D; ctx.lineWidth = 3; for (const sx of [-14, -4, 6]) { ctx.beginPath(); ctx.moveTo(sx, -30 * br); ctx.lineTo(sx + 3, -22 * br); ctx.stroke(); }
+    head(22, -14, 'closed');
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; for (let i = 0; i < 3; i++) { const ph = (t * 0.5 + i / 3) % 1; ctx.globalAlpha = Math.sin(ph * PI); ctx.font = `900 ${12 + 8 * ph}px ${FONT}`; ctx.fillText('z', 34 + ph * 30, -34 - ph * 26); } ctx.globalAlpha = 1;
+  } else if (mode === 'scared') { const j = 1.5 * Math.sin(t * 60);
+    ctx.translate(j, 0);
+    ctx.strokeStyle = OUT; ctx.lineWidth = 3; for (const lx of [-20, -10, 12, 22]) { ctx.strokeStyle = OUT; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(lx, -28); ctx.lineTo(lx + (lx < 0 ? -3 : 3), 0); ctx.stroke(); ctx.strokeStyle = C; ctx.lineWidth = 4; ctx.stroke(); }
+    ctx.beginPath(); for (let i = 0; i <= 12; i++) { const a = PI + i / 12 * PI, r = 30 + (i % 2 ? 7 : 0); ctx.lineTo(r * Math.cos(a), -28 + r * 0.9 * Math.sin(a)); } ctx.lineTo(28, -24); ctx.lineTo(-28, -24); ctx.closePath(); fs(C, 3.5);
+    ctx.strokeStyle = OUT; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-28, -36); ctx.lineTo(-40, -70); ctx.stroke(); ctx.strokeStyle = C; ctx.lineWidth = 5; ctx.stroke();
+    for (let i = 0; i < 5; i++) { ctx.strokeStyle = OUT; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-34 - i * 1.5, -44 - i * 6); ctx.lineTo(-44 - i * 1.5, -46 - i * 6); ctx.stroke(); }
+    head(32, -40, 'wide'); ctx.strokeStyle = OUT; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(28, -30); ctx.lineTo(31, -27); ctx.lineTo(34, -30); ctx.lineTo(37, -27); ctx.stroke();
+    if (s < 17.2) popText('!', 40, -86, s, 15.95, 17.1, 30, '#ffcf33');
+  } else { // sitting: stare (night) or happy (morning)
+    ctx.strokeStyle = OUT; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(-14, -4); ctx.quadraticCurveTo(-36, -4, -30, -26 + 3 * Math.sin(t * 3)); ctx.stroke(); ctx.strokeStyle = C; ctx.lineWidth = 6; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, -24, 18, 25, 0, 0, 2 * PI); fs(C, 3.5); ctx.beginPath(); ctx.ellipse(4, -14, 8, 12, 0, 0, 2 * PI); ctx.fillStyle = '#ffd9b0'; ctx.fill();
+    head(4, -56, mode === 'happy' ? 'happy' : 'wide');
+  }
+  ctx.restore();
 }
 function mumKitchen(t) {
   ctx.fillStyle = '#ffd6dc'; ctx.fillRect(-100, -100, W + 200, G + 100);
@@ -302,13 +339,16 @@ function mumKitchen(t) {
 function drawTable() { rr(165, 692, 150, 16, 5); fs('#b07a45', 4); for (const x of [178, 300]) { rr(x - 5, 706, 10, 94, 3); fs('#8a5a2b', 3); } }
 function drawChair(x) { rr(x - 30, 726, 52, 12, 4); fs('#8a5a2b', 3.5); rr(x - 34, 620, 10, 180, 3); fs('#8a5a2b', 3.5); rr(x + 14, 736, 8, 64, 3); fs('#8a5a2b', 3); }
 function street(t, beep) {
+  const st = t - NOFF;
   const g = ctx.createLinearGradient(0, 0, 0, G); g.addColorStop(0, '#0b1030'); g.addColorStop(1, '#2b2f6a'); ctx.fillStyle = g; ctx.fillRect(-100, -100, W + 200, G + 100);
   for (let i = 0; i < 40; i++) dot(hash(i) * W, hash(i + 40) * 520, hash(i + 80) * 1.8 + 0.6, `rgba(255,255,255,${0.5 + 0.5 * Math.sin(t * 3 + i)})`);
   dot(440, 140, 40, '#fff4c2'); dot(452, 132, 6, '#f0e2a0'); dot(428, 150, 8, '#f0e2a0');
   for (const [hx, col, me] of [[90, '#5b4e8a', 0], [270, '#6a5a9e', 1], [450, '#574a86', 0]]) {
     ctx.beginPath(); ctx.moveTo(hx - 95, 520); ctx.lineTo(hx, 430); ctx.lineTo(hx + 95, 520); ctx.closePath(); fs('#3a2f5e', 4);
     rr(hx - 80, 515, 160, 220, 4); fs(col, 4);
-    for (const wx of [hx - 45, hx + 45]) { rr(wx - 22, 560, 44, 50, 4); fs(me && wx > hx ? (beep > 0 && Math.sin(t * 25) > 0 ? '#ff4d4d' : '#ffd66b') : '#ffd66b', 3.5); }
+    for (const wx of [hx - 45, hx + 45]) { const kev = me && wx > hx, lt = 17.95 + hash(wx) * 1.0, on = kev || st > lt;
+      rr(wx - 22, 560, 44, 50, 4); fs(kev ? (beep > 0 && Math.sin(t * 25) > 0 ? '#ff4d4d' : '#ffd66b') : on ? '#ffd66b' : '#2a2550', 3.5);
+      if (!kev && st > lt + 0.25) { const u = seg(st, lt + 0.25, lt + 0.5) * 14; ctx.save(); rr(wx - 22, 560, 44, 50, 4); ctx.clip(); dot(wx, 624 - u, 11, '#3a2f5e'); rr(wx - 16, 634 - u, 32, 30, 10); ctx.fillStyle = '#3a2f5e'; ctx.fill(); ctx.restore(); } }
     rr(hx - 18, 660, 36, 75, 4); fs('#3a2f5e', 3.5);
   }
   ctx.fillStyle = '#3d7a45'; ctx.fillRect(-100, 735, W + 200, H); ctx.strokeStyle = OUT; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-100, 735); ctx.lineTo(W + 100, 735); ctx.stroke();
@@ -366,7 +406,7 @@ const KX = 262;
 const KEV_SEGS = [
   // A. the update
   { a: 0, b: 2.1, fn: s => { const p = walkPose(-60, 200, 0.0, 2.0, s); p.face = 'yawn'; if (s > 1.2) p.face = 'neutral'; return p; } },
-  { a: 2.1, b: 3.9, bi: 0.15, fn: s => { const p = pose(200, 1, { look: 3, brow: 1 }); p.face = s < 3.0 ? 'neutral' : 'nervous'; if (s > 2.6) p.hands[1] = add(headOf(p), [10, -36 + 4 * Math.sin(s * 18)]); return p; } },
+  { a: 2.1, b: 3.9, bi: 0.15, fn: s => { const p = pose(200, 1, { look: 3, brow: 1 }); p.face = s < 3.0 ? 'neutral' : 'nervous'; if (s > 2.6) p.hands[0] = add(headOf(p), [-40, -18 + 5 * Math.sin(s * 18)]); return p; } },
   // B. cheese, "Again?"
   { a: 3.9, b: 4.45, bi: 0.1, fn: s => { const p = walkPose(200, KX, 3.9, 4.4, s); p.face = 'happy'; return p; } },
   { a: 4.45, b: 5.05, bi: 0.12, fn: s => { const p = pose(KX, 1, { lean: 0.05 }); p.hands[1] = handleAt(openAt(s)); p.face = 'happy'; return p; } },
@@ -426,7 +466,7 @@ function fridgeState(s) {
   return f;
 }
 const SHOTS = [
-  { a: 0, b: 3.9, cam: s => [lerp(1.0, 1.1, seg(s, 0, 3.9)), 300, 610], place: 'night' },
+  { a: 0, b: 3.9, cam: s => { const k = seg(s, 0.7, 2.1); return [lerp(2.4, 1.1, k) + 0.06 * seg(s, 2.1, 3.9), lerp(FX, 300, k), lerp(SCR[1] - 5, 610, k)]; }, place: 'night' },
   { a: 3.9, b: 7.8, cam: s => s < 6.6 ? [1.25, 320, 640] : [lerp(1.45, 1.6, seg(s, 6.6, 7.8)), 330, 600], place: 'night' },
   { a: 7.8, b: 13.35, cam: s => s < 10.85 ? [1.25, 320, 640] : s < 11.75 ? [1.6, 330, 600] : [lerp(1.3, 1.4, seg(s, 11.75, 13.3)), 300, 560], place: 'night' },
   { a: 13.35, b: 17.75, cam: s => s < 15.85 ? [1.25, 320, 640] : [lerp(1.05, 1.15, seg(s, 15.85, 17.75)), 310, 620], place: 'night' },
@@ -448,10 +488,11 @@ function frame(T) {
   const f = fridgeState(s);
   if (sh.place === 'night' || sh.place === 'morning') {
     kitchen(sh.place, t);
-    const k = solve(runSegs(KEV_SEGS, s) || pose(KX, 1));
+    const k = solve(runSegs(KEV_SEGS, Math.max(s, 0)) || pose(KX, 1));
     const plugEnd = k.holding === 'plug' ? add(k._arms[1].end, [8, 0]) : s >= 20.35 && s < 30.6 ? [205, 792] : [250, 752];
     cord([FX - FW / 2 + 10, 785], plugEnd, 22); if (s >= 23.0 && s < 30.6) drawPlug(205, 792, 0.2);
     drawFridge(f, t);
+    drawCat(420, FTOP + 1, sh.place === 'morning' ? 'happy' : s < 15.9 ? 'sleep' : s < 21.0 ? 'scared' : 'stare', t, s);
     drawChar(k, KEV, t);
     const hand = k._arms[1].end;
     if (k.holding === 'cheese') drawCheese(hand[0] + 6, hand[1] - 2, 1.2);
@@ -461,7 +502,7 @@ function frame(T) {
     if (k.holding === 'salad') drawSalad(hand[0] + 16, hand[1] + 2, 0.9);
     if (s >= 22.5 && s < 23.1) buzzLines([k.x + 6, k.y - 14], t);
     // pop words
-    popText('BEEP!', 330, 470, s, 15.9, 16.6, 50, '#ff5d5d'); popText('BEEP!', 300, 520, s, 16.55, 17.2, 54, '#ff5d5d'); popText('BEEP!', 350, 455, s, 17.15, 17.8, 58, '#ff5d5d');
+    popText('BEEP!', 250, 480, s, 15.9, 16.6, 50, '#ff5d5d'); popText('BEEP!', 220, 520, s, 16.55, 17.2, 54, '#ff5d5d'); popText('BEEP!', 270, 465, s, 17.15, 17.8, 58, '#ff5d5d');
     popText('?!', 120, 560, s, 21.1, 22.0, 54); popText('*BZZT*', 120, 600, s, 22.5, 23.2, 34, '#ffffff');
     if (sh.place === 'morning') { sparkles([FX, 690], t, 7, 70); popText('*GASP*', 250, 480, s, 32.2, 33.0, 34, '#ffffff'); }
     if (s >= 20.35 && s < 20.9) { const kk = seg(s, 20.35, 20.9, x => x); for (let i = 0; i < 5; i++) star(250 + 40 * kk * Math.cos(i * 1.3), 752 - 40 * kk * Math.sin(i * 1.3 + 0.5), 7 * (1 - kk) + 2, `rgba(255,207,51,${1 - kk})`, kk * 4); popText('POP!', 255, 700, s, 20.35, 20.9, 30); }
@@ -470,7 +511,7 @@ function frame(T) {
     const hw = i => bump(s, 17.9 + i * 0.35, 18.1 + i * 0.35, 19.7);
     dog(95, 812, 1, '#c98d5a', hw(0), t, 0); dog(450, 812, -1, '#8f8f9c', hw(1), t, 1); dog(272, 860, 1, '#f2e3c6', hw(2), t, 2);
     popText('AWOOO!', 120, 640, s, 18.0, 19.7, 34, '#ffffff'); popText('AWOOO!', 420, 640, s, 18.35, 19.7, 34, '#ffffff'); popText('AWOOOOO!', 300, 700, s, 18.7, 19.75, 38, '#ffffff');
-    popText('BEEP!', 315, 470, s, 17.8, 18.4, 34, '#ff5d5d'); popText('BEEP!', 315, 470, s, 18.6, 19.2, 34, '#ff5d5d');
+    popText('KEEP IT DOWN!', 150, 520, s, 18.95, 19.75, 26, '#ffffff'); popText('BEEP!', 315, 470, s, 17.8, 18.4, 34, '#ff5d5d'); popText('BEEP!', 315, 470, s, 18.6, 19.2, 34, '#ff5d5d');
   } else if (sh.place === 'phone') {
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#26305a'); g.addColorStop(1, '#3b4a7e'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     for (let i = 0; i < 9; i++) glow([hash(i) * W, hash(i + 3) * H], 50 + 30 * hash(i + 6), 0.15, '127,243,255');
@@ -494,7 +535,7 @@ function frame(T) {
   } else if (sh.place === 'mum') {
     mumKitchen(t); drawTable(); drawChair(120);
     const kv = sitPose(122, 1, { tilt: 0.1 }); kv.hands = [[208, 694], [226, 688 - 14 * Math.abs(Math.sin(s * 4.5))]]; kv.face = 'chew'; kv.brow = 2;
-    ctx.save(); ctx.translate(80, 0); drawFridge(Object.assign(f, { open: 0 }), t); if (s > 37.6) sparkles([FX, 560], t, 5, 50); ctx.restore();
+    ctx.save(); ctx.translate(80, 0); drawFridge(Object.assign(f, { open: 0 }), t); drawCat(420, FTOP + 1, 'happy', t, s); if (s > 37.6) sparkles([FX, 560], t, 5, 50); ctx.restore();
     const m = pose(330, -1, { tilt: 0.06 * Math.sin(s * 5) }); const msh = shoulderOf(m); m.hands = [[msh[0] - 12, msh[1] + 34], [msh[0] + 10, msh[1] + 30]]; m.face = 'smug';
     drawChar(m, MUM, t); drawChar(kv, KEV, t); drawSalad(245, 690, 0.9);
   } else {
@@ -504,6 +545,8 @@ function frame(T) {
     ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fffdf6'; ctx.font = `900 36px ${FONT}`; ctx.fillText('SHOULD KEV UNPLUG IT?', W / 2, 590);
     for (const [x, col, dk, L, sc] of [[160, '#3fae5a', '#2b8442', 'YES', pa], [380, '#e8413c', '#a82a26', 'NO', pb]]) {
       ctx.save(); ctx.translate(x, 675); ctx.scale(sc, sc); rr(-90, -42, 180, 84, 24); fs(col, 5, dk); ctx.fillStyle = '#fffdf6'; ctx.font = `900 48px ${FONT}`; ctx.fillText(L, 0, 3); ctx.restore(); }
+    { const pk = seg(s, 40.2, 40.8); const kp = pose(470, -1, { tilt: 0.15 }); kp.face = 'nervous'; kp.sweat = true; kp.brow = 2;
+      ctx.save(); ctx.translate(0, lerp(230, 150, pk) + 3 * Math.sin(s * 3)); drawChar(solve(kp), KEV, t); ctx.restore(); }
     const pul = 1 + 0.04 * Math.sin(s * 6); ctx.save(); ctx.translate(W / 2, 765); ctx.scale(pul, pul); ctx.fillStyle = '#ffd23f'; ctx.font = `900 34px ${FONT}`; ctx.fillText('COMMENT BELOW', 0, 0); ctx.restore();
     ctx.restore();
   }
@@ -591,6 +634,9 @@ Object.assign(SFX, {
   ahh: T => [523, 659, 784, 1047].forEach(f => tone(T, f, 1.6, { type: 'sine', gain: 0.05, a: 0.3 })),
   bird: T => { tone(T, 2600, 0.07, { f2: 3400, gain: 0.06 }); tone(T + 0.1, 2800, 0.07, { f2: 3600, gain: 0.05 }); },
   slurp: T => tone(T, 300, 0.25, { f2: 700, gain: 0.08, type: 'triangle' }),
+  meow: (T, f0 = 700) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f0, T); o.frequency.linearRampToValueAtTime(f0 * 1.5, T + 0.18); o.frequency.linearRampToValueAtTime(f0 * 0.85, T + 0.45);
+    env(g, T, 0.12, 0.04, 0.5); o.connect(g); g.connect(bus); o.start(T); o.stop(T + 0.55); },
+  hiss: T => noise(T, 0.45, { type: 'highpass', f: 3500, gain: 0.18, a: 0.05 }),
   whooshS: (T, dur = 0.25) => noise(T, dur, { f: 400, f2: 2400, q: 1.2, gain: 0.18, a: dur * 0.4 }),
 });
 function pad(T0, from, to, vol = 1, bpm = 112) {   // soft held chords so the bed never drops out between sentences
@@ -624,11 +670,11 @@ function scheduleSound(T0) {
   S(8.4, SFX.thud); S(9.7, SFX.suction); S(9.75, SFX.hum, 3.3); S(10.85, SFX.robo, 2); S(11.75, SFX.robo, 3); S(12.0, SFX.ding);
   S(13.6, SFX.pop); S(14.05, SFX.whooshS, 0.3); S(14.6, SFX.slap); S(14.95, SFX.thud);
   for (let s = 15.9; s < 20.4; s += 0.27) S(s, SFX.beep);
-  S(17.9, SFX.howl, 520); S(18.25, SFX.howl, 610); S(18.6, SFX.howl, 450);
+  S(15.95, SFX.meow, 820); S(16.4, SFX.hiss); S(17.9, SFX.howl, 520); S(18.25, SFX.howl, 610); S(18.6, SFX.howl, 450);
   S(20.35, SFX.pop); S(20.4, SFX.powerDown); S(21.0, SFX.powerUp); S(21.1, SFX.gasp);
   S(22.5, SFX.buzz, 0.7); S(23.3, SFX.whooshS, 0.2); S(23.75, SFX.whooshS, 0.25); S(24.0, SFX.type, 1.4); S(25.5, SFX.msg);
   S(28.4, SFX.dun); S(29.6, SFX.ding);
-  S(30.65, SFX.bird); S(30.95, SFX.bird); S(31.3, SFX.bird); S(31.15, SFX.suction); S(32.2, SFX.ahh); S(33.4, SFX.pop);
+  S(30.65, SFX.bird); S(30.95, SFX.bird); S(31.3, SFX.bird); S(31.15, SFX.suction); S(32.2, SFX.ahh); S(34.6, SFX.meow, 650); S(33.4, SFX.pop);
   S(35.3, SFX.whooshS, 0.3); S(37.65, SFX.chime); for (let s = 35.6; s < 38.8; s += 0.45) S(s, SFX.pat);
   S(39.0, SFX.whooshS, 0.3); S(39.6, SFX.pop); S(39.8, SFX.pop); S(42.6, SFX.robo, 2); S(43.3, SFX.ding);
 }
