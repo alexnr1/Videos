@@ -1031,7 +1031,7 @@ Object.assign(SFX, {
   growl: T => tone(T, 75, 0.6, { type: 'sawtooth', gain: 0.12, lp: 400, a: 0.05 }),
   doing: T => { for (let i = 0; i < 6; i++) tone(T + i * 0.08, 240 + (i % 2) * 40, 0.08, { type: 'triangle', gain: 0.12 * (1 - i / 6) }); },
   slide: T => tone(T, 900, 0.25, { f2: 400, gain: 0.08, type: 'triangle' }),
-  tension: (T, dur) => { for (let k = 0; k < dur; k += 0.5) tone(T + k, k % 1 < 0.5 ? 65 : 69, 0.4, { type: 'triangle', gain: 0.2 }); },
+  tension: (T, dur) => { for (let k = 0; k < dur; k += 0.25) { const f = k % 1 < 0.5 ? 131 : 139; tone(T + k, f, 0.22, { type: 'sawtooth', gain: 0.09, lp: 1200 }); tone(T + k, f * 2, 0.18, { type: 'triangle', gain: 0.07 }); } },
   clang: T => { for (const [f, g] of [[620, 0.16], [1013, 0.1], [1460, 0.07], [2210, 0.04]]) tone(T, f, 1.1, { type: 'triangle', gain: g }); noise(T, 0.08, { type: 'highpass', f: 2000, gain: 0.5 }); tone(T, 90, 0.3, { f2: 45, gain: 0.5 }); },
   roar: T => { tone(T, 110, 1.3, { type: 'sawtooth', f2: 70, gain: 0.32, lp: 700, a: 0.12 }); tone(T, 165, 1.2, { type: 'sawtooth', f2: 95, gain: 0.16, lp: 900, a: 0.12 });
     noise(T, 1.3, { type: 'lowpass', f: 900, f2: 300, gain: 0.5, a: 0.12 }); },
@@ -1049,6 +1049,10 @@ Object.assign(SFX, {
   slideDown: (T, dur) => tone(T, 700, dur, { type: 'triangle', f2: 180, gain: 0.07, a: 0.05 }),
   splat: T => { noise(T, 0.35, { type: 'lowpass', f: 900, f2: 200, gain: 0.9 }); tone(T, 140, 0.25, { f2: 50, gain: 0.6 }); },
 });
+function arp(T0, from, to, vol, bpm = 116) {    // soft running arpeggio under the music, so it never drops out
+  const half = 30 / bpm, prog = [[262, 330, 392], [349, 440, 523], [392, 494, 587], [262, 330, 392]];
+  for (let t = from, i = 0; t < to; t += half, i++) { const ch = prog[Math.floor(i / 8) % 4]; tone(T0 + t, ch[[0, 1, 2, 1][i % 4]], half * 1.6, { type: 'triangle', gain: 0.035 * vol }); }
+}
 function battleDrums(T0, from, to, bpm) {      // kick + snare under the item barrage
   const beat = 60 / bpm; for (let t = from, i = 0; t < to; t += beat, i++) {
     if (i % 2 === 0) tone(T0 + t, 90, 0.18, { f2: 45, gain: 0.3 }); else noise(T0 + t, 0.1, { f: 1800, q: 0.7, gain: 0.13 });
@@ -1060,14 +1064,18 @@ function scheduleSound(T0) {
   if (bus) { const old = bus; old.gain.setValueAtTime(0, AC.currentTime); setTimeout(() => old.disconnect(), 300); }
   bus = AC.createGain(); bus.connect(master);
   const at = (t, fn, ...a) => fn(T0 + t, ...a);
-  // music
-  music(T0, 2.6, 13.9, 0.9);
-  music(T0, 14.0, 22.9, 0.85, 120); battleDrums(T0, 18.9, 22.9, 120);
-  music(T0, 24.2, 26.0, 0.55, 96);
-  music(T0, 27.15, 31.0, 0.75, 150);
-  music(T0, 33.55, 36.3, 0.7, 132);
-  SFX.tension(T0 + 39.5, 3.0);
-  music(T0, 46.5, 53.4, 0.6, 168);
+  // music: one cue per scene, no gaps, loud enough to carry between effects, and an outro under the A/B card
+  const M = 2.3, mus = (T0, a, b, v, bpm = 116) => { music(T0, a, b, v, bpm); arp(T0, a, b, v, bpm); };
+  mus(T0, 0.0, 13.9, 0.8 * M);
+  mus(T0, 13.9, 22.95, 0.85 * M, 120); battleDrums(T0, 18.9, 22.9, 120);
+  mus(T0, 22.95, 27.1, 0.6 * M, 96);
+  mus(T0, 27.1, 33.15, 0.75 * M, 150);
+  mus(T0, 33.15, 39.5, 0.7 * M, 132);
+  SFX.tension(T0 + 39.5, 7.0);
+  mus(T0, 46.5, LAND, 0.65 * M, 168);
+  mus(T0, LAND + 0.1, 58.3, 0.5 * M, 96);
+  SFX.tension(T0 + 58.3, 1.4);
+  mus(T0, FREEZE + 2.2, END, 0.6 * M, 116);
   // 1. the realisation
   at(0.2, SFX.rub, 1.0); at(1.2, SFX.poof); at(0.45, SFX.scribble, 1.0); at(1.45, SFX.ding);
   at(1.9, SFX.ding); at(2.95, SFX.scribble, 1.4); at(4.4, SFX.poof); at(4.45, SFX.fanfare);
