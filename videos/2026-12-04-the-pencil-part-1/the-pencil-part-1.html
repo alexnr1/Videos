@@ -756,7 +756,7 @@ function frame(T) {
     ctx.save(); ctx.globalAlpha = k; ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = 'hsl(0,0%,50%)'; ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = '#f0cf98'; ctx.fillRect(0, 0, W, H); ctx.restore();
     const s = outBack(seg(T, FREEZE + 0.2, FREEZE + 0.7, x => x)), bx = lerp(-420, 26, s);
-    ctx.save(); ctx.translate(bx, 850);
+    ctx.save(); ctx.translate(bx, 470);
     ctx.fillStyle = '#5b3d1e'; ctx.strokeStyle = '#f6e2b8'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(0, -38); ctx.lineTo(360, -38); ctx.lineTo(360, -52); ctx.lineTo(420, 0); ctx.lineTo(360, 52); ctx.lineTo(360, 38); ctx.lineTo(0, 38); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#f6e2b8'; ctx.font = 'italic 900 34px "Trebuchet MS", Verdana, sans-serif'; ctx.textBaseline = 'middle'; ctx.fillText('TO BE CONTINUED...', 20, 2);
