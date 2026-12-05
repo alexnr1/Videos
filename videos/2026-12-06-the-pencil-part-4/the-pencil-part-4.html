@@ -1016,16 +1016,16 @@ function frame(T) {
     if (T >= FREEZE + 1.0) {
       const a = seg(T, FREEZE + 1.0, FREEZE + 1.4), pa = outBack(seg(T, FREEZE + 1.2, FREEZE + 1.6, lin)), pb = outBack(seg(T, FREEZE + 1.4, FREEZE + 1.8, lin));
       const pulse = 1 + 0.04 * Math.sin((T - FREEZE) * 6);
-      ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(42,36,51,.82)'; roundRect(30, 205, W - 60, 290, 26); ctx.fill();
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fffdf6'; ctx.font = '900 38px "Trebuchet MS", Verdana, sans-serif';
-      ctx.fillText('WHO CATCHES IT?', W / 2, 255);
-      for (const [x, col, dk, L, name, sc] of [[150, RED_C, RED_D, 'A', 'RED', pa], [390, BLUE_C, BLUE_D, 'B', 'BLUE', pb]]) {
-        ctx.save(); ctx.translate(x, 352); ctx.scale(sc, sc);
-        roundRect(-95, -50, 190, 100, 24); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = dk; ctx.stroke();
-        ctx.fillStyle = '#fffdf6'; ctx.font = '900 64px "Trebuchet MS", Verdana, sans-serif'; ctx.fillText(L, -45, 3);
-        ctx.font = '900 34px "Trebuchet MS", Verdana, sans-serif'; ctx.fillText(name, 32, 3); ctx.restore();
+      ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(42,36,51,.82)'; roundRect(30, 200, W - 60, 335, 26); ctx.fill();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fffdf6'; ctx.font = '900 34px "Trebuchet MS", Verdana, sans-serif';
+      ctx.fillText('WHAT WILL IT DO NEXT?', W / 2, 248);
+      for (const [y, col, dk, L, txt, sc] of [[322, '#ff8a3d', '#c45a17', 'A', 'OPEN THE BOOK', pa], [410, '#7a5cff', '#4f33c4', 'B', 'DRAW AN ARMY', pb]]) {
+        ctx.save(); ctx.translate(W / 2, y); ctx.scale(sc, sc);
+        roundRect(-215, -36, 430, 72, 22); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = dk; ctx.stroke();
+        ctx.fillStyle = '#fffdf6'; ctx.font = '900 52px "Trebuchet MS", Verdana, sans-serif'; ctx.fillText(L, -172, 3);
+        ctx.textAlign = 'left'; ctx.font = '900 32px "Trebuchet MS", Verdana, sans-serif'; ctx.fillText(txt, -128, 3); ctx.restore();
       }
-      ctx.save(); ctx.translate(W / 2, 455); ctx.scale(pulse, pulse); ctx.fillStyle = '#ffcf33'; ctx.font = '900 40px "Trebuchet MS", Verdana, sans-serif'; ctx.fillText('COMMENT A OR B', 0, 0); ctx.restore();
+      ctx.save(); ctx.translate(W / 2, 492); ctx.scale(pulse, pulse); ctx.fillStyle = '#ffcf33'; ctx.font = '900 40px "Trebuchet MS", Verdana, sans-serif'; ctx.fillText('COMMENT A OR B', 0, 0); ctx.restore();
       ctx.restore();
     }
   }
