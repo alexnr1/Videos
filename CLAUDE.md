@@ -50,6 +50,8 @@ style references, first frames) with this repo's `scripts/pollinations-image.mjs
 The Gemini API key is stored as a network secret on the "Videos" environment, for
 `generativelanguage.googleapis.com` with header `x-goog-api-key`; the proxy adds it to requests.
 The skill's `scripts/gemini-media.mjs` refuses to start without `GEMINI_API_KEY`, so run it with a
-placeholder value, never a real key: `GEMINI_API_KEY=proxy-injected node scripts/gemini-media.mjs ...`.
+placeholder value, never a real key, and with `NODE_USE_ENV_PROXY=1` so Node's `fetch` goes through the
+proxy (without it the placeholder reaches Google unchanged and fails with "API key not valid"):
+`NODE_USE_ENV_PROXY=1 GEMINI_API_KEY=proxy-injected node --no-warnings scripts/gemini-media.mjs ...`.
 Use it for `speech` only; images go through Pollinations (above). Generation spends the user's Google
 credits: state the planned calls and get approval first.
