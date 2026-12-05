@@ -23,10 +23,33 @@ as soon as it is delivered. Do not wait to be asked.
 Keep skill project folders (assets, caches, renders in progress) in `work/` (git-ignored),
 outside the installed skill. Only the finished outputs above go into git.
 
-## Gemini (images and voice)
+## Images: Pollinations (B4–B8 and A2–A9)
+
+Generate every illustration/still image for B4, B5, B6, B7, B8 and A2–A9 (scene art, character and
+style references, first frames) with this repo's `scripts/pollinations-image.mjs`, **not** the skill's
+`gemini-media.mjs image`. It spends the user's Pollinations pollen balance instead of Google credits.
+
+- Key: a network secret on the "Videos" environment for `*.pollinations.ai` (`Authorization: Bearer`);
+  the proxy adds it. No key variable or placeholder is needed. The script re-runs itself with
+  `NODE_USE_ENV_PROXY=1`, because Node's built-in `fetch` otherwise bypasses the proxy and gets 401.
+- Endpoint: `https://gen.pollinations.ai/image/{prompt}?model=flux` (`flux` is FLUX.1 schnell,
+  about 0.002 pollen an image). `--model` picks another Pollinations image model; list them for free with
+  `curl -s https://gen.pollinations.ai/image/models`.
+- Usage, run from the repo root with project files under `work/`:
+  `node scripts/pollinations-image.mjs --prompt work/<proj>/scene.txt --output work/<proj>/scene.jpg --width 1920 --height 1080 --seed 1 --allow-network`
+- One request per call, no automatic retries; a `<output>.request.json` receipt is written beside each
+  image, and the script refuses to overwrite an existing output or receipt. Flux returns JPEG. If the
+  type differs from your extension, the image is saved under its native extension.
+- `--reference` is not supported on the flux route (it is text-to-image only).
+- Styles whose rules forbid generated art (for example B7's code-drawn pixel geometry) keep those
+  rules: this only changes *which service* makes images where a style calls for generated images.
+- State the planned number of images and get approval before generating.
+
+## Gemini (voice)
 
 The Gemini API key is stored as a network secret on the "Videos" environment, for
 `generativelanguage.googleapis.com` with header `x-goog-api-key`; the proxy adds it to requests.
 The skill's `scripts/gemini-media.mjs` refuses to start without `GEMINI_API_KEY`, so run it with a
 placeholder value, never a real key: `GEMINI_API_KEY=proxy-injected node scripts/gemini-media.mjs ...`.
-Generation spends the user's Google credits: state the planned calls and get approval first.
+Use it for `speech` only; images go through Pollinations (above). Generation spends the user's Google
+credits: state the planned calls and get approval first.
