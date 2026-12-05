@@ -45,6 +45,18 @@ style references, first frames) with this repo's `scripts/pollinations-image.mjs
   rules: this only changes *which service* makes images where a style calls for generated images.
 - State the planned number of images and get approval before generating.
 
+## Pollinations voice (optional narrator)
+
+`scripts/pollinations-audio.mjs` uses the same `*.pollinations.ai` network secret for narration and word timings,
+with the same safety rules as the image script (one request per call, `--allow-network`, receipt beside the output,
+no overwrite):
+
+- `node scripts/pollinations-audio.mjs speech --text work/<proj>/narration.txt --output work/<proj>/voice.mp3 --voice fable --allow-network`
+  (`tts-1-hd`; voices alloy, echo, fable, onyx, nova, shimmer)
+- `node scripts/pollinations-audio.mjs transcribe --audio work/<proj>/voice.mp3 --output work/<proj>/words.json --allow-network`
+  (`whisper-1`, word timestamps for caption timing)
+- State the planned calls and get approval before spending pollen.
+
 ## Gemini (voice)
 
 The Gemini API key is stored as a network secret on the "Videos" environment, for
