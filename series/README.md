@@ -1,0 +1,86 @@
+# Next series: RED & BLUE vs. ZOMBIES 🧟
+
+A new series in the same hand-drawn look as The Pencil (the channel's best so far).
+Same stars (Red and Blue, who are on the channel logo), brand-new story. Comments vote what happens next.
+
+## The rules that made The Pencil work
+
+- **The first frame shows trouble, with a big sound word.** The best Short so far (the cage, "CLANG!") got 15k views; the others got about 1.2k.
+- **Each part is 35–45 seconds** and ends on a freeze: sepia, "TO BE CONTINUED…", then "COMMENT A OR B" with two choices.
+- **The next part starts on exactly that frame**, then the sepia washes away. Check it with `tools/cont.js`.
+- **Nothing appears from nowhere.** Every new character or object has a visible origin on screen.
+- **Red and Blue are a team.** End questions must make sense for the story.
+- **£0 only.** Everything is drawn in code on a canvas, and all music and sound effects are made in the browser. No Gemini and no ElevenLabs.
+- **Kid-friendly zombies.** No blood, no biting: a zombie's *touch* turns you green. They groan "BRAAAINS…" and are slow, clumsy and funny.
+
+## Moving between places (not one background)
+
+The Pencil stayed in one spot. This series travels, with **2–3 locations per part**, and the scene always changes in a way the viewer can follow:
+
+- **Walk or run off the edge.** Red and Blue run off the right side, and the new place slides in with them entering from the left. Use this for chases.
+- **Camera pan.** The whole world scrolls sideways or up (`ctx.translate` on everything), for example from the street up to the rooftop. Use this when the places are next to each other.
+- **Through a door or window.** They run into the house, the door slams, and the inside of the house appears. Use this for going inside or outside.
+- **Zoom or swipe wipe** with a "MEANWHILE…" or "LATER…" card. Use this for a time jump or for cutting to the Zombie King.
+- **Sound bridge.** Every change gets a whoosh, or a door slam, and the music keeps going without a gap.
+- **Things carry over.** Whatever someone carries, and any zombie chasing them, must appear in the next place too, so the continuity rule still holds.
+
+Locations to draw (code only, same bright cartoon look; dusk or green glow for zombie moments):
+
+- the street with houses and the fountain;
+- inside the house (kitchen and front door with a mail slot);
+- the back garden and fence;
+- the supermarket aisles and car park;
+- the rooftop with a city skyline;
+- the town square for the finale dance party.
+
+Part 1 should use the street, then inside the house, then the front door. Each background is its own `drawX(t, camX)` function, so it can scroll.
+
+## Characters
+
+- **Red:** brave and acts first. Keeps his crown, which is his signature.
+- **Blue:** the clever one. Builds and invents things.
+- **Zombies:** green stick figures with arms stretched forward, droopy heads, spiral eyes, and torn clothes or accessories, so you can tell who they used to be (the mailman's cap, the chef's hat, and so on).
+- **The Zombie King:** a big green zombie wearing a traffic cone as a crown. He appears around Part 4.
+
+## Season plan (7 parts; votes can bend the middle)
+
+1. **It Begins.** A quiet street; Red is mowing and Blue is reading. A green glowing meteor crashes into the fountain: CRASH! and a green flash (this is the origin). The splash hits the grey neighbour, who turns green: "BRAAAINS…". He touches the mailman, and the mailman turns green too. Red and Blue run into the house, and a green hand comes through the mail slot.
+   - Freeze on a crowd of zombies at the door.
+   - Vote: **A: BARRICADE THE DOOR / B: RUN OUT THE BACK**.
+2. **The Escape.** Play out the winning vote; Blue builds something clever from what is around.
+   - Ends on the zombies cutting them off.
+   - Vote: **A: SUPERMARKET (food) / B: ROOFTOP (safe)**.
+3. **The Supply Run.** A shopping-cart chase and a tin of beans, ending in a big discovery: a zombie stops and *dances* when a radio plays music. That's the clue.
+4. **The King.** The Zombie King arrives, and music doesn't work on *him*.
+   - Cliffhanger: Red's hand starts turning green.
+   - Vote: **A: FIND A CURE / B: HIDE IT FROM BLUE**.
+5. **Red Turns?** Blue races to save Red. Laughter slows the green, which is a second clue.
+6. **The Big Speaker.** Blue builds a giant speaker on the roof, and the whole crew gets ready.
+7. **Finale: The Cure.** A giant dance party: every zombie dances back to normal. The King was the town's lonely ice-cream man. Group dance, a "THE END" card, and "What should Season 3 be? COMMENT BELOW!"
+
+## How to build an episode (for the new chat)
+
+- **Starting point:** `series/engine-template.html`, a working copy of The Pencil's engine with the story removed. It already has:
+  - the stickman rig (`standPose`, `gaitPose`, `sitPose`, `blendPose`, `runSegs`, `solve`);
+  - faces (shock, grin, fear, angry, laugh and more) and `drawFigure`;
+  - `popText`, `poof`, `heart`, `lightbulb`, speed lines and the other effects;
+  - background (`drawSky`, `drawGround`, `drawWall`), crown, pencil;
+  - the browser sound engine (`tone`, `noise`, `music`, `arp`, `battleDrums`, about 60 `SFX`);
+  - keyframes (`kf`) and the 540×960 canvas with `window.__frame(t)`.
+- **What to write:** replace `frame(T)` and `scheduleSound(T0)`, add new drawing code (zombies, house, meteor and so on), and set `const END, FREEZE`.
+- **Full working examples of every feature:**
+  - `videos/2026-12-06-the-pencil-part-7/the-pencil-part-7.html` (walks, throws, drawing things, cages, crowds, the polaroid end card);
+  - `videos/2026-12-06-the-pencil-part-6/the-pencil-part-6.html` (the A/B freeze card).
+- **Tools** (`series/tools/`):
+  - `node err.js <page.html>`: prints page errors.
+  - `node shootp.js <page.html> 0.5,1.0,1.5 <prefix>`, then `python3 sheetp.py <prefix> sheet.png`: makes contact sheets to review.
+  - `node cont.js <prev.html> <prevFREEZE> <next.html> <outdir>`: checks that the seam between parts matches.
+  - `node record.js <page.html> <outdir>`: records `video.mp4` (1080×1920, 30 fps) and `audio.wav`.
+  - `build-example.py`: shows how Pencil parts were spliced from sections (its `work/` inputs are gone; it is only a pattern).
+- **Mix:** `ffmpeg -i video.mp4 -i audio.wav -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-15:TP=-3:LRA=11,alimiter=level_in=1.35:limit=0.6:level=false:attack=2:release=60" -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart final.mp4`
+- **QA:** `silencedetect=n=-38dB:d=0.3` should find nothing, and loudness should be about -16 LUFS. Look at contact sheets before recording.
+- **Saving:** commit to `videos/<date>-zombies-part-N/zombies-part-N-9x16.mp4` plus its `.html`, as in `CLAUDE.md`.
+
+## Prompt to paste into the new chat
+
+> Make Part 1 of my new series "Red & Blue vs. ZOMBIES". Everything is on branch `claude/dazzling-bardeen-d9bqwt`: run `git fetch origin claude/dazzling-bardeen-d9bqwt && git checkout FETCH_HEAD -- series videos/2026-12-06-the-pencil-part-6 videos/2026-12-06-the-pencil-part-7` first. Read `series/README.md` first; it has the rules, characters, season plan and tools. Start from `series/engine-template.html` and use The Pencil Part 6/7 pages as examples. £0 only (code-drawn, no Gemini/ElevenLabs). Make it look as good as The Pencil, check contact sheets yourself, then record, commit, push and send me the MP4 with its raw link plus a YouTube title, description and pinned comment. Don't ask me questions; just make it.
