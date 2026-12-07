@@ -13,6 +13,28 @@ Same stars (Red and Blue, who are on the channel logo), brand-new story. Comment
 - **£0 only.** Everything is drawn in code on a canvas, and all music and sound effects are made in the browser. No Gemini and no ElevenLabs.
 - **Kid-friendly zombies.** No blood, no biting: a zombie's *touch* turns you green. They groan "BRAAAINS…" and are slow, clumsy and funny.
 
+## Moving between places (not one background)
+
+The Pencil stayed in one spot. This series travels, with **2–3 locations per part**, and the scene always changes in a way the viewer can follow:
+
+- **Walk or run off the edge.** Red and Blue run off the right side, and the new place slides in with them entering from the left. Use this for chases.
+- **Camera pan.** The whole world scrolls sideways or up (`ctx.translate` on everything), for example from the street up to the rooftop. Use this when the places are next to each other.
+- **Through a door or window.** They run into the house, the door slams, and the inside of the house appears. Use this for going inside or outside.
+- **Zoom or swipe wipe** with a "MEANWHILE…" or "LATER…" card. Use this for a time jump or for cutting to the Zombie King.
+- **Sound bridge.** Every change gets a whoosh, or a door slam, and the music keeps going without a gap.
+- **Things carry over.** Whatever someone carries, and any zombie chasing them, must appear in the next place too, so the continuity rule still holds.
+
+Locations to draw (code only, same bright cartoon look; dusk or green glow for zombie moments):
+
+- the street with houses and the fountain;
+- inside the house (kitchen and front door with a mail slot);
+- the back garden and fence;
+- the supermarket aisles and car park;
+- the rooftop with a city skyline;
+- the town square for the finale dance party.
+
+Part 1 should use the street, then inside the house, then the front door. Each background is its own `drawX(t, camX)` function, so it can scroll.
+
 ## Characters
 
 - **Red:** brave and acts first. Keeps his crown, which is his signature.
