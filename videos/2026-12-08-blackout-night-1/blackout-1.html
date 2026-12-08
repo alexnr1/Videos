@@ -427,7 +427,7 @@ function roarWaves(c, t, t0, t1) { if (t < t0 || t > t1) return; ctx.save(); ctx
 const PODS = [270, 590, 910, 1230, 1550], EXIT_X = 1880, PIV = 560, RY = 850, POD_F = 750, POD_TOP = 330, WALL_B = 700, BOARD_X = 1741;
 const NAMES = ['THE LODGER', 'MOTHER MOTH', 'GLOOP', 'THE WARDROBE', 'DOLLY DEAR'];
 const OFF1 = 15.2, TORCH = 15.9, TDIE = 16.6, CC0 = 17.0, SIGLOST = 21.0, GONE = 21.6, DARK_END = 22.6, CLOSE_R = 29.1, FLIP = 28.7;
-const SLIME = '#7fdc4a', SLIME_D = '#3f8a2a';
+const WARD_EYE3 = '#6fb4ff', SLIME = '#7fdc4a', SLIME_D = '#3f8a2a';
 const RED_FOOT = RY - G;
 let CUR_T = 0, FG = { on: false, k: 1, ax: 910, fy: RY }, MOTH_BLINK = false;
 function setFG(t) { FG = t >= 13.6 && t < CC0 ? { on: true, k: 2.3, ax: 910, fy: 1190 } : { on: false, k: 1, ax: 910, fy: RY }; }
@@ -625,7 +625,7 @@ function drawWardrobe(x, t, open, eyes = 2, grin = 0) {
   const half = w / 2, gap = 6 + open * 70;
   ctx.fillStyle = '#07060a'; ctx.fillRect(x - 3, top + 8, gap, bot - top - 16);
   for (let e = 0; e < eyes; e++) {
-    const ey = e === 0 ? 520 : 590, ex = x + 4 + gap / 2 + (e === 0 ? 0 : 6), col = e === 0 ? '#f7f3e8' : '#ff5a4e', bl = ((t + e * 1.3) % 3.1) < 0.12;
+    const ey = [520, 590, 655][e], ex = x + 4 + gap / 2 + [0, 6, -3][e], col = ['#f7f3e8', '#ff5a4e', WARD_EYE3][e], bl = ((t + e * 1.3) % 3.1) < 0.12;
     if (gap > 14) for (const s of [-1, 1]) { ctx.fillStyle = col; if (bl) ctx.fillRect(ex + s * 9 - 5, ey, 10, 2); else { ctx.beginPath(); ctx.ellipse(ex + s * 9, ey, 5, 3.6, 0, 0, 2 * PI); ctx.fill(); ctx.fillStyle = '#07060a'; blob(ex + s * 9, ey, 1.6); } }
   }
   if (grin > 0 && gap > 30) { ctx.strokeStyle = '#f7f3e8'; ctx.lineWidth = 2; ctx.globalAlpha = grin; ctx.beginPath(); ctx.moveTo(x + gap / 2 - 18, 548); ctx.quadraticCurveTo(x + gap / 2 + 4, 566, x + gap / 2 + 26, 546); ctx.stroke();
@@ -810,7 +810,7 @@ function drawWorld(t, L) {
   if (t < OFF1 + 0.4) gl = drawGloop(PODS[2], POD_F, t, { lookX: t < 1.9 ? 910 + 260 * Math.sin(t * 2.2) : rx, shoe: bump(t, 6.8, 7.2, 7.8), squash: 1 - 0.12 * (bump(t, 6.75, 6.85, 7.1) + bump(t, 0.55, 0.65, 0.9)), grin: t > 7.4 && t < 7.95 });
   if (red && red.inPod) drawRed(red, t);
   const wOpen = t < OFF1 ? (t < 9.5 ? 0.04 + 0.42 * bump(t, 8.6, 9.2, 9.5) : 0.03) : t < DARK_END ? 0.7 : 0.55;
-  drawWardrobe(PODS[3], t, wOpen, t >= DARK_END ? 4 : (t > 8.85 || t >= OFF1) ? 2 : 0, t >= OFF1 && t < DARK_END ? 1 : 0);
+  drawWardrobe(PODS[3], t, wOpen, t >= DARK_END ? 2 : (t > 8.85 || t >= OFF1) ? 1 : 0, t >= OFF1 && t < DARK_END ? 1 : 0);
   const look = t > 11.5 && t < 12.0 ? -seg(t, 11.5, 11.7) : 0;
   drawDoll(PODS[4], t, look, t >= DARK_END ? 'mug' : t >= CC0 ? 'gone' : 'sit');
   PODS.forEach((x, i) => { podFront(i, t, L, i === 2 ? { open: t > OFF1 + 0.3 && t < 21.95 ? seg(t, OFF1 + 0.3, OFF1 + 0.55) * (1 - seg(t, 21.75, 21.95)) : 0, slime: t > GONE, prints: red && red.inPod ? [[884, 600], [944, 596]] : null } : {}); podLED(i, t, L); });
