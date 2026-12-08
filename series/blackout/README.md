@@ -87,6 +87,10 @@ Never use other people's characters, logos, names or layouts.
 | 11–15 | Lights on: the same pan, same order. Spot the difference. |
 | 15–18 | Twist close-up, then the end card: "SPOT ALL N CHANGES? / COMMENT WHAT YOU SAW". The last frame matches the first for the loop. |
 
+## Tone
+
+See `series/TONE.md`. Rotate tones: Night 1 is spooky-funny, Night 2 is properly scary.
+
 ## Look and sound upgrades to keep building
 
 - A 3-pod frame with a stronger centre spotlight, dust in the beam, glass reflections and bigger residents.
@@ -106,3 +110,10 @@ Never use other people's characters, logos, names or layouts.
   and what got in (Red, locked in pod 03). The blackout is seen through 4 CCTV cameras, then SIGNAL LOST.
   The 6 changes: Gloop gone · Red in pod 03 · the Lodger is closer, palms on the glass · wardrobe eyes 2 → 4 ·
   Dolly has Red's tea · GUARDS LOST 3 → 4. The last frame (close on pod 03) loops into the first.
+- **Night 2** (`videos/2026-12-08-blackout-night-2/`, 36 s, **scary**): Blue takes the shift with the Vault 9 handbook
+  (RULE 1 never look him in the eyes · RULE 2 if she stops moving, run · RULE 3 count the eyes · RULE 4 never turn your back on Dolly).
+  Red writes BEHIND U on the glass. The moth goes still on red backup power, then the blackout: pod 01 is empty,
+  Dolly's chair is empty, the Lodger gets closer in each beacon flash, then a close-up jump scare. Blue is gone.
+  The 6 changes: Blue is gone (torch on the floor) · the Lodger holds Blue's rule book · pod 01's glass is cracked ·
+  Dolly sits behind Red in pod 03 · the wardrobe went from 4 eyes to 6 (the new pair is blue) · GUARDS LOST 4 → 5.
+  Lore question for Night 3: is Blue in the wardrobe?
