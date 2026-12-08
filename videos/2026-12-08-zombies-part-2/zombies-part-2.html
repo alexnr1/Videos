@@ -1015,7 +1015,7 @@ function scene4(t) {
 const P1F = 33.0;
 const WIPE = [2.15, 2.45], GAR = 6.4, SLAM2 = 7.1, IDEA2 = 9.3, BONK1 = 11.0, BONK2 = 12.5, TADA = 13.5;
 const B_RAMP = [14.0, 14.6], B_JUMP = [14.6, 15.2], R_RUN = [14.2, 14.9], R_RAMP = [14.9, 15.5], R_JUMP = [15.5, 16.3];
-const RUN2 = [19.4, 22.0], RIGHT_IN = 21.2, STOP2 = 22.0, TRAP = 24.0, FOOD = [24.4, 25.8], UPT = [26.0, 27.4], CLOSE = 27.6, BR2 = 28.3;
+const RUN2 = [18.9, 22.0], RIGHT_IN = 21.2, STOP2 = 22.0, TRAP = 24.0, FOOD = [24.4, 25.8], UPT = [26.0, 27.4], CLOSE = 27.6, BR2 = 28.3;
 const RAMP0 = [300, G], CRATE_X = 446, CRATE_TOP = G - 140, BAGS = [560, 700];
 let CUR_T = 0, FACE_DUCK = 0, WIN_HOOK = null;
 
@@ -1080,7 +1080,7 @@ function sceneIn2(t) {
   popText('SHHH!', blue._head[0] - 6, blue._head[1] - 62, t, 2.7, 3.5, 34);
   popText('BANG!', camX + 60, 470, t, 3.0, 3.45, 40); popText('BANG!', camX + 70, 520, t, 4.7, 5.1, 36);
   popText('THE BACK DOOR!', 760, 440, t, 3.6, 4.3, 36);
-  popText('BRAAAINS...', 770, 380, t, 4.4, 5.3, 28, ZTXT);
+  popText('BRAAAINS...', 770, 458, t, 4.4, 5.3, 28, ZTXT);
   ctx.restore();
 }
 
@@ -1210,7 +1210,7 @@ const BLUE_Y = [
   { a: UPT[1], b: 99, bi: 0.3, fn: t => { const p = standPose(945, -1, { lean: 0.06, crouch: 6 }); shiftPose(p, 1.2 * Math.sin(t * 40 + 1), 0); p.hands[1] = fwdH(p, 24, 8); p.bookAng = 0; p.face = 'fear'; p.book = 'hold'; p.sweat = t > BR2; return p; } },
 ];
 // the zombies that came round the side of the house, then tumble over the fence after them
-function topple(t, t0, x0, lx, ph) {             // up the ramp, over the fence, flop, get up, shamble on
+function topple(t, t0, stop, lx, ph) {             // up the ramp, over the fence, flop, get up, shamble on
   const up0 = t0 - 1.0;
   if (t < up0) return null;
   if (t < t0) { const p = zmb(rampPose(t, up0, t0)); p.headTilt = 0.35; p.hands = zHands(p, t, ph); p.face = 'zombie'; return { p }; }
@@ -1218,10 +1218,10 @@ function topple(t, t0, x0, lx, ph) {             // up the ramp, over the fence,
   if (k < 1) return { p, rot: 1.5 * k, at: [lerp(CRATE_X, lx, k), lerp(G - 88 - 140, G - 14, k) - 120 * Math.sin(PI * k)] };
   const g = seg(t, t0 + 1.0, t0 + 1.5);
   if (g < 1) return { p, rot: 1.5 * (1 - g), at: [lx, lerp(G - 14, G - 88, g)], dizzy: true };
-  return { p: zWalk(lx, x0 * Math.max(0, t - t0 - 1.5), 1, t, ph) };
+  return { p: zWalk(lx, (stop - lx) * seg(t, t0 + 1.5, CLOSE, lin) + 30 * seg(t, CLOSE, FREEZE, lin), 1, t, ph) };   // close in, but never touch
 }
 function zombieYard(name, t) {
-  const L = { neigh: [12.6, -80, 90, 17.6, 604, 30, 0.6], chef: [11.0, -90, 80, 18.3, 646, 30, 2.0], mail: [8.8, -60, 70, 19.0, 566, 30, 1.5] }[name];
+  const L = { neigh: [12.6, -80, 90, 19.5, 560, 740, 0.6], chef: [11.0, -90, 80, 19.9, 570, 690, 2.0], mail: [8.8, -60, 70, 20.5, 630, 790, 1.5] }[name];
   const [tin, x0, xs, tt, lx, sp, ph] = L;
   if (t < tin) return null;
   const tf = topple(t, tt, sp, lx, ph); if (tf) return tf;
@@ -1239,10 +1239,10 @@ function zombieYard(name, t) {
   return { p: t < 14.0 ? zWalk(x0, (xs - x0) * seg(t, 12.6, 14.0, lin), 1, t, ph) : zWalk(xs, (300 - xs) * seg(t, 14.0, tt - 1.0, lin), 1, t, ph) };
 }
 // the ones that went round the block and come round the corner
-const RIGHT_Z = { gran: [1340, 1140, 0.3], jog: [1380, 1180, 1.1], hard: [1420, 1225, 0.2], rev: [1460, 1262, 2.4] };
+const RIGHT_Z = { gran: [1340, 1160, 0.3], jog: [1380, 1200, 1.1], hard: [1420, 1242, 0.2], rev: [1460, 1282, 2.4] };
 function zombieRight(name, t) {
   const [x0, x1, ph] = RIGHT_Z[name]; if (t < RIGHT_IN) return null;
-  return zWalk(x0, (x0 - x1) * seg(t, RIGHT_IN, 25.2, lin) + 38 * seg(t, CLOSE, FREEZE, lin), -1, t, ph);
+  return zWalk(x0, (x0 - x1) * seg(t, RIGHT_IN, 25.2, lin) + 25 * seg(t, CLOSE, FREEZE, lin), -1, t, ph);
 }
 function drawYardZ(z, who, t, back) {
   if (!z) return; const p = solve(z.p);
@@ -1262,32 +1262,33 @@ function sceneYard(t) {
   if (RZ.rev) drawBack(RZ.rev, 'rev', t); if (RZ.hard) drawBack(RZ.hard, 'hard', t);
   const YZ = { mail: zombieYard('mail', t), chef: zombieYard('chef', t), neigh: zombieYard('neigh', t) };
   for (const k of ['mail', 'chef', 'neigh']) drawYardZ(YZ[k], k, t);
+  for (const k of ['gran', 'jog']) if (RZ[k]) drawPerson(RZ[k], k, t);
   if (!blue.hidden) { drawFigure(blue, BLUE_C, BLUE_D, t); if (blue.book !== 'tuck') drawBook(blue); if (blue.sweat) sweatDrop(blue); }
   if (!red.hidden) { drawFigure(red, RED_C, RED_D, t); drawRedCrown(red); if (red.sweat) sweatDrop(red); drawPan(red._arms[1].end, panAng(red, red.pan ?? -1.0)); }
-  for (const k of ['gran', 'jog']) if (RZ[k]) drawPerson(RZ[k], k, t);
   // words and effects
   const rh = red.hidden ? null : red._head, bh = blue.hidden ? null : blue._head;
   if (rh) popText('TOO HIGH!', rh[0] - 30, rh[1] - 70, t, 8.1, 8.8, 38);
   popText('BRAAAINS...', 80, 500, t, 9.0, 9.8, 32, ZTXT);
   if (bh && t > IDEA2 && t < 10.1) lightbulb(bh[0], bh[1] - 74, 0.55 * outBack(seg(t, IDEA2, IDEA2 + 0.2, lin)));
   if (bh) popText("I'VE GOT AN IDEA!", bh[0] + 30, bh[1] - 150, t, IDEA2 + 0.1, 10.2, 32);
-  if (rh) popText("I'LL HOLD THEM OFF!", 200, 430, t, 9.75, 10.6, 30);
+  if (rh) popText("I'LL HOLD THEM OFF!", 200, 430, t, 10.2, 10.95, 30);
   popText('SCRRRAPE', 400, 620, t, 10.5, 11.3, 26);
   for (const [tb, x] of [[BONK1, 100], [BONK2, 90]]) { popText('BONK!', x, 520, t, tb, tb + 0.55, 54); if (t > tb && t < tb + 0.5) { const k = seg(t, tb, tb + 0.5, lin); for (let i = 0; i < 7; i++) { const a = i / 7 * 2 * PI; star(x + 10 + 46 * k * Math.cos(a), 600 + 46 * k * Math.sin(a), 9 * (1 - k) + 2, '#ffcf33', a); } } }
   popText('HURRY!!', 170, 470, t, 13.2, 13.9, 40);
   popText('TA-DA!', 330, 450, t, TADA, 14.1, 50);
-  popText('HUP!', 470, 420, t, B_JUMP[0], B_JUMP[0] + 0.45, 36); popText('HUP!', 470, 420, t, R_JUMP[0], R_JUMP[0] + 0.45, 36);
+  if (bh) popText('HUP!', bh[0] + 50, bh[1] - 40, t, B_JUMP[0], B_JUMP[0] + 0.45, 36); if (rh) popText('HUP!', rh[0] + 50, rh[1] - 40, t, R_JUMP[0], R_JUMP[0] + 0.45, 36);
   popText('FLUMP!', 610, 640, t, B_JUMP[1], B_JUMP[1] + 0.55, 40); popText('FLUMP!', 660, 620, t, R_JUMP[1], R_JUMP[1] + 0.55, 40);
   if (t > 17.6 && t < 18.0) { const k = seg(t, 17.6, 18.0, lin); for (let i = 0; i < 8; i++) { const a = i / 8 * 2 * PI; star(620 + 44 * k * Math.cos(a), 586 + 44 * k * Math.sin(a), 9 * (1 - k) + 2, '#ffcf33', a); } }
   popText('WE MADE IT!', 624, 470, t, 17.6, 18.3, 40);
-  for (const [tt, lx] of [[17.6, 604], [18.3, 646], [19.0, 566]]) popText('FLOP!', lx + 20, 640, t, tt + 0.7, tt + 1.2, 34);
+  for (const [tt, lx] of [[19.5, 560], [19.9, 570], [20.5, 630]]) popText('FLOP!', lx + 20, 640, t, tt + 0.7, tt + 1.2, 34);
+  popText('BRAAAINS...', 560, 440, t, 18.15, 18.9, 30, ZTXT);
   if (rh) popText('UH-OH!', rh[0] + 10, rh[1] - 70, t, 18.45, 19.2, 36);
   if (rh && t > RUN2[0] && t < STOP2) speedLines(rh[0], rh[1] + 50, 1, 0.5);
   popText('BRAAAINS!', 1180, 470, t, 21.9, 22.8, 40, ZTXT);
   if (rh) popText('!', rh[0], rh[1] - 62, t, STOP2, STOP2 + 0.5, 46); if (bh) popText('!', bh[0], bh[1] - 62, t, STOP2 + 0.05, STOP2 + 0.5, 46);
-  if (bh) popText("WE'RE TRAPPED!", 975, 430, t, TRAP, TRAP + 0.75, 36);
-  if (bh) popText('FOOD!', bh[0] - 40, bh[1] - 70, t, FOOD[0] + 0.1, FOOD[1], 40);
-  if (rh) popText('UP THERE!', rh[0] + 40, rh[1] - 150, t, UPT[0] + 0.1, UPT[1], 38);
+  if (bh) popText("WE'RE TRAPPED!", 975, 430, t, TRAP, FOOD[0] + 0.05, 36);
+  if (bh) popText('FOOD!', bh[0] + 10, bh[1] - 190, t, FOOD[0] + 0.1, FOOD[1], 40);
+  if (rh) popText('UP THERE!', rh[0] + 40, rh[1] - 215, t, UPT[0] + 0.1, UPT[1], 38);
   for (const [L, x, y, t0] of [['A', 845, 460, FOOD[0] + 0.2], ['B', 1094, 470, UPT[0] + 0.2]]) if (t > t0) {
     const s = outBack(seg(t, t0, t0 + 0.35, lin)) * (1 + 0.06 * Math.sin(t * 6)); ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
     ctx.beginPath(); ctx.arc(0, 0, 22, 0, 2 * PI); fillStroke(L === 'A' ? '#ff8a3d' : '#7a5cff', 4); ctx.fillStyle = '#fffdf6'; ctx.font = '900 28px "Trebuchet MS", Verdana, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(L, 0, 2); ctx.restore(); }
@@ -1562,7 +1563,7 @@ function scheduleSound(T0) {
   for (let t = 4.25; t < 5.5; t += 0.12) at(t, SFX.step); at(5.6, SFX.creak, 0.2); for (let t = 5.8; t < 6.3; t += 0.12) at(t, SFX.step);
   // 3. the garden: out, slam, the fence is too high, zombies round the side
   for (let t = 6.4; t < 7.0; t += 0.12) at(t, SFX.step); at(SLAM2, SFX.slam); for (let t = 7.4; t < 8.0; t += 0.12) at(t, SFX.step); at(8.1, SFX.say, 3, 560);
-  at(8.9, SFX.groan, 1.0, 0.8); at(9.0, SFX.gasp); at(IDEA2, SFX.ding); at(IDEA2 + 0.1, SFX.say, 5, 820); at(9.75, SFX.say, 5, 560); for (let t = 9.7; t < 10.4; t += 0.12) at(t, SFX.step);
+  at(8.9, SFX.groan, 1.0, 0.8); at(9.0, SFX.gasp); at(IDEA2, SFX.ding); at(IDEA2 + 0.1, SFX.say, 5, 820); at(10.2, SFX.say, 5, 560); for (let t = 9.7; t < 10.4; t += 0.12) at(t, SFX.step);
   for (let t = 8.9; t < 14.0; t += 0.45) at(t, SFX.shuffle); at(11.0, SFX.groan, 1.15, 0.6); at(12.6, SFX.groan, 0.95, 0.6);
   // 4. Blue builds, Red bonks
   at(10.4, SFX.scratch); at(10.75, SFX.scratch); at(11.1, SFX.scratch); at(11.75, SFX.hurk); at(12.35, SFX.thunk); at(12.75, SFX.whoosh, 0.4); at(13.3, SFX.thud);
@@ -1573,7 +1574,7 @@ function scheduleSound(T0) {
   for (let t = R_RUN[0]; t < R_RAMP[1]; t += 0.11) at(t, SFX.step); at(R_JUMP[0], SFX.boing); at(R_JUMP[0] + 0.05, SFX.whee, 0.7); at(15.3, SFX.whoosh, 1.2); at(R_JUMP[1], SFX.splat); at(R_JUMP[1] + 0.1, SFX.tweet);
   // 6. the alley: high five, then the zombies tumble over the fence too
   at(17.6, SFX.clap); at(17.62, SFX.ding); at(17.7, SFX.laughHigh); at(17.75, SFX.laughLow);
-  for (const tt of [17.6, 18.3, 19.0]) { at(tt - 0.6, SFX.groan, 1.1, 0.5); at(tt + 0.3, SFX.whoosh, 0.3); at(tt + 0.7, SFX.splat); }
+  for (const tt of [19.5, 19.9, 20.5]) { at(tt - 0.6, SFX.groan, 1.1, 0.5); at(tt + 0.3, SFX.whoosh, 0.3); at(tt + 0.7, SFX.splat); }
   at(18.45, SFX.say, 3, 560); at(18.5, SFX.gasp);
   // 7. run, cut off, trapped, two ways out
   for (let t = RUN2[0]; t < STOP2; t += 0.11) at(t, SFX.step); at(STOP2, SFX.slide); at(STOP2, SFX.gasp); at(21.9, SFX.groan, 0.9, 1.0); at(22.05, SFX.groan, 1.15, 0.9);
