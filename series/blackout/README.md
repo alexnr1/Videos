@@ -102,5 +102,7 @@ Never use other people's characters, logos, names or layouts.
 
 ## Episodes
 
-- **Night 1** (`videos/2026-12-08-blackout-night-1/`): who got out (Gloop) and what got in (the wardrobe eye count went from 2 to 4).
-  The doll stole Red's tea, and Red is locked in pod 03.
+- **Night 1** (`videos/2026-12-08-blackout-night-1/`, v2, 34 s): who got out (Gloop, via a slime trail out the EXIT door)
+  and what got in (Red, locked in pod 03). The blackout is seen through 4 CCTV cameras, then SIGNAL LOST.
+  The 6 changes: Gloop gone · Red in pod 03 · the Lodger is closer, palms on the glass · wardrobe eyes 2 → 4 ·
+  Dolly has Red's tea · GUARDS LOST 3 → 4. The last frame (close on pod 03) loops into the first.
