@@ -67,3 +67,9 @@ proxy (without it the placeholder reaches Google unchanged and fails with "API k
 `NODE_USE_ENV_PROXY=1 GEMINI_API_KEY=proxy-injected node --no-warnings scripts/gemini-media.mjs ...`.
 Use it for `speech` only; images go through Pollinations (above). Generation spends the user's Google
 credits: state the planned calls and get approval first.
+
+## Posting kit: always include a schedule time
+
+Every delivered video's posting kit (title, description, pinned comment) also gives a **schedule time**,
+by default **2:30 AM the user's local time** (they post at 2–3 AM and use each app's scheduler),
+with a one-line reminder of where the Schedule option is on YouTube, TikTok and Instagram.
