@@ -50,7 +50,7 @@ Part 1 should use the street, then inside the house, then the front door. Each b
 2. **The Escape.** Play out the winning vote; Blue builds something clever from what is around.
    - Ends on the zombies cutting them off.
    - Vote: **A: SUPERMARKET (food) / B: ROOFTOP (safe)**.
-3. **The Rooftop** (made 2026-12-08: the vote was B). The fire escape, pulling the ladder up, the headphones kid in the window, the whole town from the roof, and the clue: the radio plays and the zombie *dances*. The battery dies.
+3. **The Rooftop** (made 2026-12-08: the vote was B; remade the same day). They pull the ladder up (a zombie flops), climb the fire escape and see the whole city from the roof: the whole town is zombies, and four of them go in the flats' front door. Blue builds a megaphone from an old radio and a traffic cone to call for help. The zombies burst out of the roof door, Blue's radio plays music, and they *dance* (the clue: music stops them). The battery dies and the zombies close in; Red and Blue are backed to the roof's edge, the supermarket roof just across the gap.
    - Vote: **A: SING TO THEM / B: JUMP TO THE SUPERMARKET ROOF**.
    - (Original plan for Part 3, kept for reference:) **The Supply Run.** A shopping-cart chase and a tin of beans, ending in a big discovery: a zombie stops and *dances* when a radio plays music. That's the clue.
 4. **The King.** The Zombie King arrives, and music doesn't work on *him*.
