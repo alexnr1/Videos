@@ -70,6 +70,7 @@ credits: state the planned calls and get approval first.
 
 ## Posting kit: always include a schedule time
 
-Every delivered video's posting kit (title, description, pinned comment) also gives a **schedule time**,
+Every delivered video's posting kit (title, description, pinned comment) gives **separate TikTok and Instagram
+descriptions** (each written for that app, with its own hashtags) and also a **schedule time**,
 by default **2:30 AM the user's local time** (they post at 2–3 AM and use each app's scheduler),
 with a one-line reminder of where the Schedule option is on YouTube, TikTok and Instagram.
