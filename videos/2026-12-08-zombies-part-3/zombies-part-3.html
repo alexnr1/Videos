@@ -1309,13 +1309,15 @@ function scene0(t) {
 }
 
 // ======================================================= Part 3: The Rooftop (the vote: B)
-// places: the alley (Part 2's freeze, carried on) -> (camera tilts up) the fire escape -> (over the edge) the roof
-// -> (pan right) the street below, full of zombies -> (pan back) the roof: radio, door, dance, dead battery
+// places: the alley (Part 2's freeze, carried on) -> up the fire escape, ledge by ledge -> the roof, with the whole city
+// behind it -> (tilt down) the street: the whole town is zombies, and four of them go in the flats' front door -> the roof:
+// Blue's megaphone radio, the roof door bursts, music... and they dance. Then the battery dies.
 const P2F = 31.0;
 const TT = t => P2F + t;                          // animation clock carried on from Part 2, so wobbles don't jump
-let LADDER_UP = 0, TEEN_WIN = 0, MOON_DY = 0;
-const ROOF = 300, HUT = [1385, 1460], DOOR_X = 1422, RCRATE = 1275, MUSIC = 40.2, BATT = 48.6, MSTOP = 50.0;
-const BANGS = [33.9, 34.5, 35.1], BURST = 35.8;
+let LADDER_UP = 0, MOON_DY = 0, CITY_A = 0;
+const ROOF = 300, HUT = [1380, 1480], DOOR_X = 1430, RCRATE = 1235, CONE_X = 1282;
+const BUILD = [29.9, 30.8], BANGS = [32.6, 33.1, 33.6], BURST = 34.2, MUSIC = 37.2, DSTART = 38.9, BATT = 46.6, MSTOP = 49.0;
+const VOTE_A = [1066, 196], VOTE_B = [880, 430];
 
 // ----------------------------------------------- new people: the headphones kid, and the crowd in the street
 Object.assign(PEOPLE, {
@@ -1375,7 +1377,6 @@ function hopP(t, ta, tb, xa, ya, xb, yb, h, f) {
   const k = seg(t, ta, tb, lin), e = sm(k), p = lift(standPose(lerp(xa, xb, e), f, { crouch: 14 * Math.sin(PI * k), spread: 8 }), lerp(ya, yb, e) - h * Math.sin(PI * k));
   p.feet = p.feet.map(q => [q[0], q[1] - 8 * Math.sin(PI * k)]); return p;
 }
-const MEET = t => t < 18.0 ? [1158, 220] : L2([1158, 220], [1172, 192], seg(t, 18.0, 18.6));
 function drawEscapeFront() {                     // the rails and rungs again, in front of anyone standing on them
   ctx.save(); ctx.strokeStyle = '#2a2433'; ctx.lineWidth = 4; ctx.lineCap = 'butt';
   for (const y of [420, 530, 640]) { ctx.beginPath(); ctx.moveTo(1060, y); ctx.lineTo(1170, y); ctx.stroke(); ctx.lineWidth = 2; for (let x = 1064; x <= 1168; x += 13) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 26); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(1060, y - 26); ctx.lineTo(1170, y - 26); ctx.stroke(); ctx.lineWidth = 4; }
@@ -1384,55 +1385,92 @@ function drawEscapeFront() {                     // the rails and rungs again, i
   ctx.restore();
 }
 
-// ----------------------------------------------- the world: the fire escape ladder (patched), the teen's window,
-// the rest of the flats and its roof, and the street on the far side
-function drawTeenWindow(t) {
-  if (TEEN_WIN <= 0) return;
-  ctx.save(); ctx.beginPath(); ctx.rect(1150, 440, 44, 56); ctx.clip();
-  ctx.fillStyle = '#ffe08a'; ctx.fillRect(1150, 440, 44, 56);
-  const k = TEEN_WIN, x = 1172, y = 478 + 40 * (1 - k);
-  ctx.save(); ctx.globalAlpha = clamp(k * 1.4); const p = { _head: [x, y], _neck: [x, y + 26], lean: 0, f: -1, face: 'zombie', look: 0, headTilt: 0.15 * Math.sin(t * 2), squash: 0.1, skin: ZSKIN, x, y: y + 90 };
-  ctx.strokeStyle = ZG; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y + 20); ctx.lineTo(x, y + 60); ctx.stroke();
-  drawHead(p, ZG, t); drawAcc(p, 'phones', t);
-  for (const s of [-1, 1]) { ctx.fillStyle = ZG; ctx.beginPath(); ctx.arc(x + s * 16, y + 16 + 3 * Math.sin(t * 4 + s), 7, 0, 2 * PI); ctx.fill(); }
+
+// ----------------------------------------------- the world: the city behind, the rest of the flats, the roof, the street
+// the city: two layers of towers that rise into view as the camera climbs (hidden at street level, so Part 2's last frame matches)
+const CITY = (() => { const a = []; for (let i = 0; i < 40; i++) { const far = i % 2 === 0; a.push({ x: 520 + i * 52 + 26 * hash(i + 31), w: 50 + 44 * hash(i + 3), h: (far ? 210 : 120) + (far ? 190 : 130) * hash(i + 17), far, s: i }); } return a; })();
+function drawSkyline(t, cx, cy) {
+  if (CITY_A <= 0) return;
+  ctx.save(); ctx.globalAlpha = CITY_A;
+  const sink = Math.max(0, (cy - 230) * 0.7);
+  for (const far of [true, false]) {
+    const px = (cx - 1290) * (far ? 0.6 : 0.42), base = 340 + sink * (far ? 1 : 0.85);
+    for (const b of CITY) if (b.far === far) {
+      const x = b.x + px, top = base - b.h;
+      ctx.fillStyle = far ? '#3b3066' : '#2b2250'; ctx.fillRect(x, top, b.w, b.h + 500);
+      if (b.s % 5 === 1) { ctx.fillRect(x + b.w / 2 - 3, top - 26, 6, 26); }
+      const cols = Math.floor((b.w - 8) / 15), rows = Math.floor(b.h / 22);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const hv = hash(b.s * 13.7 + r * 7.1 + c * 3.3);
+        if (hv > 0.6) { ctx.fillStyle = hv > 0.95 ? 'rgba(159,240,138,.9)' : far ? 'rgba(255,224,138,.5)' : 'rgba(255,224,138,.85)'; ctx.fillRect(x + 6 + c * 15, top + 12 + r * 22, 7, 9); } }
+    }
+    if (far) { // the radio mast, blinking
+      const mx = 1760 + px, my = base - 520;
+      ctx.strokeStyle = '#3b3066'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(mx - 26, base); ctx.lineTo(mx, my); ctx.lineTo(mx + 26, base); ctx.stroke();
+      ctx.lineWidth = 2; for (let y = my + 30; y < base; y += 34) { const w = 26 * (y - my) / (base - my); ctx.beginPath(); ctx.moveTo(mx - w, y); ctx.lineTo(mx + w, y); ctx.stroke(); }
+      if (Math.sin(t * 4) > 0) { ctx.save(); glowWarm([mx, my - 4], 26, 0.9); ctx.fillStyle = '#ff4d4d'; ctx.beginPath(); ctx.arc(mx, my - 4, 5, 0, 2 * PI); ctx.fill(); ctx.restore(); }
+    } else {   // a neon sign
+      const nx = 930 + px, ny = base - 170, on = Math.sin(t * 7) > -0.85;
+      roundRect(nx - 52, ny - 20, 104, 40, 8); fillStroke('#1d1b2e', 3);
+      ctx.save(); if (on) { ctx.shadowColor = '#ff5dbb'; ctx.shadowBlur = 18; } ctx.fillStyle = on ? '#ff8ad8' : '#7a4a6a'; ctx.font = '900 26px "Trebuchet MS", Verdana, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('PIZZA', nx, ny + 1); ctx.restore();
+    }
+  }
+  // the green glow of a town full of zombies, low down between the towers
+  for (let i = 0; i < 6; i++) { ctx.save(); ctx.globalAlpha = CITY_A * (0.35 + 0.15 * Math.sin(t * 1.6 + i)); glowGreen([700 + i * 260 + (cx - 1290) * 0.42, 330 + sink * 0.85], 160, 0.5); ctx.restore(); }
   ctx.restore();
-  ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.moveTo(1152, 442); ctx.lineTo(1170, 442); ctx.lineTo(1152, 470); ctx.closePath(); ctx.fill();
-  ctx.restore(); ctx.strokeStyle = OUT; ctx.lineWidth = 2.5; ctx.strokeRect(1150, 440, 44, 56);
 }
 function drawFlatsRest(t) {
   // the flats carry on to the right (this part was off-screen in Part 2)
   ctx.beginPath(); ctx.rect(1310, ROOF, 250, G - ROOF); fillStroke('#c8694a', 3);
   ctx.strokeStyle = '#a3523a'; ctx.lineWidth = 2; for (let y = ROOF + 20; y < G; y += 22) { ctx.beginPath(); ctx.moveTo(1312, y); ctx.lineTo(1558, y); ctx.stroke(); }
-  for (let r = 0; r < 4; r++) for (const x of [1330, 1410, 1490]) { ctx.beginPath(); ctx.rect(x, 330 + r * 110, 44, 56); fillStroke(hash(r * 5 + x * 3) > 0.45 ? '#ffe08a' : '#4b4170', 2.5); }
-  // its front door, left open by the zombies who went inside
-  ctx.beginPath(); ctx.rect(1470, G - 104, 64, 104); fillStroke('#fff7e6', 3); ctx.fillStyle = '#1d1b26'; ctx.fillRect(1476, G - 98, 52, 98);
-  ctx.beginPath(); ctx.moveTo(1476, G - 98); ctx.lineTo(1492, G - 92); ctx.lineTo(1492, G - 4); ctx.lineTo(1476, G); ctx.closePath(); fillStroke('#4f9a8f', 2.5);
-  roundRect(1462, G - 124, 80, 18, 4); fillStroke('#e8413c', 2.5); ctx.fillStyle = '#fffdf6'; ctx.font = '900 12px "Trebuchet MS", Verdana, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('FLATS', 1502, G - 115);
+  for (let r = 0; r < 4; r++) for (const x of [1330, 1410, 1490]) { if (x === 1490 && r >= 2) continue; ctx.beginPath(); ctx.rect(x, 330 + r * 110, 44, 56); fillStroke(hash(r * 5 + x * 3) > 0.45 ? '#ffe08a' : '#4b4170', 2.5); }
+  // its front door: big enough to walk through, and left wide open
+  ctx.beginPath(); ctx.rect(1462, G - 234, 80, 234); fillStroke('#fff7e6', 3); ctx.fillStyle = '#1d1b26'; ctx.fillRect(1470, G - 226, 64, 226);
+  ctx.beginPath(); ctx.moveTo(1470, G - 226); ctx.lineTo(1488, G - 216); ctx.lineTo(1488, G - 8); ctx.lineTo(1470, G); ctx.closePath(); fillStroke('#4f9a8f', 2.5);
+  roundRect(1458, G - 262, 88, 22, 4); fillStroke('#e8413c', 2.5); ctx.fillStyle = '#fffdf6'; ctx.font = '900 14px "Trebuchet MS", Verdana, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('FLATS', 1502, G - 251);
   // the roof line, all the way along
   ctx.strokeStyle = OUT; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(1300, ROOF); ctx.lineTo(1560, ROOF); ctx.stroke();
   ctx.fillStyle = '#9e4f37'; ctx.fillRect(1311, ROOF + 2, 248, 6);
 }
-function drawRoofTop(t) {
-  // water tank
-  ctx.strokeStyle = '#3b3b44'; ctx.lineWidth = 6; for (const x of [1500, 1548]) { ctx.beginPath(); ctx.moveTo(x, ROOF); ctx.lineTo(x, 210); ctx.stroke(); }
-  ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(1500, 290); ctx.lineTo(1548, 230); ctx.moveTo(1548, 290); ctx.lineTo(1500, 230); ctx.stroke();
-  ctx.beginPath(); ctx.rect(1486, 130, 74, 82); fillStroke('#8a5a3a', 3); ctx.strokeStyle = '#6b4226'; ctx.lineWidth = 2; for (const y of [150, 172, 194]) { ctx.beginPath(); ctx.moveTo(1488, y); ctx.lineTo(1558, y); ctx.stroke(); }
-  ctx.beginPath(); ctx.moveTo(1480, 132); ctx.lineTo(1523, 100); ctx.lineTo(1566, 132); ctx.closePath(); fillStroke('#6b4226', 3);
-  // the stair hut and its door
-  ctx.beginPath(); ctx.rect(HUT[0], 186, HUT[1] - HUT[0], ROOF - 186); fillStroke('#b8604a', 3);
-  ctx.strokeStyle = '#9e4f37'; ctx.lineWidth = 2; for (let y = 200; y < ROOF; y += 20) { ctx.beginPath(); ctx.moveTo(HUT[0] + 2, y); ctx.lineTo(HUT[1] - 2, y); ctx.stroke(); }
-  roundRect(HUT[0] - 8, 178, HUT[1] - HUT[0] + 16, 12, 3); fillStroke('#7a3e2e', 3);
-  const lamp = [DOOR_X, 198]; glowWarm(lamp, 70, 0.55); ctx.beginPath(); ctx.arc(lamp[0], lamp[1], 6, 0, 2 * PI); fillStroke('#fff3a0', 2);
-  ctx.beginPath(); ctx.rect(DOOR_X - 22, 214, 44, ROOF - 214); fillStroke('#1d1b26', 3);
-  let jig = 0; for (const b of BANGS) if (t > b && t < b + 0.25) jig = 3 * (1 - (t - b) / 0.25) * Math.sin(t * 90);
-  const op = seg(t, BURST, BURST + 0.15, lin), dw = 44 * (1 - 0.85 * op);
-  ctx.save(); ctx.translate(jig, 0); ctx.beginPath(); ctx.rect(DOOR_X - 22, 214, dw, ROOF - 214); fillStroke('#5f6f8a', 3);
-  if (op < 0.1) { ctx.beginPath(); ctx.arc(DOOR_X + 14, 262, 4, 0, 2 * PI); fillStroke('#ffc933', 2); ctx.strokeStyle = '#4a5670'; ctx.lineWidth = 2; ctx.strokeRect(DOOR_X - 14, 224, 28, 28); ctx.strokeRect(DOOR_X - 14, 260, 22, 30); }
+let DISCO = 0;                                          // 0..1: the roof lights go party-mode while the music plays
+const BULB_C = ['#ff5d5d', '#ffcf33', '#79c24f', '#5bb8ff', '#ff8ad8'];
+function drawRoofTop(t) {                 // not in Part 2's last frame: faded in once the camera has left the roof (behind the title)
+  const ra = seg(t, 2.6, 3.0, lin); if (ra <= 0) return; ctx.save(); ctx.globalAlpha *= ra; drawRoofTop0(t); ctx.restore();
+}
+function drawRoofTop0(t) {
+  // string lights: a pole at the left end, across to the stair hut
+  ctx.strokeStyle = '#3b3b44'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(1022, ROOF); ctx.lineTo(1022, 34); ctx.stroke();
+  const x0 = 1022, x1 = HUT[0], wy = x => lerp(40, 52, (x - x0) / (x1 - x0)) + 20 * Math.sin(PI * (x - x0) / (x1 - x0));
+  ctx.strokeStyle = '#2a2433'; ctx.lineWidth = 2; ctx.beginPath(); for (let x = x0; x <= x1; x += 6) ctx.lineTo(x, wy(x)); ctx.stroke();
+  for (let i = 0, x = x0 + 14; x < x1 - 6; i++, x += 26) {
+    const y = wy(x) + 7, beat = Math.floor(t * 4), on = DISCO > 0 ? ((i + beat) % 3 !== 0) : true, c = BULB_C[(i + (DISCO > 0 ? beat : 0)) % 5];
+    if (on) { ctx.save(); ctx.globalAlpha = 0.35 + 0.35 * DISCO; glowWarm([x, y], 16 + 14 * DISCO, 0.8); ctx.restore(); }
+    ctx.fillStyle = on ? c : '#5a5466'; ctx.beginPath(); ctx.ellipse(x, y, 5, 7, 0, 0, 2 * PI); ctx.fill();
+  }
+  // the stair hut (as tall as a door needs to be), its antenna and dish
+  ctx.beginPath(); ctx.rect(HUT[0], 40, HUT[1] - HUT[0], ROOF - 40); fillStroke('#b8604a', 3);
+  ctx.strokeStyle = '#9e4f37'; ctx.lineWidth = 2; for (let y = 56; y < ROOF; y += 20) { ctx.beginPath(); ctx.moveTo(HUT[0] + 2, y); ctx.lineTo(HUT[1] - 2, y); ctx.stroke(); }
+  roundRect(HUT[0] - 8, 28, HUT[1] - HUT[0] + 16, 14, 3); fillStroke('#7a3e2e', 3);
+  ctx.strokeStyle = '#3b3b44'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(1462, 28); ctx.lineTo(1462, -50); ctx.stroke();
+  ctx.lineWidth = 3; for (const [y, w] of [[-44, 22], [-28, 30], [-12, 38]]) { ctx.beginPath(); ctx.moveTo(1462 - w, y); ctx.lineTo(1462 + w, y); ctx.stroke(); }
+  ctx.beginPath(); ctx.ellipse(1402, 14, 16, 10, -0.5, 0, 2 * PI); fillStroke('#d8dbe6', 2.5); ctx.strokeStyle = '#3b3b44'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(1402, 28); ctx.lineTo(1406, 16); ctx.stroke();
+  const lamp = [DOOR_X, 64]; glowWarm(lamp, 70, 0.55); ctx.beginPath(); ctx.arc(lamp[0], lamp[1], 6, 0, 2 * PI); fillStroke('#fff3a0', 2);
+  // the door: shakes on each bang, then bursts open
+  ctx.beginPath(); ctx.rect(DOOR_X - 27, 80, 54, ROOF - 80); fillStroke('#1d1b26', 3);
+  let jig = 0; for (const b of BANGS) if (t > b && t < b + 0.25) jig = 4 * (1 - (t - b) / 0.25) * Math.sin(t * 90);
+  const op = seg(t, BURST, BURST + 0.15, lin), dw = 54 * (1 - 0.82 * op);
+  ctx.save(); ctx.translate(jig, 0); ctx.beginPath(); ctx.rect(DOOR_X - 27, 80, dw, ROOF - 80); fillStroke('#5f6f8a', 3);
+  if (op < 0.1) { ctx.strokeStyle = '#4a5670'; ctx.lineWidth = 2.5; ctx.strokeRect(DOOR_X - 18, 96, 36, 80); ctx.strokeRect(DOOR_X - 18, 190, 36, 92); ctx.beginPath(); ctx.arc(DOOR_X + 18, 196, 4.5, 0, 2 * PI); fillStroke('#ffc933', 2); }
   ctx.restore();
-  // a crate, a potted plant, the radio (when nobody's holding it)
-  ctx.beginPath(); ctx.rect(RCRATE - 22, ROOF - 34, 44, 34); fillStroke('#d9a36a', 3); ctx.strokeStyle = '#a0703a'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(RCRATE - 20, ROOF - 32); ctx.lineTo(RCRATE + 20, ROOF - 2); ctx.moveTo(RCRATE - 22, ROOF - 17); ctx.lineTo(RCRATE + 22, ROOF - 17); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(1344, ROOF); ctx.lineTo(1340, ROOF - 24); ctx.lineTo(1360, ROOF - 24); ctx.lineTo(1356, ROOF); ctx.closePath(); fillStroke('#c8553d', 2.5);
-  ctx.fillStyle = '#3f8a34'; for (const [dx, dy, r] of [[-6, -34, 8], [6, -36, 9], [0, -44, 8]]) { ctx.beginPath(); ctx.arc(1350 + dx, ROOF + dy, r, 0, 2 * PI); ctx.fill(); }
+  // the crate, with an old radio on it and a traffic cone beside it (until Blue builds with them)
+  ctx.beginPath(); ctx.rect(RCRATE - 24, ROOF - 40, 48, 40); fillStroke('#d9a36a', 3); ctx.strokeStyle = '#a0703a'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(RCRATE - 22, ROOF - 38); ctx.lineTo(RCRATE + 22, ROOF - 2); ctx.moveTo(RCRATE - 24, ROOF - 20); ctx.lineTo(RCRATE + 24, ROOF - 20); ctx.stroke();
+  if (t < BUILD[0] + 0.15) { drawRadio([RCRATE, ROOF - 57], 0, t, false); drawCone([CONE_X, ROOF - 13], PI / 2 + 0.05); }
+}
+function drawCone(c, ang, s = 1) {                       // an orange traffic cone, its tip pointing along ang
+  ctx.save(); ctx.translate(c[0], c[1]); ctx.rotate(ang - PI / 2); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(-15, 22); ctx.lineTo(-4, -24); ctx.lineTo(4, -24); ctx.lineTo(15, 22); ctx.closePath(); fillStroke('#ff8c1a', 3);
+  ctx.fillStyle = '#fffdf6'; ctx.beginPath(); ctx.moveTo(-9, -2); ctx.lineTo(9, -2); ctx.lineTo(11, 7); ctx.lineTo(-11, 7); ctx.closePath(); ctx.fill();
+  roundRect(-20, 20, 40, 7, 2); fillStroke('#e0701a', 2.5); ctx.restore();
 }
 function drawRadio(c, ang, t, on) {
   ctx.save(); ctx.translate(c[0], c[1]); ctx.rotate(ang);
@@ -1440,14 +1478,25 @@ function drawRadio(c, ang, t, on) {
   roundRect(-26, -16, 52, 32, 7); fillStroke('#4fb3a9', 3);
   ctx.beginPath(); ctx.arc(-11, 1, 10, 0, 2 * PI); fillStroke('#fffdf6', 2); ctx.fillStyle = '#8a8fa0'; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { ctx.beginPath(); ctx.arc(-15 + i * 4, -3 + j * 4, 1.2, 0, 2 * PI); ctx.fill(); }
   roundRect(4, -10, 17, 9, 2); fillStroke(on ? '#ffe08a' : '#2a2433', 1.5); ctx.beginPath(); ctx.arc(13, 8, 4.5, 0, 2 * PI); fillStroke('#ffcf33', 2);
-  if (on) { const k = 1 + 0.12 * Math.max(0, Math.sin(t * 2 * PI * 2)); ctx.strokeStyle = '#3b3b44'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(-11, 1, 6 * k, 0, 2 * PI); ctx.stroke(); }
+  ctx.restore();
+}
+// Blue's invention: the radio with the cone taped on as a horn. mode 0 off, 1 static, 2 music
+function drawMega(c, f, t, mode, low = 0) {
+  drawRadio(c, 0, t, mode === 2);
+  ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(f, 1);
+  ctx.beginPath(); ctx.moveTo(22, -9); ctx.lineTo(70, -27); ctx.lineTo(70, 27); ctx.lineTo(22, 9); ctx.closePath(); fillStroke('#ff8c1a', 3);
+  ctx.fillStyle = '#fffdf6'; ctx.beginPath(); ctx.moveTo(38, -15); ctx.lineTo(48, -19); ctx.lineTo(48, 19); ctx.lineTo(38, 15); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(70, 0, 7, 27, 0, 0, 2 * PI); fillStroke('#c45a17', 2.5);
+  ctx.fillStyle = 'rgba(200,200,210,.95)'; ctx.fillRect(14, -14, 12, 28); ctx.strokeStyle = '#8a8fa0'; ctx.lineWidth = 1.5; ctx.strokeRect(14, -14, 12, 28);
+  if (mode === 1) { ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2.5; for (let i = 0; i < 3; i++) { const x = 84 + i * 14, j = Math.floor(t * 18 + i); ctx.beginPath(); ctx.moveTo(x, -22); for (let s = 1; s <= 6; s++) ctx.lineTo(x + (hash(j + s) - 0.5) * 12, -22 + s * 7.5); ctx.stroke(); } }
+  if (mode === 2) { ctx.lineCap = 'round'; for (let i = 0; i < 3; i++) { const ph = ((t * (low ? 1.2 : 2.2)) + i / 3) % 1; ctx.strokeStyle = `rgba(255,236,140,${0.9 * (1 - ph)})`; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(70, 0, 18 + 70 * ph, -0.7, 0.7); ctx.stroke(); } }
   ctx.restore();
 }
 function drawStreetRight(t) {
   ctx.fillStyle = '#5e5a66'; ctx.fillRect(1560, G, 1100, H - G + 40);
   ctx.fillStyle = '#4e4a5a'; for (let i = 0; i < 10; i++) ctx.fillRect(1600 + i * 100, G + 70, 50, 6);
   ctx.strokeStyle = OUT; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(1560, G); ctx.lineTo(2600, G); ctx.stroke();
-  for (const x of [1700, 2020]) { ctx.strokeStyle = '#3b3b44'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x, G); ctx.lineTo(x, 520); ctx.lineTo(x - 22, 520); ctx.stroke(); ctx.save(); ctx.globalAlpha = 0.7; glowGreen([x - 24, 540], 120, 0.5); ctx.restore(); ctx.beginPath(); ctx.rect(x - 34, 520, 22, 12); fillStroke('#d8ffb8', 2); }
+  for (const x of [1700, 2020]) { ctx.strokeStyle = '#3b3b44'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x, G); ctx.lineTo(x, 520); ctx.lineTo(x - 22, 520); ctx.stroke(); ctx.save(); ctx.globalAlpha = 0.7; glowGreen([x - 24, 540], 120, 0.5); ctx.restore(); }
   for (let i = 0; i < 5; i++) { ctx.save(); ctx.globalAlpha = 0.45 + 0.2 * Math.sin(t * 2 + i); glowGreen([1640 + i * 120, G - 10], 110, 0.45); ctx.restore(); }
 }
 const CROWD = Array.from({ length: 13 }, (_, i) => ({ who: ['c1', 'c2', 'c3', 'c4', 'c5'][i % 5], x: 1610 + i * 44 + 16 * hash(i + 2), row: i % 2, ph: hash(i + 9) * 6, f: hash(i + 4) > 0.5 ? 1 : -1 }));
@@ -1458,7 +1507,19 @@ function drawCrowd(t) {
   }
 }
 
-// ----------------------------------------------- choreography
+// ----------------------------------------------- choreography helpers
+// a mantle: hands on the ledge at chest height, then hop up onto it (the fire escape's floors are chest-high to them)
+function mantle(t, ta, tb, xa, ya, xb, yb, f, ledge) {
+  const k = seg(t, ta, tb, lin), p = hopP(t, ta, tb, xa, ya, xb, yb, 24, f), g = 1 - seg(k, 0.62, 0.92);
+  p.hands = [L2(Hrel(p, 10, 62), [xb - 10 * f, ledge], g), L2(Hrel(p, 16, 60), [xb + 10 * f, ledge], g)];
+  p.feet = p.feet.map((q, i) => [q[0], q[1] - 16 * Math.sin(PI * k) * (i ? 0.55 : 1)]); p.face = 'strain'; return p;
+}
+const ready = (x, y, f, ledge) => { const p = lift(standPose(x, f, { crouch: 14 }), y); p.hands = [[x - 8 * f, ledge], [x + 10 * f, ledge]]; p.face = 'focus'; return p; };
+// dancing time: normal, then slowing down as the battery dies, then stopped
+function dph(t) { if (t < BATT) return t; const T = Math.min(t, MSTOP), u = T - BATT; return BATT + u - 0.65 * u * u / (2 * (MSTOP - BATT)); }
+const MEET = t => t < 13.9 ? [1128, 228] : L2([1128, 228], [1118, 196], seg(t, 13.9, 14.5));
+const HUNGRY = [26.0, 28.0];
+
 const RED3 = [
   { a: 0, b: 0.7, fn: t => runSegs(RED_Y, TT(t)) },
   { a: 0.7, b: 1.9, bi: 0.15, fn: t => { const p = standPose(1010, 1); p.hands[0] = Hrel(p, 40, -66); p.face = 'angry'; p.pan = -1.6; return p; } },
@@ -1469,34 +1530,35 @@ const RED3 = [
   { a: 4.4, b: 6.6, bi: 0.1, fn: t => { const p = ladderClimb(t, 4.4, 6.6); p.pan = 1.35; return p; } },
   { a: 6.6, b: 7.1, bi: 0.25, fn: t => { const p = lift(standPose(1066, 1), 640); p.face = 'fear'; p.pan = -1.6; return p; } },
   { a: 7.1, b: 8.1, bi: 0.12, fn: t => { const k = seg(t, 7.2, 7.9), p = lift(standPose(1066, 1, { crouch: 70 * (1 - k), lean: 0.6 * (1 - k) }), 640); p.hands[0] = [1084, 646 - LADDER_UP]; p.face = 'strain'; p.pan = -1.6; return p; } },
-  { a: 8.1, b: 9.9, bi: 0.2, fn: t => { const p = lift(standPose(1066, -1, { lean: -0.12 }), 640); p.hands[0] = Hrel(p, 30, -44 + 6 * Math.sin(t * 14)); p.face = 'laugh'; p.pan = -1.6; return p; } },
-  { a: 9.9, b: 10.5, bi: 0.15, fn: t => { const p = lift(standPose(1066, 1, { headTilt: -0.4 }), 640); p.hands[0] = Hrel(p, 30, -66); p.face = 'grin'; p.pan = -1.6; return p; } },
-  { a: 10.5, b: 10.9, bi: 0.1, fn: t => { const p = walkAt(t, 10.5, 10.9, 1066, 1160, 640); p.face = 'focus'; p.pan = -1.0; return p; } },
-  { a: 10.9, b: 11.8, bi: 0.08, fn: t => { const p = stairs(t, 10.9, 11.8, 1160, 640, 1070, 530); p.face = 'focus'; p.pan = -1.0; return p; } },
-  { a: 11.8, b: 11.9, bi: 0.05, fn: t => { const p = lift(standPose(1070, 1), 530); p.face = 'focus'; p.pan = -1.0; return p; } },
-  { a: 11.9, b: 12.8, bi: 0.06, fn: t => { const p = stairs(t, 11.9, 12.8, 1070, 530, 1160, 420); p.face = 'focus'; p.pan = -1.0; return p; } },
-  { a: 12.8, b: 14.1, bi: 0.1, fn: t => { const p = walkAt(t, 12.8, 13.1, 1160, 1150, 420); p.face = 'focus'; p.pan = -1.0; return p; } },
-  { a: 14.1, b: 15.4, bi: 0.12, fn: t => { const p = lift(standPose(1150, -1, { headTilt: 0.35 }), 420); p.hands[0] = Hrel(p, 30, -50); p.face = t > 15.0 ? 'angry' : 'o'; p.pan = -1.6; return p; } },
-  { a: 15.4, b: 15.8, bi: 0.06, fn: t => { const p = hopP(t, 15.4, 15.8, 1150, 420, 1164, 394, 22, -1); p.face = 'strain'; p.pan = -1.7; return p; } },
-  { a: 15.8, b: 16.0, fn: t => { const p = lift(standPose(1164, -1, { spread: 7 }), 394); p.hands = [[1152, ROOF - 2], [1176, ROOF - 2]]; p.face = 'strain'; p.pan = -1.7; return p; } },
-  { a: 16.0, b: 16.45, fn: t => { const p = hopP(t, 16.0, 16.45, 1164, 394, 1190, ROOF, 34, 1); p.hands[0] = Hrel(p, 10, -40); p.face = 'strain'; p.pan = -1.7; return p; } },
-  { a: 16.45, b: 16.8, bi: 0.08, fn: t => { const p = walkAt(t, 16.45, 16.8, 1190, 1212, ROOF); p.face = 'happy'; p.pan = -1.6; return p; } },
-  { a: 16.8, b: 17.1, bi: 0.1, fn: t => { const p = lift(standPose(1212, -1), ROOF); p.face = 'happy'; p.pan = -1.6; return p; } },
-  { a: 17.1, b: 18.7, bi: 0.2, fn: t => { const p = lift(standPose(1212, -1, { crouch: 52, lean: 0.5 }), ROOF); p.hands[0] = MEET(t); p.hands[1] = [1226, ROOF - 6]; p.face = 'strain'; p.pan = -PI / 2; return p; } },
-  { a: 18.7, b: 20.6, bi: 0.3, fn: t => { const p = lift(sitPose(1215, -1, { lean: -0.15 }), ROOF); p.face = 'happy'; p.y += 2 * Math.sin(t * 9); p.pan = 0.5; return p; } },
-  { a: 20.6, b: 23.0, bi: 0.25, fn: t => { const p = walkAt(t, 20.7, 23.0, 1215, 1515, ROOF); p.face = 'o'; p.pan = -1.0; return p; } },
-  { a: 23.0, b: 27.8, bi: 0.2, fn: t => { const p = lift(standPose(1515, 1, { headTilt: 0.45 }), ROOF); p.face = t < 24.8 ? 'shock' : 'fear'; p.pan = -1.2; p.sweat = t > 24.8; return p; } },
-  { a: 27.8, b: 29.2, bi: 0.15, fn: t => { const p = lift(standPose(1515, -1, { crouch: 6 }), ROOF); p.hands[0] = [1515 - 8, ROOF - 92]; p.face = 'frown'; p.pan = -1.2; return p; } },
-  { a: 29.2, b: 30.8, bi: 0.15, fn: t => { const p = lift(standPose(1515, -1), ROOF); p.hands[0] = Hrel(p, 36, -30); p.face = 'grin'; p.pan = -1.2; return p; } },
-  { a: 30.8, b: 32.6, bi: 0.12, fn: t => { const p = walkAt(t, 30.8, 32.6, 1515, 1300, ROOF); p.face = 'neutral'; p.pan = -1.0; return p; } },
-  { a: 32.6, b: 33.9, bi: 0.15, fn: t => { const p = lift(standPose(1300, -1), ROOF); p.face = 'o'; p.pan = -1.2; return p; } },
-  { a: 33.9, b: 36.0, bi: 0.1, fn: t => { const p = lift(standPose(1300, 1, { crouch: 10, lean: -0.08 }), ROOF); p.face = t < BURST ? 'fear' : 'shock'; p.pan = -2.1; p.sweat = true; return p; } },
-  { a: 36.0, b: 40.2, bi: 0.1, fn: t => { const p = shuffleBack(t, 36.0, 39.6, 1300, 1140, ROOF, 1); p.hands[0] = Hrel(p, 30, -10); p.face = 'angry'; p.pan = -2.1 + 0.4 * Math.sin(t * 7); return p; } },
-  { a: 40.2, b: 42.0, bi: 0.1, fn: t => { const p = lift(standPose(1140, 1), ROOF); p.face = t < 41.0 ? 'fear' : 'o'; p.pan = -2.1; return p; } },
-  { a: 42.0, b: 46.4, bi: 0.15, fn: t => { const p = lift(standPose(1140, 1, { headTilt: 0.2 * Math.sin(t * 4) }), ROOF); p.face = t < 44.8 ? 'o' : 'grin'; p.pan = -1.2; return p; } },
-  { a: 46.4, b: 49.2, bi: 0.2, fn: t => { const p = dance(1140, 1, ROOF, t); p.face = 'laugh'; p.pan = Math.sin(t * PI * 2) > 0 ? -2.0 : -0.6; return p; } },
-  { a: 49.2, b: 51.8, bi: 0.15, fn: t => { const p = lift(standPose(1140, 1), ROOF); p.face = t < MSTOP ? 'o' : 'shock'; p.pan = -1.2; p.sweat = t > MSTOP; return p; } },
-  { a: 51.8, b: 99, bi: 0.1, fn: t => { const p = shuffleBack(t, 51.8, 54.0, 1140, 1110, ROOF, 1); p.face = t < 54.2 ? 'fear' : 'shock'; p.pan = -2.1; p.sweat = true; if (t > 54.4) { p.f = -1; p.headTilt = 0.35; p.face = 'o'; } return p; } },
+  { a: 8.1, b: 9.6, bi: 0.2, fn: t => { const p = lift(standPose(1066, -1, { lean: -0.12 }), 640); p.hands[0] = Hrel(p, 30, -44 + 6 * Math.sin(t * 14)); p.face = 'laugh'; p.pan = -1.6; return p; } },
+  { a: 9.6, b: 10.2, bi: 0.15, fn: t => { const p = lift(standPose(1072, 1, { headTilt: -0.4 }), 640); p.hands[0] = Hrel(p, 26, -70); p.face = 'grin'; p.pan = -1.6; return p; } },
+  // up the fire escape, ledge by ledge
+  { a: 10.2, b: 10.5, bi: 0.1, fn: t => { const p = ready(1080, 640, 1, 504); p.pan = 1.3; return p; } },
+  { a: 10.5, b: 11.1, fn: t => { const p = mantle(t, 10.5, 11.1, 1080, 640, 1080, 530, 1, 504); p.pan = 1.3; return p; } },
+  { a: 11.1, b: 11.4, bi: 0.08, fn: t => { const p = ready(1080, 530, 1, 394); p.pan = 1.3; return p; } },
+  { a: 11.4, b: 12.0, fn: t => { const p = mantle(t, 11.4, 12.0, 1080, 530, 1080, 420, 1, 394); p.pan = 1.3; return p; } },
+  { a: 12.0, b: 12.3, bi: 0.08, fn: t => { const p = ready(1080, 420, 1, ROOF); p.pan = 1.3; return p; } },
+  { a: 12.3, b: 12.9, fn: t => { const p = mantle(t, 12.3, 12.9, 1080, 420, 1092, ROOF, 1, ROOF); p.pan = 1.3; return p; } },
+  { a: 12.9, b: 13.3, bi: 0.12, fn: t => { const p = lift(standPose(1092, 1, { headTilt: 0.4 }), ROOF); p.face = 'happy'; p.pan = -1.4; return p; } },
+  { a: 13.3, b: 14.5, bi: 0.2, fn: t => { const p = lift(standPose(1076, 1, { crouch: 56, lean: 0.32 }), ROOF); p.hands[0] = MEET(t); p.hands[1] = [1060, ROOF - 6]; p.face = 'strain'; p.pan = -PI / 2; return p; } },
+  { a: 14.5, b: 16.2, bi: 0.25, fn: t => { const p = lift(standPose(1084, 1), ROOF); p.face = t < 15.4 ? 'happy' : 'grin'; p.pan = -1.2; return p; } },
+  // the roof: run out to see the city
+  { a: 16.2, b: 17.4, bi: 0.12, fn: t => { const p = walkAt(t, 16.2, 17.4, 1084, 1330, ROOF, { S: 28 }); p.hands = [Hrel(p, 14, -72), Hrel(p, 30, -66)]; p.face = 'laugh'; p.pan = -1.9; return p; } },
+  { a: 17.4, b: 19.2, bi: 0.2, fn: t => { const p = lift(standPose(1330, -1, { headTilt: -0.15 }), ROOF); p.face = 'o'; p.pan = -1.2; return p; } },
+  { a: 19.2, b: 20.9, bi: 0.15, fn: t => { const p = walkAt(t, 19.3, 20.9, 1330, 1536, ROOF); p.face = 'happy'; p.pan = -1.0; return p; } },
+  { a: 20.9, b: 26.0, bi: 0.2, fn: t => { const p = lift(standPose(1536, 1, { headTilt: 0.45 }), ROOF); p.face = t < 22.4 ? 'o' : 'fear'; p.pan = -1.2; p.sweat = t > 22.4; return p; } },
+  { a: 26.0, b: 28.9, bi: 0.15, fn: t => { const p = lift(standPose(1536, -1, { crouch: 6 }), ROOF); p.hands[0] = [1536 - 6, ROOF - 92]; p.face = t < 26.5 ? 'frown' : 'squint'; p.pan = -1.2; return p; } },
+  { a: 28.9, b: 30.3, bi: 0.12, fn: t => { const p = walkAt(t, 28.9, 30.3, 1536, 1342, ROOF); p.face = 'happy'; p.pan = -1.0; return p; } },
+  { a: 30.3, b: 32.6, bi: 0.15, fn: t => { const p = lift(standPose(1342, -1), ROOF); p.face = t < 30.8 ? 'o' : 'grin'; if (t > 30.8 && t < 31.6) p.hands[0] = Hrel(p, 24, -46); p.pan = -1.2; return p; } },
+  // bang, bang, BAM
+  { a: 32.6, b: 32.95, bi: 0.05, fn: t => { const p = hopP(t, 32.6, 32.95, 1342, ROOF, 1326, ROOF, 22, 1); p.face = 'shock'; p.pan = -2.1; return p; } },
+  { a: 32.95, b: 34.4, bi: 0.1, fn: t => { const p = lift(standPose(1326, 1, { crouch: 10, lean: -0.08 }), ROOF); p.face = t < BURST ? 'fear' : 'shock'; p.pan = -2.1; p.sweat = true; return p; } },
+  { a: 34.4, b: 37.0, bi: 0.1, fn: t => { const p = shuffleBack(t, 34.4, 36.9, 1326, 1176, ROOF, 1); p.hands[0] = Hrel(p, 30, -10); p.face = 'angry'; p.pan = -2.1 + 0.4 * Math.sin(t * 7); return p; } },
+  { a: 37.0, b: 39.0, bi: 0.12, fn: t => { const p = lift(standPose(1176, 1, { headTilt: t > 38.2 ? 0.25 : 0 }), ROOF); p.face = t < 38.2 ? 'fear' : 'o'; p.pan = -2.0; return p; } },
+  { a: 39.0, b: 43.0, bi: 0.15, fn: t => { const p = lift(standPose(1176, 1, { headTilt: 0.2 * Math.sin(t * 4) }), ROOF); p.face = t < 41.0 ? 'o' : 'grin'; p.pan = -1.2; return p; } },
+  { a: 43.0, b: MSTOP, bi: 0.25, fn: t => { const p = dance(1176, 1, ROOF, dph(t)); p.face = 'laugh'; p.pan = Math.sin(dph(t) * PI * 2) > 0 ? -2.0 : -0.6; return p; } },
+  { a: MSTOP, b: 52.0, bi: 0.15, fn: t => { const p = lift(standPose(1176, 1), ROOF); p.face = t < 50.6 ? 'o' : 'fear'; p.pan = -1.2; p.sweat = t > 50.6; return p; } },
+  { a: 52.0, b: 99, bi: 0.1, fn: t => { const p = shuffleBack(t, 52.0, 54.0, 1176, 1100, ROOF, 1); p.face = 'fear'; p.pan = -2.1; p.sweat = true; if (t > 54.1) { p.f = -1; p.headTilt = 0.55; p.face = 'shock'; } return p; } },
 ];
 const BLUE3 = [
   { a: 0, b: 0.9, fn: t => runSegs(BLUE_Y, TT(t)) },
@@ -1506,127 +1568,151 @@ const BLUE3 = [
   { a: 5.0, b: 5.5, bi: 0.2, fn: t => { const p = walkAt(t, 5.0, 5.5, 1094, 1124, 640); p.face = 'fear'; p.book = 'tuck'; return p; } },
   { a: 5.5, b: 7.1, bi: 0.12, fn: t => { const p = lift(standPose(1124, -1, { headTilt: 0.3 }), 640); p.hands[0] = Hrel(p, 30, -40); p.face = t < 5.9 ? 'fear' : 'shock'; p.book = 'tuck'; return p; } },
   { a: 7.1, b: 8.1, bi: 0.12, fn: t => { const k = seg(t, 7.2, 7.9), p = lift(standPose(1124, -1, { crouch: 70 * (1 - k), lean: -0.6 * (1 - k) }), 640); p.hands = [[1104, 646 - LADDER_UP], [1104, 656 - LADDER_UP]]; p.face = 'strain'; p.book = 'tuck'; return p; } },
-  { a: 8.1, b: 10.7, bi: 0.2, fn: t => { const p = lift(standPose(1124, 1, { headTilt: 0.3 }), 640); p.face = 'happy'; p.book = 'hold'; return p; } },
-  { a: 10.7, b: 11.5, bi: 0.1, fn: t => { const p = walkAt(t, 10.9, 11.4, 1124, 1160, 640); p.face = 'focus'; p.book = 'hold'; return p; } },
-  { a: 11.5, b: 12.7, bi: 0.12, fn: t => { const p = lift(standPose(1160, -1, { headTilt: 0.3 }), 640); p.face = 'fear'; p.book = 'hold'; return p; } },
-  { a: 12.7, b: 13.6, bi: 0.08, fn: t => { const p = stairs(t, 12.7, 13.6, 1160, 640, 1070, 530); p.face = 'focus'; p.book = 'hold'; return p; } },
-  { a: 13.6, b: 14.4, bi: 0.08, fn: t => { const p = lift(standPose(1080, 1, { lean: -0.2, crouch: 8 }), 530); p.hands[0] = Hrel(p, 20, -40); p.face = 'shock'; p.book = 'hold'; p.sweat = true; return p; } },
-  { a: 14.4, b: 15.3, bi: 0.15, fn: t => { const p = lift(standPose(1080, 1, { headTilt: -0.2 }), 530); p.face = 'fear'; p.book = 'hold'; return p; } },
-  { a: 15.3, b: 16.6, bi: 0.08, fn: t => { const p = stairs(t, 15.3, 16.6, 1080, 530, 1160, 420); p.face = 'fear'; p.book = 'hold'; return p; } },
-  { a: 16.6, b: 17.05, bi: 0.08, fn: t => { const p = walkAt(t, 16.6, 17.05, 1160, 1100, 420); p.face = 'o'; p.book = 'hold'; return p; } },
-  { a: 17.05, b: 17.2, bi: 0.08, fn: t => { const p = lift(standPose(1100, 1, { headTilt: -0.4 }), 420); p.face = 'o'; p.book = 'hold'; return p; } },
-  { a: 17.2, b: 17.6, bi: 0.06, fn: t => { const p = hopP(t, 17.2, 17.6, 1100, 420, 1100, 394, 22, 1); p.hands[0] = Hrel(p, 12, -60); p.face = 'strain'; p.book = 'hold'; return p; } },
-  { a: 17.6, b: 18.0, fn: t => { const p = lift(standPose(1100, 1, { spread: 7 }), 394); p.hands[0] = MEET(t); p.face = 'strain'; p.book = 'hold'; return p; } },
-  { a: 18.0, b: 18.6, fn: t => { const p = hopP(t, 18.0, 18.6, 1100, 394, 1124, ROOF, 20, 1); p.hands[0] = MEET(t); p.face = 'strain'; p.book = 'hold'; return p; } },
-  { a: 18.6, b: 20.6, bi: 0.2, fn: t => { const p = lift(sitPose(1110, -1, { lean: -0.1 }), ROOF); p.face = t < 19.0 ? 'strain' : 'happy'; p.y += 2 * Math.sin(t * 9 + 1); p.book = 'hold'; return p; } },
-  { a: 20.6, b: 23.4, bi: 0.25, fn: t => { const p = walkAt(t, 20.9, 23.4, 1110, 1432, ROOF); p.face = 'o'; p.book = 'hold'; return p; } },
-  { a: 23.4, b: 29.4, bi: 0.2, fn: t => { const p = lift(standPose(1432, 1, { headTilt: 0.45 }), ROOF); p.face = t < 27.8 ? 'fear' : 'squint'; p.book = 'hold'; return p; } },
-  { a: 29.4, b: 30.4, bi: 0.15, fn: t => { const p = lift(standPose(1432, 1), ROOF); p.hands[0] = add(headOf(p), [6, 6]); p.face = 'squint'; p.book = 'hold'; return p; } },
-  { a: 30.4, b: 32.2, bi: 0.15, fn: t => { const p = walkAt(t, 30.6, 32.2, 1432, 1245, ROOF); p.face = 'grin'; p.book = 'hold'; if (t < 30.6) { p.f = -1; p.hands[0] = Hrel(p, 40, -40); } return p; } },
-  { a: 32.2, b: 32.6, bi: 0.1, fn: t => { const p = lift(standPose(1245, 1, { crouch: 26, lean: 0.15 }), ROOF); p.hands = [[RCRATE + 8, ROOF - 50], [RCRATE - 8, ROOF - 50]]; p.face = 'focus'; p.book = 'tuck'; return p; } },
-  { a: 32.6, b: 33.9, bi: 0.15, fn: t => { const p = lift(standPose(1245, 1), ROOF); p.hands = [Hrel(p, 26, 10), Hrel(p, 26, 4)]; p.face = 'squint'; p.radio = 1; p.book = 'tuck'; return p; } },
-  { a: 33.9, b: 36.0, bi: 0.1, fn: t => { const p = lift(standPose(1245, 1, { crouch: 10, lean: -0.08 }), ROOF); p.hands = [Hrel(p, 22, 14), Hrel(p, 22, 8)]; p.face = 'fear'; p.radio = 1; p.book = 'tuck'; p.sweat = true; return p; } },
-  { a: 36.0, b: 40.2, bi: 0.1, fn: t => { const p = shuffleBack(t, 36.0, 39.0, 1245, 1040, ROOF, 1); p.hands = [Hrel(p, 22, 6), Hrel(p, 22, 0 + 3 * Math.sin(t * 20))]; p.face = 'strain'; p.radio = 1; p.book = 'tuck'; return p; } },
-  { a: 40.2, b: 44.8, bi: 0.1, fn: t => { const p = lift(standPose(1040, 1), ROOF); p.hands = [Hrel(p, 22, 6), Hrel(p, 22, 0)]; p.face = t < 43.4 ? 'o' : 'shock'; p.radio = 1; p.book = 'tuck'; return p; } },
-  { a: 44.8, b: 46.4, bi: 0.15, fn: t => { const p = lift(standPose(1040, 1), ROOF); p.hands = [Hrel(p, 30, -40), Hrel(p, 22, 2)]; p.face = 'grin'; p.radio = 1; p.book = 'tuck'; return p; } },
-  { a: 46.4, b: 49.2, bi: 0.2, fn: t => { const p = dance(1040, 1, ROOF, t + 0.25); p.hands = [Hrel(p, 22, 4), Hrel(p, 22, -2)]; p.face = 'laugh'; p.radio = 1; p.book = 'tuck'; return p; } },
-  { a: 49.2, b: 52.4, bi: 0.15, fn: t => { const p = lift(standPose(1040, 1, { headTilt: 0.3 }), ROOF); p.hands = [Hrel(p, 22, 10), Hrel(p, 22, 4)]; p.face = t < MSTOP ? 'o' : 'fear'; p.radio = 1; p.book = 'tuck'; return p; } },
-  { a: 52.4, b: 99, bi: 0.1, fn: t => { const p = shuffleBack(t, 52.4, 54.0, 1040, 1028, ROOF, 1); const sh = t < 54.2 ? 8 * Math.sin(t * 26) : 0; p.hands = [Hrel(p, 22, 6 + sh), Hrel(p, 22, sh)]; p.face = t < 54.2 ? 'strain' : 'shock'; p.radio = 1; p.book = 'tuck'; p.sweat = true; return p; } },
+  { a: 8.1, b: 10.2, bi: 0.2, fn: t => { const p = lift(standPose(1124, 1, { headTilt: 0.3 }), 640); p.face = 'happy'; p.book = 'hold'; return p; } },
+  { a: 10.2, b: 10.45, bi: 0.12, fn: t => { const p = walkAt(t, 10.2, 10.45, 1124, 1156, 640); p.face = 'focus'; p.book = 'tuck'; return p; } },
+  { a: 10.45, b: 10.7, bi: 0.08, fn: t => { const p = ready(1156, 640, 1, 504); p.book = 'tuck'; return p; } },
+  { a: 10.7, b: 11.3, fn: t => { const p = mantle(t, 10.7, 11.3, 1156, 640, 1156, 530, 1, 504); p.book = 'tuck'; return p; } },
+  { a: 11.3, b: 11.6, bi: 0.08, fn: t => { const p = ready(1156, 530, 1, 394); p.book = 'tuck'; return p; } },
+  { a: 11.6, b: 12.2, fn: t => { const p = mantle(t, 11.6, 12.2, 1156, 530, 1156, 420, 1, 394); p.book = 'tuck'; return p; } },
+  { a: 12.2, b: 12.6, bi: 0.1, fn: t => { const p = lift(standPose(1156, 1, { headTilt: -0.4 }), 420); p.face = 'o'; p.book = 'tuck'; return p; } },
+  { a: 12.6, b: 13.2, fn: t => { const p = hopP(t, 12.6, 13.2, 1156, 420, 1162, 420, 46, 1); const k = seg(t, 12.6, 13.2, lin); p.hands = [Hrel(p, 8, -60 - 10 * Math.sin(PI * k)), Hrel(p, 18, -64)]; p.face = k < 0.5 ? 'strain' : 'shock'; p.book = 'tuck'; return p; } },
+  { a: 13.2, b: 13.9, bi: 0.12, fn: t => { const p = lift(standPose(1164, -1, { headTilt: -0.35 }), 420); p.hands[0] = t < 13.45 ? Hrel(p, 10, -60) : MEET(t); p.face = t < 13.45 ? 'fear' : 'strain'; p.book = 'tuck'; return p; } },
+  { a: 13.9, b: 14.5, fn: t => { const p = hopP(t, 13.9, 14.5, 1164, 420, 1162, ROOF, 18, -1); p.hands[0] = MEET(t); p.face = 'strain'; p.book = 'tuck'; return p; } },
+  { a: 14.5, b: 16.6, bi: 0.2, fn: t => { const p = lift(standPose(1162, -1, { crouch: 22, lean: 0.35 }), ROOF); p.hands = [Hrel(p, 22, 74), Hrel(p, 30, 72)]; p.y += 2 * Math.sin(t * 12); p.face = t < 15.6 ? 'strain' : 'happy'; p.book = 'tuck'; return p; } },
+  { a: 16.6, b: 18.0, bi: 0.2, fn: t => { const p = walkAt(t, 16.8, 18.0, 1162, 1240, ROOF); p.face = 'o'; p.book = 'hold'; return p; } },
+  { a: 18.0, b: 19.2, bi: 0.2, fn: t => { const p = lift(standPose(1240, -1, { headTilt: -0.2 }), ROOF); p.face = 'o'; p.book = 'hold'; return p; } },
+  { a: 19.2, b: 20.9, bi: 0.15, fn: t => { const p = walkAt(t, 19.2, 20.8, 1240, 1462, ROOF); p.face = 'happy'; p.book = 'hold'; return p; } },
+  { a: 20.9, b: 26.0, bi: 0.2, fn: t => { const p = lift(standPose(1462, 1, { headTilt: 0.45 }), ROOF); p.face = t < 22.4 ? 'o' : 'fear'; p.book = 'hold'; return p; } },
+  { a: 26.0, b: 28.0, bi: 0.15, fn: t => { const p = lift(standPose(1462, 1), ROOF); p.face = 'squint'; p.book = 'hold'; return p; } },
+  // the idea: the radio and the cone
+  { a: 28.0, b: 28.5, bi: 0.12, fn: t => { const p = lift(standPose(1462, -1, { headTilt: -0.2 }), ROOF); p.hands[0] = Hrel(p, 50, -36); p.face = 'grin'; p.book = 'hold'; return p; } },
+  { a: 28.5, b: 29.8, bi: 0.12, fn: t => { const p = walkAt(t, 28.5, 29.8, 1462, 1196, ROOF, { S: 26 }); p.face = 'grin'; p.book = 'tuck'; return p; } },
+  { a: 29.8, b: 30.8, bi: 0.12, fn: t => { const p = lift(standPose(1196, 1, { crouch: 34, lean: 0.25 }), ROOF); const j = 6 * Math.sin(t * 40); p.hands = [[RCRATE - 8 + j, ROOF - 52], [RCRATE + 10 - j, ROOF - 48 + j]]; p.face = 'focus'; p.book = 'tuck'; return p; } },
+  { a: 30.8, b: 31.4, bi: 0.1, fn: t => { const p = lift(standPose(1196, 1, { headTilt: -0.2 }), ROOF); p.hands = [Hrel(p, 4, -86), Hrel(p, 18, -88)]; p.mega = 0; p.face = 'laugh'; p.book = 'tuck'; return p; } },
+  { a: 31.4, b: 32.6, bi: 0.15, fn: t => { const p = lift(standPose(1196, -1, { lean: 0.06 }), ROOF); p.hands = [Hrel(p, 16, -36), Hrel(p, 24, -32)]; p.mega = 1; p.face = 'shock'; p.book = 'tuck'; return p; } },
+  { a: 32.6, b: 34.4, bi: 0.1, fn: t => { const p = lift(standPose(1196, 1, { crouch: 8 }), ROOF); p.hands = [Hrel(p, 8, 14), Hrel(p, 14, 10)]; p.mega = 0; p.face = t < BURST ? 'shock' : 'fear'; p.sweat = true; p.book = 'tuck'; return p; } },
+  { a: 34.4, b: 37.2, bi: 0.1, fn: t => { const p = shuffleBack(t, 34.4, 36.9, 1196, 1090, ROOF, 1); const j = 4 * Math.sin(t * 30); const up = seg(t, 34.4, 35.1); p.hands = [L2(Hrel(p, 8, 14 + j), Hrel(p, 14, -74), up), L2(Hrel(p, 14, 10), Hrel(p, 26, -76), up)]; p.mega = 1; p.face = 'strain'; p.book = 'tuck'; return p; } },
+  { a: 37.2, b: 43.0, bi: 0.12, fn: t => { const p = lift(standPose(1090, 1, { headTilt: t > 38.2 ? 0.2 : 0 }), ROOF); p.hands = [Hrel(p, 14, -74), Hrel(p, 26, -76)]; p.mega = 2; p.face = t < 38.2 ? 'fear' : t < 41.0 ? 'o' : 'grin'; p.book = 'tuck'; return p; } },
+  { a: 43.0, b: MSTOP, bi: 0.25, fn: t => { const d = dph(t), b = Math.abs(Math.sin(d * PI * 2)), p = lift(standPose(1090, 1, { crouch: 4 + 10 * b, headTilt: 0.2 * Math.sin(d * PI * 2) }), ROOF); p.feet[0][1] -= 8 * Math.max(0, Math.sin(d * PI * 2)); p.feet[1][1] -= 8 * Math.max(0, -Math.sin(d * PI * 2)); p.hands = [Hrel(p, 14, -74), Hrel(p, 26, -76)]; p.mega = 2; p.face = 'laugh'; p.book = 'tuck'; return p; } },
+  { a: MSTOP, b: 52.0, bi: 0.15, fn: t => { const p = lift(standPose(1090, 1, { headTilt: t < 50.0 ? 0.35 : 0 }), ROOF); p.hands = [Hrel(p, 14, -74), Hrel(p, 26, -76)]; p.mega = 0; p.face = t < 50.6 ? 'o' : 'fear'; p.book = 'tuck'; return p; } },
+  { a: 52.0, b: 99, bi: 0.1, fn: t => { const p = shuffleBack(t, 52.0, 54.0, 1090, 1030, ROOF, 1); const sh = t < 54.1 ? 6 * Math.sin(t * 26) : 0; p.hands = [Hrel(p, 14, -74 + sh), Hrel(p, 26, -76 + sh)]; p.mega = 0; p.face = t < 54.1 ? 'strain' : 'shock'; p.sweat = true; p.book = 'tuck'; return p; } },
 ];
-// the zombies in the alley: carry on closing in, then crowd the bottom of the ladder
+
+// ----------------------------------------------- the zombies
+// in the alley: carry on closing in, then crowd the bottom of the ladder
 const LZ = { mail: [630, 190, 1.5, 1032, 12], neigh: [560, 210, 0.6, 990, 13], chef: [570, 150, 2.0, 948, 13] };
 function alleyLeft(name, t) {
   const [x0, d0, ph, stop, v] = LZ[name], d = Math.min(d0 + v * t + (t > 2.0 ? 30 * (t - 2.0) : 0), stop - x0);
   const p = zWalk(x0, d, 1, TT(t), ph); if (x0 + d >= stop - 0.5) { const q = zStand(stop, 1, TT(t), ph); zReach(q, [1090, 570 - LADDER_UP], TT(t), 0.75, ph); return q; } return p;
 }
+// the four from the right: bonked, flopped, given up on the ladder... and off round to the flats' front door
+const QUEUE = { jog: [0, 10.2, 1112, 1.1], rev: [1, 10.5, 1245, 2.4], hard: [2, 10.5, 1205, 0.2], gran: [3, 9.8, 1200, 0.3] }, Q0 = 23.8;
+function toDoor(name, t) {                          // -> { p, a } (a: how much of them is still outside the door)
+  const [i, t0, x0, ph] = QUEUE[name], tt = TT(t), slot = 1502 - 45 * i, s = i - clamp((t - Q0) / 0.5, 0, 4);
+  if (s < -1.2) return null;
+  let x; if (t < Q0) x = lerp(x0, slot, (t - t0) / (Q0 - t0)); else x = 1502 - 45 * Math.max(0, s) + (s < 0 ? -10 * s : 0);
+  const p = zWalk(x0, x - x0, 1, tt, ph); return { p, a: s < 0 ? clamp(1 + s / 0.6) : 1 };
+}
 function alleyRight(name, t) {
   const L = { gran: [1340, 205, 0.3], jog: [1380, 205, 1.1], hard: [1420, 203, 0.2], rev: [1460, 203, 2.4] }[name], [x0, d0, ph] = L, tt = TT(t);
+  if (t >= QUEUE[name][1]) return toDoor(name, t);
   if (name === 'gran') {
-    if (t < 2.45) return zWalk(x0, d0 + 8 * t, -1, tt, ph);
-    if (t < 4.6) { const k = seg(t, 2.45, 2.9), p = zStand(lerp(1340 - d0 - 20, 1200, k), -1, tt, ph); p.lean = 0.3 * (1 - k) - 0.1; p.headTilt = 0.6 * Math.sin(tt * 8); p.face = 'dizzy'; p.dizzy = true; return p; }
-    if (t < 9.8) { const p = zStand(1200, -1, tt, ph); zReach(p, [1110, 610 - LADDER_UP], tt, 0.6, ph); return p; }
-    const k = seg(t, 9.8, 12.6, lin); if (k >= 1) return null; return zWalk(1200, 330 * k, 1, tt, ph);
+    if (t < 2.45) return { p: zWalk(x0, d0 + 8 * t, -1, tt, ph) };
+    if (t < 4.6) { const k = seg(t, 2.45, 2.9), p = zStand(lerp(1340 - d0 - 20, 1200, k), -1, tt, ph); p.lean = 0.3 * (1 - k) - 0.1; p.headTilt = 0.6 * Math.sin(tt * 8); p.face = 'dizzy'; p.dizzy = true; return { p }; }
+    const p = zStand(1200, -1, tt, ph); zReach(p, [1110, 610 - LADDER_UP], tt, 0.6, ph); return { p };
   }
   if (name === 'jog') {
-    if (t < 5.2) return zWalk(x0, d0 + 2 * t, -1, tt, ph);
-    if (t < 5.8) return zWalk(x0 - d0 - 10.4, 53 * seg(t, 5.2, 5.8, lin), -1, tt, ph);
-    if (t < 7.75) { const k = seg(t, 5.8, 6.4), p = zStand(1112, -1, tt, ph); lift(p, G - 34 * k - LADDER_UP * (t < 7.6 ? 1 : 0)); p.hands = [[1104, 690 - LADDER_UP], [1104, 676 - LADDER_UP]]; p.lean = 0; p.headTilt = 0.2; return p; }
-    if (t < 9.6) { const k = seg(t, 7.75, 8.0, inQ), p = zmb(shiftPose(sitPose(1112, -1, { lean: 0.15 }), 0, -40 * (1 - k))); p.hands = zHands(p, tt, ph); p.headTilt = 0.4; p.face = 'dizzy'; p.skin = ZSKIN; p.dizzy = true; return p; }
-    if (t < 10.2) { const p = zStand(1112, 1, tt, ph); return p; }
-    const k = seg(t, 10.2, 13.0, lin); if (k >= 1) return null; return zWalk(1112, 400 * k, 1, tt, ph);
+    if (t < 5.2) return { p: zWalk(x0, d0 + 2 * t, -1, tt, ph) };
+    if (t < 5.8) return { p: zWalk(x0 - d0 - 10.4, 53 * seg(t, 5.2, 5.8, lin), -1, tt, ph) };
+    if (t < 7.75) { const k = seg(t, 5.8, 6.4), p = zStand(1112, -1, tt, ph); lift(p, G - 34 * k - LADDER_UP * (t < 7.6 ? 1 : 0)); p.hands = [[1104, 690 - LADDER_UP], [1104, 676 - LADDER_UP]]; p.lean = 0; p.headTilt = 0.2; return { p }; }
+    if (t < 9.6) { const k = seg(t, 7.75, 8.0, inQ), p = zmb(shiftPose(sitPose(1112, -1, { lean: 0.15 }), 0, -40 * (1 - k))); p.hands = zHands(p, tt, ph); p.headTilt = 0.4; p.face = 'dizzy'; p.skin = ZSKIN; p.dizzy = true; return { p }; }
+    return { p: zStand(1112, 1, tt, ph) };
   }
-  const p = zWalk(x0, d0 + 2 * Math.min(t, 6), -1, tt, ph); if (t > 6) zReach(p, [1110, 600], tt, 0.5, ph); return p;
+  const p = zWalk(x0, d0 + 2 * Math.min(t, 6), -1, tt, ph); if (t > 6) zReach(p, [1110, 600], tt, 0.5, ph); return { p };
 }
-// the headphones kid: in the window, then out of the roof door
-function teenPose(t) {
-  const tt = TT(t);
-  if (t < BURST) return null;
-  if (t < 36.6) { const p = lift(zStand(lerp(DOOR_X, 1416, seg(t, BURST, BURST + 0.3)), -1, tt, 0.7), ROOF); p.lean -= 0.3 * (1 - seg(t, BURST, BURST + 0.5)); const r = seg(t, 36.1, 36.6); p.hands = [L2(Hrel(p, 8, 60), p.hands[0], r), L2(Hrel(p, 14, 56), p.hands[1], r)]; return p; }
-  if (t < MUSIC + 0.2) { const k = seg(t, 36.6, MUSIC + 0.2, lin); return lift(zWalk(1416, 176 * k, -1, tt, 0.7), ROOF); }
-  if (t < 42.0) { const p = lift(zStand(1240, -1, tt, 0.7), ROOF); p.headTilt = 0.35 + 0.25 * Math.max(0, Math.sin(t * 2 * PI * 2)) * seg(t, 40.8, 41.4); p.face = t > 41.2 ? 'zombie' : 'zombie'; return p; }
-  if (t < MSTOP) { const p = dance(1240, -1, ROOF, t); p.face = 'zombie'; p.k = 1; p.headTilt = 0.4 + 0.25 * Math.sin(t * PI * 2); if (t > BATT) { const s = 1 - 0.7 * seg(t, BATT, MSTOP); p.headTilt *= s; } return p; }
-  if (t < 51.6) { const p = lift(zStand(1240, -1, tt, 0.7), ROOF); p.hands = p.hands.map((h, i) => L2([p.x - 6, p.y + 50], h, seg(t, 50.8, 51.5))); p.headTilt = 0.6 - 0.3 * seg(t, 50.3, 51.0); return p; }
-  return lift(zWalk(1240, 40 * seg(t, 51.6, 55.5, lin), -1, tt, 0.7), ROOF);
+// ...and up the stairs inside, out of the roof door, and (with music) dancing
+const DOORZ = { jog: [34.3, 1262, 1.1, 0], rev: [34.7, 1322, 2.4, 1], hard: [35.1, 1382, 0.2, 2], gran: [35.5, 1440, 0.3, 3] };
+function groove(name, t) {
+  const [, x, ph, st] = DOORZ[name], d = dph(t) + (st === 3 ? 0.25 : 0), s = Math.sin(d * PI * 2), f = st === 3 ? (Math.sin(d * PI) > 0 ? -1 : 1) : -1;
+  const p = dance(x, f, ROOF, d); p.k = 1; p.face = 'zombie'; p.headTilt = 0.35 + 0.2 * s;
+  if (st === 1) p.hands = s > 0 ? [Hrel(p, 6, 40), Hrel(p, 34, -84)] : [Hrel(p, 6, 40), Hrel(p, -18, 36)];
+  if (st === 2) p.hands = [Hrel(p, -14 + 12 * s, -80), Hrel(p, 20 + 12 * s, -82)];
+  if (st === 3) p.hands = [Hrel(p, -44, -14 + 12 * s), Hrel(p, 46, -14 - 12 * s)];
+  return p;
 }
-function doorZ(name, t) {                          // the two who went in the front door come up the stairs
-  const [t0, x1, ph] = { gran: [51.9, 1268, 0.3], jog: [52.6, 1322, 1.1] }[name]; if (t < t0) return null;
-  return lift(zWalk(DOOR_X, (DOOR_X - x1) * seg(t, t0, 55.5, lin), -1, TT(t), ph), ROOF);
+function doorZ(name, t) {
+  const [te, x1, ph, st] = DOORZ[name], tt = TT(t); if (t < te) return null;
+  if (t < 38.0) { const k = seg(t, te, 38.0, lin), p = lift(zWalk(DOOR_X, (DOOR_X - x1) * k, -1, tt, ph), ROOF); p.lean -= 0.3 * (1 - seg(t, te, te + 0.45)); if (t > MUSIC) zReach(p, [1100, 150], tt, 0.4 * (1 - seg(t, MUSIC, 38.0)), ph); return p; }
+  if (t < DSTART) { const p = lift(zStand(x1, -1, tt, ph), ROOF); p.hands = p.hands.map(h => L2(h, [p.x - 6, p.y + 50], seg(t, 38.0, 38.5))); p.headTilt = 0.35 + 0.4 * seg(t, 38.0, 38.4); return p; }
+  if (t < 50.6) return groove(name, t);
+  if (t < 52.0) { const p = blendPose(groove(name, MSTOP), lift(zStand(x1, -1, tt, ph), ROOF), seg(t, 50.6, 51.4)); p.k = 1; p.face = 'zombie'; return p; }
+  return lift(zWalk(x1, 70 * seg(t, 52.0, 55.5, lin), -1, tt, ph), ROOF);
 }
 
 // ----------------------------------------------- camera
 const CAM0 = [990, 489.0566, 1.06];
-const CAMK = [[0, CAM0], [1.8, CAM0], [2.9, [1080, 650, 1.3]], [6.2, [1080, 650, 1.3]], [7.0, [1080, 615, 1.3]], [9.4, [1080, 615, 1.3]], [11.0, [1110, 520, 1.3]], [12.2, [1115, 470, 1.35]], [14.3, [1115, 450, 1.35]], [15.6, [1130, 360, 1.35]],
-  [17.0, [1135, 290, 1.45]], [19.4, [1140, 230, 1.5]], [20.8, [1250, 220, 1.35]], [23.0, [1480, 210, 1.55]], [24.6, [1480, 210, 1.55]], [25.6, [1640, 500, 0.95]], [27.0, [1640, 500, 0.95]], [27.8, [1485, 210, 1.55]],
-  [30.4, [1485, 210, 1.55]], [32.2, [1300, 215, 1.45]], [33.6, [1320, 215, 1.42]], [36.6, [1320, 215, 1.42]], [38.4, [1200, 215, 1.42]], [41.0, [1170, 205, 1.5]], [48.6, [1170, 205, 1.5]], [50.2, [1180, 215, 1.42]],
-  [52.6, [1150, 235, 1.28]], [55.5, [1085, 255, 1.15]]];
+const CAMK = [[0, CAM0], [1.8, CAM0], [2.9, [1080, 650, 1.3]], [6.2, [1080, 650, 1.3]], [7.0, [1080, 615, 1.3]], [9.4, [1080, 615, 1.3]],
+  [10.4, [1100, 585, 1.3]], [11.3, [1110, 500, 1.35]], [12.2, [1115, 420, 1.4]], [13.1, [1120, 330, 1.45]], [14.4, [1125, 280, 1.5]], [16.2, [1125, 280, 1.5]],
+  [17.6, [1300, 170, 0.95]], [19.2, [1300, 170, 0.95]], [20.9, [1470, 205, 1.42]], [22.4, [1470, 205, 1.42]], [23.3, [1600, 520, 0.95]], [25.4, [1600, 520, 0.95]],
+  [26.1, [1490, 210, 1.5]], [28.0, [1490, 210, 1.5]], [29.8, [1290, 215, 1.4]], [32.4, [1290, 215, 1.4]], [33.4, [1330, 215, 1.35]], [35.6, [1250, 210, 1.15]],
+  [46.6, [1250, 210, 1.15]], [49.0, [1250, 210, 1.2]], [51.2, [1230, 215, 1.3]], [53.0, [1200, 200, 1.2]], [55.5, [1100, 100, 0.95]]];
 function camAt(t) { let a = CAMK[0], b = CAMK[0]; for (let i = 1; i < CAMK.length; i++) { if (t < CAMK[i][0]) { a = CAMK[i - 1]; b = CAMK[i]; break; } a = b = CAMK[i]; }
-  const k = a === b ? 1 : sm((t - a[0]) / (b[0] - a[0])); return a[1].map((v, i) => lerp(v, b[1][i], k)); }
+  if (a === b) return a[1]; const k = sm((t - a[0]) / (b[0] - a[0])); return [lerp(a[1][0], b[1][0], k), lerp(a[1][1], b[1][1], k), lerp(a[1][2], b[1][2], k)]; }
 
 // ----------------------------------------------- the scene
 let CAM = CAM0;
 function drawRB(red, blue, t) {
   const tt = TT(t);
-  if (!blue.hidden) { drawFigure(blue, BLUE_C, BLUE_D, tt); if (blue.book && blue.book !== 'tuck') drawBook(blue); if (blue.radio) drawRadio(L2(blue._arms[0].end, blue._arms[1].end, 0.5), 0.1 * blue.f, t, t > MUSIC && t < MSTOP); if (blue.sweat) sweatDrop(blue); }
+  if (!blue.hidden) { drawFigure(blue, BLUE_C, BLUE_D, tt); if (blue.book && blue.book !== 'tuck') drawBook(blue);
+    if (blue.mega !== undefined) drawMega(L2(blue._arms[0].end, blue._arms[1].end, 0.5), blue.f, t, blue.mega, t > BATT); if (blue.sweat) sweatDrop(blue); }
   if (!red.hidden) { drawFigure(red, RED_C, RED_D, tt); drawRedCrown(red); if (red.sweat) sweatDrop(red); drawPan(red._arms[1].end, panAng(red, red.pan ?? -1.0)); }
+}
+function partyLights(t) {                                // coloured spots sweeping the roof while the music plays
+  if (DISCO <= 0) return;
+  for (const [c, ph, sp] of [['255,93,187', 0, 1.1], ['91,184,255', 2.1, 0.8], ['255,207,51', 4.2, 1.3]]) {
+    const x = 1240 + 170 * Math.sin(t * sp + ph), y = 190 + 50 * Math.cos(t * sp * 1.3 + ph), g = ctx.createRadialGradient(x, y, 0, x, y, 150);
+    g.addColorStop(0, `rgba(${c},${0.28 * DISCO})`); g.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = g; ctx.fillRect(x - 150, y - 150, 300, 300);
+  }
 }
 function scene3(t) {
   const tt = TT(t), [cx, cy, z] = CAM = camAt(t), camX = cx - 270;
-  LADDER_UP = 96 * seg(t, 7.2, 7.9); MOON_DY = Math.min(0, -0.6 * (CAM0[1] - cy));
-  TEEN_WIN = seg(t, 12.2, 12.5) * (1 - seg(t, 14.0, 14.5));
+  LADDER_UP = 96 * seg(t, 7.2, 7.9); MOON_DY = Math.min(0, -0.6 * (CAM0[1] - cy)); CITY_A = seg(t, 10.4, 12.4);
+  DISCO = seg(t, DSTART - 0.4, DSTART) * (1 - seg(t, MSTOP - 0.3, MSTOP + 0.1));
   ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-cx, -cy);
   ctx.fillStyle = '#2e2550'; ctx.fillRect(cx - 400, cy - 900, 800, 900);
   for (let i = 0; i < 30; i++) { const x = camX * 0.9 + hash(i + 50) * 760 - 100, y = -260 + hash(i + 70) * 260; ctx.fillStyle = `rgba(255,255,230,${0.5 + 0.5 * Math.sin(tt * 3 + i)})`; ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 2 * PI); ctx.fill(); }
-  drawYardBack(tt, camX); drawYardGround(tt, camX); drawStreetRight(tt);
-  drawAlley(tt); drawFlatsRest(tt);
-  drawTeenWindow(tt); drawRoofTop(t);
-  if (t < 32.6) drawRadio([RCRATE, ROOF - 50], 0, t, false);
+  drawYardBack(tt, camX); drawSkyline(tt, cx, cy); drawYardGround(tt, camX); drawStreetRight(tt);
+  drawAlley(tt); drawFlatsRest(tt); drawRoofTop(t);
   drawCrowd(tt);
   const red = solve(runSegs(RED3, t)), blue = solve(runSegs(BLUE3, t));
-  const HID = { hidden: true }, escR = t >= 4.4 && t < 18.7, escB = t >= 2.9 && t < 18.7, jogOn = t >= 5.8 && t < 7.75;
-  if (jogOn) { const p = alleyRight('jog', t); solve(p); drawPerson(p, 'jog', tt); }
+  const HID = { hidden: true }, escR = t >= 4.4 && t < 12.9, escB = t >= 2.9 && t < 14.5, jogOn = t >= 5.8 && t < 7.75;
+  if (jogOn) { const z = alleyRight('jog', t); solve(z.p); drawPerson(z.p, 'jog', tt); }
   drawRB(escR ? red : HID, escB ? blue : HID, t);
   drawEscapeFront();
-  // alley zombies (back row, then front)
-  for (const k of ['rev', 'hard']) { const p = alleyRight(k, t); if (p) drawBack(solve(p), k, tt); }
+  // the street: the four from the right (walking round to the front door), then the three at the ladder
+  for (const k of ['gran', 'hard', 'rev', 'jog']) { if (k === 'jog' && jogOn) continue; const z = alleyRight(k, t); if (!z) continue; solve(z.p);
+    const back = k === 'hard' || k === 'rev', sc = back ? lerp(0.86, 1, seg(t, 10.5, 13.0)) : 1, dy = back ? lerp(-24, 0, seg(t, 10.5, 13.0)) : 0;
+    ctx.save(); ctx.globalAlpha = z.a ?? 1; if (z.a !== undefined && z.a < 1) ctx.filter = `brightness(${0.4 + 0.6 * z.a})`;
+    if (sc < 1) drawBack(z.p, k, tt, sc, dy); else drawPerson(z.p, k, tt); ctx.restore(); if (z.p.dizzy) dizzyStars(z.p._head, tt); }
   for (const k of ['mail', 'chef', 'neigh']) { const p = solve(alleyLeft(k, t)); drawPerson(p, k, tt); }
-  for (const k of ['gran', 'jog']) { if (k === 'jog' && jogOn) continue; const p = alleyRight(k, t); if (p) { solve(p); ctx.save(); if ((k === 'gran' && t > 11.6) || (k === 'jog' && t > 12.3)) ctx.globalAlpha = 1 - seg(t, k === 'gran' ? 11.8 : 12.6, k === 'gran' ? 12.6 : 13.0); drawPerson(p, k, tt); ctx.restore(); if (p.dizzy) dizzyStars(p._head, tt); } }
-  // rooftop zombies
-  const teen = teenPose(t); if (teen) { solve(teen); drawPerson(teen, 'teen', tt); }
-  for (const k of ['jog', 'gran']) { const p = doorZ(k, t); if (p) drawPerson(solve(p), k, tt); }
+  // the roof: party lights, the four out of the roof door, then Red and Blue
+  partyLights(tt);
+  const dz = {}; for (const k of ['gran', 'hard', 'rev', 'jog']) { const p = doorZ(k, t); if (p) { solve(p); drawPerson(p, k, tt); dz[k] = p; } }
   drawRB(escR ? HID : red, escB ? HID : blue, t);
-  // radio effects: static, music notes, low battery
-  if (!blue.hidden && blue.radio) { const r = L2(blue._arms[0].end, blue._arms[1].end, 0.5);
-    if ((t > 32.7 && t < 33.8) || (t > 37.0 && t < MUSIC)) { ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2.5; for (let i = 0; i < 3; i++) { const y = r[1] - 34 - i * 12, j = Math.floor(t * 20 + i); ctx.beginPath(); ctx.moveTo(r[0] - 18, y); for (let s = 1; s <= 6; s++) ctx.lineTo(r[0] - 18 + s * 6, y + (hash(j * 7 + s) - 0.5) * 10); ctx.stroke(); } }
-    if (t > MUSIC && t < MSTOP + 0.3) for (let i = 0; i < 5; i++) { const ph = ((t - MUSIC) * (t > BATT ? 0.35 : 0.6) + i / 5) % 1; note(r[0] + 20 + 50 * ph + 14 * Math.sin(ph * 9 + i), r[1] - 30 - 120 * ph, (1 - ph) * (t > MSTOP ? 1 - seg(t, MSTOP, MSTOP + 0.3) : 1)); }
-    if (t > BATT && t < 52.4) { const on = Math.floor((t - BATT) * 3) % 2 === 0; if (on) { ctx.save(); ctx.translate(r[0], r[1] - 72); roundRect(-26, -13, 48, 26, 5); fillStroke('#fffdf6', 3); ctx.fillStyle = '#e8413c'; ctx.fillRect(-21, -8, 9, 16); ctx.fillStyle = OUT; ctx.fillRect(23, -6, 5, 12); ctx.restore(); } }
-  }
-  if (!blue.hidden && t > 44.8 && t < 46.4) lightbulb(blue._head[0], blue._head[1] - 76, 0.55 * outBack(seg(t, 44.8, 45.0, lin)));
+  // Blue's build: a cloud of dust, bits flying
+  if (t > BUILD[0] && t < BUILD[1] + 0.3) { for (let i = 0; i < 4; i++) poof([RCRATE - 6 + 14 * Math.sin(i * 2.1), ROOF - 50 + 8 * Math.cos(i * 1.7)], t, BUILD[0] + i * 0.22, 0.8);
+    for (let i = 0; i < 3; i++) { const a = t * 9 + i * 2.1; star(RCRATE + 40 * Math.cos(a), ROOF - 60 + 26 * Math.sin(a), 7, '#ffcf33', a); } }
+  // music: notes out of the horn; the low-battery warning
+  if (!blue.hidden && blue.mega === 2) { const r = L2(blue._arms[0].end, blue._arms[1].end, 0.5), m = [r[0] + 74 * blue.f, r[1]];
+    for (let i = 0; i < 5; i++) { const ph = ((dph(t) - MUSIC) * 0.55 + i / 5) % 1; note(m[0] + blue.f * (20 + 110 * ph) + 14 * Math.sin(ph * 9 + i), m[1] - 20 - 140 * ph, (1 - ph) * (t > MSTOP ? 0 : 1)); }
+    if (t > BATT) { const on = Math.floor((t - BATT) * 3) % 2 === 0; if (on) { ctx.save(); ctx.translate(r[0], r[1] - 48); roundRect(-26, -13, 48, 26, 5); fillStroke('#fffdf6', 3); ctx.fillStyle = '#e8413c'; ctx.fillRect(-21, -8, 9, 16); ctx.fillStyle = OUT; ctx.fillRect(23, -6, 5, 12); ctx.restore(); } } }
+  if (!blue.hidden && t > 28.0 && t < 29.4) lightbulb(blue._head[0], blue._head[1] - 74, 0.55 * outBack(seg(t, 28.0, 28.2, lin)));
   // Part 2's badges and shout, cleared away
   for (const [L, x, y] of [['A', 845, 460], ['B', 1094, 470]]) { const s = (1 + 0.06 * Math.sin(tt * 6)) * (1 - seg(t, 0.25, 0.55)); if (s > 0.01) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-    ctx.beginPath(); ctx.arc(0, 0, 22, 0, 2 * PI); fillStroke(L === 'A' ? '#ff8a3d' : '#7a5cff', 4); ctx.fillStyle = '#fffdf6'; ctx.font = '900 28px "Trebuchet MS", Verdana, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(L, 0, 2); ctx.restore(); } }
+    ctx.beginPath(); ctx.arc(0, 0, 22, 0, 2 * PI); fillStroke(L === 'A' ? '#ff8a3d' : '#7a5cff', 4); ctx.fillStyle = '#fffdf6'; ctx.font = '900 28px "Trebuchet MS", Verdana, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(L, 0, 1); ctx.restore(); } }
   popText('BRAAAINS!!', 990, 330, tt, BR2, P2F + 0.6, 66, ZTXT);
   // words: over whoever says them
-  const hd = q => q && !q.hidden ? q._head : null, rh = hd(red), bh = hd(blue), th = teen ? teen._head : null;
+  const hd = q => q && !q.hidden ? q._head : null, rh = hd(red), bh = hd(blue);
   const say = (h, txt, t0, t1, size = 36, fill, up = 0) => { if (h) popText(txt, h[0], h[1] - 62 - up, t, t0, t1, size, fill); };
   const two = (h, a1, a2, t0, t1, size = 32, fill) => { say(h, a1, t0, t1, size, fill, size * 1.15); say(h, a2, t0, t1, size, fill); };
   say(rh, 'THE LADDER! GO!', 0.7, 1.9, 36);
@@ -1636,37 +1722,28 @@ function scene3(t) {
   say(bh, 'PULL IT UP!', 5.9, 7.1, 36);
   popText('HEAVE!', 1095, 452, t, 7.3, 7.9, 34);
   popText('FLOP!', 1130, 700, t, 7.9, 8.5, 40);
-  two(rh, 'HA! ZOMBIES', "CAN'T CLIMB!", 8.4, 9.9, 32);
-  say(rh, 'UP TO THE ROOF!', 9.9, 11.0, 34);
-  popText('braaains...', 1242, 472, t, 12.5, 13.7, 22, ZTXT);
-  say(bh, 'EEK!', 13.6, 14.3, 40);
-  if (bh) { popText("WHERE'S HE", 1000, 286, t, 14.4, 15.3, 26); popText('GOING?', 1000, 314, t, 14.4, 15.3, 26); }
-  say(rh, 'KEEP CLIMBING!', 15.3, 16.5, 32);
-  say(rh, 'GRAB MY HAND!', 17.1, 18.4, 30);
-  say(bh, 'PHEW!', 18.9, 19.7, 38); two(rh, 'WE MADE IT', 'TO THE ROOF!', 19.6, 20.7, 30);
-  two(rh, 'THE WHOLE', 'TOWN...', 23.2, 24.8, 34);
-  popText('...IS ZOMBIES!', 1700, 330, t, 25.0, 27.0, 44);
-  popText('GRRRUMBLE', 1515, 236, t, 27.9, 28.8, 30, '#ff8a3d');
-  say(rh, "I'M SO HUNGRY...", 28.0, 29.2, 32);
-  two(rh, "SHOULD'VE PICKED", 'THE SUPERMARKET!', 29.2, 30.6, 28);
-  say(bh, 'LOOK! A RADIO!', 30.6, 31.9, 32);
-  popText('KSSSHHH...', 1190, 205, t, 32.7, 33.8, 30, '#fffdf6');
-  for (const [b, x, y] of [[BANGS[0], 1422, 190], [BANGS[1], 1440, 160], [BANGS[2], 1418, 140]]) popText('BANG!', x, y, t, b, b + 0.55, b === BANGS[2] ? 46 : 38);
-  say(bh, "IT'S HIM!", 35.15, 36.3, 38);
-  popText('BAM!', 1440, 230, t, BURST, BURST + 0.6, 50);
-  say(th, 'BRAAAINS!', 36.3, 37.5, 40, ZTXT);
-  say(rh, 'STAY BACK!', 37.5, 38.7, 36);
-  say(bh, 'COME ON, RADIO!', 38.7, 40.1, 30);
-  say(th, '?', 40.7, 41.5, 48);
-  say(rh, 'IS HE...', 42.0, 43.4, 36);
-  say(bh, '...DANCING?!', 43.4, 44.8, 38);
-  two(bh, 'MUSIC', 'STOPS THEM!', 45.0, 46.5, 32);
-  two(rh, "HE'S GOT", 'MOVES!', 46.7, 48.3, 34);
-  say(bh, 'BEEP! BEEP!', BATT, BATT + 1.3, 32, '#ff8a3d', 40);
-  say(th, '...braaains.', 50.7, 51.9, 34, ZTXT);
-  popText('BRAAAINS!', 1250, 20, t, 52.2, 53.4, 38, ZTXT);
-  say(bh, 'NO NO NO!', 52.6, 54.0, 34);
-  if (t > 54.2) { say(rh, '!', 54.2, 99, 50); say(bh, '!', 54.25, 99, 50); }
+  two(rh, 'HA! ZOMBIES', "CAN'T CLIMB!", 8.3, 9.6, 32);
+  say(rh, 'UP TO THE ROOF!', 9.6, 10.5, 34);
+  say(bh, 'WHOA!', 12.85, 13.5, 34);
+  say(bh, 'PHEW!', 14.7, 15.8, 40);
+  say(bh, 'WOW...', 18.0, 19.2, 40);
+  two(rh, 'THE WHOLE', 'TOWN...', 21.0, 22.4, 34);
+  popText('...IS ZOMBIES!', 1640, 330, t, 23.4, 25.4, 46);
+  popText('GRRRUMBLE', 1580, 214, t, 26.0, 26.9, 30, '#ff8a3d');
+  two(rh, "SHOULD'VE PICKED", 'THE SUPERMARKET!', 26.5, 28.0, 28);
+  say(bh, "I'LL CALL FOR HELP!", 28.4, 29.7, 30);
+  say(bh, 'TA-DA!', 30.8, 31.4, 40, undefined, 64);
+  two(bh, 'HELLO?!', 'ANYBODY?!', 31.5, 32.6, 30);
+  for (const [b, x, y] of [[BANGS[0], 1430, 120], [BANGS[1], 1452, 96], [BANGS[2], 1428, 72]]) popText('BANG!', x, y, t, b, b + 0.5, b === BANGS[2] ? 46 : 38);
+  popText('BAM!', 1450, 150, t, BURST, BURST + 0.6, 54);
+  if (dz.jog) say(dz.jog._head, 'BRAAAINS!', 34.6, 35.9, 40, ZTXT);
+  for (const k of ['jog', 'hard']) if (dz[k]) say(dz[k]._head, '?', 38.2, 39.0, 48);
+  say(rh, "...THEY'RE DANCING?!", 39.4, 40.9, 30, undefined, 74);
+  say(bh, 'MUSIC STOPS THEM!', 41.1, 42.7, 30, undefined, 96);
+  say(bh, 'BEEP! BEEP!', BATT, BATT + 1.3, 28, '#ff8a3d', 96);
+  if (dz.jog) say(dz.jog._head, '...braaains.', 50.7, 52.0, 30, ZTXT);
+  say(bh, 'NO NO NO!', 52.4, 53.7, 32);
+  if (t > 54.4) { say(rh, '!', 54.4, 99, 50); say(bh, '!', 54.45, 99, 50); }
   ctx.restore();
 }
 
@@ -1675,7 +1752,7 @@ function frame(T) {
   CUR_T = T;
   const t = Math.min(T, FREEZE);
   ctx.setTransform(SC, 0, 0, SC, 0, 0); ctx.fillStyle = '#120f18'; ctx.fillRect(0, 0, W, H);
-  let sx = 0, sy = 0; for (const [a, b, m] of [[2.45, 2.65, 4], [7.9, 8.15, 4], [BANGS[0], BANGS[0] + 0.2, 3], [BANGS[1], BANGS[1] + 0.2, 4], [BANGS[2], BANGS[2] + 0.25, 6], [BURST, BURST + 0.35, 8]]) if (t >= a && t < b) { const k = 1 - (t - a) / (b - a); sx += m * k * Math.sin(t * 97); sy += m * k * Math.cos(t * 83); }
+  let sx = 0, sy = 0; for (const [a, b, m] of [[2.45, 2.65, 4], [7.9, 8.15, 4], [BANGS[0], BANGS[0] + 0.2, 3], [BANGS[1], BANGS[1] + 0.2, 4], [BANGS[2], BANGS[2] + 0.25, 6], [BURST, BURST + 0.35, 8], [MUSIC, MUSIC + 0.25, 3]]) if (t >= a && t < b) { const k = 1 - (t - a) / (b - a); sx += m * k * Math.sin(t * 97); sy += m * k * Math.cos(t * 83); }
   ctx.setTransform(SC, 0, 0, SC, SC * sx, SC * sy);
   scene3(t);
   ctx.setTransform(SC, 0, 0, SC, 0, 0);
@@ -1704,9 +1781,8 @@ function frame(T) {
     const k = seg(T, FREEZE, FREEZE + 0.35);
     ctx.save(); ctx.globalAlpha = k; ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = 'hsl(0,0%,50%)'; ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = '#f0cf98'; ctx.fillRect(0, 0, W, H); ctx.restore();
-    // badges on the two options, in the picture
     const toS = q => [W / 2 + (q[0] - CAM[0]) * CAM[2], H / 2 + (q[1] - CAM[1]) * CAM[2]];
-    for (const [L, q, t0] of [['A', [1112, 322], FREEZE + 1.2], ['B', [905, 440], FREEZE + 1.4]]) if (T > t0) { const s = outBack(seg(T, t0, t0 + 0.35, lin)) * (1 + 0.06 * Math.sin(T * 6)), c = toS(q);
+    for (const [L, q, t0] of [['A', VOTE_A, FREEZE + 1.2], ['B', VOTE_B, FREEZE + 1.4]]) if (T > t0) { const s = outBack(seg(T, t0, t0 + 0.35, lin)) * (1 + 0.06 * Math.sin(T * 6)), c = toS(q);
       ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(s, s); ctx.beginPath(); ctx.arc(0, 0, 24, 0, 2 * PI); fillStroke(L === 'A' ? '#ff8a3d' : '#7a5cff', 4); ctx.fillStyle = '#fffdf6'; ctx.font = '900 30px "Trebuchet MS", Verdana, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(L, 0, 2); ctx.restore(); }
     const s = outBack(seg(T, FREEZE + 0.2, FREEZE + 0.7, lin)), bx = lerp(-460, 22, s);
     ctx.save(); ctx.translate(bx, 112);
@@ -1720,13 +1796,13 @@ function frame(T) {
       ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(42,36,51,.84)'; roundRect(30, 172, W - 60, 300, 26); ctx.fill();
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fffdf6'; ctx.font = '900 34px "Trebuchet MS", Verdana, sans-serif';
       ctx.fillText('WHAT SHOULD THEY DO?', W / 2, 216);
-      for (const [y, col, dk, Lt, txt, sc] of [[284, '#ff8a3d', '#c45a17', 'A', 'SING TO THEM!', pa], [364, '#7a5cff', '#4f33c4', 'B', 'JUMP TO THE SUPERMARKET ROOF', pb]]) {
+      for (const [y, col, dk, Lt, txt, sc] of [[284, '#ff8a3d', '#c45a17', 'A', 'SING TO THEM!', pa], [364, '#7a5cff', '#4f33c4', 'B', 'JUMP TO THE|SUPERMARKET ROOF!', pb]]) {
         ctx.save(); ctx.translate(W / 2, y); ctx.scale(sc, sc);
         roundRect(-215, -34, 430, 68, 22); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = dk; ctx.stroke();
         ctx.fillStyle = '#fffdf6'; ctx.font = '900 50px "Trebuchet MS", Verdana, sans-serif'; ctx.fillText(Lt, -172, 3);
-        ctx.textAlign = 'left'; let fs = 32; ctx.font = `900 ${fs}px "Trebuchet MS", Verdana, sans-serif`;
-        while (ctx.measureText(txt).width > 325 && fs > 18) { fs--; ctx.font = `900 ${fs}px "Trebuchet MS", Verdana, sans-serif`; }
-        ctx.fillText(txt, -128, 3); ctx.restore();
+        ctx.textAlign = 'left'; const ln = txt.split('|'); let fs = ln.length > 1 ? 27 : 32; ctx.font = `900 ${fs}px "Trebuchet MS", Verdana, sans-serif`;
+        while (Math.max(...ln.map(l => ctx.measureText(l).width)) > 325 && fs > 18) { fs--; ctx.font = `900 ${fs}px "Trebuchet MS", Verdana, sans-serif`; }
+        ln.forEach((l, i) => ctx.fillText(l, -128, 3 + (i - (ln.length - 1) / 2) * fs * 1.05)); ctx.restore();
       }
       ctx.save(); ctx.translate(W / 2, 434); ctx.scale(pulse, pulse); ctx.fillStyle = '#ffcf33'; ctx.font = '900 40px "Trebuchet MS", Verdana, sans-serif'; ctx.fillText('COMMENT A OR B', 0, 0); ctx.restore();
       ctx.restore();
@@ -1922,54 +1998,60 @@ function scheduleSound(T0) {
   bus = AC.createGain(); bus.connect(master);
   const at = (t, fn, ...a) => fn(T0 + t, ...a);
   const M = 2.3, mus = (a, b, v, bpm) => { music(T0, a, b, v, bpm); arp(T0, a, b, v, bpm); }, musz = (a, b, v, bpm) => { musicZ(T0, a, b, v, bpm); arpZ(T0, a, b, v, bpm); };
-  // music: straight on from Part 2's cliffhanger, one cue per beat of the story, no gaps
+  // music: straight on from Part 2's cliffhanger, one cue per beat of the story
   musz(0, 6.6, 0.85 * M, 144); battleDrums(T0, 0, 6.6, 144);
   SFX.tension(T0 + 6.6, 1.4); musz(6.6, 8.0, 0.5 * M, 100);
-  mus(8.0, 9.9, 0.6 * M, 132);
-  musz(9.9, 17.0, 0.45 * M, 96);
-  mus(17.0, 20.6, 0.65 * M, 120);
-  musz(20.6, 23.0, 0.4 * M, 90);
-  lowDrone(T0, 23.0, 27.8, 1.0); musz(23.0, 27.8, 0.3 * M, 80);
-  mus(27.8, 33.7, 0.55 * M, 112);
-  lowDrone(T0, 33.7, 36.0, 1.1); SFX.tension(T0 + 33.9, 2.0);
-  musz(36.0, MUSIC, 0.85 * M, 152); battleDrums(T0, 36.0, MUSIC, 152);
+  mus(8.0, 9.6, 0.6 * M, 132);
+  musz(9.6, 14.5, 0.5 * M, 120);                                 // the climb
+  mus(14.5, 17.6, 0.55 * M, 116);                                // phew
+  mus(17.6, 21.0, 0.45 * M, 96);                                 // wow, the city
+  lowDrone(T0, 21.0, 26.0, 1.0); musz(21.0, 26.0, 0.32 * M, 80); // ...the whole town is zombies
+  lowDrone(T0, 26.0, 28.0, 0.7);
+  mus(28.0, 32.6, 0.55 * M, 112);                                // the idea, the build
+  SFX.tension(T0 + 32.6, 1.6);
+  musz(34.2, MUSIC, 0.85 * M, 152); battleDrums(T0, 34.2, MUSIC, 152);
   radioTune(T0, MUSIC, MSTOP, BATT, 1.0);
   lowDrone(T0, MSTOP, 51.9, 1.2);
   musz(51.9, FREEZE, 0.9 * M, 156); battleDrums(T0, 51.9, FREEZE, 156);
   mus(FREEZE + 2.2, END, 0.6 * M, 116);
-  // the alley: groans go on, "the ladder!", bonk, up the ladder
+  // the alley: groans go on, "the ladder!", bonk, up the ladder, pull it up
   at(0, SFX.groan, 1.0, 0.8); at(0.15, SFX.groan, 1.25, 0.7); for (let t = 0.2; t < 6.0; t += 0.45) at(t, SFX.shuffle);
   at(0.7, SFX.say, 5, 560); at(0.95, SFX.say, 3, 820);
   for (let t = 1.9; t < 2.9; t += 0.11) at(t, SFX.step); at(2.2, SFX.whoosh, 0.2); at(2.45, SFX.clang); at(2.55, SFX.ow); at(2.8, SFX.tweet);
   for (let t = 3.0; t < 5.0; t += 0.26) at(t, SFX.rung); for (let t = 4.5; t < 6.6; t += 0.27) at(t, SFX.rung);
-  at(5.3, SFX.groan, 1.15, 0.9); for (let t = 5.9; t < 6.5; t += 0.25) at(t, SFX.rung);
-  at(5.9, SFX.say, 4, 820); at(7.25, SFX.hurk); at(7.2, SFX.ladderSlide, 0.7); at(7.95, SFX.splat); at(8.0, SFX.tweet); at(8.05, SFX.ow);
+  at(5.3, SFX.groan, 1.15, 0.9); at(5.9, SFX.say, 4, 820);
+  at(7.25, SFX.hurk); at(7.2, SFX.ladderSlide, 0.7); at(7.95, SFX.splat); at(8.0, SFX.tweet); at(8.05, SFX.ow);
   at(8.4, SFX.laughLow); at(8.45, SFX.say, 5, 560); at(8.9, SFX.groan, 0.95, 0.8); at(9.3, SFX.groan, 1.2, 0.7);
-  at(9.9, SFX.say, 4, 560); at(10.3, SFX.groan, 1.0, 0.6);
-  // the stairs, the window
-  for (let t = 10.5; t < 14.1; t += 0.2) at(t, SFX.step); at(12.2, SFX.click); at(12.5, SFX.groan, 1.3, 0.9, 0.45); at(13.6, SFX.gasp); at(13.65, SFX.say, 2, 900);
-  at(14.4, SFX.say, 5, 820); for (let t = 15.3; t < 16.6; t += 0.2) at(t, SFX.step); at(15.3, SFX.say, 4, 560);
-  for (let t = 15.5; t < 16.6; t += 0.3) at(t, SFX.thunk); at(17.1, SFX.say, 4, 560); at(17.6, SFX.hurk); at(18.4, SFX.thud);
-  // the roof: phew, the town, the tummy
-  at(18.9, SFX.say, 2, 820); at(19.0, SFX.tinyCheer); at(19.6, SFX.say, 5, 560);
-  for (let t = 20.7; t < 23.2; t += 0.28) at(t, SFX.step);
-  at(23.2, SFX.say, 4, 560); at(24.6, SFX.whoosh, 0.8, false); at(25.0, SFX.say, 4, 820);
-  for (const [t, p] of [[24.9, 1.0], [25.2, 1.2], [25.5, 0.9], [25.9, 1.1], [26.3, 1.3], [26.6, 0.95]]) at(t, SFX.groan, p, 0.7, 0.6);
-  at(27.0, SFX.whoosh, 0.6); at(27.9, SFX.tummy); at(28.0, SFX.say, 5, 560); at(29.2, SFX.say, 7, 560); at(29.5, SFX.pat);
-  at(30.6, SFX.say, 4, 820); at(30.7, SFX.ding); for (let t = 30.8; t < 32.6; t += 0.25) at(t, SFX.step);
-  at(32.3, SFX.pop); at(32.7, SFX.switchOn); at(32.75, SFX.radioStatic, 1.0);
+  at(9.65, SFX.say, 4, 560);
+  // up the fire escape to the roof
+  for (const t of [10.5, 10.7, 11.4, 11.6, 12.3]) { at(t, SFX.clang); at(t + 0.25, SFX.hurk); at(t + 0.55, SFX.thud); }
+  at(12.6, SFX.whoosh, 0.3); at(12.9, SFX.say, 2, 900); at(13.0, SFX.gasp);
+  at(13.5, SFX.clap); at(13.95, SFX.hurk); at(14.1, SFX.whoosh, 0.3); at(14.5, SFX.thud);
+  at(14.7, SFX.say, 2, 820); at(14.8, SFX.pant, 1.6);
+  for (let t = 16.3; t < 17.4; t += 0.16) at(t, SFX.step); at(16.5, SFX.tinyCheer);
+  at(17.6, SFX.shimmer, 1.6); at(18.0, SFX.say, 2, 820);
+  // the edge: the whole town...
+  for (let t = 19.3; t < 20.9; t += 0.27) at(t, SFX.step);
+  at(21.0, SFX.say, 4, 560); at(23.3, SFX.whoosh, 0.8, false); at(23.4, SFX.say, 4, 560);
+  for (const [t, p] of [[23.5, 1.0], [23.8, 1.2], [24.1, 0.9], [24.5, 1.1], [24.9, 1.3], [25.2, 0.95]]) at(t, SFX.groan, p, 0.7, 0.6);
+  at(24.2, SFX.creak, 0.5);
+  at(26.0, SFX.tummy); at(26.5, SFX.say, 6, 560);
+  // the idea: the radio and the cone
+  at(28.0, SFX.ding); at(28.4, SFX.say, 5, 820); for (let t = 28.5; t < 29.8; t += 0.22) at(t, SFX.step);
+  for (const t of [29.9, 30.15, 30.4, 30.6]) at(t, SFX.thunk); at(30.05, SFX.squeak); at(30.5, SFX.click); at(30.75, SFX.pop);
+  at(30.8, SFX.ding); at(30.85, SFX.say, 2, 900); at(31.4, SFX.switchOn); at(31.45, SFX.radioStatic, 1.1); at(31.5, SFX.say, 5, 900);
   // bang, bang, BAM
-  for (const b of BANGS) at(b, SFX.bang); at(BANGS[0] + 0.1, SFX.gasp); at(35.15, SFX.say, 3, 820);
-  at(BURST, SFX.slam); at(BURST + 0.1, SFX.creak, 0.4); at(36.3, SFX.groan, 1.15, 1.0); at(36.45, SFX.groan, 1.35, 0.8);
-  for (let t = 36.0; t < 39.6; t += 0.3) at(t, SFX.shuffle); at(37.5, SFX.say, 4, 560); at(38.7, SFX.say, 5, 820); at(37.0, SFX.radioStatic, 3.1);
-  // music! he dances
-  at(MUSIC, SFX.switchOn); at(40.7, SFX.boing); at(42.0, SFX.say, 3, 560); at(43.4, SFX.say, 4, 820);
-  at(45.0, SFX.ding); at(45.05, SFX.say, 4, 820); at(46.7, SFX.laughHigh); at(46.8, SFX.say, 4, 560);
+  for (const b of BANGS) at(b, SFX.bang); at(BANGS[0] + 0.1, SFX.gasp);
+  at(BURST, SFX.slam); at(BURST + 0.1, SFX.creak, 0.4); at(34.6, SFX.groan, 1.15, 1.0); at(34.75, SFX.groan, 1.35, 0.8);
+  for (let t = 34.4; t < 38.0; t += 0.3) at(t, SFX.shuffle); at(34.6, SFX.radioStatic, 2.5);
+  // music! the zombies dance
+  at(MUSIC, SFX.switchOn); at(38.2, SFX.boing); at(39.4, SFX.say, 5, 560); at(41.1, SFX.say, 5, 820);
+  at(43.0, SFX.laughHigh); at(44.2, SFX.laughLow);
   // the battery dies
-  at(BATT, SFX.beep, 1); at(BATT + 0.35, SFX.beep, 1); at(BATT + 0.7, SFX.beep, 1); at(49.4, SFX.dieDown, 0.7);
-  at(50.7, SFX.groan, 0.8, 1.3, 0.9); at(51.9, SFX.creak, 0.3); at(52.2, SFX.groan, 1.0, 0.9); at(52.4, SFX.groan, 1.2, 0.8);
-  at(52.6, SFX.say, 3, 820); at(53.0, SFX.say, 3, 860); for (let t = 52.6; t < 54.0; t += 0.18) at(t, SFX.rub ? SFX.rub : SFX.shuffle, 0.1);
-  at(54.2, SFX.gasp); at(54.25, SFX.sting); at(54.8, SFX.groan, 1.0, 0.7);
+  at(BATT, SFX.beep, 1); at(BATT + 0.35, SFX.beep, 1); at(BATT + 0.7, SFX.beep, 1); at(MSTOP, SFX.dieDown, 0.7);
+  at(50.7, SFX.groan, 0.8, 1.3, 0.9); at(52.0, SFX.groan, 1.0, 0.9); at(52.2, SFX.groan, 1.2, 0.8);
+  at(52.4, SFX.say, 3, 820); at(52.8, SFX.say, 3, 860); for (let t = 52.0; t < 54.0; t += 0.18) at(t, SFX.rub ? SFX.rub : SFX.shuffle, 0.1);
+  at(54.4, SFX.gasp); at(54.45, SFX.sting); at(54.9, SFX.groan, 1.0, 0.7);
   at(FREEZE, SFX.scratch); at(FREEZE + 0.35, SFX.tbc); at(FREEZE + 1.2, SFX.pop); at(FREEZE + 1.4, SFX.pop);
 }
 
