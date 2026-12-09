@@ -74,3 +74,11 @@ Every delivered video's posting kit (title, description, pinned comment) gives *
 descriptions** (each written for that app, with its own hashtags) and also a **schedule time**,
 by default **2:30 AM the user's local time** (they post at 2–3 AM and use each app's scheduler),
 with a one-line reminder of where the Schedule option is on YouTube, TikTok and Instagram.
+
+## Quality and "credits"
+
+- When the user says to be careful with credits, they mean **Claude session usage**: plan well, check contact
+  sheets once properly, and avoid wasted render/fix loops.
+- Paid generation (Pollinations voice/images; ElevenLabs once the user has it) is fine whenever it makes the video
+  better. Use whatever the environment offers; still state planned paid calls before making them.
+- Every delivered video must be good: check frames before recording, QA loudness and silence after mixing.

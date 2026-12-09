@@ -56,7 +56,9 @@ Part 1 should use the street, then inside the house, then the front door. Each b
 4. **The King** (made 2026-12-09; played both answers: A, Red sings and the zombies sway; then B, the jump). Something big climbs the fire escape: the Zombie King (huge, glowing eyes, ragged purple cape). Singing doesn't work on him. He crushes Blue's radio and puts the traffic cone on as his crown, then points at Red's. They jump the gap; his claw scratches Red's hand and the pan falls. Blue pulls Red up, they drop through the supermarket's roof hatch, Blue jams it with a mop, and the King pounds on it, then leaves. In the dark store Blue finds beans; Red hides his hand, which is turning green. Darker, tenser tone from here on; the title card appears over action, never on frame 1.
    - Cliffhanger: Red's hand starts turning green.
    - Vote: **A: TELL BLUE / B: HIDE IT FROM BLUE**.
-5. **Red Turns?** Blue races to save Red. Laughter slows the green, which is a second clue.
+5. **Red Turns?** (made 2026-12-09; the vote was A, Red tells Blue). Red shows Blue his arm; Blue drops his beans and panics, then rushes him to the store's pharmacy: a bandage (nope), ice (BRRR), germ spray (worse!). The green reaches Red's face and he lunges, but Blue slips on the spilled beans and lands with the tin on his head; Red bursts out laughing and the green shrinks back (the second clue: laughing slows it). Blue keeps him laughing (tin-hat dance, banana phone, faces) until the zombies hear them and pound on the glass doors, the King's eyes glowing outside. Blue spots the store's PA speakers ("the mic is by the door…"), the green creeps back up, and the glass breaks.
+   - Store additions: checkout + PA mic by the doors (x≈2992), ceiling speakers, a pharmacy sign, a fruit crate; the roof hatch (IHATCH) is the way up.
+   - Vote: **A: GRAB THE MIC! / B: RUN FOR THE ROOF!**.
 6. **The Big Speaker.** Blue builds a giant speaker on the roof, and the whole crew gets ready.
 7. **Finale: The Cure.** A giant dance party: every zombie dances back to normal. The King was the town's lonely ice-cream man. Group dance, a "THE END" card, and "What should Season 3 be? COMMENT BELOW!"
 
