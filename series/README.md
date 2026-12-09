@@ -53,9 +53,9 @@ Part 1 should use the street, then inside the house, then the front door. Each b
 3. **The Rooftop** (made 2026-12-08: the vote was B; remade the same day). They pull the ladder up (a zombie flops), climb the fire escape and see the whole city from the roof: the whole town is zombies, and four of them go in the flats' front door. Blue builds a megaphone from an old radio and a traffic cone to call for help. The zombies burst out of the roof door, Blue's radio plays music, and they *dance* (the clue: music stops them). The battery dies and the zombies close in; Red and Blue are backed to the roof's edge, the supermarket roof just across the gap.
    - Vote: **A: SING TO THEM / B: JUMP TO THE SUPERMARKET ROOF**.
    - (Original plan for Part 3, kept for reference:) **The Supply Run.** A shopping-cart chase and a tin of beans, ending in a big discovery: a zombie stops and *dances* when a radio plays music. That's the clue.
-4. **The King.** The Zombie King arrives, and music doesn't work on *him*.
+4. **The King** (made 2026-12-09; played both answers: A, Red sings and the zombies sway; then B, the jump). Something big climbs the fire escape: the Zombie King (huge, glowing eyes, ragged purple cape). Singing doesn't work on him. He crushes Blue's radio and puts the traffic cone on as his crown, then points at Red's. They jump the gap; his claw scratches Red's hand and the pan falls. Blue pulls Red up, they drop through the supermarket's roof hatch, Blue jams it with a mop, and the King pounds on it, then leaves. In the dark store Blue finds beans; Red hides his hand, which is turning green. Darker, tenser tone from here on; the title card appears over action, never on frame 1.
    - Cliffhanger: Red's hand starts turning green.
-   - Vote: **A: FIND A CURE / B: HIDE IT FROM BLUE**.
+   - Vote: **A: TELL BLUE / B: HIDE IT FROM BLUE**.
 5. **Red Turns?** Blue races to save Red. Laughter slows the green, which is a second clue.
 6. **The Big Speaker.** Blue builds a giant speaker on the roof, and the whole crew gets ready.
 7. **Finale: The Cure.** A giant dance party: every zombie dances back to normal. The King was the town's lonely ice-cream man. Group dance, a "THE END" card, and "What should Season 3 be? COMMENT BELOW!"
