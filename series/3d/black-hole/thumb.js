@@ -1,0 +1,12 @@
+const { chromium } = require('playwright');
+const [, , file, out, t0, cx, cy, cz, tx, ty, tz, fov, face, ax, ay, az, yaw] = process.argv;
+(async () => { const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 960, height: 540 } });
+  await pg.goto('file://' + file + '?t=0');
+  await pg.evaluate(a => { cv.width = 1920; cv.height = 1080; SC = 2; const t = a[0];
+    R3.setSize(1920, 1080, false);
+    const q = astroPose(t); q.yaw = a[13]; q.x = a[10]; q.y = a[11]; q.z = a[12]; q.s = 6.5; q.face = a[8]; q.a = [[2.0, 1.5, 0.5], [2.3, 1.3, 0.6]]; q.l = [[0.5, 0.2, 0.8], [0.1, 0.2, 0.3]]; q.lean = 0.25; q.roll = 0.2; q.hy = -0.5; q.hp = -0.1;
+    camAt(t); setWorld(t); applyPose(astro, q); sun.intensity = 1.3; hemi.intensity = 0.8;
+    cam.position.set(a[1], a[2], a[3]); cam.fov = a[7]; cam.updateProjectionMatrix(); cam.lookAt(a[4], a[5], a[6]);
+    renderBH(t); R3.render(cpyScene, bhCam); bloomGrab(); R3.autoClear = false; R3.clearDepth(); R3.render(scene, cam); R3.autoClear = true;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(glc, 0, 0, 1920, 1080); bloom(0.6); }, [t0, cx, cy, cz, tx, ty, tz, fov].map(Number).concat([face]).concat([0, ax, ay, az, yaw].map(Number)));
+  const url = await pg.evaluate(() => cv.toDataURL('image/png')); require('fs').writeFileSync(out, Buffer.from(url.split(',')[1], 'base64')); await b.close(); })();
