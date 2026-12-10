@@ -96,3 +96,12 @@ Part 1 should use the street, then inside the house, then the front door. Each b
 ## Prompt to paste into the new chat
 
 > Make Part 1 of my new series "Red & Blue vs. ZOMBIES". Everything is on branch `claude/dazzling-bardeen-d9bqwt`: run `git fetch origin claude/dazzling-bardeen-d9bqwt && git checkout FETCH_HEAD -- series videos/2026-12-06-the-pencil-part-6 videos/2026-12-06-the-pencil-part-7` first. Read `series/README.md` first; it has the rules, characters, season plan and tools. Start from `series/engine-template.html` and use The Pencil Part 6/7 pages as examples. £0 only (code-drawn, no Gemini/ElevenLabs). Make it look as good as The Pencil, check contact sheets yourself, then record, commit, push and send me the MP4 with its raw link plus a YouTube title, description and pinned comment. Don't ask me questions; just make it.
+
+## 3D videos
+
+- **One Button Saves Blue** (2026-12-10) is the first 3D Short. It uses three.js toon shading with Red & Blue as 3D stickmen and follows the cage formula:
+  - Blue is stuck in a cage over slime, and Red has 3 buttons.
+  - A "which one would you press?" countdown, then each button plays out.
+  - Twist: the cage was never locked; button 3 launches Red into the cage.
+  - Loop ending: "ONE BUTTON SAVES RED! Comment 1, 2 or 3".
+- The kit and its notes are in `series/3d/` (`README.md`, `build.py`, `cage3d-ep.js`). Frames render in software, so a 30 s video takes about 8 minutes to record.

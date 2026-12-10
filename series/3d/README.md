@@ -1,0 +1,50 @@
+# 3D stickman videos (three.js)
+
+The first 3D video, *One Button Saves Blue* (2026-12-10), was made this way. Its finished page is
+`videos/2026-12-10-one-button-3d/one-button-3d.html`.
+
+## How it works
+
+- `cage3d-ep.js` is the episode. It builds a three.js scene and renders it into a hidden WebGL canvas.
+  Each frame, `frame(T)` copies that render onto the usual 2D canvas `cv` and draws the 2D overlays
+  (titles, speech bubbles, bursts) on top. Because of that, `series/tools/record.js`, `err.js` and the
+  contact-sheet tools work unchanged.
+- `build.py` (run it from a `work/<proj>/` folder after `npm i three@0.170.0`) does four things:
+  - inlines `three.module.min.js` as a global `THREE`;
+  - splices the episode into `series/engine-template.html`, so the template's math, `popText`, `SFX`,
+    `music` and the playback UI are reused;
+  - puts the code after `//@SOUND` where the template's `scheduleSound` was;
+  - takes `END` from the `//@END` line.
+- Headless Chromium renders WebGL2 in software (SwiftShader), so recording is slower than in 2D.
+
+## The kit inside `cage3d-ep.js`
+
+- **Look:** a toon material with a 3-step gradient, plus `part(parent, make, color, outline)`, which draws a black
+  back-face outline hull. Shape helpers: `box`, `cyl`, `sph`, `cap`, `cone`.
+- **Rig:** `makeStick(color)` builds a 3D stickman: capsule limbs and a white head with a colored outline.
+  Faces are canvas textures (`happy`, `grin`, `shock`, `scream`, `fear`, `dizzy`, `o`, `focus`, `squint`,
+  `angry`, `laugh`, `sly`, `flat`). `addCrown(red)` adds Red's crown.
+- **Poses:** objects with these fields:
+  - `x,y,z`, `yaw`;
+  - `rx,rz`, whole-body flips about the waist;
+  - `lean,roll,twist`;
+  - `hp,hy,hr`, the head;
+  - `a:[[fwd,out,elbow]x2]` and `l:[[fwd,out,knee]x2]` for arms and legs (index 0 is the left side, +x);
+  - `ikA:[worldTarget|null x2]` puts a hand exactly on a point;
+  - `parent` rides inside a moving group, such as the cage.
+  - `mixP` blends two poses, and `walkP` adds a walk cycle.
+- **Camera:** `CAMK` keys `[t, pos, target, fov]`. Repeat a time about 0.05 s later to make a hard cut. Impacts add shake.
+- **Overlays:**
+  - `bigText`: titles with an outline and shadow.
+  - `bubble(text, scr(headWorld(c)), ...)`: a speech bubble that follows a character's head on screen.
+  - `burst`: an impact word.
+  - `wrongX`.
+
+## Lessons from the first one
+
+- The frame is 9:16, so **width** limits close-ups. A head fills half the frame at about 2.5 m.
+  Put two-shots at 4.5 m or more.
+- Make the cage (or any box someone stands in) taller than the character, plus head room. Otherwise the face hides behind the roof.
+- Keep titles at the top in wide shots and at the bottom in close-ups of tall things. Offset speech bubbles sideways (`dx`)
+  so they don't cover titles.
+- Avoid giving a prop the same color as a character (the red glove vanished against Red, so it became orange).
