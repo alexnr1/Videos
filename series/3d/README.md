@@ -59,3 +59,19 @@ Build: copy the folder to `work/<proj>/`, symlink `node_modules` to a folder wit
 - **Part 1: We Shrank!** (71.5 s, `videos/2026-12-10-tiny-trouble-1/`): shrink, stool climb by spoon catapult, cat hunt, Red grows back, battery dies, Blue still tiny.
 - **Part 2: The Battery Hunt** (planned): tiny Blue + big Red find a battery (remote / smoke detector / toy car), cat guards it; ends with Blue grown but something else shrunk.
 - Lessons: in 9:16 at fov 50 the visible width is ~0.525 × camera distance, so keep tiny characters close together; orbit camera helper `K(t,target,dist,yaw,pitch,fov)` avoids cameras inside props; remove chair backs/occluders rather than fighting them.
+
+## Secret Creatures of Your House (series)
+
+A nature-documentary parody: a hushed British narrator explains a household mystery with a secret creature.
+Every episode stands alone (new creature each time), bright 3D toon look, narration + captions, Red as "the human".
+Source in `series/3d/secret-creatures/` (`ep.js` = #1 The Sock Goblin; `makeGob` is the creature rig, `makeSock` the prop).
+
+- **#1 The Sock Goblin** (76 s, `videos/2026-12-10-sock-goblin/`): why one sock of every pair vanishes; nest of 412 odd socks;
+  it steals a sock off sleeping Red's foot; twist: the socks are sleeping bags for its babies; the goblin steals the narrator's sock.
+- Next ideas: The Remote Goblin (hides remotes in the couch), The Tangle Sprite (knots cables), The Hair-Tie Moth, The Key Ferret, The Lego Troll.
+- Voice: Gemini `gemini-3.8-flash-tts`, voice `Enceladus`, style prompt in `narration.txt`. This model returns `audio/wav`
+  (the skill script only accepts PCM), so use `gm.mjs`, which keeps native audio. It also reads the style prompt aloud:
+  cut the take after it (transcribe with Pollinations whisper for timings), then place lines with `clips.py` -> `vo.wav`.
+- Mix: narration ducks the music with `sidechaincompress`; loudnorm I=-8.8 + limiter 0.74 gave -15.7 LUFS.
+- Camera lessons: keep cameras out of props (a camera inside the basket renders black); keep the human out of the line
+  between the camera and the small hero; check every cut on a contact sheet.
