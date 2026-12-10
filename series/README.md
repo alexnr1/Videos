@@ -61,7 +61,14 @@ Part 1 should use the street, then inside the house, then the front door. Each b
    - Vote: **A: GRAB THE MIC! / B: RUN FOR THE ROOF!**.
 6. **The Big Speaker** (made 2026-12-10; no votes came in, so A: Blue grabs the mic). The mic's screech stuns the zombies; Red remembers music makes them dance, and Blue beatboxes ("BOOTS & CATS") through the store speakers: the zombies dance and Red laughs (the green shrinks). The little speakers blow ("we're gonna need a bigger speaker"). "10 MINUTES LATER..." on the supermarket roof Blue builds the BIG SPEAKER (a cart, the three store speakers, an orange horn, a car battery, string lights) while Red sits on the hatch. "TESTING!" reaches the whole town and every zombie looks up. Then the King walks up the street, climbs the supermarket front and roars; Blue holds up the only two tapes he found.
    - Vote: **A: DISCO HITS! / B: ICE CREAM SONG!** (B leads straight into the finale's reveal: the King was the ice-cream man).
-7. **Finale: The Cure.** A giant dance party: every zombie dances back to normal. The King was the town's lonely ice-cream man. Group dance, a "THE END" card, and "What should Season 3 be? COMMENT BELOW!"
+7. **Finale: The Cure** (made 2026-12-10; the vote was B, 2 to 1: the ice cream song). Opens with a hook for new viewers ("THE ZOMBIE KING FOUND THEM... YOU PICKED: THE ICE CREAM SONG!"). Blue tosses the disco tape and plays the ice cream song (an original music-box tune); the King stops, cries, and a thought bubble shows him as the town's ice-cream man whose van nobody came to. Red's face goes green; Blue cranks the speaker: a party, the King dances, Red laughs, and a cure wave from the horn turns everyone back (the King turns pink with a paper hat). Sunrise; "sorry about the brains thing"; free ice cream and sprinkles for everyone; group dance, THE END, "What should the next series be? COMMENT BELOW!"
+
+## What we learned (for the next series)
+
+- Views sat at ~1-1.4k per part; one bright standalone Short reached 16k. Numbered parts that open mid-scene lose new viewers.
+- Make every video work alone: a 1-2 s hook that says who and what is going on; keep series to 2-3 parts.
+- Bright scenes read better in the feed than dark ones.
+- Put the choice and its result in the same video (A or B, a pause, then the answer) instead of relying on comments.
 
 ## How to build an episode (for the new chat)
 
