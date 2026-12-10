@@ -48,3 +48,14 @@ The first 3D video, *One Button Saves Blue* (2026-12-10), was made this way. Its
 - Keep titles at the top in wide shots and at the bottom in close-ups of tall things. Offset speech bubbles sideways (`dx`)
   so they don't cover titles.
 - Avoid giving a prop the same color as a character (the red glove vanished against Red, so it became orange).
+
+## Tiny Trouble (series)
+
+Red and Blue get shrunk by Blue's shrink ray; each part is one tiny-scale problem in the kitchen, with the cat as the running villain.
+Source in `series/3d/tiny-trouble/`: `kit3d.js` (three.js renderer, toon materials, stick rig, overlays),
+`kitsnd.js` (SFX), `build.py` (template + three + kit + episode → HTML; END from the `//@END` line, sound after `//@SOUND`), `ep1.js`.
+Build: copy the folder to `work/<proj>/`, symlink `node_modules` to a folder with `three@0.170.0`, rename the episode to `ep.js`, run `python3 build.py`.
+
+- **Part 1: We Shrank!** (71.5 s, `videos/2026-12-10-tiny-trouble-1/`): shrink, stool climb by spoon catapult, cat hunt, Red grows back, battery dies, Blue still tiny.
+- **Part 2: The Battery Hunt** (planned): tiny Blue + big Red find a battery (remote / smoke detector / toy car), cat guards it; ends with Blue grown but something else shrunk.
+- Lessons: in 9:16 at fov 50 the visible width is ~0.525 × camera distance, so keep tiny characters close together; orbit camera helper `K(t,target,dist,yaw,pitch,fov)` avoids cameras inside props; remove chair backs/occluders rather than fighting them.
