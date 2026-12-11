@@ -22,6 +22,8 @@ is not indexed on the web). Make our own world, never copy their castle art.
 ## Our rules for the next episodes
 - One themed location per episode (castle, pirate ship, haunted mansion, volcano temple, subway,
   ice fortress...), with 3–4 connected rooms and 1 scenery-based danger per room.
-- A free-running pack (overtakes, stumbles, near misses), spread across the floor depth, never single file.
+- A free-running pack (overtakes, stumbles, near misses), but **spread out in a long line** so every runner
+  and tag is clearly visible. The user's feedback on the Haunted Mansion was "even more space so they are in a line":
+  give each runner its own spot (bigger gaps along the track, a lane each) and avoid clumps where tags overlap.
 - The HUD and tags described above. The end card stays short: winner + "comment your month".
 - The same format works for any group of 12: zodiac signs, countries, colours.
