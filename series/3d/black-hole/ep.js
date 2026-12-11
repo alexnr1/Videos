@@ -6,6 +6,8 @@
 R3.shadowMap.enabled = false; sun.castShadow = false; scene.fog = null;
 cam.near = 0.3; cam.far = 4000; cam.updateProjectionMatrix();
 const FONT = '"Trebuchet MS", Verdana, sans-serif';
+const VERT = window.VERT || null, VSC = 1.3, VOX = 540 - 440 * VSC, VOY = 470;
+const pX = x => VERT ? ((x + 1) / 2 * 1080 - VOX) / VSC : (x + 1) / 2 * W, pY = y => VERT ? ((1 - y) / 2 * 1920 - VOY) / VSC : (1 - y) / 2 * H;
 const glow = (c, o = 1) => new T3.MeshBasicMaterial({ color: c, fog: false, transparent: o < 1, opacity: o, depthWrite: o >= 1 });
 const addGlow = (c, o = 1) => new T3.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, blending: T3.AdditiveBlending });
 const texCanvas = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T3.CanvasTexture(c); t.colorSpace = T3.SRGBColorSpace; return t; };
@@ -45,11 +47,11 @@ const inside = t => t >= T_.XING && t < T_.EVAP0 - 0.3;
 const BW = 960, BHh = 540;
 const bhRT = new T3.WebGLRenderTarget(BW, BHh, { type: T3.UnsignedByteType, depthBuffer: false }); bhRT.texture.colorSpace = T3.SRGBColorSpace;
 const BHU = { uPos: { value: V(0, 0, 0) }, uR: { value: V(1, 0, 0) }, uU: { value: V(0, 1, 0) }, uF: { value: V(0, 0, -1) }, uTan: { value: 0.36 }, uAsp: { value: W / H }, uTime: { value: 0 },
-  uDisk: { value: 1 }, uFar: { value: 60 }, uInside: { value: 0 }, uCone: { value: 1.4 }, uExpo: { value: 1 }, uRout: { value: 15 }, uOut: { value: V(0, 0, 1) }, uWhite: { value: 0 }, uTint: { value: V(1, 1, 1) } };
+  uDisk: { value: 1 }, uFar: { value: 60 }, uInside: { value: 0 }, uCone: { value: 1.4 }, uExpo: { value: 1 }, uRout: { value: 15 }, uOut: { value: V(0, 0, 1) }, uWhite: { value: 0 }, uTint: { value: V(1, 1, 1) }, uSA: { value: new T3.Vector2(-1, -1) }, uSB: { value: new T3.Vector2(2, 2) } };
 const bhMat = new T3.ShaderMaterial({ uniforms: BHU, depthTest: false, depthWrite: false,
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
   fragmentShader: `
-uniform vec3 uPos, uR, uU, uF, uOut, uTint; uniform float uTan, uAsp, uTime, uDisk, uFar, uInside, uCone, uExpo, uRout, uWhite;
+uniform vec3 uPos, uR, uU, uF, uOut, uTint; uniform vec2 uSA, uSB; uniform float uTan, uAsp, uTime, uDisk, uFar, uInside, uCone, uExpo, uRout, uWhite;
 varying vec2 vUv;
 float h31(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
@@ -101,7 +103,7 @@ vec3 diskCol(vec3 q, vec3 v, float r, out float a){
   return col * I * uDisk;
 }
 void main(){
-  vec2 sc = vUv * 2.0 - 1.0;
+  vec2 sc = uSA + vUv * uSB;
   vec3 dir = normalize(uF + sc.x * uTan * uAsp * uR + sc.y * uTan * uU);
   vec3 col = vec3(0.0);
   if (uInside > 0.5){
@@ -146,7 +148,8 @@ function renderBH(t) {
   const d = Dv(t);
   cam.updateMatrixWorld(true); const e = cam.matrixWorld.elements;
   BHU.uR.value.set(e[0], e[1], e[2]); BHU.uU.value.set(e[4], e[5], e[6]); BHU.uF.value.set(-e[8], -e[9], -e[10]);
-  BHU.uTan.value = Math.tan(cam.fov * PI / 360); BHU.uAsp.value = W / H; BHU.uTime.value = t;
+  BHU.uTan.value = Math.tan(cam.fov * PI / 360); BHU.uAsp.value = W / H;
+  if (VERT) { BHU.uSA.value.set(-VOX / VSC / 480 - 1, 1 - (1920 - VOY) / VSC / 270); BHU.uSB.value.set(1080 / VSC / 480, 1920 / VSC / 270); } BHU.uTime.value = t;
   const par = d > 6 ? 0.003 : 0;
   BHU.uPos.value.copy(DIR).multiplyScalar(-d).addScaledVector(cam.position, par);
   BHU.uFar.value = Math.max(1.4 * d, 40);
@@ -163,7 +166,7 @@ function renderBH(t) {
 scene.background = null;
 const cpyScene = new T3.Scene(); { const q = new T3.Mesh(new T3.PlaneGeometry(2, 2), new T3.MeshBasicMaterial({ map: bhRT.texture, depthTest: false, depthWrite: false, toneMapped: false })); q.frustumCulled = false; cpyScene.add(q); }
 // where the black hole's centre lands on screen (for overlays)
-const bhScreen = () => { const p = DIR.clone().multiplyScalar(5000).add(cam.position).project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H, p.z < 1]; };
+const bhScreen = () => { const p = DIR.clone().multiplyScalar(5000).add(cam.position).project(cam); return [pX(p.x), pY(p.y), p.z < 1]; };
 
 // ---------------------------------------------------------------- light
 hemi.color.set('#c9d4ff'); hemi.groundColor.set('#ffc49a'); hemi.intensity = 1.0;
@@ -379,14 +382,15 @@ function camAt(t) {
   let i = 0; while (i < CAMK.length - 1 && CAMK[i + 1][0] <= t) i++;
   const a = CAMK[i], b = CAMK[Math.min(i + 1, CAMK.length - 1)];
   const k = b[0] - a[0] < 0.1 ? 0 : sm((t - a[0]) / (b[0] - a[0]));
-  const pos = V(...a[1]).lerp(V(...b[1]), k), tg = V(...a[2]).lerp(V(...b[2]), k), fov = lerp(a[3], b[3], k);
+  const pos = V(...a[1]).lerp(V(...b[1]), k), tg = V(...a[2]).lerp(V(...b[2]), k); let fov = lerp(a[3], b[3], k);
+  if (VERT && !cam.view) cam.setViewOffset(W, H, -VOX / VSC, -VOY / VSC, 1080 / VSC, 1920 / VSC);
   const dist = pos.distanceTo(tg);
   let sh = 0; for (const [t0, s] of [[T_.APP0, 0.02], [T_.XING, 0.03], [T_.SINGT, 0.04], [T_.HOT, 0.01]]) if (t > t0) sh += s * Math.exp(-(t - t0) * 5);
   sh += 0.004 * seg(t, T_.CLOSEC, T_.SINGT) + 0.006 * bump(t, T_.GO + 0.4, T_.APP0 - 1, T_.APP0);
   pos.x += sh * dist * Math.sin(t * 61) + 0.004 * dist * Math.sin(t * 0.7); pos.y += sh * dist * Math.cos(t * 53) + 0.003 * dist * Math.sin(t * 1.1 + 1);
   cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(tg);
 }
-const scr = v => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+const scr = v => { const p = v.clone().project(cam); return [pX(p.x), pY(p.y)]; };
 
 // ---------------------------------------------------------------- 2D helpers
 @HELPERS@
@@ -582,9 +586,35 @@ function hud(t) {
   ctx.restore();
 }
 
+// ---------------------------------------------------------------- vertical Shorts overlay (hook title, big captions, end prompt)
+function vText(s, x, y, size, col, w = 900, lw = 0.2) { ctx.font = `${w} ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = size * lw; ctx.strokeStyle = 'rgba(6,6,18,.96)'; ctx.strokeText(s, x, y); ctx.fillStyle = col; ctx.fillText(s, x, y); }
+function vOverlay(t) {
+  const P = VERT.find(p => t >= p.a - 0.05 && t <= p.b + 0.05); if (!P) return;
+  const L = t - P.a, left = P.b - t;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // the part pill and the hook title (on screen from the very first frame)
+  ctx.font = `900 30px ${FONT}`; const pill = 'FALLING INTO A BLACK HOLE  ·  PART ' + P.n, pw = ctx.measureText(pill).width + 44;
+  ctx.fillStyle = 'rgba(255,90,79,.95)'; ctx.beginPath(); roundRect(540 - pw / 2, 140, pw, 52, 26); ctx.fill(); ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(pill, 540, 167);
+  const sc = 1 + 0.12 * Math.max(0, 1 - L / 0.35) * Math.sin(L * 18);
+  ctx.save(); ctx.translate(540, 300); ctx.scale(sc, sc); vText(P.l1, 0, -44, 66, '#ffffff'); vText(P.l2, 0, 40, 76, '#ffcf33'); ctx.restore();
+  // the distance readout, big enough for a phone
+  if (t > T_.APPZ && t < T_.SINGT) { let s1;
+    if (t < T_.XING) { const r = rReal(t); s1 = dist((r - 1) * 12.7e6) + ' TO THE EDGE   \u00b7   ' + Math.round(Math.min(0.999, Math.sqrt(1 / r)) * 100) + '% LIGHT SPEED'; vText(s1, 540, 418, 32, '#7fe7ff', 800); }
+    else { const left = Math.max(0, T_.SINGT - t); vText('INSIDE   \u00b7   TIME LEFT 0:' + String(Math.floor(left)).padStart(2, '0') + '.' + Math.floor((left % 1) * 10) + '   \u00b7   NO WAY OUT', 540, 418, 32, '#ff7a6a', 800); } }
+  // big captions under the picture
+  const c = CAPS.find(c => t >= c[0] && t < c[1]);
+  if (c && t < P.b - 0.05) { const a = seg(t, c[0], c[0] + 0.08) * (1 - seg(t, c[1] - 0.08, c[1])); ctx.globalAlpha = a; ctx.font = `900 50px ${FONT}`;
+    const lines = wrapLines(c[2], 860); lines.forEach((l, i) => vText(l, 520, 1250 + i * 62, 50, '#ffffff', 900, 0.22)); ctx.globalAlpha = 1; }
+  // end prompt
+  if (left < 2.4) { const k = seg(left, 2.4, 2.0); ctx.globalAlpha = k; ctx.fillStyle = 'rgba(4,6,18,.78)'; ctx.beginPath(); roundRect(140, 1400, 800, P.next ? 140 : 100, 24); ctx.fill();
+    if (P.next) { vText('PART ' + (P.n + 1) + ':  ' + P.next, 540, 1444, 40, '#ffcf33'); vText('FULL VIDEO  \u2193', 540, 1500, 32, '#ffffff'); }
+    else vText('FULL VIDEO  \u2193', 540, 1450, 44, '#ffffff'); }
+  ctx.restore();
+}
+
 // ---------------------------------------------------------------- bloom (cheap: blurred bright pass, added)
 const bl = document.createElement('canvas'); bl.width = 480; bl.height = 270; const blx = bl.getContext('2d');
-function bloomGrab() { blx.globalCompositeOperation = 'copy'; blx.filter = 'brightness(0.9) contrast(2.2) blur(6px)'; blx.drawImage(glc, 0, 0, 480, 270); blx.filter = 'none'; }
+function bloomGrab() { blx.globalCompositeOperation = 'copy'; blx.filter = 'brightness(0.9) contrast(2.2) blur(6px)'; blx.drawImage(glc, 0, 0, bl.width, bl.height); blx.filter = 'none'; }
 function bloom(k = 0.65) {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = k; ctx.drawImage(bl, 0, 0, cv.width, cv.height); ctx.restore();
 }
@@ -592,6 +622,7 @@ function bloom(k = 0.65) {
 // ---------------------------------------------------------------- one frame
 function frame(T) {
   const t = Math.min(T, END);
+  if (VERT && bhRT.width !== 608) { bhRT.setSize(608, 1080); bl.width = 270; bl.height = 480; }
   if (glc.width !== cv.width || glc.height !== cv.height) R3.setSize(cv.width, cv.height, false);
   applyPose(astro, astroPose(t));
   camAt(t); setWorld(t);
@@ -600,8 +631,8 @@ function frame(T) {
   R3.autoClear = false; R3.clearDepth(); R3.render(scene, cam); R3.autoClear = true;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(glc, 0, 0, cv.width, cv.height);
   bloom(t > T_.GET - 0.3 && t < T_.APP0 ? 0.35 : 0.6);
-  ctx.setTransform(SC, 0, 0, SC, 0, 0);
-  vign(0.45);
+  if (VERT) { const g = ctx.createRadialGradient(540, 960, 400, 540, 960, 1150); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+    ctx.setTransform(VSC, 0, 0, VSC, VOX, VOY); } else { ctx.setTransform(SC, 0, 0, SC, 0, 0); vign(0.45); }
   const hd = scr(headW(astro));
   // the hook and the intro
   bigText('WHAT IF YOU FELL', W / 2, 70, t, 0.05, T_.HERE - 0.2, 46, '#ffffff');
@@ -672,8 +703,8 @@ function frame(T) {
   bigText('WHAT SHOULD WE FALL INTO NEXT?', W / 2, 140, t, T_.NEXT + 0.1, END + 1, 40, '#ffcf33');
   for (const [i, s] of [[0, 'A VOLCANO?'], [1, 'THE SUN?'], [2, 'A NEUTRON STAR?']]) bigText(s, W / 2 + (i - 1) * 290, 245, t, T_.NEXT + 0.5 + i * 0.3, END + 1, 30, ['#ff8a65', '#ffd23f', '#b388ff'][i]);
   bigText('TELL ME IN THE COMMENTS', W / 2, 350, t, T_.COMM, END + 1, 30, '#ffffff');
-  hud(t);
-  caption(t);
+  if (!VERT) hud(t);
+  if (VERT) vOverlay(t); else caption(t);
   if (t < 0.12) { ctx.fillStyle = `rgba(0,0,0,${1 - t / 0.12})`; ctx.fillRect(0, 0, W, H); }
   if (t > END - 0.8) { ctx.fillStyle = `rgba(0,0,0,${seg(t, END - 0.8, END)})`; ctx.fillRect(0, 0, W, H); }
 }
