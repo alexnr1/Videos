@@ -1,0 +1,27 @@
+# Birthday Battle: style notes (from the viral reference)
+
+Reference: the "laststickstanding" castle race ("Which Birth Month Wins the Stickman Race? Castle ..."),
+503K likes, 12K comments, 21K reposts, 169K shares. Notes are from the user's screenshots (the account
+is not indexed on the web). Make our own world, never copy their castle art.
+
+## What makes it work
+1. **A real place, room by room.** The camera travels through one building: a stairwell, then a great hall
+   (stained glass, chandeliers, red carpet, candle tables), then a rooftop under a red moon. Every
+   shot has props, depth and warm light. The location *is* the episode.
+2. **Dangers belong to the place.** Knight guards with axes chop runners in the castle. No random sci-fi
+   traps in a castle; every hazard makes sense where it is.
+3. **A loose, chaotic pack.** Runners overtake, bunch up, spread out and run at different speeds. It is
+   not a fixed single file. A side or 3/4 view, with big strides and determined, angry-brow faces.
+4. **Bold, readable labels.** Each runner has a speech-bubble tag in its own colour with a heavy condensed
+   font and an outline.
+5. **A minimal HUD.** A huge "10 LEFT" top-left (white number, red word). Eliminations show as a pill:
+   skull + "FEBRUARY OUT" in the month's colour. A crossed-out tag stays on the floor where they fell.
+6. **No stage-title cards or big text.** The scene explains itself.
+7. **A warm palette.** Browns, deep reds, purple-greys, torchlight. Not neon on black.
+
+## Our rules for the next episodes
+- One themed location per episode (castle, pirate ship, haunted mansion, volcano temple, subway,
+  ice fortress...), with 3–4 connected rooms and 1 scenery-based danger per room.
+- A free-running pack (overtakes, stumbles, near misses), spread across the floor depth, never single file.
+- The HUD and tags described above. The end card stays short: winner + "comment your month".
+- The same format works for any group of 12: zodiac signs, countries, colours.
