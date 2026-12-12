@@ -1,0 +1,207 @@
+[
+{
+"id": "c3",
+"ref": "refs/cb_default.wav",
+"text": "Five minutes ago, Red and Blue were asleep in their own beds. So how did they end up hanging over lava? Let's go back."
+},
+{
+"id": "a1",
+"ref": "refs/cb_default.wav",
+"text": "It started in a room with no windows."
+},
+{
+"id": "a2",
+"ref": "refs/ref_red.wav",
+"text": "Blue. Blue! Wake up!"
+},
+{
+"id": "a3",
+"ref": "refs/ref_blue.wav",
+"text": "Five more minutes..."
+},
+{
+"id": "a4",
+"ref": "refs/ref_red.wav",
+"text": "Blue, this is not your house!"
+},
+{
+"id": "a5",
+"ref": "refs/ref_blue.wav",
+"text": "Okay. Okay. Don't panic. Where's the door?"
+},
+{
+"id": "a6",
+"ref": "refs/ref_red.wav",
+"text": "There's no handle! Who makes a door with no handle?!"
+},
+{
+"id": "a7",
+"ref": "refs/ref_host.wav",
+"text": "Good morning, contestants. Welcome to The Tower."
+},
+{
+"id": "a8",
+"ref": "refs/ref_blue.wav",
+"text": "Contestants?"
+},
+{
+"id": "a9",
+"ref": "refs/ref_host.wav",
+"text": "Ten floors. Ten challenges. Reach the roof... and you go home."
+},
+{
+"id": "a10",
+"ref": "refs/ref_red.wav",
+"text": "And if we don't?"
+},
+{
+"id": "a11",
+"ref": "refs/ref_host.wav",
+"text": "[chuckle] Let's not talk about that. Floor one begins... now."
+},
+{
+"id": "a12",
+"ref": "refs/cb_default.wav",
+"text": "Behind the door was a room that was very, very hot."
+},
+{
+"id": "f1",
+"ref": "refs/ref_blue.wav",
+"text": "The floor is lava. Like... actual lava."
+},
+{
+"id": "f2",
+"ref": "refs/ref_host.wav",
+"text": "Only the safe tiles will hold you. The safe tiles light up once."
+},
+{
+"id": "f3",
+"ref": "refs/ref_red.wav",
+"text": "Wait, wait, wait! Play it again!"
+},
+{
+"id": "f4",
+"ref": "refs/ref_host.wav",
+"text": "No."
+},
+{
+"id": "f5",
+"ref": "refs/ref_blue.wav",
+"text": "It's fine. I memorized it. Left. Middle. Middle. Right. Left."
+},
+{
+"id": "f6",
+"ref": "refs/ref_red.wav",
+"text": "Are you sure?"
+},
+{
+"id": "f7",
+"ref": "refs/ref_blue.wav",
+"text": "Ninety... percent sure."
+},
+{
+"id": "f8",
+"ref": "refs/cb_default.wav",
+"text": "Blue was right about the first three tiles."
+},
+{
+"id": "f9",
+"ref": "refs/ref_red.wav",
+"text": "This one looks safe!"
+},
+{
+"id": "f10",
+"ref": "refs/ref_blue.wav",
+"text": "Red, NO!"
+},
+{
+"id": "f11",
+"ref": "refs/ref_blue.wav",
+"text": "Red! Don't let go!"
+},
+{
+"id": "f12",
+"ref": "refs/ref_red.wav",
+"text": "I'm not letting go! My hand is just... very sweaty!"
+},
+{
+"id": "f13",
+"ref": "refs/ref_red.wav",
+"text": "My crown! Noooo!"
+},
+{
+"id": "f14",
+"ref": "refs/ref_blue.wav",
+"text": "Forget the crown! Pull!"
+},
+{
+"id": "f15",
+"ref": "refs/ref_red.wav",
+"text": "That crown was my whole personality."
+},
+{
+"id": "f16",
+"ref": "refs/ref_blue.wav",
+"text": "[laugh] You'll survive. Come on. Two more tiles."
+},
+{
+"id": "f17",
+"ref": "refs/ref_host.wav",
+"text": "Floor one, complete. Well done. Most contestants don't make it this far."
+},
+{
+"id": "f18",
+"ref": "refs/ref_blue.wav",
+"text": "Most contestants? How many were there?"
+},
+{
+"id": "f19",
+"ref": "refs/ref_host.wav",
+"text": "Going up."
+},
+{
+"id": "e1",
+"ref": "refs/cb_default.wav",
+"text": "They thought floor two would be easier."
+},
+{
+"id": "e2",
+"ref": "refs/cb_default.wav",
+"text": "They were wrong."
+},
+{
+"id": "d1",
+"ref": "refs/ref_host.wav",
+"text": "Floor two. Two doors. One of them leads up. The other one... does not."
+},
+{
+"id": "d2",
+"ref": "refs/ref_red.wav",
+"text": "Okay. What's behind door A?"
+},
+{
+"id": "d3",
+"ref": "refs/ref_blue.wav",
+"text": "Something that growls. What's behind door B?"
+},
+{
+"id": "d4",
+"ref": "refs/ref_red.wav",
+"text": "Something that... ticks? That's worse, right? Ticking is worse."
+},
+{
+"id": "d5",
+"ref": "refs/ref_blue.wav",
+"text": "Growling is worse! Growling has teeth!"
+},
+{
+"id": "d6",
+"ref": "refs/ref_host.wav",
+"text": "You have ten seconds."
+},
+{
+"id": "d7",
+"ref": "refs/cb_default.wav",
+"text": "Red and Blue can't agree. So this time... you decide. Door A, or door B? Tell us in the comments, and find out in episode two."
+}
+]
