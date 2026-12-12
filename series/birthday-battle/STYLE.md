@@ -41,3 +41,10 @@ is not indexed on the web). Make our own world, never copy their castle art.
 The user posts **2 videos a day** (1 a day is too few for them). Plan production in pairs: one at
 2:30 AM their time, the second about 12 hours later. Vary the pair (e.g. one months + one zodiac/countries,
 or two different settings) so the two posts of a day never look the same.
+
+## Opening pace (user feedback on The Volcano)
+
+The Volcano's first elimination at 1.4 s felt too fast: viewers need a moment to find their month.
+Keep action from frame 1 (they are already running, a danger is visible), but make the first thing
+at about 1 s a near-miss, and the first elimination at about 3–3.5 s, after "PICK YOUR MONTH" has
+gone and every name tag has been readable for a couple of seconds.
