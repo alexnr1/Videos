@@ -27,3 +27,11 @@ is not indexed on the web). Make our own world, never copy their castle art.
   give each runner its own spot (bigger gaps along the track, a lane each) and avoid clumps where tags overlap.
 - The HUD and tags described above. The end card stays short: winner + "comment your month".
 - The same format works for any group of 12: zodiac signs, countries, colours.
+
+## What the stats taught us (Haunted Mansion, first 12 h)
+- 1.4K views (above the channel's usual), 95.6% from the Shorts feed; 62.1% stayed to watch, 37.9% swiped away;
+  average view 0:40 of 1:00; "haunted mansion" was the top search term.
+- **Fix the first 2 seconds:** the 4.6 s standing countdown loses people. Start with runners already moving
+  and a danger on screen right away; any "PICK YOUR MONTH" must be fast (about 1.5 s), shown over action.
+- Aim for about 45–50 s so more viewers reach the winner (watching to the end feeds the algorithm).
+- Put a searchable setting name in the title (Haunted Mansion, Castle, Pirate Ship...).
