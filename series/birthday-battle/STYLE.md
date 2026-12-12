@@ -35,3 +35,9 @@ is not indexed on the web). Make our own world, never copy their castle art.
   and a danger on screen right away; any "PICK YOUR MONTH" must be fast (about 1.5 s), shown over action.
 - Aim for about 45–50 s so more viewers reach the winner (watching to the end feeds the algorithm).
 - Put a searchable setting name in the title (Haunted Mansion, Castle, Pirate Ship...).
+
+## Posting cadence (from the user)
+
+The user posts **2 videos a day** (1 a day is too few for them). Plan production in pairs: one at
+2:30 AM their time, the second about 12 hours later. Vary the pair (e.g. one months + one zodiac/countries,
+or two different settings) so the two posts of a day never look the same.
