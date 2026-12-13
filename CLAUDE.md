@@ -56,7 +56,8 @@ the main scene and the ending) and wait for approval. The approved master look i
 
 Every delivered video's posting kit (title, description, pinned comment) gives **separate TikTok and Instagram
 descriptions** (each written for that app, with its own hashtags) and also a **schedule time**,
-by default **2:30 AM the user's local time** (they post at 2–3 AM and use each app's scheduler),
+never 2:30 AM (the user does not post then): suggest an evening slot in the user's local time per app (TikTok 7–8 PM)
+and let them adjust it in each app's scheduler,
 with a one-line reminder of where the Schedule option is on YouTube, TikTok and Instagram.
 Every kit also includes an **Instagram comment poll** (question + 4 options, pinned): options that make people
 reply with their own pick or argue (e.g. "MY month got robbed") work best.

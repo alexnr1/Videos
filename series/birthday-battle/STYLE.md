@@ -39,7 +39,7 @@ is not indexed on the web). Make our own world, never copy their castle art.
 ## Posting cadence (from the user)
 
 The user posts **2 videos a day** (1 a day is too few for them). Plan production in pairs: one at
-2:30 AM their time, the second about 12 hours later. Vary the pair (e.g. one months + one zodiac/countries,
+one in the afternoon and one in the evening (never 2:30 AM; TikTok at 7–8 PM). Vary the pair (e.g. one months + one zodiac/countries,
 or two different settings) so the two posts of a day never look the same.
 
 ## Opening pace (user feedback on The Volcano)
