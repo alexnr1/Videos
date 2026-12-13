@@ -23,39 +23,23 @@ as soon as it is delivered. Do not wait to be asked.
 Keep skill project folders (assets, caches, renders in progress) in `work/` (git-ignored),
 outside the installed skill. Only the finished outputs above go into git.
 
-## Images: Pollinations (B4–B8 and A2–A9)
+## Visuals: 100% code-drawn (no image APIs)
 
-Generate every illustration/still image for B4, B5, B6, B7, B8 and A2–A9 (scene art, character and
-style references, first frames) with this repo's `scripts/pollinations-image.mjs`, **not** the skill's
-`gemini-media.mjs image`. It spends the user's Pollinations pollen balance instead of Google credits.
+Every visual (backgrounds, props, characters, monsters, title cards) is drawn in code: layered 2D vector
+graphics on HTML5 Canvas (or SVG / Python). **Never call an image-generation API** of any kind
+(Gemini, ElevenLabs or any other service); there is no image key in this environment. Rules for every episode:
 
-- Key: a network secret on the "Videos" environment for `*.pollinations.ai` (`Authorization: Bearer`);
-  the proxy adds it. No key variable or placeholder is needed. The script re-runs itself with
-  `NODE_USE_ENV_PROXY=1`, because Node's built-in `fetch` otherwise bypasses the proxy and gets 401.
-- Endpoint: `https://gen.pollinations.ai/image/{prompt}?model=flux` (`flux` is FLUX.1 schnell,
-  about 0.002 pollen an image). `--model` picks another Pollinations image model; list them for free with
-  `curl -s https://gen.pollinations.ai/image/models`.
-- Usage, run from the repo root with project files under `work/`:
-  `node scripts/pollinations-image.mjs --prompt work/<proj>/scene.txt --output work/<proj>/scene.jpg --width 1920 --height 1080 --seed 1 --allow-network`
-- One request per call, no automatic retries; a `<output>.request.json` receipt is written beside each
-  image, and the script refuses to overwrite an existing output or receipt. Flux returns JPEG. If the
-  type differs from your extension, the image is saved under its native extension.
-- `--reference` is not supported on the flux route (it is text-to-image only).
-- Styles whose rules forbid generated art (for example B7's code-drawn pixel geometry) keep those
-  rules: this only changes *which service* makes images where a style calls for generated images.
-- State the planned number of images and get approval before generating.
+1. **Art style:** clean flat 2D vector art with bold dark outlines (2–4 px), layered shading, and moody lighting
+   (dark blues, deep shadows, spotlights, fog), never plain bright backgrounds.
+2. **Character rigs:** each character or monster is a reusable, modular rig with separate parts for head, eyes,
+   mouth, arms and legs, so it can breathe, blink, run and react with smooth easing.
+3. **9:16 pacing and layout:**
+   - 0–2 s hook: fast dramatic zoom, a red danger highlight (or roulette spin) and a bold header at the top.
+   - Subtitles: large, centred, uppercase impact-style words with a thick black outline and shadow, popping in
+     1–3 words at a time, synced to the voiceover timestamps.
+   - Camera shake on intense moments, eased motion, scene cuts synced tightly to the voiceover.
 
-## Pollinations voice (optional narrator)
-
-`scripts/pollinations-audio.mjs` uses the same `*.pollinations.ai` network secret for narration and word timings,
-with the same safety rules as the image script (one request per call, `--allow-network`, receipt beside the output,
-no overwrite):
-
-- `node scripts/pollinations-audio.mjs speech --text work/<proj>/narration.txt --output work/<proj>/voice.mp3 --voice fable --allow-network`
-  (`tts-1-hd`; voices alloy, echo, fable, onyx, nova, shimmer)
-- `node scripts/pollinations-audio.mjs transcribe --audio work/<proj>/voice.mp3 --output work/<proj>/words.json --allow-network`
-  (`whisper-1`, word timestamps for caption timing)
-- State the planned calls and get approval before spending pollen.
+The pipeline and the rig list live in `series/one-rule/STYLE.md`.
 
 ## Gemini (voice)
 
@@ -65,8 +49,8 @@ The skill's `scripts/gemini-media.mjs` refuses to start without `GEMINI_API_KEY`
 placeholder value, never a real key, and with `NODE_USE_ENV_PROXY=1` so Node's `fetch` goes through the
 proxy (without it the placeholder reaches Google unchanged and fails with "API key not valid"):
 `NODE_USE_ENV_PROXY=1 GEMINI_API_KEY=proxy-injected node --no-warnings scripts/gemini-media.mjs ...`.
-Use it for `speech` only; images go through Pollinations (above). Generation spends the user's Google
-credits: state the planned calls and get approval first.
+Use it for `speech` only, never for images. Generation spends the user's Google credits: state the planned
+calls and get approval first.
 
 ## Posting kit: always include a schedule time
 
@@ -81,6 +65,6 @@ reply with their own pick or argue (e.g. "MY month got robbed") work best.
 
 - When the user says to be careful with credits, they mean **Claude session usage**: plan well, check contact
   sheets once properly, and avoid wasted render/fix loops.
-- Paid generation (Pollinations voice/images; ElevenLabs once the user has it) is fine whenever it makes the video
-  better. Use whatever the environment offers; still state planned paid calls before making them.
+- Paid voice generation (Google TTS; ElevenLabs once the user has it) is fine whenever it makes the video better;
+  still state planned paid calls before making them. Visuals are never generated by a paid API (see above).
 - Every delivered video must be good: check frames before recording, QA loudness and silence after mixing.

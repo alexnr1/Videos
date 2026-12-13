@@ -71,7 +71,7 @@ Source in `series/3d/secret-creatures/` (`ep.js` = #1 The Sock Goblin; `makeGob`
 - Next ideas: The Remote Goblin (hides remotes in the couch), The Tangle Sprite (knots cables), The Hair-Tie Moth, The Key Ferret, The Lego Troll.
 - Voice: Gemini `gemini-3.8-flash-tts`, voice `Enceladus`, style prompt in `narration.txt`. This model returns `audio/wav`
   (the skill script only accepts PCM), so use `gm.mjs`, which keeps native audio. It also reads the style prompt aloud:
-  cut the take after it (transcribe with Pollinations whisper for timings), then place lines with `clips.py` -> `vo.wav`.
+  cut the take after it (time lines from the per-line audio), then place lines with `clips.py` -> `vo.wav`.
 - Mix: narration ducks the music with `sidechaincompress`; loudnorm I=-8.8 + limiter 0.74 gave -15.7 LUFS.
 - Camera lessons: keep cameras out of props (a camera inside the basket renders black); keep the human out of the line
   between the camera and the small hero; check every cut on a contact sheet.
