@@ -133,7 +133,7 @@ def alley(d, top, bot):
     jack_leap(d, 700, top + 390, 0.74)
     a(f'<ellipse cx="790" cy="{top+270}" rx="70" ry="40" fill="url(#blueFire)" filter="url(#soft)"/>')
     # you, running into the dark
-    runner(d, 500, bot - 50, 0.8, 'run', rim='#ffcf8a', rim2='#7fa6ff')
+    human(d, 360, bot - 30, 0.74, 'run', look=1)
     a(f'<ellipse cx="540" cy="{bot-44}" rx="62" ry="12" fill="#000" opacity=".6" filter="url(#soft)"/>')
 
 def doorway(d, top, bot):
@@ -178,14 +178,14 @@ def doorway(d, top, bot):
     jack_leap(d, 210, top + 470, 0.72)
     a(f'<rect x="0" y="{top}" width="360" height="{bot-top}" fill="#05060c" opacity=".35"/>')
     # you, reaching the door, shouting
-    runner(d, 690, bot - 120, 0.95, 'reach', rim='#ffd27a')
-    a(f'<g font-family="Anton" transform="translate(860,{top+170}) rotate(8)"><text x="0" y="0" text-anchor="middle" font-size="96" fill="#fff" stroke="#000" stroke-width="14" paint-order="stroke">HELP!</text></g>')
-    for k in range(3): a(f'<path d="M{760 + k*22},{top+205 + k*16} l{30 + k*6},{-8 - k*6}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>')
+    human(d, 470, bot - 56, 0.74, 'scream', rimA='rimR', rimB='rimL', look=-1)
+    a(f'<g font-family="Anton" transform="translate(940,{top+190}) rotate(8)"><text x="0" y="0" text-anchor="middle" font-size="100" fill="#fff" stroke="#000" stroke-width="14" paint-order="stroke">HELP!</text></g>')
+    for k in range(3): a(f'<path d="M{830 + k*14},{top+120 - k*18} l{-26 - k*6},{-12 + k*4}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>')
 
 def choice():
     d = Doc(21); a = d.a
     a('<rect width="1080" height="1920" fill="#000"/>')
-    A0, A1, B0, B1 = 230, 1030, 1050, 1810
+    A0, A1, B0, B1 = 230, 1005, 1075, 1810
     a(f'<clipPath id="pa"><rect x="0" y="{A0}" width="1080" height="{A1-A0}"/></clipPath><clipPath id="pb"><rect x="0" y="{B0}" width="1080" height="{B1-B0}"/></clipPath>')
     a('<g clip-path="url(#pa)">'); alley(d, A0, A1); a(f'<rect x="0" y="{A0}" width="1080" height="{A1-A0}" fill="url(#vig)"/></g>')
     a('<g clip-path="url(#pb)">'); doorway(d, B0, B1); a(f'<rect x="0" y="{B0}" width="1080" height="{B1-B0}" fill="url(#vig)" opacity=".8"/></g>')
@@ -195,11 +195,12 @@ def choice():
     a('<text x="540" y="138" text-anchor="middle" font-family="Anton" font-size="122" fill="#fff" stroke="#000" stroke-width="14" paint-order="stroke" letter-spacing="2">WHAT DO YOU DO?</text>')
     a('<text x="540" y="202" text-anchor="middle" font-family="Anton" font-size="38" fill="#ff3b30" letter-spacing="7">CELL 13 · SPRING-HEELED JACK IS ON YOU</text>')
     # option plates
-    for y, L, txt in ((A0 + 26, 'A', 'RUN INTO THE ALLEY'), (B0 + 26, 'B', 'SCREAM & GET INSIDE')):
+    for y, L, txt in ((A0 + 24, 'A', 'RUN INTO THE ALLEY'), (B0 + 24, 'B', 'SCREAM & GET INSIDE')):
         a(f'<g filter="url(#drop)" font-family="Anton"><rect x="30" y="{y}" width="640" height="104" rx="14" fill="#0b0c12" stroke="#040406" stroke-width="5"/><rect x="30" y="{y}" width="104" height="104" rx="14" fill="#ff2a2a" stroke="#040406" stroke-width="5"/>'
           f'<text x="82" y="{y+82}" text-anchor="middle" font-size="84" fill="#fff" stroke="#000" stroke-width="8" paint-order="stroke">{L}</text><text x="158" y="{y+76}" font-size="58" fill="#fff" letter-spacing="2">{txt}</text></g>')
-    # OR badge
-    a('<g filter="url(#drop)"><circle cx="930" cy="1040" r="74" fill="#ff2a2a" stroke="#040406" stroke-width="8"/><text x="930" y="1072" text-anchor="middle" font-family="Anton" font-size="86" fill="#fff" stroke="#000" stroke-width="10" paint-order="stroke">OR</text></g>')
+    # divider bar + centred OR badge
+    a('<rect x="0" y="1005" width="1080" height="70" fill="#0b0c12"/><rect x="0" y="1031" width="1080" height="18" fill="#ff2a2a" filter="url(#glowR)"/><rect x="0" y="1005" width="1080" height="6" fill="#040406"/><rect x="0" y="1069" width="1080" height="6" fill="#040406"/>')
+    a('<g filter="url(#drop)"><circle cx="540" cy="1040" r="66" fill="#ff2a2a" stroke="#040406" stroke-width="8"/><circle cx="540" cy="1040" r="52" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><text x="540" y="1070" text-anchor="middle" font-family="Anton" font-size="80" fill="#fff" stroke="#000" stroke-width="10" paint-order="stroke">OR</text></g>')
     # countdown bar
     a('<rect x="0" y="1810" width="1080" height="110" fill="#07080c"/><rect x="60" y="1846" width="820" height="34" rx="17" fill="#1c1f27" stroke="#040406" stroke-width="4"/><rect x="60" y="1846" width="300" height="34" rx="17" fill="#ff2a2a" filter="url(#glowR)"/>')
     a('<text x="990" y="1884" text-anchor="middle" font-family="Anton" font-size="64" fill="#fff">3</text>')
@@ -210,46 +211,48 @@ def choice():
 def ending():
     d = Doc(40); a = d.a; R = d.R
     a('<rect width="1080" height="1920" fill="#0a0b10"/>')
-    # corridor wall: concrete panels
-    for y in range(420, 1420, 125):
-        for x in range(-60 * ((y // 125) % 2), 1080, 240):
-            a(f'<rect x="{x+3}" y="{y+3}" width="234" height="119" rx="6" fill="hsl(222,{R.randint(6,10)}%,{R.randint(13,17)}%)" stroke="#06070a" stroke-width="4"/>')
-    a('<rect x="0" y="420" width="1080" height="1000" filter="url(#grime)" opacity=".9"/><rect x="0" y="420" width="1080" height="1000" fill="url(#wallShade)"/>')
-    a('<path d="M0,1400 L1080,1400 L1080,1920 L0,1920 Z" fill="url(#floorOut)"/><path d="M0,1400 L1080,1400" stroke="#040406" stroke-width="6"/>')
-    for x in range(-200, 1300, 110): a(f'<path d="M{540 + (x-540)*0.35},1400 L{x},1920" stroke="#000" stroke-opacity=".35" stroke-width="3"/>')
-    doors = ((200, '04', '#7dff6a', 41), (540, '09', '#ffc83a', 27), (880, '17', '#c07bff', 12))
+    for y in range(380, 1340, 120):   # concrete corridor wall
+        for x in range(-60 * ((y // 120) % 2), 1080, 240):
+            a(f'<rect x="{x+3}" y="{y+3}" width="234" height="114" rx="6" fill="hsl(222,{R.randint(6,10)}%,{R.randint(13,17)}%)" stroke="#06070a" stroke-width="4"/>')
+    a('<rect x="0" y="380" width="1080" height="960" filter="url(#grime)" opacity=".9"/><rect x="0" y="380" width="1080" height="960" fill="url(#wallShade)"/>')
+    a('<rect x="0" y="1290" width="1080" height="100" fill="url(#floorOut)"/><path d="M0,1290 L1080,1290" stroke="#040406" stroke-width="6"/>')
+    doors = ((196, '04', '#7dff6a', 41), (540, '09', '#ffc83a', 27), (884, '17', '#c07bff', 12))
     for cx, num, ec, pct in doors:
-        x0, y0, w, h = cx - 145, 760, 290, 620
-        a(f'<path d="M{cx-150},560 L{cx-70},420 L{cx+70},420 L{cx+150},560" fill="#fff4d8" opacity=".0"/>')
-        a(f'<path d="M{cx-40},440 L{cx+40},440 L{cx+200},1420 L{cx-200},1420 Z" fill="url(#cone)" opacity=".35" filter="url(#blur20)"/>')
-        a(f'<rect x="{x0-22}" y="{y0-22}" width="{w+44}" height="{h+22}" rx="8" fill="#1c1f27" stroke="#040406" stroke-width="6"/>')
-        a(f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="4" fill="url(#steelV)" stroke="#040406" stroke-width="5"/>')
-        a(f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="url(#steel)" opacity=".5"/>')
-        for yy in (y0 + 24, y0 + h - 24):
-            for xx in range(x0 + 20, x0 + w, 42): a(f'<circle cx="{xx}" cy="{yy}" r="5" fill="#5a6070" stroke="#040406" stroke-width="2"/>')
-        # window with eyes
-        wx, wy = cx - 75, y0 + 90
-        a(f'<rect x="{wx}" y="{wy}" width="150" height="100" rx="6" fill="#030305" stroke="#040406" stroke-width="6"/>')
-        a(f'<g filter="url(#eyeGlow)"><path d="M{cx-44},{wy+52} q14,-12 28,0 q-14,10 -28,0 Z M{cx+16},{wy+52} q14,-12 28,0 q-14,10 -28,0 Z" fill="{ec}"/></g>')
-        a(f'<ellipse cx="{cx-30}" cy="{wy+52}" rx="2.5" ry="6" fill="#000"/><ellipse cx="{cx+30}" cy="{wy+52}" rx="2.5" ry="6" fill="#000"/>')
-        for k in range(4): a(f'<rect x="{wx + 18 + k*36}" y="{wy}" width="10" height="100" fill="url(#bar)" stroke="#040406" stroke-width="2"/>')
-        # slot, handle, hazard band
-        a(f'<rect x="{cx-60}" y="{y0+300}" width="120" height="16" rx="3" fill="#07080b"/><rect x="{x0+w-46}" y="{y0+360}" width="22" height="90" rx="6" fill="#5a6070" stroke="#040406" stroke-width="3"/>')
-        a(f'<clipPath id="hz{num}"><rect x="{x0}" y="{y0+h-90}" width="{w}" height="52"/></clipPath><g clip-path="url(#hz{num})">' + ''.join(f'<path d="M{x0 + k*40},{y0+h-38} l40,-52 l22,0 l-40,52 Z" fill="#e8b82a"/>' for k in range(-2, 9)) + f'<rect x="{x0}" y="{y0+h-90}" width="{w}" height="52" fill="#000" opacity=".25"/></g>')
-        for _ in range(3): a(f'<path d="M{f(x0 + R.uniform(20,w-60))},{f(y0 + R.uniform(220,480))} l{f(R.uniform(20,50))},{f(R.uniform(40,90))}" stroke="#000" stroke-width="4" opacity=".6"/>')
-        # number plate + containment meter
-        a(f'<g font-family="Anton"><rect x="{cx-80}" y="{y0-150}" width="160" height="96" rx="10" fill="#c9b47a" stroke="#040406" stroke-width="5"/><text x="{cx}" y="{y0-74}" text-anchor="middle" font-size="76" fill="#1a1408">{num}</text>')
+        w, h = 316, 640; x0, y0 = cx - w // 2, 600
+        a(f'<path d="M{cx-40},400 L{cx+40},400 L{cx+210},1290 L{cx-210},1290 Z" fill="url(#cone)" opacity=".38" filter="url(#blur20)"/>')
+        a(f'<rect x="{x0-14}" y="{y0-16}" width="{w+28}" height="{h+16}" rx="8" fill="#1c1f27" stroke="#040406" stroke-width="6"/>')
+        a(f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="4" fill="url(#steelV)" stroke="#040406" stroke-width="5"/><rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="url(#steel)" opacity=".5"/>')
+        for yy in (y0 + 22, y0 + h - 22):
+            for xx in range(x0 + 20, x0 + w, 46): a(f'<circle cx="{xx}" cy="{yy}" r="5" fill="#5a6070" stroke="#040406" stroke-width="2"/>')
+        wx, wy = cx - 85, y0 + 80
+        a(f'<rect x="{wx}" y="{wy}" width="170" height="112" rx="6" fill="#030305" stroke="#040406" stroke-width="6"/><rect x="{wx}" y="{wy}" width="170" height="112" fill="{ec}" opacity=".08"/>')
+        a(f'<g filter="url(#eyeGlow)"><path d="M{cx-50},{wy+58} q16,-14 32,0 q-16,11 -32,0 Z M{cx+18},{wy+58} q16,-14 32,0 q-16,11 -32,0 Z" fill="{ec}"/></g>')
+        a(f'<ellipse cx="{cx-34}" cy="{wy+58}" rx="2.5" ry="7" fill="#000"/><ellipse cx="{cx+34}" cy="{wy+58}" rx="2.5" ry="7" fill="#000"/>')
+        for k in range(4): a(f'<rect x="{wx + 20 + k*40}" y="{wy}" width="11" height="112" fill="url(#bar)" stroke="#040406" stroke-width="2"/>')
+        a(f'<rect x="{cx-64}" y="{y0+290}" width="128" height="16" rx="3" fill="#07080b"/><rect x="{x0+w-48}" y="{y0+350}" width="22" height="96" rx="6" fill="#5a6070" stroke="#040406" stroke-width="3"/>')
+        a(f'<clipPath id="hz{num}"><rect x="{x0}" y="{y0+h-92}" width="{w}" height="54"/></clipPath><g clip-path="url(#hz{num})">' + ''.join(f'<path d="M{x0 + k*40},{y0+h-38} l40,-54 l22,0 l-40,54 Z" fill="#e8b82a"/>' for k in range(-2, 10)) + f'<rect x="{x0}" y="{y0+h-92}" width="{w}" height="54" fill="#000" opacity=".25"/></g>')
+        for _ in range(4): a(f'<path d="M{f(x0 + R.uniform(20,w-60))},{f(y0 + R.uniform(220,480))} l{f(R.uniform(20,50))},{f(R.uniform(40,90))}" stroke="#000" stroke-width="4" opacity=".6"/>')
         col = '#ff2a2a' if pct < 20 else '#ffb02a'
-        a(f'<rect x="{x0}" y="{y0+h+30}" width="{w}" height="26" rx="13" fill="#1c1f27" stroke="#040406" stroke-width="4"/><rect x="{x0}" y="{y0+h+30}" width="{w*pct/100:.0f}" height="26" rx="13" fill="{col}" filter="url(#glowR)"/>')
-        a(f'<text x="{cx}" y="{y0+h+102}" text-anchor="middle" font-size="40" fill="{col}" letter-spacing="3">LOCK {pct}%</text></g>')
-        a(f'<circle cx="{cx}" cy="{y0-178}" r="0"/>')
+        a(f'<g font-family="Anton"><rect x="{cx-82}" y="{y0-136}" width="164" height="100" rx="10" fill="#c9b47a" stroke="#040406" stroke-width="5"/><text x="{cx}" y="{y0-58}" text-anchor="middle" font-size="80" fill="#1a1408">{num}</text>')
+        a(f'<rect x="{x0+20}" y="{y0+h-30}" width="{w-40}" height="20" rx="10" fill="#0b0c12" stroke="#040406" stroke-width="3"/><rect x="{x0+20}" y="{y0+h-30}" width="{(w-40)*pct/100:.0f}" height="20" rx="10" fill="{col}" filter="url(#glowR)"/>')
+        a(f'<text x="{cx}" y="{y0+h+46}" text-anchor="middle" font-size="38" fill="{col}" stroke="#000" stroke-width="6" paint-order="stroke" letter-spacing="3">LOCK {pct}%</text></g>')
     # header
-    a('<rect x="0" y="0" width="1080" height="440" fill="#000" opacity=".6"/>')
-    a('<text x="540" y="160" text-anchor="middle" font-family="Anton" font-size="112" fill="#fff" stroke="#000" stroke-width="14" paint-order="stroke" letter-spacing="2">WOULD YOU SURVIVE</text>')
-    a('<text x="540" y="370" text-anchor="middle" font-family="Anton" font-size="220" fill="#ff2a2a" stroke="#000" stroke-width="20" paint-order="stroke" letter-spacing="4" filter="url(#glowR)">CELL 13?</text>')
-    # comment hook
-    a('<g filter="url(#drop)" font-family="Anton"><rect x="70" y="1590" width="940" height="230" rx="30" fill="#0b0c12" stroke="#ff2a2a" stroke-width="6"/><path d="M180,1818 L150,1880 L240,1818 Z" fill="#0b0c12" stroke="#ff2a2a" stroke-width="6" stroke-linejoin="round"/><rect x="176" y="1810" width="70" height="14" fill="#0b0c12"/>')
-    a('<text x="540" y="1680" text-anchor="middle" font-size="62" fill="#fff" letter-spacing="2">COMMENT WHICH CELL</text><text x="540" y="1780" text-anchor="middle" font-size="86" fill="#ff3b30" stroke="#000" stroke-width="8" paint-order="stroke" letter-spacing="3">BREACHES NEXT ↓</text></g>')
+    a('<rect x="0" y="0" width="1080" height="420" fill="#000" opacity=".65"/>')
+    a('<text x="540" y="150" text-anchor="middle" font-family="Anton" font-size="112" fill="#fff" stroke="#000" stroke-width="14" paint-order="stroke" letter-spacing="2">WOULD YOU SURVIVE</text>')
+    a('<text x="540" y="356" text-anchor="middle" font-family="Anton" font-size="220" fill="#ff2a2a" stroke="#000" stroke-width="20" paint-order="stroke" letter-spacing="4" filter="url(#glowR)">CELL 13?</text>')
+    # bottom banner: the comment card
+    a('<rect x="0" y="1360" width="1080" height="560" fill="#07080c"/><rect x="0" y="1360" width="1080" height="14" fill="#ff2a2a" filter="url(#glowR)"/>')
+    a('<g font-family="Anton">')
+    a('<rect x="40" y="1410" width="1000" height="470" rx="34" fill="#12131a" stroke="#ff2a2a" stroke-width="7" filter="url(#drop)"/>')
+    # comment icon
+    a('<path d="M90,1452 h96 a16,16 0 0 1 16,16 v52 a16,16 0 0 1 -16,16 h-50 l-26,24 v-24 h-20 a16,16 0 0 1 -16,-16 v-52 a16,16 0 0 1 16,-16 Z" fill="#fff" stroke="#000" stroke-width="5"/><circle cx="114" cy="1494" r="7" fill="#12131a"/><circle cx="138" cy="1494" r="7" fill="#12131a"/><circle cx="162" cy="1494" r="7" fill="#12131a"/>')
+    a('<text x="580" y="1508" text-anchor="middle" font-size="84" fill="#fff" stroke="#000" stroke-width="10" paint-order="stroke" letter-spacing="2">COMMENT WHICH CELL</text>')
+    a('<text x="540" y="1620" text-anchor="middle" font-size="104" fill="#ff2a2a" stroke="#000" stroke-width="12" paint-order="stroke" letter-spacing="4" filter="url(#glowR)">BREACHES NEXT</text>')
+    for cx, num, ec, pct in doors:
+        a(f'<rect x="{cx-140}" y="1668" width="280" height="160" rx="26" fill="{ec}" opacity=".35" filter="url(#blur20)"/>')
+        a(f'<rect x="{cx-132}" y="1676" width="264" height="144" rx="24" fill="#0b0c12" stroke="{ec}" stroke-width="8"/><rect x="{cx-120}" y="1688" width="240" height="40" rx="16" fill="#fff" opacity=".07"/>')
+        a(f'<text x="{cx}" y="1786" text-anchor="middle" font-size="110" fill="{ec}" stroke="#000" stroke-width="10" paint-order="stroke" filter="url(#glowR)">{num}</text>')
+    a('</g>')
     grade(d, red=True)
     return d.save('f_ending')
 
