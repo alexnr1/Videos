@@ -74,6 +74,8 @@ Every delivered video's posting kit (title, description, pinned comment) gives *
 descriptions** (each written for that app, with its own hashtags) and also a **schedule time**,
 by default **2:30 AM the user's local time** (they post at 2–3 AM and use each app's scheduler),
 with a one-line reminder of where the Schedule option is on YouTube, TikTok and Instagram.
+Every kit also includes an **Instagram comment poll** (question + 4 options, pinned): options that make people
+reply with their own pick or argue (e.g. "MY month got robbed") work best.
 
 ## Quality and "credits"
 
