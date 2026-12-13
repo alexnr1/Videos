@@ -1,6 +1,7 @@
 # Midnight Breach test frames: wheel (0-3 s), choice (20-40 s), ending (40-50 s).
 import math, sys
 from lib import *
+from characters import jack, constable as cst
 
 # ============================================================== 1. THE BREACH WHEEL
 def wheel():
@@ -56,7 +57,7 @@ def wheel():
         t = k / 12 * 2*math.pi; a(f'<circle cx="{f(CX+math.cos(t)*(R0-16))}" cy="{f(CY+math.sin(t)*(R0-16))}" r="7" fill="#5a6070" stroke="#040406" stroke-width="3"/>')
     a(f'<clipPath id="port"><circle cx="{CX}" cy="{CY}" r="{R0-32}"/></clipPath><g clip-path="url(#port)">')
     a(f'<rect x="{CX-200}" y="{CY-200}" width="400" height="400" fill="#140608"/><circle cx="{CX}" cy="{CY}" r="170" fill="#ff2a20" opacity=".25" filter="url(#blur20)"/>')
-    jack_head(d, CX, CY + 34, 0.74)
+    jack.head(d, CX, CY + 34, 0.74)
     a(f'<rect x="{CX-200}" y="{CY-200}" width="400" height="400" fill="#ff1020" opacity=".12"/>')
     a('</g>')
     a(f'<circle cx="{CX}" cy="{CY}" r="{R0-32}" fill="url(#glass)" stroke="#040406" stroke-width="6"/>')
@@ -83,177 +84,95 @@ def wheel():
     return d.save('f_wheel')
 
 # ============================================================== 2. THE CHOICE (A: alley / B: door)
-def alley(d, top, bot):
-    a = d.a; R = d.R
-    VX, VY = 540, top + 470
-    P = lambda X, Y, z: (VX + X / z, VY + Y / z)
-    a(f'<rect x="0" y="{top}" width="1080" height="{bot-top}" fill="url(#sky)"/>')
-    for _ in range(60): a(f'<circle cx="{f(R.uniform(0,1080))}" cy="{f(R.uniform(top, top+320))}" r="{f(R.uniform(.8,2))}" fill="#fff" opacity="{f(R.uniform(.2,.7))}"/>')
-    mx, my = 700, top + 330
-    a(f'<circle cx="{mx}" cy="{my}" r="330" fill="url(#moonHalo)"/><circle cx="{mx}" cy="{my}" r="150" fill="url(#moon)" stroke="#040406" stroke-width="3"/>')
-    for cx, cy, r in ((-40, -30, 26), (30, 40, 18), (50, -50, 12), (-20, 60, 14), (-70, 20, 10)): a(f'<circle cx="{mx+cx}" cy="{my+cy}" r="{r}" fill="#a9a594" opacity=".45"/>')
-    # distant rooftops + chimneys at the vanishing point
-    a(f'<path d="M300,{VY+20} L300,{VY-80} L340,{VY-80} L340,{VY-120} L360,{VY-120} L360,{VY-80} L420,{VY-110} L480,{VY-80} L520,{VY-90} L520,{VY-130} L540,{VY-130} L540,{VY-90} L620,{VY-120} L680,{VY-80} L700,{VY-100} L720,{VY-100} L720,{VY-80} L780,{VY-80} L780,{VY+20} Z" fill="#0b0e1a" stroke="#040406" stroke-width="3"/>')
-    for k in range(6): a(f'<rect x="{330 + k*72}" y="{VY-56 + (k%2)*14}" width="14" height="20" fill="#ffc86a" opacity="{.5 if k%3 else .9}"/>')
-    # walls (left/right) in perspective, brick courses
-    for sd in (-1, 1):
-        Xn = sd * 600; Yt, Yb = -900, 560
-        n1t, n1b, f1t, f1b = P(Xn, Yt, 1), P(Xn, Yb, 1), P(Xn, Yt, 2.4), P(Xn, Yb, 2.4)
-        a(f'<path d="M{f(n1t[0])},{f(n1t[1])} L{f(f1t[0])},{f(f1t[1])} L{f(f1b[0])},{f(f1b[1])} L{f(n1b[0])},{f(n1b[1])} Z" fill="#2a1d1c" stroke="#040406" stroke-width="4"/>')
-        for j in range(1, 40):
-            Y = Yt + j * (Yb - Yt) / 40; p0, p1 = P(Xn, Y, 1), P(Xn, Y, 2.4)
-            a(f'<path d="M{f(p0[0])},{f(p0[1])} L{f(p1[0])},{f(p1[1])}" stroke="#0d0808" stroke-width="{f(3.2 - j*0.02)}" opacity=".75"/>')
-            for i in range(14):
-                z = 1 + (i + (0.5 if j % 2 else 0)) * 1.4 / 14
-                q0, q1 = P(Xn, Y, z), P(Xn, Y - (Yb - Yt) / 40, z)
-                a(f'<path d="M{f(q0[0])},{f(q0[1])} L{f(q1[0])},{f(q1[1])}" stroke="#0d0808" stroke-width="2" opacity=".6"/>')
-        a(f'<path d="M{f(n1t[0])},{f(n1t[1])} L{f(f1t[0])},{f(f1t[1])} L{f(f1b[0])},{f(f1b[1])} L{f(n1b[0])},{f(n1b[1])} Z" fill="#000" opacity=".35" filter="url(#grime)"/>')
-        # windows: dark, one boarded
-        for z0, Y0 in ((1.25, -560), (1.7, -560), (1.25, -160), (1.9, -160)):
-            c = [P(Xn, Y0, z0), P(Xn, Y0, z0 + .22), P(Xn, Y0 + 260, z0 + .22), P(Xn, Y0 + 260, z0)]
-            a('<path d="M' + ' L'.join(f'{f(x)},{f(y)}' for x, y in c) + f' Z" fill="#06070c" stroke="#3a2a28" stroke-width="5"/>')
-        # a lit window with a watching silhouette on the right wall
-    # gas lamp on the left wall
-    lx, ly = P(-600, -260, 1.5)
-    a(f'<circle cx="{f(lx+40)}" cy="{f(ly)}" r="190" fill="url(#warm)"/><path d="M{f(lx)},{f(ly+10)} l40,0" stroke="#040406" stroke-width="8"/><path d="M{f(lx+28)},{f(ly-26)} l24,0 l8,30 l-40,0 Z" fill="#ffe7a8" stroke="#040406" stroke-width="4"/>')
-    # cobbled ground with puddles
-    g0, g1, g2, g3 = P(-600, 560, 1), P(-600, 560, 2.4), P(600, 560, 2.4), P(600, 560, 1)
-    a(f'<path d="M{f(g0[0])},{f(g0[1])} L{f(g1[0])},{f(g1[1])} L{f(g2[0])},{f(g2[1])} L{f(g3[0])},{f(g3[1])} L1080,{bot} L0,{bot} Z" fill="#14161e"/>')
-    for j in range(16):
-        z = 2.4 - j * (1.6 / 16);
-        for i in range(int(12 + j)):
-            X = -600 + (i + R.uniform(.1, .9)) * 1200 / (12 + j); x, y = P(X, 560, z); s = 1 / z
-            a(f'<ellipse cx="{f(x)}" cy="{f(y)}" rx="{f(44*s)}" ry="{f(12*s)}" fill="#22252f" stroke="#08090d" stroke-width="{f(3*s)}"/>')
-    a(f'<ellipse cx="560" cy="{bot-110}" rx="200" ry="26" fill="#2a3456" opacity=".7"/><ellipse cx="600" cy="{bot-112}" rx="60" ry="8" fill="#dfe8ff" opacity=".5" filter="url(#soft)"/>')
-    a(f'<ellipse cx="300" cy="{bot-160}" rx="120" ry="14" fill="#ffb060" opacity=".25" filter="url(#blur8)"/>')
-    for _ in range(12): a(f'<ellipse cx="{f(R.uniform(0,1080))}" cy="{f(R.uniform(VY+60, bot))}" rx="{f(R.uniform(100,260))}" ry="{f(R.uniform(12,26))}" fill="#9aa8c8" opacity=".07" filter="url(#blur8)"/>')
-    # Jack leaping the rooftops across the moon, blue fire trail
-    a(f'<path d="M120,{top+560} C260,{top+380} 420,{top+300} 600,{top+330}" stroke="#6fd0ff" stroke-opacity=".35" stroke-width="22" fill="none" stroke-linecap="round" filter="url(#blur20)"/>')
-    for k in range(5): a(f'<path d="M{150 + k*70},{top+520 - k*40} q-20,-10 -40,6" stroke="#bfe9ff" stroke-opacity=".4" stroke-width="5" fill="none"/>')
-    jack_leap(d, 700, top + 390, 0.74)
-    a(f'<ellipse cx="790" cy="{top+270}" rx="70" ry="40" fill="url(#blueFire)" filter="url(#soft)"/>')
-    # you, running into the dark
-    human(d, 360, bot - 30, 0.74, 'run', look=1)
-    a(f'<ellipse cx="540" cy="{bot-44}" rx="62" ry="12" fill="#000" opacity=".6" filter="url(#soft)"/>')
-
-def doorway(d, top, bot):
-    a = d.a; R = d.R
-    a(f'<rect x="0" y="{top}" width="1080" height="{bot-top}" fill="#1a1312"/>')
-    # brick facade
-    y = top; j = 0
-    while y < bot:
-        x = -(j % 2) * 40
-        while x < 1080:
-            l = R.randint(16, 24); a(f'<rect x="{x+2}" y="{y+2}" width="76" height="24" rx="2" fill="hsl({R.randint(4,14)},{R.randint(28,40)}%,{l}%)"/>'); x += 80
-        y += 28; j += 1
-    a(f'<rect x="0" y="{top}" width="1080" height="{bot-top}" filter="url(#grime)" opacity=".8"/>')
-    # doorway: warm interior, door swung open, fanlight
-    DX0, DX1, DT, DB = 560, 820, top + 230, bot - 120
-    a(f'<path d="M{DX0-34},{DB} L{DX0-34},{DT} A{(DX1-DX0)/2+34},{(DX1-DX0)/2+34} 0 0 1 {DX1+34},{DT} L{DX1+34},{DB} Z" fill="#e8e0cf" stroke="#040406" stroke-width="5"/>')
-    a(f'<path d="M{DX0},{DT} A{(DX1-DX0)/2},{(DX1-DX0)/2} 0 0 1 {DX1},{DT} Z" fill="url(#interior)" stroke="#040406" stroke-width="4"/>')
-    for k in range(7):
-        t = math.pi + k * math.pi / 6; cx = (DX0 + DX1) / 2
-        a(f'<path d="M{cx},{DT} L{f(cx + math.cos(t)*(DX1-DX0)/2)},{f(DT + math.sin(t)*(DX1-DX0)/2)}" stroke="#3a2010" stroke-width="4"/>')
-    a(f'<rect x="{DX0}" y="{DT}" width="{DX1-DX0}" height="{DB-DT}" fill="url(#interior)" stroke="#040406" stroke-width="4"/>')
-    a(f'<rect x="{DX0+60}" y="{DT+70}" width="70" height="{DB-DT-70}" fill="#8a4a1c" opacity=".5"/>')   # hallway depth
-    # family silhouette holding the door, the door itself swung inward
-    a(f'<path d="M{DX1-10},{DT} L{DX1-90},{DT+30} L{DX1-90},{DB-20} L{DX1-10},{DB} Z" fill="#2a1408" stroke="#040406" stroke-width="4"/>')
-    a(f'<g transform="translate({DX1-140},{DB}) scale(.78)"><path d="M-30,0 L-26,-150 C-40,-200 -40,-250 -30,-280 C-10,-300 10,-300 30,-280 C40,-250 40,-200 26,-150 L30,0 Z" fill="#160a04"/><circle cx="0" cy="-318" r="30" fill="#160a04"/><path d="M28,-260 L80,-230" stroke="#160a04" stroke-width="22" stroke-linecap="round"/></g>')
-    # light spilling onto steps and street
-    a(f'<path d="M{DX0},{DB} L{DX1},{DB} L1080,{bot} L300,{bot} Z" fill="url(#spill)"/>')
-    a(f'<circle cx="{(DX0+DX1)/2}" cy="{DT+200}" r="360" fill="url(#warm)" opacity=".7"/>')
-    for k in range(3):   # steps
-        sy = DB + k * 40
-        a(f'<rect x="{DX0-60 - k*30}" y="{sy}" width="{DX1-DX0+120 + k*60}" height="40" fill="#3a3430" stroke="#040406" stroke-width="4"/><rect x="{DX0-60 - k*30}" y="{sy}" width="{DX1-DX0+120 + k*60}" height="7" fill="#ffd9a0" opacity=".35"/>')
-    # railings
-    for x in range(DX0 - 230, DX0 - 80, 26):
-        a(f'<path d="M{x},{DB+120} L{x},{DB-80}" stroke="#040406" stroke-width="7"/><path d="M{x-6},{DB-80} l6,-18 l6,18 Z" fill="#040406"/>')
-    a(f'<path d="M{DX0-240},{DB-60} L{DX0-70},{DB-60}" stroke="#040406" stroke-width="8"/>')
-    # lit window on the left with curtains
-    a(f'<rect x="880" y="{top+250}" width="170" height="300" fill="#ffc870" stroke="#e8e0cf" stroke-width="14"/><rect x="880" y="{top+250}" width="170" height="300" fill="none" stroke="#040406" stroke-width="4"/>')
-    a(f'<path d="M887,{top+257} C920,{top+340} 915,{top+480} 900,{top+543} L887,{top+543} Z M1043,{top+257} C1010,{top+340} 1015,{top+480} 1030,{top+543} L1043,{top+543} Z" fill="#7a1a20"/><path d="M965,{top+257} L965,{top+543} M887,{top+400} L1043,{top+400}" stroke="#3a2010" stroke-width="6"/>')
-    a(f'<circle cx="965" cy="{top+400}" r="200" fill="url(#warm)" opacity=".5"/>')
-    # Jack in the dark on the left, recoiling from the light
-    a(f'<rect x="0" y="{top}" width="300" height="{bot-top}" fill="#000" opacity=".55" filter="url(#blur40)"/>')
-    jack_leap(d, 210, top + 470, 0.72)
-    a(f'<rect x="0" y="{top}" width="360" height="{bot-top}" fill="#05060c" opacity=".35"/>')
-    # you, reaching the door, shouting
-    human(d, 470, bot - 56, 0.74, 'scream', rimA='rimR', rimB='rimL', look=-1)
-    a(f'<g font-family="Anton" transform="translate(940,{top+190}) rotate(8)"><text x="0" y="0" text-anchor="middle" font-size="100" fill="#fff" stroke="#000" stroke-width="14" paint-order="stroke">HELP!</text></g>')
-    for k in range(3): a(f'<path d="M{830 + k*14},{top+120 - k*18} l{-26 - k*6},{-12 + k*4}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>')
-
-def choice():
-    d = Doc(21); a = d.a
-    a('<rect width="1080" height="1920" fill="#000"/>')
-    A0, A1, B0, B1 = 230, 1005, 1075, 1810
-    a(f'<clipPath id="pa"><rect x="0" y="{A0}" width="1080" height="{A1-A0}"/></clipPath><clipPath id="pb"><rect x="0" y="{B0}" width="1080" height="{B1-B0}"/></clipPath>')
-    a('<g clip-path="url(#pa)">'); alley(d, A0, A1); a(f'<rect x="0" y="{A0}" width="1080" height="{A1-A0}" fill="url(#vig)"/></g>')
-    a('<g clip-path="url(#pb)">'); doorway(d, B0, B1); a(f'<rect x="0" y="{B0}" width="1080" height="{B1-B0}" fill="url(#vig)" opacity=".8"/></g>')
-    for y0, y1 in ((A0, A1), (B0, B1)): a(f'<rect x="3" y="{y0}" width="1074" height="{y1-y0}" fill="none" stroke="#040406" stroke-width="6"/>')
-    # header
-    a('<rect x="0" y="0" width="1080" height="230" fill="#07080c"/>')
-    a('<text x="540" y="138" text-anchor="middle" font-family="Anton" font-size="122" fill="#fff" stroke="#000" stroke-width="14" paint-order="stroke" letter-spacing="2">WHAT DO YOU DO?</text>')
-    a('<text x="540" y="202" text-anchor="middle" font-family="Anton" font-size="38" fill="#ff3b30" letter-spacing="7">CELL 13 · SPRING-HEELED JACK IS ON YOU</text>')
-    # option plates
-    for y, L, txt in ((A0 + 24, 'A', 'RUN INTO THE ALLEY'), (B0 + 24, 'B', 'SCREAM & GET INSIDE')):
-        a(f'<g filter="url(#drop)" font-family="Anton"><rect x="30" y="{y}" width="640" height="104" rx="14" fill="#0b0c12" stroke="#040406" stroke-width="5"/><rect x="30" y="{y}" width="104" height="104" rx="14" fill="#ff2a2a" stroke="#040406" stroke-width="5"/>'
-          f'<text x="82" y="{y+82}" text-anchor="middle" font-size="84" fill="#fff" stroke="#000" stroke-width="8" paint-order="stroke">{L}</text><text x="158" y="{y+76}" font-size="58" fill="#fff" letter-spacing="2">{txt}</text></g>')
-    # divider bar + centred OR badge
-    a('<rect x="0" y="1005" width="1080" height="70" fill="#0b0c12"/><rect x="0" y="1031" width="1080" height="18" fill="#ff2a2a" filter="url(#glowR)"/><rect x="0" y="1005" width="1080" height="6" fill="#040406"/><rect x="0" y="1069" width="1080" height="6" fill="#040406"/>')
-    a('<g filter="url(#drop)"><circle cx="540" cy="1040" r="66" fill="#ff2a2a" stroke="#040406" stroke-width="8"/><circle cx="540" cy="1040" r="52" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><text x="540" y="1070" text-anchor="middle" font-family="Anton" font-size="80" fill="#fff" stroke="#000" stroke-width="10" paint-order="stroke">OR</text></g>')
-    # countdown bar
-    a('<rect x="0" y="1810" width="1080" height="110" fill="#07080c"/><rect x="60" y="1846" width="820" height="34" rx="17" fill="#1c1f27" stroke="#040406" stroke-width="4"/><rect x="60" y="1846" width="300" height="34" rx="17" fill="#ff2a2a" filter="url(#glowR)"/>')
-    a('<text x="990" y="1884" text-anchor="middle" font-family="Anton" font-size="64" fill="#fff">3</text>')
+# ============================================================== 2. ACTION: the Constable's lantern drives Jack back
+def action():
+    d = Doc(21); a = d.a; R = d.R
+    a('<rect width="1080" height="1920" fill="url(#sky)"/>')
+    for _ in range(90): a(f'<circle cx="{f(R.uniform(0,1080))}" cy="{f(R.uniform(0,900))}" r="{f(R.uniform(.8,2.2))}" fill="#fff" opacity="{f(R.uniform(.15,.6))}"/>')
+    a('<circle cx="330" cy="330" r="420" fill="url(#moonHalo)"/><circle cx="330" cy="330" r="190" fill="url(#moon)" stroke="#040406" stroke-width="3"/>')
+    for cx, cy, r in ((-60, -40, 34), (40, 50, 24), (70, -70, 16), (-30, 80, 18), (-90, 30, 12)): a(f'<circle cx="{330+cx}" cy="{330+cy}" r="{r}" fill="#a9a594" opacity=".4"/>')
+    a('<path d="M0,420 C200,400 400,440 1080,380 L1080,470 C600,500 300,470 0,500 Z" fill="#3a4466" opacity=".35" filter="url(#blur20)"/>')   # cloud band over the moon
+    # distant rooftops, chimneys and lit windows
+    sky = 'M0,1000 L0,930 L90,930 L90,880 L130,880 L130,930 L250,900 L330,930 L330,860 L360,860 L360,930 L480,890 L560,920 L560,840 L590,840 L590,900 L700,880 L760,910 L760,850 L800,850 L800,900 L900,870 L1080,900 L1080,1000 Z'
+    a(f'<path d="{sky}" fill="#0d1120" stroke="#040406" stroke-width="3"/>')
+    for k in range(14): a(f'<rect x="{40 + k*74}" y="{930 + (k%3)*18}" width="12" height="18" fill="#ffc86a" opacity="{.25 + (k%4)*.18:.2f}"/>')
+    a('<rect x="0" y="880" width="1080" height="160" fill="#9aa8c8" opacity=".12" filter="url(#blur40)"/>')
+    # near building on the right (the street the Constable stands in)
+    a('<path d="M640,760 L1080,700 L1080,1560 L640,1560 Z" fill="#17131a" stroke="#040406" stroke-width="5"/>')
+    for y in range(780, 1560, 26): a(f'<path d="M640,{y} L1080,{y - 40 + (y-780)*0.05:.0f}" stroke="#0a080c" stroke-width="3" opacity=".7"/>')
+    a('<rect x="640" y="700" width="440" height="860" filter="url(#grime)" opacity=".8"/>')
+    for wx, wy in ((700, 860), (900, 830), (700, 1130), (900, 1110)):
+        a(f'<rect x="{wx}" y="{wy}" width="120" height="190" fill="#06070c" stroke="#2a2228" stroke-width="8"/><path d="M{wx+60},{wy} L{wx+60},{wy+190} M{wx},{wy+95} L{wx+120},{wy+95}" stroke="#2a2228" stroke-width="5"/>')
+    # near rooftop on the left: where Jack leapt from (slate roof, chimney stack)
+    a('<path d="M0,560 L250,680 L250,1560 L0,1560 Z" fill="#100e14" stroke="#040406" stroke-width="5"/>')
+    a('<path d="M0,520 L290,660 L290,690 L0,560 Z" fill="#1c2030" stroke="#040406" stroke-width="5"/>')
+    for k in range(9): a(f'<path d="M{k*32},{535 + k*15} L{k*32 + 6},{572 + k*15}" stroke="#040406" stroke-width="3"/>')
+    a('<path d="M60,400 L150,400 L150,560 L60,520 Z" fill="#2a1d1c" stroke="#040406" stroke-width="5"/>')
+    for k in range(3): a(f'<rect x="{70 + k*26}" y="360" width="18" height="44" fill="#3a2a26" stroke="#040406" stroke-width="3"/>')
+    for k in range(5): a(f'<path d="M60,{420 + k*24} L150,{420 + k*24}" stroke="#0a0606" stroke-width="2"/>')
+    a('<path d="M120,360 C100,300 160,260 130,200" stroke="#9aa8c8" stroke-opacity=".18" stroke-width="18" fill="none" filter="url(#blur8)"/>')   # chimney smoke
+    # street
+    a('<path d="M0,1560 L1080,1560 L1080,1920 L0,1920 Z" fill="#14161e"/>')
+    for j in range(10):
+        y = 1570 + j * j * 4 + j * 8; h = 10 + j * 3
+        for i in range(10 + j % 2):
+            x = (i + (0.5 if j % 2 else 0)) * 1080 / 10 + R.uniform(-8, 8)
+            a(f'<ellipse cx="{f(x)}" cy="{y}" rx="{f(40 + j*3)}" ry="{f(h*0.55)}" fill="#22252f" stroke="#08090d" stroke-width="3"/>')
+    for _ in range(14): a(f'<ellipse cx="{f(R.uniform(0,1080))}" cy="{f(R.uniform(1380,1640))}" rx="{f(R.uniform(120,300))}" ry="{f(R.uniform(16,34))}" fill="#9aa8c8" opacity=".08" filter="url(#blur8)"/>')
+    # Constable + lantern geometry (lantern ring in page space)
+    CX, CY, CS = 800, 1450, 0.98
+    LX, LY = CX + CS * (-320), CY + CS * (-702)
+    ex, ey = LX - 40 * CS, LY + 116 * CS   # the lens
+    # light: rays fanning up-left at Jack, big warm bloom, pool on the street
+    a(f'<path d="M{f(ex)},{f(ey-20)} L-200,-60 L560,-160 Z" fill="url(#ray)" opacity=".75" filter="url(#blur20)"/>')
+    for x2, y2, x3, y3, op in ((-140, 40, 180, -60, .7), (-160, 330, 60, 150, .55), (330, -40, 470, -60, .45)):
+        a(f'<path d="M{f(ex)},{f(ey)} L{x2},{y2} L{x3},{y3} Z" fill="url(#ray)" opacity="{op}" filter="url(#blur8)"/>')
+    a(f'<circle cx="{f(ex)}" cy="{f(ey)}" r="640" fill="url(#lanternGlow)"/>')
+    a(f'<ellipse cx="{f(ex + 120)}" cy="1640" rx="420" ry="70" fill="#ffb860" opacity=".22" filter="url(#blur20)"/>')
+    # the dark Jack is being pushed back into (top-left corner)
+    a('<path d="M0,0 L620,0 L0,900 Z" fill="#000" opacity=".35" filter="url(#blur40)"/>')
+    # Jack: diving off the roof, claws out, blasted by the light; blue fire torn backwards
+    for k in range(6):
+        a(f'<path d="M{330 - k*10},{352 + k*6} C{250 - k*24},{300 - k*10} {180 - k*30},{300 + k*8} {90 - k*20},{240 + k*16}" stroke="#6fd0ff" stroke-opacity="{.45 - k*.05:.2f}" stroke-width="{14 - k*1.5:.1f}" fill="none" stroke-linecap="round" filter="url(#soft)"/>')
+    jack.dive(d, 320, 500, 1.08, rot=24)
+    for k in range(8):   # light-pressure streaks across his body
+        x0 = 380 + R.uniform(-160, 160); y0 = 520 + R.uniform(-160, 160)
+        a(f'<path d="M{f(x0)},{f(y0)} l{f(-70 - R.uniform(0,60))},{f(-60 - R.uniform(0,40))}" stroke="#ffe2a0" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>')
+    cst.constable(d, CX, CY, CS)
+    cst.lantern(d, LX, LY, CS, glow=False)
+    a(f'<circle cx="{f(ex)}" cy="{f(ey)}" r="70" fill="#fff4d0" opacity=".55" filter="url(#blur20)"/>')
+    # HUD + caption
+    a('<g font-family="Anton"><circle cx="70" cy="96" r="12" fill="#ff2a2a" filter="url(#glowR)"/><text x="96" y="109" font-size="38" fill="#c9cfdb" letter-spacing="5">CELL 13 · ESCAPED</text></g>')
+    caption(d, 'RAISE THE LANTERN', 1800, 124, words_red=('LANTERN',))
     grade(d)
-    return d.save('f_choice')
+    return d.save('f_action')
 
-# ============================================================== 3. ENDING / COMMENT HOOK
-def ending():
-    d = Doc(40); a = d.a; R = d.R
-    a('<rect width="1080" height="1920" fill="#0a0b10"/>')
-    for y in range(380, 1340, 120):   # concrete corridor wall
-        for x in range(-60 * ((y // 120) % 2), 1080, 240):
-            a(f'<rect x="{x+3}" y="{y+3}" width="234" height="114" rx="6" fill="hsl(222,{R.randint(6,10)}%,{R.randint(13,17)}%)" stroke="#06070a" stroke-width="4"/>')
-    a('<rect x="0" y="380" width="1080" height="960" filter="url(#grime)" opacity=".9"/><rect x="0" y="380" width="1080" height="960" fill="url(#wallShade)"/>')
-    a('<rect x="0" y="1290" width="1080" height="100" fill="url(#floorOut)"/><path d="M0,1290 L1080,1290" stroke="#040406" stroke-width="6"/>')
-    doors = ((196, '04', '#7dff6a', 41), (540, '09', '#ffc83a', 27), (884, '17', '#c07bff', 12))
-    for cx, num, ec, pct in doors:
-        w, h = 316, 640; x0, y0 = cx - w // 2, 600
-        a(f'<path d="M{cx-40},400 L{cx+40},400 L{cx+210},1290 L{cx-210},1290 Z" fill="url(#cone)" opacity=".38" filter="url(#blur20)"/>')
-        a(f'<rect x="{x0-14}" y="{y0-16}" width="{w+28}" height="{h+16}" rx="8" fill="#1c1f27" stroke="#040406" stroke-width="6"/>')
-        a(f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="4" fill="url(#steelV)" stroke="#040406" stroke-width="5"/><rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="url(#steel)" opacity=".5"/>')
-        for yy in (y0 + 22, y0 + h - 22):
-            for xx in range(x0 + 20, x0 + w, 46): a(f'<circle cx="{xx}" cy="{yy}" r="5" fill="#5a6070" stroke="#040406" stroke-width="2"/>')
-        wx, wy = cx - 85, y0 + 80
-        a(f'<rect x="{wx}" y="{wy}" width="170" height="112" rx="6" fill="#030305" stroke="#040406" stroke-width="6"/><rect x="{wx}" y="{wy}" width="170" height="112" fill="{ec}" opacity=".08"/>')
-        a(f'<g filter="url(#eyeGlow)"><path d="M{cx-50},{wy+58} q16,-14 32,0 q-16,11 -32,0 Z M{cx+18},{wy+58} q16,-14 32,0 q-16,11 -32,0 Z" fill="{ec}"/></g>')
-        a(f'<ellipse cx="{cx-34}" cy="{wy+58}" rx="2.5" ry="7" fill="#000"/><ellipse cx="{cx+34}" cy="{wy+58}" rx="2.5" ry="7" fill="#000"/>')
-        for k in range(4): a(f'<rect x="{wx + 20 + k*40}" y="{wy}" width="11" height="112" fill="url(#bar)" stroke="#040406" stroke-width="2"/>')
-        a(f'<rect x="{cx-64}" y="{y0+290}" width="128" height="16" rx="3" fill="#07080b"/><rect x="{x0+w-48}" y="{y0+350}" width="22" height="96" rx="6" fill="#5a6070" stroke="#040406" stroke-width="3"/>')
-        a(f'<clipPath id="hz{num}"><rect x="{x0}" y="{y0+h-92}" width="{w}" height="54"/></clipPath><g clip-path="url(#hz{num})">' + ''.join(f'<path d="M{x0 + k*40},{y0+h-38} l40,-54 l22,0 l-40,54 Z" fill="#e8b82a"/>' for k in range(-2, 10)) + f'<rect x="{x0}" y="{y0+h-92}" width="{w}" height="54" fill="#000" opacity=".25"/></g>')
-        for _ in range(4): a(f'<path d="M{f(x0 + R.uniform(20,w-60))},{f(y0 + R.uniform(220,480))} l{f(R.uniform(20,50))},{f(R.uniform(40,90))}" stroke="#000" stroke-width="4" opacity=".6"/>')
-        col = '#ff2a2a' if pct < 20 else '#ffb02a'
-        a(f'<g font-family="Anton"><rect x="{cx-82}" y="{y0-136}" width="164" height="100" rx="10" fill="#c9b47a" stroke="#040406" stroke-width="5"/><text x="{cx}" y="{y0-58}" text-anchor="middle" font-size="80" fill="#1a1408">{num}</text>')
-        a(f'<rect x="{x0+20}" y="{y0+h-30}" width="{w-40}" height="20" rx="10" fill="#0b0c12" stroke="#040406" stroke-width="3"/><rect x="{x0+20}" y="{y0+h-30}" width="{(w-40)*pct/100:.0f}" height="20" rx="10" fill="{col}" filter="url(#glowR)"/>')
-        a(f'<text x="{cx}" y="{y0+h+46}" text-anchor="middle" font-size="38" fill="{col}" stroke="#000" stroke-width="6" paint-order="stroke" letter-spacing="3">LOCK {pct}%</text></g>')
-    # header
-    a('<rect x="0" y="0" width="1080" height="420" fill="#000" opacity=".65"/>')
-    a('<text x="540" y="150" text-anchor="middle" font-family="Anton" font-size="112" fill="#fff" stroke="#000" stroke-width="14" paint-order="stroke" letter-spacing="2">WOULD YOU SURVIVE</text>')
-    a('<text x="540" y="356" text-anchor="middle" font-family="Anton" font-size="220" fill="#ff2a2a" stroke="#000" stroke-width="20" paint-order="stroke" letter-spacing="4" filter="url(#glowR)">CELL 13?</text>')
-    # bottom banner: the comment card
-    a('<rect x="0" y="1360" width="1080" height="560" fill="#07080c"/><rect x="0" y="1360" width="1080" height="14" fill="#ff2a2a" filter="url(#glowR)"/>')
-    a('<g font-family="Anton">')
-    a('<rect x="40" y="1410" width="1000" height="470" rx="34" fill="#12131a" stroke="#ff2a2a" stroke-width="7" filter="url(#drop)"/>')
-    # comment icon
-    a('<path d="M90,1452 h96 a16,16 0 0 1 16,16 v52 a16,16 0 0 1 -16,16 h-50 l-26,24 v-24 h-20 a16,16 0 0 1 -16,-16 v-52 a16,16 0 0 1 16,-16 Z" fill="#fff" stroke="#000" stroke-width="5"/><circle cx="114" cy="1494" r="7" fill="#12131a"/><circle cx="138" cy="1494" r="7" fill="#12131a"/><circle cx="162" cy="1494" r="7" fill="#12131a"/>')
-    a('<text x="580" y="1508" text-anchor="middle" font-size="84" fill="#fff" stroke="#000" stroke-width="10" paint-order="stroke" letter-spacing="2">COMMENT WHICH CELL</text>')
-    a('<text x="540" y="1620" text-anchor="middle" font-size="104" fill="#ff2a2a" stroke="#000" stroke-width="12" paint-order="stroke" letter-spacing="4" filter="url(#glowR)">BREACHES NEXT</text>')
-    for cx, num, ec, pct in doors:
-        a(f'<rect x="{cx-140}" y="1668" width="280" height="160" rx="26" fill="{ec}" opacity=".35" filter="url(#blur20)"/>')
-        a(f'<rect x="{cx-132}" y="1676" width="264" height="144" rx="24" fill="#0b0c12" stroke="{ec}" stroke-width="8"/><rect x="{cx-120}" y="1688" width="240" height="40" rx="16" fill="#fff" opacity=".07"/>')
-        a(f'<text x="{cx}" y="1786" text-anchor="middle" font-size="110" fill="{ec}" stroke="#000" stroke-width="10" paint-order="stroke" filter="url(#glowR)">{num}</text>')
+# ============================================================== 3. FINALE (2 s, loops into the wheel)
+def finale():
+    d = Doc(40); a = d.a
+    a('<rect width="1080" height="1920" fill="#000"/>')
+    # the faint wheel rim in the dark, so the loop back to frame 1 feels seamless
+    for k in range(40):
+        t = k / 40 * 2 * math.pi; x, y = 540 + math.cos(t) * 423, 905 + math.sin(t) * 423
+        a(f'<circle cx="{f(x)}" cy="{f(y)}" r="8" fill="#ff3020" opacity="{.10 if k % 2 else .04}"/>')
+    a('<circle cx="540" cy="905" r="440" fill="none" stroke="#1a1c22" stroke-width="5" opacity=".5"/>')
+    # snap lines: the eyes have just flicked open
+    for sd in (-1, 1):
+        for k in range(3): a(f'<path d="M{540 + sd*(250 + k*40)},{860 + (k-1)*36} l{sd*(120 - k*20)},0" stroke="#ff4a30" stroke-width="{6 - k*1.5}" stroke-linecap="round" opacity=".55"/>')
+    jack.eyes(d, 540, 860, 1.45)
+    a('<g opacity=".16">' + ''.join(f'<path d="M{f(400 + i*24)},{f(1010 + 18*math.sin(math.pi*i/11))} l12,0 l-6,{f(16 + 10*math.sin(math.pi*i/11))} Z" fill="#efe9d6"/>' for i in range(12)) + '</g>')
+    # BREACH CONTAINED seal
+    a('<g transform="translate(540,1380) rotate(-10)" filter="url(#stampDistress)" font-family="Anton" fill="#ff2a2a">')
+    a('<circle r="262" fill="none" stroke="#ff2a2a" stroke-width="16"/><circle r="236" fill="none" stroke="#ff2a2a" stroke-width="5"/><circle r="156" fill="none" stroke="#ff2a2a" stroke-width="5"/>')
+    a('<path id="sTop" d="M-184,0 A184,184 0 0 1 184,0" fill="none"/><path id="sBot" d="M-214,0 A214,214 0 0 0 214,0" fill="none"/>')
+    a('<text font-size="48" letter-spacing="7"><textPath href="#sTop" startOffset="50%" text-anchor="middle">SURVIVAL PROTOCOL</textPath></text>')
+    a('<text font-size="42" letter-spacing="7"><textPath href="#sBot" startOffset="50%" text-anchor="middle">CELL 13 · LONDON 1837</textPath></text>')
+    for sd in (-1, 1): a(f'<path d="M{sd*196},-14 l6,12 l13,1 l-10,9 l3,13 l-12,-7 l-12,7 l3,-13 l-10,-9 l13,-1 Z" transform="translate({sd*2},2)"/>')
+    a('<text y="-60" text-anchor="middle" font-size="70" letter-spacing="8">BREACH</text>')
+    a('<rect x="-300" y="-44" width="600" height="124" fill="#ff2a2a"/><text y="58" text-anchor="middle" font-size="112" fill="#000" letter-spacing="6">CONTAINED</text>')
+    a('<text y="136" text-anchor="middle" font-size="40" letter-spacing="6">★ ★ ★</text>')
     a('</g>')
     grade(d, red=True)
-    return d.save('f_ending')
+    return d.save('f_finale')
 
-for fn in sys.argv[1:] or ['wheel', 'choice', 'ending']: print(fn, globals()[fn]())
+for fn in sys.argv[1:] or ['wheel', 'action', 'finale']: print(fn, globals()[fn]())
