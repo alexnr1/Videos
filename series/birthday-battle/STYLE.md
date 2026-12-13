@@ -48,3 +48,14 @@ The Volcano's first elimination at 1.4 s felt too fast: viewers need a moment to
 Keep action from frame 1 (they are already running, a danger is visible), but make the first thing
 at about 1 s a near-miss, and the first elimination at about 3–3.5 s, after "PICK YOUR MONTH" has
 gone and every name tag has been readable for a couple of seconds.
+
+## TikTok retention (Pirate Ship, 48 s): the first second decides it
+- Average watched: 31%. Most viewers left at 0:01, and half were gone by about 0:08; after that the curve is a slow slide.
+- What the first second showed: a wide, static deck. The runners filled only the bottom third and were tiny on a phone,
+  the top 60% was empty sails and sky, and the only hook was "PICK YOUR MONTH". Nothing was happening.
+- Rules from now on:
+  1. Frame 1 is a close shot: runners at least 3x bigger and tags readable on a phone, with the pack filling the frame.
+  2. A danger is already flying at them in frame 1 (cannonball, tentacle, falling chandelier), with a near-miss at about 0.7 s.
+  3. Top text is a stakes question, not an instruction: "ONLY 1 MONTH SURVIVES 🏴‍☠️" / "WHICH MONTH SURVIVES THE ___?".
+  4. The first elimination comes at about 2.5–3 s (it was 4.7 s). Then the camera can pull out to the wide shot.
+  5. No empty sky in any shot: frame on the runners.
