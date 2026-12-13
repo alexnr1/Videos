@@ -15,14 +15,23 @@ Approved master look: `gen.py` (Spring-heeled Jack in Cell 13). Shared pieces li
   dramatic rim light. Never goofy cartoon faces or bright clip-art colours.
 - Every character goes into `characters/` (one module each, listed in `characters/README.md`) for reuse.
 
-## Format (about 50 s, 9:16)
-1. 0–3 s **The Breach**: the vault wheel spins and lands on the cell, with red alarm, the ESCAPED stamp and the "MIDNIGHT BREACH" header.
-2. 3–20 s **The Threat**: why it is lethal (with idle breathing, blinks and camera pushes).
-3. 20–40 s **The survival scene**: one full-screen cinematic action shot (no split boxes).
-4. Last 2 s **Loop finale**: the monster's eyes snap open in the black with a red BREACH CONTAINED seal, cutting straight back into the wheel.
+## Format (60 s, 9:16): no wheel, no single-cell intro
+1. 0.0–2.5 s **All-monsters lineup**: every character of the episode on screen at once under storm clouds and
+   spotlights (`work/cells/hookgen.py` `lineup()`: 3 or 4 slots, name tag + HUNTER/PROTECTOR role each),
+   with a sub boom, a thunder crack and a rapid zoom punch. Small top header only while the lineup is up.
+2. 2.5–10 s **Punch-ins**: one 1.5–2 s cut per character (wide, then a closer sub-cut) while the narrator says who
+   hunts you, who defends you and what happens if you pick wrong. Ends on the eyes opening in the dark.
+3. 10–60 s: the story, cuts at most about 2 s, camera shake on every hit.
+- Every rig moves all the time: wings flap, arms and claws rake, jaws snap, breathing and bobbing, eyes blink and
+  glow, coats sway. No frozen statues (rig parts are `{P}_{part}` groups posed per frame in `hook.js`).
+- Captions: 1–2 words, white with red danger words, centred at y=1300. No permanent banners near them.
+- Sound: dark drone bed, a whoosh into every cut, sub booms and thunder on hits, rig foley (flaps, snarls, snaps).
 
 ## Pipeline (100% free)
 - Visuals: code-drawn SVG only (`python3 frames.py`, then `node shot.js <abs html> <png>`). Never an image API.
-- Voice: local Chatterbox (`work/tts/cbgen.py`), checked with local faster-whisper.
-- Test frames (1080x1920 PNG) of the wheel, the choice and the ending are approved before any MP4 render.
+- Voice: fast and energetic. edge-tts (`en-US-AndrewNeural`, +18%, -4Hz) when the network allows
+  speech.platform.bing.com; otherwise local Kokoro `am_fenrir` at speed 1.18, pitched down slightly
+  (`asetrate=23280,aresample=24000,atempo=1.072`). Local Chatterbox for slower episodes. Always checked with faster-whisper.
+- Test frames (1080x1920 PNG) of the lineup, a punch-in and the ending are approved before any MP4 render;
+  then a 10 s `hook_10s.mp4` is approved before the full 60 s episode.
 - Captions: 1–3 uppercase words, Anton, thick outline, synced to the voice. Camera shake on hits.
