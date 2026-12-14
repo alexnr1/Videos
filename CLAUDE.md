@@ -77,6 +77,55 @@ Every horror episode is branded for the TikTok channel **Lights Out Files**:
   and warm glow, so the whole name reads LIGHTS OUT FILES. Never `WARD 9 / CONTAINMENT`.
 - Cell stencils read `LOF-01`, `LOF-02` … and the end bulkhead `LOF-END`.
 - The generator keeps this in one place, `brand.py` (`header_html()`, `CELL_PREFIX`); new episodes copy it.
-- Keep the template: Kokoro `am_fenrir` narrator pacing (until the user supplies their own `voice.mp3`),
-  and at 0.0–5.5 s the rapid mechanical ratchet tick-tick-tick scroll SFX with a sub-bass lock-in boom on the stop.
+- Keep the template: at 0.0–5.5 s the rapid mechanical ratchet tick-tick-tick scroll SFX with a sub-bass
+  lock-in boom on the stop. The narrator is ElevenLabs Adam (see "ElevenLabs voice" below), no longer Kokoro.
 - Captions never show over the title card and never carry across a cut into a different scene.
+
+## ElevenLabs voice (all narration)
+
+- Voice `Adam - Radio Announcer` (`wBXNqKUATyqu0RtYt25i`), model `eleven_turbo_v2_5`,
+  `stability 0.40`, `similarity_boost 0.75`, `speed 1.0` (natural pace; see Master Expansion Upgrade).
+- Every line in Adam's clean natural voice, monster lines included: no pitch-shift, growl or robot FX on the voice.
+- Key: a network secret on the "Videos" environment for `api.elevenlabs.io`, header `xi-api-key`, no prefix;
+  the proxy adds it, so requests send no key at all. The key is limited to text-to-speech (`/v1/user/*` answers
+  401 `missing_permissions`, which is expected). Never put a key in code, chat or `.env` commits.
+- Generate one request per script line on `/v1/text-to-speech/{voice}/with-timestamps` (pass `previous_text` /
+  `next_text` for flow) and take caption timings from the returned character alignment. Cache each line as
+  `vo_el/<id>.mp3` + `.json` and never request a cached line again (every call spends characters).
+  Reference implementation: `work/ep03/el_vo.py` (copy it into new episodes).
+
+## Master Expansion Upgrade (all episodes from now on)
+
+Goal: beat our references and feel cinematic, never rushed.
+
+### 1. Flexible 65–95 s runtime, natural pacing
+- Never force a story into 60 s. Let it breathe at **65–95 s**: never under **62 s** (TikTok Creator Rewards
+  needs over a minute), and use 90–95 s when a creepier story, a slow buildup or a twist earns the time.
+- The **0.0–5.0 s hook stays fast and punchy** (hallway scroll, ratchet ticks, boom).
+- The story runs at natural **1.0x** Adam speed with **0.25–0.35 s dramatic pauses** after scary reveals and
+  punchlines. Set the video length from the voice (speech end + ~1 s dark hold), not the other way round;
+  every timed event (music cut, scare hit, black fade) is relative to the final line, never a hard-coded second.
+
+### 2. Monster & character vault: 35+ entries, never the same 16 cells
+- Keep a `characters/` roster of **35+** distinct creatures, cryptids, historical ghosts, SCPs and meme wildcards,
+  each drawn in our own original style (one draw function per character plus name tag and subtitle), e.g.:
+  The Static Man, The Siren, Bloody Mary, SCP-096, SCP-173, The Skinwalker, Wendigo, Mothman, Krampus,
+  Spring-heeled Jack, The Rake, Plague Doctor, Chupacabra, Jersey Devil, Black Shuck, Baba Yaga, Kuchisake-onna,
+  La Llorona, Flatwoods Monster, Hopkinsville Goblin, Bell Witch, Headless Horseman, Banshee, Dullahan, Kelpie,
+  Bunyip, Nuckelavee, Cheems, Gerald the Printer, Angry Goose, Suspicious Toast, Haunted Furby.
+- Every `breach` episode **randomly shuffles 16 different cells** from the vault (seeded per episode, so a
+  re-render gives the same hallway), always including **2–3 creatures never shown in an earlier episode**,
+  plus the episode's own empty "breached" cell. Record which characters each episode used so the next pick
+  can favour fresh ones.
+
+### 3. Living illustrations & three formats
+- Keep the hand-drawn vintage grain look (grain, dust, film scratch, gate weave) and the `LIGHTS OUT FILES` header.
+- Every scene gets subtle living motion: flickering candlelight, pulsing glowing eyes, drifting dust/snow,
+  subtle character breathing, camera shake + punch-in on impacts, and a **flashlight sweep** or **dark blink**
+  transition between scenes.
+- Three formats, chosen on command:
+  - `breach`: 16-cell hallway scroll, then the escaped monster's origin story (the Krampus template).
+  - `survival`: 3 AM first-person POV, "3 rules to survive" the monster.
+  - `matchup`: one creature that hunts you vs. one that protects you, clash and verdict.
+- Every final MP4 stays **under 20 MB**: pick the two-pass x264 video bitrate from the length,
+  about `20 MB × 8 / seconds − 0.2 Mbps` for audio and headroom (≈2.2 Mbps at 66 s, ≈1.45 Mbps at 95 s).
