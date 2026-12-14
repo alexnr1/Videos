@@ -72,9 +72,9 @@ credits: state the planned calls and get approval first.
 
 Every horror episode is branded for the TikTok channel **Lights Out Files**:
 
-- Hallway header sign (top of the scrolling cell hallway): `LIGHTS OUT` (OUT in red) over `FILES`,
-  in the bold industrial sign style (Anton 108px on a dark plaque with a red border and warm glow,
-  JetBrains Mono subtitle). Never `WARD 9 / CONTAINMENT`.
+- Hallway header sign (top of the scrolling cell hallway): `LIGHTS OUT` (OUT in red, Anton 108px) over a
+  red metal bar reading `F I L E S` (Anton 56px, wide spacing), on a dark riveted plaque with a red border
+  and warm glow, so the whole name reads LIGHTS OUT FILES. Never `WARD 9 / CONTAINMENT`.
 - Cell stencils read `LOF-01`, `LOF-02` … and the end bulkhead `LOF-END`.
 - The generator keeps this in one place, `brand.py` (`header_html()`, `CELL_PREFIX`); new episodes copy it.
 - Keep the template: Kokoro `am_fenrir` narrator pacing (until the user supplies their own `voice.mp3`),
