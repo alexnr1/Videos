@@ -1,0 +1,5 @@
+{"note": "3D corridor lineup, cell k = z -200-460k .. -660-460k; left/right walls. Breached cell: static_man (R5). Fresh: kelpie, hopkinsville, chupacabra.",
+ "left":  ["cheems", "mothman", "kelpie", "skinwalker", "krampus", "chupacabra", "rake", "smile"],
+ "right": ["gerald", "goose", "scp173", "hopkinsville", "kuchisake", "static_man", "grin_tv", "bloody_mary"],
+ "breach": "static_man",
+ "cells": ["cheems", "mothman", "kelpie", "skinwalker", "krampus", "chupacabra", "rake", "smile", "gerald", "goose", "scp173", "hopkinsville", "kuchisake", "grin_tv", "bloody_mary"]}
