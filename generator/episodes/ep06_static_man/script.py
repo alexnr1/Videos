@@ -29,15 +29,15 @@ LINES = [
  ("s15", "N", 0, .25,   "Footsteps echo down the corridor. Slow. Heavy. Stopping *right behind your chair.*", "floor", (1.04, 540, 1000, 1.16, 540, 1060)),
  ("s16", "N", 0, .2,    "Black tendrils brush against the *back of your neck.*", "neck", (1.04, 540, 900, 1.16, 600, 860)),
  ("s17", "N", 0, .2,    "Static hisses in your ears so loud your *teeth vibrate.*", "hiss", (1.04, 540, 900, 1.18, 540, 860)),
- ("s18", "N", 0, .2,    "As long as you don't look up... he *can't touch you.*", "floor", (1.12, 540, 1060, 1.26, 540, 1120)),
+ ("s18", "N", 0, .2,    "As long as you don't look up... he *can't touch you.*", "floor_t", (1.12, 540, 1060, 1.26, 540, 1120)),
  # ---- 83-110 s: head fake, final twist
- ("s19", "N", 0, .35,   "Five minutes *pass.*", "floor", (1.26, 540, 1120, 1.3, 540, 1120)),
+ ("s19", "N", 0, .35,   "Five minutes *pass.*", "floor_e", (1.26, 540, 1120, 1.3, 540, 1120)),
  ("s20", "N", 0, .2,    "The hissing stops. The emergency lights *flicker back on.*", "lightson", (1.04, 540, 960, 1.14, 540, 900)),
  ("s21", "N", 0, .2,    "You let out a breath. You actually *survived.*", "relief", (1.04, 540, 820, 1.12, 540, 780)),
  ("s22", "N", 0, .3,    "You stand up, walk over to the coffee machine in the break room, and pour yourself a *cup.*", "breakroom", (1.03, 540, 960, 1.14, 600, 940)),
  ("s23", "N", 0, .3,    "Until you glance down at the *black reflection* in your coffee...", "mug", (1.04, 540, 1000, 1.2, 540, 1060)),
  ("s24", "N", 0, .25,   "...and realize you forgot *one thing.*", "reflect", (1.04, 540, 1000, 1.24, 540, 1000)),
- ("s25", "N", 0, .25,   "Reflections still count as *looking.*", "reflect", (1.24, 540, 1000, 1.42, 540, 960)),
+ ("s25", "N", 0, .25,   "Reflections still count as *looking.*", "reflect2", (1.24, 540, 1000, 1.42, 540, 960)),
 ]
 # live HUD clock pill: (line id it starts on, minute after 11:00 PM, location pill)
 HUD = [

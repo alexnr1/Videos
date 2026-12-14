@@ -186,17 +186,32 @@ function drawScene(sh, t) {
     if (has('brth')) tf += ` translate(540px,1920px) scale(${1 + .008 * Math.sin(t * 1.6)},${1 + .014 * Math.sin(t * 1.6)}) translate(-540px,-1920px)`;
     if (has('tall')) tf += ` translate(540px,1880px) scale(${1 + .006 * Math.sin(t * 1.2)},${1 + .012 * Math.sin(t * 1.2)}) translate(-540px,-1880px)`;
     if (has('sway')) tf += ` translate(540px,960px) rotate(${1.2 * Math.sin(t * 1.3)}deg) scale(${1 + .02 * Math.sin(t * 2.1)}) translate(-540px,-960px)`;
+    if (has('shake')) tf += ` translate(${4 * (hash(fr * 3.1) - .5)}px,${4 * (hash(fr * 7.7) - .5)}px)`;
+    if (has('slideL')) tf += ` translate(${-430 * ease(clamp(u / .8, 0, 1))}px,0px)`;
+    if (has('slideR')) tf += ` translate(${430 * ease(clamp(u / .8, 0, 1))}px,0px)`;
+    if (has('ripple')) tf += ` translate(540px,980px) scale(${1 + .05 * Math.sin(t * 3)}) translate(-540px,-980px)`;
+    if (has('pour')) tf += ` translate(0px,${6 * Math.sin(t * 4)}px)`;
     L.style.transform = tf;
-    for (let q = 0; q < 4; q++) if (has('cyc' + q)) L.style.opacity = (fr % 4 === q) ? 1 : 0;
-    if (has('flick')) L.style.opacity = (.86 + .14 * Math.sin(t * 13) * Math.sin(t * 5.3)) * (hash(Math.floor(t * 18)) > .12 ? 1 : .35);
-    if (has('mon')) L.style.opacity = .75 + .25 * Math.sin(t * 31) * Math.sin(t * 7);
-    if (has('blink')) { const p = (t + 1.3) % 3.4; L.style.opacity = p < .13 ? 1 : 0; }
-  });
+    const LUv = sh.L0 !== undefined ? clamp((t - sh.L0) / (sh.L1 - sh.L0), 0, 1) : u;   // progress over the whole line
+    let op = 1;
+    if (L.dataset.cy) { const [n, q] = L.dataset.cy.split(',').map(Number); op = (fr % n === q) ? 1 : 0; }
+    if (L.dataset.in) { const [a, b] = L.dataset.in.split(',').map(Number); op *= ease((LUv - a) / Math.max(.01, b - a)); }
+    if (L.dataset.out) { const [a, b] = L.dataset.out.split(',').map(Number); op *= 1 - ease((LUv - a) / Math.max(.01, b - a)); }
+    if (has('flick')) op *= (.86 + .14 * Math.sin(t * 13) * Math.sin(t * 5.3)) * (hash(Math.floor(t * 18)) > .12 ? 1 : .35);
+    if (has('mon')) op *= .75 + .25 * Math.sin(t * 31) * Math.sin(t * 7);
+    if (has('blink')) { const p = (t + 1.3) % 3.4; op = p < .13 ? 1 : 0; }
+    if (has('dead')) { const x = LUv - .86; op = x < 0 ? 0 : x < .06 ? (hash(Math.floor(t * 30)) > .5 ? 1 : 0) : 1; }   // CAM 4 dies on "dead"
+    if (has('die')) { const x = LUv - .3; op = x < 0 ? .85 + .15 * Math.sin(t * 9) : x < .08 ? (hash(Math.floor(t * 26)) > .55 ? 1 : 0) : 0; }
+    if (has('emerg')) { const x = LUv; op *= x < .35 ? (hash(Math.floor(t * 14)) > .5 ? 1 : .15) : .9 + .1 * Math.sin(t * 6); }
+    L.style.opacity = op;
+    });
 }
 
 // ================================================================ frame
 function setTime(t) {
-  const sh = D.shots.find(s => t >= s.t0 && t < s.t1) || D.shots[D.shots.length - 1];
+  let sh = D.shots.find(s => t >= s.t0 && t < s.t1) || D.shots[D.shots.length - 1];
+  const jump = t >= E.boom && t < E.boom + .42;   // the final burst: his static face, right in yours
+  if (jump) sh = { scene: 'reveal', t0: E.boom, t1: E.boom + .42, cam: [1.75, 540, 640, 2.05, 540, 620] };
   document.querySelectorAll('.scene').forEach(e => e.style.display = 'none');
   const corr = sh.scene === 'corridor';
   $('c3d').style.display = corr ? 'block' : 'none'; $('vpfog').style.display = corr ? 'block' : 'none';
@@ -216,7 +231,7 @@ function setTime(t) {
   } else dk.style.opacity = 0;
   // ---- channel plaque over the corridor + reveal; live HUD for the story
   $('header').style.display = t < E.story ? 'block' : 'none';
-  const hudOn = t >= E.story;
+  const hudOn = t >= E.story && !jump && t < E.scare - .2;
   $('hud').style.display = hudOn ? 'block' : 'none';
   if (hudOn) {
     let h = D.hud[0]; for (const x of D.hud) if (t >= x.t) h = x;
@@ -228,7 +243,7 @@ function setTime(t) {
     $('hud').style.transform = `scale(${t - E.story < .15 ? 1.08 - .53 * (t - E.story) : 1})`;
   }
   // ---- title card
-  const inTitle = sh.scene === 'reveal';
+  const inTitle = sh.scene === 'reveal' && !jump;
   $('title').style.display = inTitle ? 'block' : 'none';
   if (inTitle) {
     const lt = t - sh.t0, kk = clamp(lt / .16, 0, 1);
@@ -243,8 +258,9 @@ function setTime(t) {
   // ---- black / flash / transitions
   let blk = 0;
   for (const c0 of E.cuts) if (c0 > E.story && !E.sweep.includes(c0)) { const dd = Math.abs(t - c0); if (dd < .13) blk = Math.max(blk, 1 - dd / .13); }
+  if (jump) $('content').style.filter = 'none';
   if (t >= E.scare - .2 && t < E.boom) blk = Math.max(blk, clamp((t - E.scare + .2) / .06, 0, 1));    // 0.5 s pitch-black cut
-  if (t > E.boom + .4) blk = Math.max(blk, clamp((t - E.boom - .4) / .3, 0, 1));
+  if (t > E.boom + .42) blk = 1;
   $('black').style.opacity = blk;
   const tr = $('torch'); let tw_ = -1;
   for (const c0 of E.sweep) if (t >= c0 - .04 && t < c0 + .62) tw_ = t - c0;
@@ -260,7 +276,7 @@ function setTime(t) {
   // ---- caption (scaled down to fit one line)
   const cp = D.caps.find(c0 => t >= c0.t0 && t < c0.t1);
   const cap = $('cap');
-  if (cp && !inTitle) {
+  if (cp && !inTitle && !jump && t < E.scare - .2) {
     if (cap.dataset.h !== cp.html) {
       cap.innerHTML = cp.html; cap.dataset.h = cp.html; cap.style.fontSize = '96px';
       const w = cap.scrollWidth; if (w > 1000) cap.style.fontSize = Math.floor(96 * 1000 / w) + 'px';

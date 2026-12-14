@@ -1,0 +1,679 @@
+[
+ {
+  "id": "i01",
+  "voice": "N",
+  "text": "Lights *out.*",
+  "start": 0.1,
+  "dur": 0.897,
+  "scene": "corridor",
+  "cam": null,
+  "sents": [
+   "Lights *out.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "i02",
+  "voice": "N",
+  "text": "Somebody opened a *cage.*",
+  "start": 1.197,
+  "dur": 1.31,
+  "scene": "corridor",
+  "cam": null,
+  "sents": [
+   "Somebody opened a *cage.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "i03",
+  "voice": "N",
+  "text": "I wonder who got *loose* this time.",
+  "start": 2.656,
+  "dur": 1.615,
+  "scene": "corridor",
+  "cam": null,
+  "sents": [
+   "I wonder who got *loose* this time."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "i04",
+  "voice": "N",
+  "text": "*Guess* before it stops...",
+  "start": 4.421,
+  "dur": 1.25,
+  "scene": "corridor",
+  "cam": null,
+  "sents": [
+   "*Guess* before it stops..."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "i05",
+  "voice": "N",
+  "text": "It's...",
+  "start": 9.55,
+  "dur": 0.406,
+  "scene": "corridor",
+  "cam": null,
+  "sents": [
+   "It's..."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "i06",
+  "voice": "N",
+  "text": "The Static Man.",
+  "start": 10.85,
+  "dur": 1.042,
+  "scene": "reveal",
+  "cam": [
+   1.0,
+   540,
+   900,
+   1.08,
+   540,
+   860
+  ],
+  "sents": [
+   "The Static Man."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s01",
+  "voice": "N",
+  "text": "You're *Marcus.*",
+  "start": 12.15,
+  "dur": 0.862,
+  "scene": "marcus",
+  "cam": [
+   1.04,
+   540,
+   820,
+   1.12,
+   540,
+   760
+  ],
+  "sents": [
+   "You're *Marcus.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s02",
+  "voice": "N",
+  "text": "You've worked the graveyard security shift at Sector Four for *six years.*",
+  "start": 13.212,
+  "dur": 4.102,
+  "scene": "desk",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.14,
+   600,
+   900
+  ],
+  "sents": [
+   "You've worked the graveyard security shift at Sector Four for *six years.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s03",
+  "voice": "N",
+  "text": "And there is only one rule written in *red marker* above your desk:",
+  "start": 17.514,
+  "dur": 2.985,
+  "scene": "note_wide",
+  "cam": [
+   1.03,
+   540,
+   900,
+   1.12,
+   540,
+   640
+  ],
+  "sents": [
+   "And there is only one rule written in *red marker* above your desk:"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s04",
+  "voice": "N",
+  "text": "If the security monitors ever turn to *white snow*... do not look at the *glass.*",
+  "start": 20.749,
+  "dur": 4.888,
+  "scene": "note",
+  "cam": [
+   1.04,
+   540,
+   940,
+   1.16,
+   540,
+   900
+  ],
+  "sents": [
+   "If the security monitors ever turn to *white snow*...",
+   "do not look at the *glass.*"
+  ],
+  "offs": [
+   0.0,
+   3.494
+  ]
+ },
+ {
+  "id": "s05",
+  "voice": "N",
+  "text": "Why? Because the Static Man doesn't hunt by *smell,* or *sound.*",
+  "start": 25.937,
+  "dur": 4.01,
+  "scene": "dossier",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.14,
+   540,
+   900
+  ],
+  "sents": [
+   "Why?",
+   "Because the Static Man doesn't hunt by *smell,* or *sound.*"
+  ],
+  "offs": [
+   0.0,
+   0.917
+  ]
+ },
+ {
+  "id": "s06",
+  "voice": "N",
+  "text": "He hunts through *eye contact*... and he doesn't even need to be in the room to *see you.*",
+  "start": 30.148,
+  "dur": 4.281,
+  "scene": "eye",
+  "cam": [
+   1.04,
+   540,
+   940,
+   1.2,
+   540,
+   880
+  ],
+  "sents": [
+   "He hunts through *eye contact*...",
+   "and he doesn't even need to be in the room to *see you.*"
+  ],
+  "offs": [
+   0.0,
+   1.916
+  ]
+ },
+ {
+  "id": "s07",
+  "voice": "N",
+  "text": "Tonight, at eleven-fifty-one PM, Camera Four goes completely *dead.*",
+  "start": 34.779,
+  "dur": 4.007,
+  "scene": "monitors",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.12,
+   560,
+   900
+  ],
+  "sents": [
+   "Tonight, at eleven-fifty-one PM, Camera Four goes completely *dead.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s08",
+  "voice": "N",
+  "text": "Just gray *static.*",
+  "start": 38.986,
+  "dur": 0.941,
+  "scene": "cam4",
+  "cam": [
+   1.04,
+   540,
+   900,
+   1.16,
+   540,
+   880
+  ],
+  "sents": [
+   "Just gray *static.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s09",
+  "voice": "N",
+  "text": "You reach for the reboot switch... and notice something standing *inside the snow* on Screen Four.",
+  "start": 40.126,
+  "dur": 5.03,
+  "scene": "reach",
+  "cam": [
+   1.04,
+   540,
+   1000,
+   1.14,
+   520,
+   940
+  ],
+  "sents": [
+   "You reach for the reboot switch...",
+   "and notice something standing *inside the snow* on Screen Four."
+  ],
+  "offs": [
+   0.0,
+   2.105
+  ]
+ },
+ {
+  "id": "s10",
+  "voice": "N",
+  "text": "Tall. Faceless. Wearing a *pitch-black suit.*",
+  "start": 45.357,
+  "dur": 3.619,
+  "scene": "cam4_man",
+  "cam": [
+   1.04,
+   540,
+   900,
+   1.24,
+   540,
+   820
+  ],
+  "sents": [
+   "Tall.",
+   "Faceless.",
+   "Wearing a *pitch-black suit.*"
+  ],
+  "offs": [
+   0.0,
+   0.964,
+   2.183
+  ]
+ },
+ {
+  "id": "s11",
+  "voice": "N",
+  "text": "Your hand *freezes.* Because Camera Four isn't aimed at the containment wing.",
+  "start": 49.276,
+  "dur": 4.781,
+  "scene": "freeze",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.14,
+   560,
+   920
+  ],
+  "sents": [
+   "Your hand *freezes.*",
+   "Because Camera Four isn't aimed at the containment wing."
+  ],
+  "offs": [
+   0.0,
+   1.6
+  ]
+ },
+ {
+  "id": "s12",
+  "voice": "N",
+  "text": "It's aimed at the hallway *right outside your door.*",
+  "start": 54.257,
+  "dur": 2.72,
+  "scene": "door_cam",
+  "cam": [
+   1.04,
+   540,
+   940,
+   1.18,
+   540,
+   900
+  ],
+  "sents": [
+   "It's aimed at the hallway *right outside your door.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s13",
+  "voice": "N",
+  "text": "Every alarm in the building *dies.* The heavy steel blast door slides open *on its own.*",
+  "start": 57.328,
+  "dur": 5.384,
+  "scene": "blast",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.14,
+   540,
+   920
+  ],
+  "sents": [
+   "Every alarm in the building *dies.*",
+   "The heavy steel blast door slides open *on its own.*"
+  ],
+  "offs": [
+   0.0,
+   2.368
+  ]
+ },
+ {
+  "id": "s14",
+  "voice": "N",
+  "text": "You know the protocol: turn off every screen, kill the lights, and stare straight down at the *concrete floor.*",
+  "start": 62.911,
+  "dur": 6.562,
+  "scene": "protocol",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.14,
+   540,
+   1040
+  ],
+  "sents": [
+   "You know the protocol:",
+   "turn off every screen, kill the lights, and stare straight down at the *concrete floor.*"
+  ],
+  "offs": [
+   0.0,
+   1.22
+  ]
+ },
+ {
+  "id": "s15",
+  "voice": "N",
+  "text": "Footsteps echo down the corridor. Slow. Heavy. Stopping *right behind your chair.*",
+  "start": 69.723,
+  "dur": 7.245,
+  "scene": "floor",
+  "cam": [
+   1.04,
+   540,
+   1000,
+   1.16,
+   540,
+   1060
+  ],
+  "sents": [
+   "Footsteps echo down the corridor.",
+   "Slow.",
+   "Heavy.",
+   "Stopping *right behind your chair.*"
+  ],
+  "offs": [
+   0.0,
+   2.531,
+   3.611,
+   4.795
+  ]
+ },
+ {
+  "id": "s16",
+  "voice": "N",
+  "text": "Black tendrils brush against the *back of your neck.*",
+  "start": 77.168,
+  "dur": 2.826,
+  "scene": "neck",
+  "cam": [
+   1.04,
+   540,
+   900,
+   1.16,
+   600,
+   860
+  ],
+  "sents": [
+   "Black tendrils brush against the *back of your neck.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s17",
+  "voice": "N",
+  "text": "Static hisses in your ears so loud your *teeth vibrate.*",
+  "start": 80.194,
+  "dur": 2.917,
+  "scene": "hiss",
+  "cam": [
+   1.04,
+   540,
+   900,
+   1.18,
+   540,
+   860
+  ],
+  "sents": [
+   "Static hisses in your ears so loud your *teeth vibrate.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s18",
+  "voice": "N",
+  "text": "As long as you don't look up... he *can't touch you.*",
+  "start": 83.311,
+  "dur": 3.749,
+  "scene": "floor_t",
+  "cam": [
+   1.12,
+   540,
+   1060,
+   1.26,
+   540,
+   1120
+  ],
+  "sents": [
+   "As long as you don't look up...",
+   "he *can't touch you.*"
+  ],
+  "offs": [
+   0.0,
+   2.134
+  ]
+ },
+ {
+  "id": "s19",
+  "voice": "N",
+  "text": "Five minutes *pass.*",
+  "start": 87.41,
+  "dur": 1.126,
+  "scene": "floor_e",
+  "cam": [
+   1.26,
+   540,
+   1120,
+   1.3,
+   540,
+   1120
+  ],
+  "sents": [
+   "Five minutes *pass.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s20",
+  "voice": "N",
+  "text": "The hissing stops. The emergency lights *flicker back on.*",
+  "start": 88.736,
+  "dur": 3.857,
+  "scene": "lightson",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.14,
+   540,
+   900
+  ],
+  "sents": [
+   "The hissing stops.",
+   "The emergency lights *flicker back on.*"
+  ],
+  "offs": [
+   0.0,
+   1.588
+  ]
+ },
+ {
+  "id": "s21",
+  "voice": "N",
+  "text": "You let out a breath. You actually *survived.*",
+  "start": 92.793,
+  "dur": 2.059,
+  "scene": "relief",
+  "cam": [
+   1.04,
+   540,
+   820,
+   1.12,
+   540,
+   780
+  ],
+  "sents": [
+   "You let out a breath.",
+   "You actually *survived.*"
+  ],
+  "offs": [
+   0.0,
+   0.927
+  ]
+ },
+ {
+  "id": "s22",
+  "voice": "N",
+  "text": "You stand up, walk over to the coffee machine in the break room, and pour yourself a *cup.*",
+  "start": 95.152,
+  "dur": 4.739,
+  "scene": "breakroom",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.14,
+   600,
+   940
+  ],
+  "sents": [
+   "You stand up, walk over to the coffee machine in the break room, and pour yourself a *cup.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s23",
+  "voice": "N",
+  "text": "Until you glance down at the *black reflection* in your coffee...",
+  "start": 100.191,
+  "dur": 3.088,
+  "scene": "mug",
+  "cam": [
+   1.04,
+   540,
+   1000,
+   1.2,
+   540,
+   1060
+  ],
+  "sents": [
+   "Until you glance down at the *black reflection* in your coffee..."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s24",
+  "voice": "N",
+  "text": "...and realize you forgot *one thing.*",
+  "start": 103.529,
+  "dur": 1.698,
+  "scene": "reflect",
+  "cam": [
+   1.04,
+   540,
+   1000,
+   1.24,
+   540,
+   1000
+  ],
+  "sents": [
+   "...and realize you forgot *one thing.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s25",
+  "voice": "N",
+  "text": "Reflections still count as *looking.*",
+  "start": 105.477,
+  "dur": 1.758,
+  "scene": "reflect2",
+  "cam": [
+   1.24,
+   540,
+   1000,
+   1.42,
+   540,
+   960
+  ],
+  "sents": [
+   "Reflections still count as *looking.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ }
+]

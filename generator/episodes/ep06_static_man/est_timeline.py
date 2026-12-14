@@ -6,7 +6,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ".")
 from script import LINES
 
 def sentences(text):
-    return [p for p in re.split(r"(?<=[.!?:])\s+|(?<=\.\.\.)\s+", text) if p.strip()]
+    return [p for p in re.split(r"(?<=[.!?:])\s+|(?<=[.!?:]\*)\s+|(?<=\.\.\.)\s+", text) if p.strip()]
 
 out, t = [], 0.0
 for lid, v, mn, gap, text, scene, cam in LINES:

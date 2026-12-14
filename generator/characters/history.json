@@ -93,5 +93,25 @@
    "mother",
    "warden"
   ]
+ },
+ "ep06": {
+  "breach": "static_man",
+  "cells": [
+   "cheems",
+   "mothman",
+   "kelpie",
+   "skinwalker",
+   "krampus",
+   "chupacabra",
+   "rake",
+   "smile",
+   "gerald",
+   "goose",
+   "scp173",
+   "hopkinsville",
+   "kuchisake",
+   "grin_tv",
+   "bloody_mary"
+  ]
  }
 }

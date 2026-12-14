@@ -173,7 +173,7 @@ def office_bg(snow_mode=False, seed=1):
         off = 0 if (y // 150) % 2 else 90
         for x in range(-off, 1080, 180):
             s.append(f'<rect x="{x}" y="{y}" width="180" height="150" fill="none" stroke="#161c1f" stroke-width="4"/>')
-    s.append('<rect width="1080" height="1920" filter="url(#stain)"/>')
+    s.append('<rect width="1080" height="1920" filter="url(#stain)" opacity=".4"/>')
     # monitor bank, top left: 2 x 3 CRTs with corridor feeds
     for i in range(2):
         for j in range(3):
@@ -196,20 +196,20 @@ def office_bg(snow_mode=False, seed=1):
         s.append(T(x + 30, y + 168, f"CAM {n+1}", 18, "#c8c0a8", "Anton", "start"))
         s.append(f'<circle cx="{x+176}" cy="{y+164}" r="6" fill="#ff3020"/>')
     # wall clock, top right
-    s.append(f'<circle cx="890" cy="430" r="86" fill="#e8e0cc" stroke="{OUT}" stroke-width="8"/>')
+    s.append(f'<circle cx="890" cy="470" r="80" fill="#e8e0cc" stroke="{OUT}" stroke-width="8"/>')
     for k in range(12):
         a = k * math.pi / 6
-        s.append(L(f"M{890+70*math.sin(a):.0f},{430-70*math.cos(a):.0f} L{890+60*math.sin(a):.0f},{430-60*math.cos(a):.0f}", OUT, 5))
-    s.append(L("M890,430 L870,378", OUT, 9) + L("M890,430 L838,452", OUT, 6))   # 11:48
-    s.append(f'<circle cx="890" cy="430" r="8" fill="{OUT}"/>')
-    # the red-marker rule, taped above the desk (right)
-    s.append(f'<g transform="translate(20,-40) rotate(4 860 720)"><rect x="700" y="590" width="330" height="250" fill="#efe6cc" stroke="{OUT}" stroke-width="5"/>'
-             f'<rect x="820" y="576" width="90" height="30" fill="#d8cfa6" opacity=".85"/>'
-             + T(865, 652, "IF MONITORS", 40, "#c4161a", "Caveat", "middle", 'font-weight="bold"')
-             + T(865, 700, "TURN TO SNOW", 40, "#c4161a", "Caveat")
-             + T(865, 760, "DON'T LOOK", 50, "#c4161a", "Caveat")
-             + T(865, 812, "AT THE GLASS!!", 44, "#c4161a", "Caveat")
-             + L("M752,772 L980,770", "#c4161a", 4) + '</g>')
+        s.append(L(f"M{890+64*math.sin(a):.0f},{470-64*math.cos(a):.0f} L{890+54*math.sin(a):.0f},{470-54*math.cos(a):.0f}", OUT, 5))
+    s.append(L("M890,470 L872,422", OUT, 9) + L("M890,470 L842,490", OUT, 6))   # 11:48
+    s.append(f'<circle cx="890" cy="470" r="8" fill="{OUT}"/>')
+    # the red-marker rule, taped above the desk (right), clear of Marcus's head
+    s.append(f'<g transform="rotate(3 915 740)"><rect x="790" y="610" width="270" height="270" fill="#efe6cc" stroke="{OUT}" stroke-width="5"/>'
+             f'<rect x="880" y="596" width="90" height="30" fill="#d8cfa6" opacity=".85"/>'
+             + T(925, 668, "IF MONITORS", 38, "#c4161a", "Caveat", "middle", 'font-weight="bold"')
+             + T(925, 712, "TURN TO SNOW", 38, "#c4161a", "Caveat")
+             + T(925, 770, "DON&#8217;T LOOK", 50, "#c4161a", "Caveat")
+             + T(925, 826, "AT THE GLASS!!", 42, "#c4161a", "Caveat")
+             + L("M820,784 L1030,782", "#c4161a", 4) + '</g>')
     # desk edge
     s.append(P("M-20,1500 L1100,1500 L1100,1940 L-20,1940 Z", "#4a3826", 6))
     s.append(F("M-20,1500 L1100,1500 L1100,1524 L-20,1524 Z", "#6a5238"))
@@ -274,32 +274,60 @@ def marcus(expr="calm"):
     for _ in range(40):
         x = r.uniform(400, 680); y = r.uniform(520, 600)
         s.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="2" fill="#3c3028"/>')
-    # brows (tired, a little worried)
-    for sx in (-1, 1):
-        s.append(P(f"M{540+sx*40},{742 if expr=='calm' else 726} C{540+sx*80},{722} {540+sx*130},{720} {540+sx*160},{738} "
-                   f"L{540+sx*158},{756} C{540+sx*130},{742} {540+sx*84},{744} {540+sx*44},{762} Z", "#1c1410", 4))
-    # eyes: big whites, dark pupils, highlight; bags underneath
-    for sx in (-1, 1):
-        ex = 540 + sx * 100
-        s.append(P(f"M{ex-44},800 C{ex-40},768 {ex+40},768 {ex+44},800 C{ex+40},834 {ex-40},834 {ex-44},800 Z", "#f4efe4", 5))
-        s.append(f'<circle cx="{ex + (4 if expr=="calm" else 0)}" cy="802" r="21" fill="#1a1210"/>')
-        s.append(f'<circle cx="{ex + 10}" cy="794" r="7" fill="#fff"/>')
-        s.append(L(f"M{ex-38},846 C{ex-14},862 {ex+14},862 {ex+38},846", SKIN_S, 5))
-        s.append(L(f"M{ex-30},864 C{ex-10},874 {ex+10},874 {ex+30},864", SKIN_S, 3, 'opacity=".6"'))
+    s.append(face(expr))
     # nose
     s.append(P("M528,820 C520,880 498,920 500,944 C510,964 570,964 580,944 C582,920 560,880 552,820", SKIN, 5))
     s.append(F("M552,840 C562,890 580,920 578,944 C570,958 556,960 546,956 C560,930 556,880 552,840 Z", SKIN_S))
     for sx in (-1, 1):
         s.append(f'<ellipse cx="{540+sx*20}" cy="950" rx="9" ry="5" fill="#3a2014"/>')
-    # mustache + mouth (flat, tired)
-    s.append(P("M470,996 C500,980 530,984 540,990 C550,984 580,980 610,996 C596,1010 566,1010 540,1004 C514,1010 484,1010 470,996 Z", "#1c1410", 4))
-    mouth = "M492,1034 C520,1028 560,1028 588,1034" if expr == "calm" else "M500,1040 C524,1024 556,1024 580,1040"
-    s.append(L(mouth, "#3a1a10", 7))
+    s.append(mouth(expr))
     # lanyard
     s.append(L("M430,1270 L470,1470 M650,1270 L610,1470", "#8c1a14", 9))
     s.append(P("M480,1460 L600,1460 L600,1610 L480,1610 Z", "#e8e2d4", 5))
     s.append(f'<rect x="496" y="1478" width="44" height="52" fill="{SKIN}" stroke="{OUT}" stroke-width="3"/>')
     s.append(L("M552,1488 L588,1488 M552,1506 L584,1506 M496,1560 L584,1560 M496,1580 L560,1580", "#6a6050", 4))
+    return "".join(s)
+
+def face(expr):
+    s = []
+    by = {"calm": 742, "fear": 700, "hiss": 760, "relief": 736}[expr]
+    for sx in (-1, 1):   # brows
+        inner = by + (18 if expr == "hiss" else -14 if expr == "fear" else 0)
+        s.append(P(f"M{540+sx*40},{inner} C{540+sx*80},{by-20} {540+sx*130},{by-22} {540+sx*160},{by-4} "
+                   f"L{540+sx*158},{by+14} C{540+sx*130},{by} {540+sx*84},{by+2} {540+sx*44},{inner+20} Z", "#1c1410", 4))
+    for sx in (-1, 1):
+        ex = 540 + sx * 100
+        if expr in ("calm", "fear"):
+            ry = 34 if expr == "calm" else 42
+            s.append(P(f"M{ex-46},800 C{ex-42},{800-ry*.95:.0f} {ex+42},{800-ry*.95:.0f} {ex+46},800 C{ex+42},{800+ry*.95:.0f} {ex-42},{800+ry*.95:.0f} {ex-46},800 Z", "#f4efe4", 5))
+            if expr == "calm":
+                s.append(f'<circle cx="{ex+4}" cy="802" r="21" fill="#1a1210"/><circle cx="{ex+10}" cy="794" r="7" fill="#fff"/>')
+            else:
+                s.append(f'<circle cx="{ex}" cy="800" r="11" fill="#1a1210"/><circle cx="{ex+4}" cy="796" r="3.5" fill="#fff"/>')
+        elif expr == "hiss":   # squeezed shut
+            s.append(L(f"M{ex-42},{790} L{ex+sx*0},{806} L{ex+42},{790}", "#1c1410", 7))
+            s.append(L(f"M{ex-36},{822} C{ex-10},{830} {ex+10},{830} {ex+36},{822}", SKIN_S, 4))
+        else:                  # relief: soft closed lids
+            s.append(L(f"M{ex-40},806 C{ex-14},822 {ex+14},822 {ex+40},806", "#1c1410", 7))
+        s.append(L(f"M{ex-38},852 C{ex-14},868 {ex+14},868 {ex+38},852", SKIN_S, 5))
+    if expr in ("fear", "hiss", "relief"):   # sweat
+        for x, y in ((700, 700), (372, 760), (720, 860)):
+            s.append(P(f"M{x},{y} C{x+10},{y+18} {x+12},{y+30} {x},{y+34} C{x-12},{y+30} {x-10},{y+18} {x},{y} Z", "#dff0ff", 3))
+    return "".join(s)
+
+def mouth(expr):
+    s = [P("M470,996 C500,980 530,984 540,990 C550,984 580,980 610,996 C596,1010 566,1010 540,1004 C514,1010 484,1010 470,996 Z", "#1c1410", 4)]
+    if expr == "calm":
+        s.append(L("M492,1034 C520,1028 560,1028 588,1034", "#3a1a10", 7))
+    elif expr == "fear":
+        s.append(P("M506,1020 C516,1012 564,1012 574,1020 C580,1060 560,1080 540,1080 C520,1080 500,1060 506,1020 Z", "#2a0e08", 5))
+    elif expr == "hiss":
+        s.append(P("M486,1018 L594,1018 L588,1052 L492,1052 Z", "#f2ece0", 5))
+        for x in (510, 530, 550, 570):
+            s.append(L(f"M{x},1020 L{x},1050", "#8a7a68", 3))
+        s.append(L("M488,1035 L592,1035", "#8a7a68", 3))
+    else:
+        s.append(L("M494,1028 C520,1042 560,1042 586,1028", "#3a1a10", 7))
     return "".join(s)
 
 def marcus_blink():   # eyelids for blinks

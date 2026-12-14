@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ElevenLabs voice: one request per script line (natural prosody), with character timestamps for captions.
-Adam - Radio Announcer, eleven_turbo_v2_5, stability .40 / similarity .75 / speed 1.0, no pitch/FX on any line.
+Brian (nPczCjzI2devNBz1zQrb), eleven_turbo_v2_5, stability .45 / similarity .75 / speed 1.0, no pitch/FX on any line.
 The key is injected by the environment's network proxy (xi-api-key); nothing secret lives here.
 Cache: vo_el/<id>.mp3 + .json -- an existing file is never requested again (no double charges).
 -> vo/<id>.wav + timeline.json (start, dur, per-sentence offsets)"""
@@ -10,13 +10,13 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ".")  # run from this folder
 from script import LINES, HOLD
 
-VOICE, MODEL = "wBXNqKUATyqu0RtYt25i", "eleven_turbo_v2_5"
-SETTINGS = {"stability": 0.40, "similarity_boost": 0.75, "speed": 1.0}
+VOICE, MODEL = "nPczCjzI2devNBz1zQrb", "eleven_turbo_v2_5"   # Brian: warm, calm late-night storyteller (ep06)
+SETTINGS = {"stability": 0.45, "similarity_boost": 0.75, "speed": 1.0}
 SR = 24000
 os.makedirs("vo_el", exist_ok=True); os.makedirs("vo", exist_ok=True)
 
 def sentences(text):
-    return [p for p in re.split(r"(?<=[.!?:])\s+|(?<=\.\.\.)\s+", text) if p.strip()]
+    return [p for p in re.split(r"(?<=[.!?:])\s+|(?<=[.!?:]\*)\s+|(?<=\.\.\.)\s+", text) if p.strip()]
 
 def fetch(lid, text, prev, nxt):
     mp3, js = f"vo_el/{lid}.mp3", f"vo_el/{lid}.json"

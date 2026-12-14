@@ -1,4 +1,4 @@
-"""Write ep05_black_shuck.srt / .vtt: one cue per sentence, timed from timeline.json."""
+"""Write ep06_static_man.srt / .vtt: one cue per sentence, timed from timeline.json."""
 import json
 TL = json.load(open("timeline.json"))
 cues = []
@@ -9,6 +9,6 @@ for l in TL:
         cues.append((a, b, s.replace("*", "")))
 def ts(t, sep):
     ms = round(t * 1000); return f"{ms//3600000:02d}:{ms//60000%60:02d}:{ms//1000%60:02d}{sep}{ms%1000:03d}"
-open("ep05_black_shuck.srt", "w").write("".join(f"{i}\n{ts(a, ',')} --> {ts(b, ',')}\n{t}\n\n" for i, (a, b, t) in enumerate(cues, 1)))
-open("ep05_black_shuck.vtt", "w").write("WEBVTT\n\n" + "".join(f"{ts(a, '.')} --> {ts(b, '.')}\n{t}\n\n" for a, b, t in cues))
+open("ep06_static_man.srt", "w").write("".join(f"{i}\n{ts(a, ',')} --> {ts(b, ',')}\n{t}\n\n" for i, (a, b, t) in enumerate(cues, 1)))
+open("ep06_static_man.vtt", "w").write("WEBVTT\n\n" + "".join(f"{ts(a, '.')} --> {ts(b, '.')}\n{t}\n\n" for a, b, t in cues))
 print(len(cues), "cues")

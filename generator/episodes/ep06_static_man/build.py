@@ -25,32 +25,75 @@ REVEAL = round(LN["i06"]["start"] + .06, 3)              # bass drop + sting: TH
 STORY_IN = round(LN["s01"]["start"] - .08, 3)
 TITLE, SUB = "THE STATIC MAN", "CASE FILE 011"
 
-SCENES = {   # 2D layer scenes: "art|modes", depth
- "reveal": [("sm_bg", 1), ("sm_tendrils|sway", 1.02), ("sm_glow|flick", 1), ("sm_body|tall", 1.03),
-            ("sm_head0|cyc0 tall", 1.03), ("sm_head1|cyc1 tall", 1.03), ("sm_head2|cyc2 tall", 1.03), ("sm_head3|cyc3 tall", 1.03)],
+C4 = [(f"c4_snow{k}|cy4_{k}", 1) for k in range(4)]
+SCENES = {   # 2D layer scenes: "art|modes", depth.  modes: in<a>-<b> / out<a>-<b> fade over the LINE's progress,
+             # cy<n>_<k> cycling frames (snow), brth/tall breathing, shake, flick, mon, blink, sway, slideL/R, die, dead, ripple, pour
+ "reveal": [("sm_bg", 1), ("sm_tendrils|sway", 1.02), ("sm_glow|flick", 1), ("sm_body|tall", 1.03)] + [(f"sm_head{k}|cy4_{k} tall", 1.03) for k in range(4)],
  "marcus": [("m_office", 1), ("m_monglow|mon", 1), ("m_lamp|flick", 1), ("m_marcus|brth", 1.05), ("m_blink|blink brth", 1.05)],
+ "desk": [("d_desk", 1), ("m_monglow|mon", 1)],
+ "board": [("d_board", 1)],
+ "note_wide": [("n_wide", 1), ("m_lamp|flick", 1)],
+ "note": [("n_note", 1)],
+ "glass": [("g_glass", 1)],
+ "dossier": [("x_dossier", 1), ("x_marks|in0.7-0.8", 1)],
+ "eye": [("e_eye|brth", 1)],
+ "watch": [("w_watch", 1)] + [(f"w_snow{k}|cy3_{k}", 1) for k in range(3)],
+ "monitors": [("mo_bank", 1), ("mo_dead|dead", 1)],
+ "cam4": [("c4_tv", 1)] + C4,
+ "cam4_shape": [("c4_tv", 1)] + C4 + [("c4_ghost|in0.45-1", 1)],
+ "cam4_man": [("c4_tv", 1)] + C4 + [("c4_man|in0-0.25", 1)],
+ "reach": [("r_reach", 1), ("m_monglow|mon", 1)],
+ "freeze": [("f_bg", 1), ("m_monglow|mon", 1), ("f_marcus|shake brth", 1.05)],
+ "map": [("p_map", 1)],
+ "door_cam": [("dc_cam", 1)],
+ "blast": [("b_alarm", 1), ("b_lit|die", 1)],
+ "blastdoor": [("bd_bg", 1), ("bd_L|slideL", 1), ("bd_R|slideR", 1)],
+ "protocol": [("pr_card", 1)],
+ "floor0": [("fl_bg", 1)],
+ "floor": [("fl_bg", 1), ("fl_shadow|in0.2-0.95", 1)],
+ "chair": [("ch_chair", 1)],
+ "floor_t": [("fl_bg", 1), ("fl_shadow", 1), ("fl_tend|sway", 1.03)],
+ "floor_e": [("fl_bg", 1), ("fl_tend|out0.05-0.9 sway", 1.03)],
+ "neck": [("nk_neck|brth", 1), ("nk_tend|in0-0.55 sway", 1.03)],
+ "hiss": [("hs_marcus|shake", 1.04)] + [(f"hs_lines{k}|cy3_{k}", 1) for k in range(3)],
+ "lightson": [("lo_bg|emerg", 1), ("m_marcus|brth", 1.05), ("lo_glow|emerg", 1)],
+ "relief": [("lo_bg", 1), ("rl_marcus|brth", 1.05), ("lo_glow|flick", 1)],
+ "breakroom": [("bk_room", 1)],
+ "pour": [("bk_room", 1), ("bk_pour|pour", 1)],
+ "mug": [("mg_mug", 1), ("mg_ripple|ripple", 1)],
+ "reflect": [("mg_mug", 1), ("mg_ripple|ripple", 1), ("mg_fig|in0.1-0.5", 1)],
+ "reflect2": [("mg_mug", 1), ("mg_ripple|ripple", 1), ("mg_fig", 1)],
 }
-NOSPLIT = {"reveal", "marcus", "cam4_man", "mug", "reflect"}
-SWEEP = {"desk", "monitors", "floor", "lightson"}         # flashlight sweep in; every other story cut is a dark blink
+ALT_LINE = {"s02": "board", "s04": "glass", "s06": "watch", "s09": "cam4_shape", "s11": "map", "s13": "blastdoor",
+            "s14": "floor0", "s15": "chair", "s22": "pour"}          # long lines: the second half cuts to a new picture
+NOSPLIT = {"reveal", "marcus", "cam4", "cam4_man", "mug", "reflect", "reflect2", "floor_e"}
+SWEEP = {"desk", "monitors", "floor", "lightson", "breakroom"}   # flashlight sweep in; every other story cut is a dark blink
 
 # ---------------------------------------------------------------- shots
 shots = [dict(scene="corridor", t0=0.0, t1=REVEAL, cam=[1, 540, 960, 1, 540, 960]),
-         dict(scene="reveal", t0=REVEAL, t1=STORY_IN, cam=list(LN["i06"]["cam"]))]
+         dict(scene="reveal", t0=REVEAL, t1=STORY_IN, cam=list(LN["i06"]["cam"]), L0=REVEAL, L1=STORY_IN)]
 story = [l for l in TL if l["id"].startswith("s")]
 for i, l in enumerate(story):
     t0 = STORY_IN if i == 0 else round(l["start"] - .08, 3)
     t1 = END if i == len(story) - 1 else round(story[i + 1]["start"] - .08, 3)
-    shots.append(dict(scene=l["scene"], t0=t0, t1=t1, cam=l["cam"]))
+    shots.append(dict(scene=l["scene"], t0=t0, t1=t1, cam=l["cam"], L0=t0, L1=t1, line=l["id"],
+                      cutpts=[round(l["start"] + o - .1, 3) for o in l["offs"][1:]]))
 out = []
-for s in shots:   # a fresh illustration every ~2.5-3.5 s: long lines get a second camera move
+for s in shots:   # a fresh picture every ~2.5-3.5 s: long lines cut on a sentence break (or halfway) to a second shot
     d = s["t1"] - s["t0"]
-    if s["scene"] not in NOSPLIT and s["scene"] not in ("corridor",) and d > 3.6:
-        m = round(s["t0"] + d / 2, 3); c = s["cam"]
-        out += [dict(s, t1=m, cam=[c[0], c[1], c[2], (c[0] + c[3]) / 2, (c[1] + c[4]) / 2, (c[2] + c[5]) / 2]),
-                dict(s, t0=m, cam=[c[3] * 1.06, c[4], c[5] + 30, c[3] * 1.16, c[4], c[5] - 10])]
+    if s["scene"] not in NOSPLIT and s["scene"] != "corridor" and d > 3.6:
+        good = [x for x in s.get("cutpts", []) if s["t0"] + .3 * d < x < s["t0"] + .72 * d]
+        m = round(min(good, key=lambda x: abs(x - s["t0"] - d / 2)) if good else s["t0"] + d / 2, 3)
+        c = s["cam"]
+        a_ = dict(s, t1=m, cam=[c[0], c[1], c[2], (c[0] + c[3]) / 2, (c[1] + c[4]) / 2, (c[2] + c[5]) / 2])
+        b_ = dict(s, t0=m, cam=[c[3] * 1.06, c[4], c[5] + 30, c[3] * 1.16, c[4], c[5] - 10])
+        if s.get("line") in ALT_LINE:
+            b_ = dict(b_, scene=ALT_LINE[s["line"]], cam=[1.03, 540, 960, 1.13, 540, 930], L0=m)
+        out += [a_, b_]
     else:
         out.append(s)
 shots = out
+for s in shots: s.pop("cutpts", None)
 
 # ---------------------------------------------------------------- captions: <=5 words / ~22 chars, all caps, yellow key words
 INK = [False]
@@ -120,7 +163,14 @@ for name, ls in SCENES.items():
     inner = []
     for src, depth in ls:
         key, _, mode = src.partition("|")
-        inner.append(f'<img class="L {mode}" data-depth="{depth}" src="art/{key}.png">')
+        data = ""
+        for tok in mode.split():
+            m_ = re.fullmatch(r"(in|out)([\d.]+)-([\d.]+)", tok)
+            if m_: data += f' data-{m_.group(1)}="{m_.group(2)},{m_.group(3)}"'
+            m_ = re.fullmatch(r"cy(\d)_(\d)", tok)
+            if m_: data += f' data-cy="{m_.group(1)},{m_.group(2)}"'
+        cls = " ".join(t for t in mode.split() if not re.match(r"(in|out)[\d.]|cy\d", t))
+        inner.append(f'<img class="L {cls}" data-depth="{depth}"{data} src="art/{key}.png">')
     layers_html.append(f'<div class="scene" id="sc-{name}">{"".join(inner)}</div>')
 
 HTML = f"""<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="look.css"></head><body><div id="stage">
