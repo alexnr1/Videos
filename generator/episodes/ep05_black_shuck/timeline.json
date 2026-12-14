@@ -1,36 +1,78 @@
 [
  {
-  "id": "l01",
+  "id": "b01",
   "voice": "N",
-  "text": "Lights out. If you're walking down an empty road at 3 AM and see two burning red eyes in the fog... *freeze.*",
+  "text": "It's 3 AM, you're alone on this road, and something with burning red eyes is *following you.*",
   "start": 0.1,
-  "dur": 7.129,
+  "dur": 5.596,
   "scene": "hook",
   "cam": [
    1.03,
    540,
    960,
-   1.16,
-   470,
-   980
+   1.14,
+   430,
+   900
   ],
   "sents": [
-   "Lights out.",
-   "If you're walking down an empty road at 3 AM and see two burning red eyes in the fog...",
-   "*freeze.*"
+   "It's 3 AM, you're alone on this road, and something with burning red eyes is *following you.*"
   ],
   "offs": [
-   0.0,
-   0.871,
-   6.107
+   0.0
   ]
  },
  {
-  "id": "l02",
+  "id": "b02",
   "voice": "N",
-  "text": "That is *Black Shuck.* Follow these three rules, or you don't make it *home.*",
-  "start": 7.479,
-  "dur": 4.494,
+  "text": "You have until the next streetlamp goes *out.*",
+  "start": 5.896,
+  "dur": 2.402,
+  "scene": "lamp",
+  "cam": [
+   1.04,
+   560,
+   900,
+   1.2,
+   600,
+   760
+  ],
+  "sents": [
+   "You have until the next streetlamp goes *out.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "b03",
+  "voice": "N",
+  "text": "And one detail tells you if you're *already dead*... most people miss it.",
+  "start": 8.598,
+  "dur": 4.069,
+  "scene": "phone",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.16,
+   540,
+   900
+  ],
+  "sents": [
+   "And one detail tells you if you're *already dead*...",
+   "most people miss it."
+  ],
+  "offs": [
+   0.0,
+   3.081
+  ]
+ },
+ {
+  "id": "b04",
+  "voice": "N",
+  "text": "That's *Black Shuck*, the hellhound of East Anglia.",
+  "start": 12.968,
+  "dur": 3.35,
   "scene": "reveal",
   "cam": [
    1.04,
@@ -38,71 +80,21 @@
    980,
    1.18,
    540,
-   900
+   880
   ],
   "sents": [
-   "That is *Black Shuck.* Follow these three rules, or you don't make it *home.*"
+   "That's *Black Shuck*, the hellhound of East Anglia."
   ],
   "offs": [
    0.0
   ]
  },
  {
-  "id": "l03",
+  "id": "b05",
   "voice": "N",
-  "text": "For centuries, people in East Anglia have met it on lonely roads: a black dog as big as a calf... with eyes like *burning coals.*",
-  "start": 13.423,
-  "dur": 8.252,
-  "scene": "lore",
-  "cam": [
-   1.04,
-   540,
-   960,
-   1.14,
-   620,
-   980
-  ],
-  "sents": [
-   "For centuries, people in East Anglia have met it on lonely roads:",
-   "a black dog as big as a calf...",
-   "with eyes like *burning coals.*"
-  ],
-  "offs": [
-   0.0,
-   3.891,
-   6.294
-  ]
- },
- {
-  "id": "l04",
-  "voice": "N",
-  "text": "In 1577, during a storm, it burst into two churches and killed people at prayer. Its *scorch marks* are still on Blythburgh's church door *today.*",
-  "start": 21.925,
-  "dur": 10.242,
-  "scene": "church",
-  "cam": [
-   1.04,
-   540,
-   900,
-   1.16,
-   540,
-   980
-  ],
-  "sents": [
-   "In 1577, during a storm, it burst into two churches and killed people at prayer.",
-   "Its *scorch marks* are still on Blythburgh's church door *today.*"
-  ],
-  "offs": [
-   0.0,
-   6.713
-  ]
- },
- {
-  "id": "l05",
-  "voice": "N",
-  "text": "Rule one: *never look into its eyes.*",
-  "start": 32.517,
-  "dur": 2.727,
+  "text": "Rule one: *never look at its eyes.*",
+  "start": 17.768,
+  "dur": 2.09,
   "scene": "rule1",
   "cam": [
    1.05,
@@ -114,19 +106,19 @@
   ],
   "sents": [
    "Rule one:",
-   "*never look into its eyes.*"
+   "*never look at its eyes.*"
   ],
   "offs": [
    0.0,
-   1.161
+   0.673
   ]
  },
  {
-  "id": "l06",
+  "id": "b06",
   "voice": "N",
-  "text": "The old stories say anyone who meets its stare dies within the *year.* So look down at your shoes. Count your breaths. Let it *watch you.*",
-  "start": 35.494,
-  "dur": 8.407,
+  "text": "Meet its stare, and you die within the year. Eyes on your shoes. Let it *watch you.*",
+  "start": 20.108,
+  "dur": 5.18,
   "scene": "shoes",
   "cam": [
    1.04,
@@ -134,31 +126,53 @@
    1000,
    1.14,
    540,
-   1100
+   900
   ],
   "sents": [
-   "The old stories say anyone who meets its stare dies within the *year.* So look down at your shoes.",
-   "Count your breaths.",
+   "Meet its stare, and you die within the year.",
+   "Eyes on your shoes.",
    "Let it *watch you.*"
   ],
   "offs": [
    0.0,
-   6.004,
-   7.188
+   2.44,
+   3.973
   ]
  },
  {
-  "id": "l07",
+  "id": "b07",
   "voice": "N",
-  "text": "Rule two: *never run.*",
-  "start": 44.251,
-  "dur": 1.95,
+  "text": "But rule two is where most people *die.*",
+  "start": 25.588,
+  "dur": 2.326,
   "scene": "rule2",
   "cam": [
-   1.05,
+   1.04,
    540,
    1000,
-   1.2,
+   1.12,
+   540,
+   980
+  ],
+  "sents": [
+   "But rule two is where most people *die.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "b08",
+  "voice": "N",
+  "text": "Rule two: *never run.*",
+  "start": 28.164,
+  "dur": 2.037,
+  "scene": "rule2",
+  "cam": [
+   1.12,
+   540,
+   980,
+   1.22,
    540,
    960
   ],
@@ -168,15 +182,15 @@
   ],
   "offs": [
    0.0,
-   0.917
+   0.992
   ]
  },
  {
-  "id": "l08",
+  "id": "b09",
   "voice": "N",
-  "text": "Running tells it you're *prey.* So you walk. Slow. Steady... even when the hedge beside you starts to *breathe.*",
-  "start": 46.452,
-  "dur": 7.614,
+  "text": "Running tells it you're *prey.* So walk... even when the hedge beside you starts to *breathe.*",
+  "start": 30.452,
+  "dur": 6.084,
   "scene": "hedge",
   "cam": [
    1.04,
@@ -187,48 +201,70 @@
    980
   ],
   "sents": [
-   "Running tells it you're *prey.* So you walk.",
-   "Slow.",
-   "Steady...",
+   "Running tells it you're *prey.* So walk...",
    "even when the hedge beside you starts to *breathe.*"
   ],
   "offs": [
    0.0,
-   2.819,
-   3.748,
-   4.805
+   3.32
   ]
  },
  {
-  "id": "l09",
+  "id": "b10",
   "voice": "N",
-  "text": "Rule three: *never turn around* when you hear heavy paws behind you.",
-  "start": 54.416,
-  "dur": 4.598,
+  "text": "Then the breathing stops. Because now... it's *behind you.*",
+  "start": 36.835,
+  "dur": 4.294,
   "scene": "shadow",
   "cam": [
    1.04,
    540,
    1000,
-   1.12,
+   1.1,
    540,
-   1060
+   1040
   ],
   "sents": [
-   "Rule three:",
-   "*never turn around* when you hear heavy paws behind you."
+   "Then the breathing stops.",
+   "Because now...",
+   "it's *behind you.*"
   ],
   "offs": [
    0.0,
-   0.987
+   1.705,
+   2.959
   ]
  },
  {
-  "id": "l10",
+  "id": "b11",
   "voice": "N",
-  "text": "It follows lonely travellers home. Heavy paws, matching your every step... getting *closer.* Whatever you do... don't look *back.*",
-  "start": 59.263,
-  "dur": 8.313,
+  "text": "Rule three: *never turn around.*",
+  "start": 41.379,
+  "dur": 2.22,
+  "scene": "shadow",
+  "cam": [
+   1.1,
+   540,
+   1040,
+   1.16,
+   540,
+   1080
+  ],
+  "sents": [
+   "Rule three:",
+   "*never turn around.*"
+  ],
+  "offs": [
+   0.0,
+   1.072
+  ]
+ },
+ {
+  "id": "b12",
+  "voice": "N",
+  "text": "Heavy paws match your every step. Behind you, the lamps die one by one. Don't. Look. *Back.*",
+  "start": 43.849,
+  "dur": 8.174,
   "scene": "paws",
   "cam": [
    1.04,
@@ -239,24 +275,50 @@
    1100
   ],
   "sents": [
-   "It follows lonely travellers home.",
-   "Heavy paws, matching your every step...",
-   "getting *closer.* Whatever you do...",
-   "don't look *back.*"
+   "Heavy paws match your every step.",
+   "Behind you, the lamps die one by one.",
+   "Don't.",
+   "Look.",
+   "*Back.*"
   ],
   "offs": [
    0.0,
-   2.163,
-   4.671,
-   7.19
+   2.311,
+   5.632,
+   6.572,
+   7.501
   ]
  },
  {
-  "id": "l11",
+  "id": "b13",
   "voice": "N",
-  "text": "Then you reach your front door. You get inside. You lock it... and the paws *stop.*",
-  "start": 67.926,
-  "dur": 5.117,
+  "text": "Follow all three, and it *has* to let you walk away... unless you made one *fatal mistake* before you even saw it.",
+  "start": 52.323,
+  "dur": 6.181,
+  "scene": "cottage",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.18,
+   560,
+   900
+  ],
+  "sents": [
+   "Follow all three, and it *has* to let you walk away...",
+   "unless you made one *fatal mistake* before you even saw it."
+  ],
+  "offs": [
+   0.0,
+   3.332
+  ]
+ },
+ {
+  "id": "b14",
+  "voice": "N",
+  "text": "You reach your door. You lock it. The paws stop. You *made it.*",
+  "start": 58.804,
+  "dur": 3.846,
   "scene": "home",
   "cam": [
    1.04,
@@ -267,66 +329,88 @@
    900
   ],
   "sents": [
-   "Then you reach your front door.",
-   "You get inside.",
-   "You lock it...",
-   "and the paws *stop.*"
+   "You reach your door.",
+   "You lock it.",
+   "The paws stop.",
+   "You *made it.*"
   ],
   "offs": [
    0.0,
-   1.405,
-   2.519,
-   3.634
+   1.027,
+   1.886,
+   3.209
   ]
  },
  {
-  "id": "l12",
+  "id": "b15",
   "voice": "N",
-  "text": "You did everything right. You didn't look. You didn't run. You never turned around...",
-  "start": 73.343,
-  "dur": 4.949,
-  "scene": "hall2",
+  "text": "But at 3 AM, you checked the time. For one second, your screen went *black*...",
+  "start": 63.0,
+  "dur": 4.55,
+  "scene": "phone",
   "cam": [
-   1.04,
+   1.06,
    540,
    940,
-   1.22,
+   1.2,
    540,
    860
   ],
   "sents": [
-   "You did everything right.",
-   "You didn't look.",
-   "You didn't run.",
-   "You never turned around..."
+   "But at 3 AM, you checked the time.",
+   "For one second, your screen went *black*..."
   ],
   "offs": [
    0.0,
-   1.456,
-   2.513,
-   3.651
+   2.516
   ]
  },
  {
-  "id": "l13",
+  "id": "b16",
   "voice": "N",
-  "text": "...so you never saw it follow you *inside.*",
-  "start": 78.542,
-  "dur": 2.446,
-  "scene": "mirror",
+  "text": "...and two red eyes were already in the glass. That's the detail everyone misses.",
+  "start": 67.751,
+  "dur": 4.398,
+  "scene": "phone",
   "cam": [
-   1.08,
+   1.2,
    540,
-   940,
-   1.22,
-   540,
-   980
+   860,
+   1.42,
+   560,
+   760
   ],
   "sents": [
-   "...so you never saw it follow you *inside.*"
+   "...and two red eyes were already in the glass.",
+   "That's the detail everyone misses."
   ],
   "offs": [
-   0.0
+   0.0,
+   2.446
+  ]
+ },
+ {
+  "id": "b17",
+  "voice": "N",
+  "text": "You broke rule one before you ever saw it... and it's been standing behind you *ever since.*",
+  "start": 72.448,
+  "dur": 4.725,
+  "scene": "mirror",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.2,
+   600,
+   860
+  ],
+  "sents": [
+   "You broke rule one before you ever saw it...",
+   "and it's been standing behind you *ever since.*"
+  ],
+  "offs": [
+   0.0,
+   2.559
   ]
  }
 ]

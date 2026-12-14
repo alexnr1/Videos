@@ -15,57 +15,57 @@ FPS = 30
 END = round(TL[-1]["start"] + TL[-1]["dur"] + HOLD, 2)          # length comes from the voice
 HOOK_END = 5.0                                                  # the top banner holds 0.0-5.0 s
 HOOK = ("IF YOU SEE THIS DOG AT 3 AM", "DO NOT RUN.")
-RULE_TXT = {1: ("NEVER LOOK INTO ITS EYES", ""), 2: ("NEVER RUN", ""), 3: ("NEVER TURN AROUND", "WHEN YOU HEAR HEAVY PAWS BEHIND YOU")}
+RULE_TXT = {1: ("NEVER LOOK AT ITS EYES", ""), 2: ("NEVER RUN", ""), 3: ("NEVER TURN AROUND", "WHEN YOU HEAR HEAVY PAWS BEHIND YOU")}
 TITLE, SUB = "BLACK SHUCK", "CASE FILE 005 // EAST ANGLIA"
 LN = {l["id"]: l for l in TL}
-TITLE_IN = round(LN["l02"]["start"] + LN["l02"]["dur"] + .06, 3)
-STORY_IN = round(LN["l03"]["start"] - .08, 3)
+TITLE_IN = round(LN["b04"]["start"] + LN["b04"]["dur"] + .06, 3)
+STORY_IN = round(LN["b05"]["start"] - .08, 3)
 
 SCENES = {   # layer "art|modes" -- modes animate the still art (living illustrations)
- "hook":   [("hook", 1), ("hook_eyes|eyes", 1), ("fogroll|fogd", 1.03), ("motes|drift", 1.12)],
- "hook2":  [("hook2", 1), ("hook2_eyes|eyes", 1), ("fogroll|fogd", 1.03)],
- "reveal": [("reveal", 1), ("reveal_eyes|eyes", 1), ("reveal_breath|breathe", 1), ("fog_low|fogd", 1.03)],
- "title":  [("title", 1)],
- "lore":   [("lore", 1), ("lore_walk|march", 1), ("fogroll|fogd", 1.05)],
- "church": [("church", 1), ("lightning|strike", 1), ("rain|rain", 1.02)],
- "scorch": [("scorch", 1), ("scorch_glow|candle", 1), ("smoke|drift", 1.06)],
- "rule1":  [("rule1", 1), ("rule1_eyes|eyes", 1), ("fogroll|fogd", 1.04)],
- "shoes":  [("shoes", 1), ("shoes_eyes|eyes ripple", 1), ("breath_me|breathe", 1.05)],
- "rule2":  [("rule2", 1), ("rule2_eyes|eyes", 1), ("fogroll|fogd", 1.04)],
- "hedge":  [("hedge|bob", 1), ("hedge_front|breatheH bob", 1.06), ("hedge_eyes|eyes breatheH bob", 1.06), ("hedge_breath|breathe bob", 1.06), ("motes|drift", 1.12)],
- "shadow": [("shadow|bob", 1), ("shadow_dog|loom bob", 1), ("shadow_me|bob", 1)],
- "paws":   [("paws", 1), ("paw_big|stomp", 1.05)],
- "home":   [("home", 1), ("home_bolt|slide", 1)],
- "hall2":  [("hall2", 1), ("pendulum|pend", 1)],
- "mirror": [("mirror|fade", 1), ("mirror_eyes|eyes", 1), ("mirror_crack|crack", 1)],
+ "hook":    [("hook", 1), ("hook_glow|flick", 1), ("hook_eyes|eyes", 1), ("mistroll|fogd", 1.03), ("hook_phone", 1.0), ("motes|drift", 1.12)],
+ "lamp":    [("lamp", 1), ("lamp_glow1|dies", 1), ("lamp_eyes|eyes", 1), ("mistroll|fogd", 1.03)],
+ "phone":   [("phone_bg", 1), ("phone_eyes|appear", 1), ("phone_lit|lit", 1)],
+ "reveal":  [("reveal", 1), ("reveal_glow|flick", 1), ("reveal_eyes|eyes", 1), ("reveal_breath|breathe", 1), ("mistroll|fogd", 1.03)],
+ "title":   [("title", 1)],
+ "rule1":   [("rule1", 1), ("rule1_eyes|eyes", 1), ("mistroll|fogd", 1.04)],
+ "shoes":   [("shoes", 1), ("shoes_breath|breathe", 1.04)],
+ "rule2":   [("rule2", 1), ("rule2_eyes|eyes", 1), ("mistroll|fogd", 1.04)],
+ "hedge":   [("hedge|bob", 1), ("hedge_glow|flick bob", 1), ("hedge_front|breatheH bob", 1.06), ("hedge_eyes|eyes breatheH bob", 1.06),
+             ("hedge_breath|breathe bob", 1.06), ("motes|drift", 1.12)],
+ "shadow":  [("shadow|bob", 1), ("shadow_dog|loom bob", 1), ("shadow_me|bob", 1)],
+ "paws":    [("paws", 1), ("lamps_die|dieseq", 1), ("paw_big|stomp", 1.05)],
+ "cottage": [("cottage|bob", 1), ("cottage_glow|flick bob", 1), ("mistroll|fogd", 1.03)],
+ "home":    [("home", 1), ("home_bolt|slide", 1)],
+ "mirror":  [("mirror|fade", 1), ("mirror_eyes|eyes", 1), ("mirror_crack|crack", 1)],
 }
-ALT = {"church": "scorch", "paws": "shadow"}          # long line: the second camera move cuts to a different shot
-SWEEP = {"lore", "rule1", "hedge", "shadow", "hall2"}  # flashlight-sweep in; every other cut is a dark blink
-SAME = {("hook", "hook2")}                             # one continuous moment: captions may ride this cut
+ALT = {"paws": "shadow"}                                   # long line: the second camera move cuts to a different shot
+NOSPLIT = {"hook", "lamp", "title", "mirror", "reveal", "phone", "rule2", "shadow"}
+SWEEP = {"phone", "rule1", "hedge", "cottage"}             # phone-torch sweep in; every other cut is a dark blink
+SAME = {("hook", "lamp")}                                  # one continuous moment: captions may ride this cut
 
 # ---------------------------------------------------------------- shots
-l1 = LN["l01"]
-shots = [dict(scene="hook", t0=0.0, t1=HOOK_END, L0=0.0, L1=HOOK_END, cam=list(l1["cam"])),
-         dict(scene="hook2", t0=HOOK_END, t1=round(LN["l02"]["start"] - .08, 3), cam=[1.05, 540, 900, 1.24, 540, 760])]
-story = [l for l in TL if l["id"] != "l01"]
-for i, l in enumerate(story):
+l1, l2 = TL[0], TL[1]
+shots = [dict(scene=l1["scene"], t0=0.0, t1=HOOK_END, L0=0.0, L1=HOOK_END, cam=list(l1["cam"])),
+         dict(scene=l2["scene"], t0=HOOK_END, t1=round(TL[2]["start"] - .08, 3), L0=HOOK_END, L1=round(TL[2]["start"] - .08, 3), cam=list(l2["cam"]))]
+TITLE_AFTER = "b04"
+for i, l in enumerate(TL[2:], 2):
     t0 = round(l["start"] - .08, 3)
-    if l["id"] == "l03": t0 = STORY_IN
-    t1 = END if i == len(story) - 1 else round(story[i + 1]["start"] - .08, 3)
-    if l["id"] == "l02": t1 = TITLE_IN
+    if TL[i - 1]["id"] == TITLE_AFTER: t0 = STORY_IN
+    t1 = END if i == len(TL) - 1 else round(TL[i + 1]["start"] - .08, 3)
+    if l["id"] == TITLE_AFTER: t1 = TITLE_IN
     shots.append(dict(scene=l["scene"], t0=t0, t1=t1, L0=t0, L1=t1, cam=l["cam"] or [1.05, 540, 960, 1.15, 540, 960]))
-    if l["id"] == "l02":
+    if l["id"] == TITLE_AFTER:
         shots.append(dict(scene="title", t0=TITLE_IN, t1=STORY_IN, cam=[1.12, 540, 900, 1.03, 540, 940]))
 out = []
 for s in shots:   # cuts every ~2.5-4 s: long lines get a second camera move (or a second shot)
     d = s["t1"] - s["t0"]
-    if s["scene"] not in ("hook", "hook2", "title", "mirror", "reveal") and d > 3.4:
+    if s["scene"] not in NOSPLIT and d > 3.4:
         m = round(s["t0"] + d / 2, 3)
         c = s["cam"]
         a = dict(s, t1=m, cam=[c[0], c[1], c[2], (c[0] + c[3]) / 2, (c[1] + c[4]) / 2, (c[2] + c[5]) / 2])
         b = dict(s, t0=m, cam=[c[3] * 1.06, c[4], c[5] + 30, c[3] * 1.16, c[4], c[5] - 10])
         if s["scene"] in ALT:
-            b = dict(b, scene=ALT[s["scene"]], cam=[1.06, 540, 900, 1.2, 540, 860])
+            b = dict(b, scene=ALT[s["scene"]], cam=[1.16, 540, 1080, 1.26, 540, 1100])
         out += [a, b]
     else:
         out.append(s)
@@ -137,18 +137,20 @@ def shot_of(name): return next(x for x in shots if x["scene"] == name)
 def shot_t(name): return shot_of(name)["t0"]
 SCARE = round(TL[-1]["start"] + TL[-1]["dur"] + .3, 3)          # the snarl right behind you
 BOOM = round(SCARE + .45, 3)
-ch = shot_of("church")
 RULESPAN = []
 for n in (1, 2, 3):
     ids = [k for k, v in RULES.items() if v == n]
     a = round(LN[ids[0]]["start"] - .08, 3)
     nxt = [l for l in TL if l["start"] > LN[ids[-1]]["start"]]
     RULESPAN.append([a, round(nxt[0]["start"] - .08, 3)])
-EV = dict(freeze=round(cap_with("freeze")["t0"] + .05, 3), reveal=shot_t("reveal"),
+def cap_re(pat, after=0): return next(c for c in caps if re.search(pat, c["html"]) and c["t0"] >= after)
+die0 = cap_with("lamps")["t0"]
+EV = dict(reveal=shot_t("reveal"), lampout=round(cap_re(r"out</b>")["t0"] + .12, 3),
           rules=[r[0] for r in RULESPAN], rulespan=RULESPAN,
-          strike=[round(ch["t0"] + .35, 3), round(ch["t0"] + 1.55, 3), round(ch["t0"] + 2.9, 3)],
-          lock=round(cap_with("lock")["t0"] + .35, 3), stop=round(cap_with("stop")["t0"] + .05, 3),
-          loom=[shot_t("shadow"), RULESPAN[2][1]], step=.87,
+          black=round(cap_with("black")["t0"] + .1, 3), eyes=round(cap_re("eyes", LN["b16"]["start"] - .1)["t0"] + .05, 3),
+          die=[round(die0 + k * .42, 3) for k in range(3)],
+          lock=round(cap_with("lock")["t0"] + .3, 3), stop=round(cap_re("stop", LN["b14"]["start"])["t0"] + .05, 3),
+          loom=[shot_t("shadow"), RULESPAN[2][1]], step=.87, strike=[],
           scare=SCARE, boom=BOOM,
           cuts=[s_["t0"] for s_, p_ in zip(shots[1:], shots) if s_["scene"] != p_["scene"]],
           sweep=[s_["t0"] for s_, p_ in zip(shots[1:], shots) if s_["scene"] != p_["scene"] and s_["scene"] in SWEEP])
@@ -207,10 +209,10 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = u => -(Math.cos(Math.PI * clamp(u, 0, 1)) - 1) / 2;
 const hash = n => {{ const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }};
 const E = D.ev, END_T = {END};
-const SHAKES = [[E.freeze, 30], [E.reveal, 26], [D.title_in, 28], [D.story_in, 10], [E.lock, 16], [E.scare, 40], [E.boom, 56]];
+const SHAKES = [[E.lampout, 22], [E.reveal, 26], [E.black, 18], [E.eyes, 30], [D.title_in, 28], [D.story_in, 10], [E.lock, 16], [E.scare, 40], [E.boom, 56]];
 E.rules.forEach(r => SHAKES.push([r + .05, 24]));
 E.strike.forEach(r => SHAKES.push([r, 14]));
-const PUNCH = [[E.freeze, .07], [E.reveal, .05], [E.lock, .03], [E.scare, .07], [E.boom, .12]];
+const PUNCH = [[E.lampout, .04], [E.reveal, .05], [E.eyes, .06], [E.lock, .03], [E.scare, .07], [E.boom, .12]];
 E.rules.forEach(r => PUNCH.push([r + .05, .04]));
 function punch(t) {{ let p = 0; for (const [t0, a] of PUNCH) {{ const d = t - t0; if (d >= 0 && d < .7) p += a * Math.exp(-d / .13); }} return p; }}
 D.shots.forEach(s => {{ if (s.t0 > 0) SHAKES.push([s.t0, 7]); }});
@@ -273,6 +275,12 @@ function setTime(t) {{
     if (has('breathe')) L.style.opacity = .5 * Math.max(0, Math.sin(t * 1.7)) ** 2;
     if (has('strike')) L.style.opacity = E.strike.some(s0 => (t - s0 >= 0 && t - s0 < .07) || (t - s0 >= .13 && t - s0 < .2)) ? 1 : 0;
     if (has('crack')) L.style.opacity = t >= E.boom ? 1 : 0;
+    const fl1 = hash(Math.floor(t * 18)) > .12 ? 1 : .35;
+    if (has('flick')) L.style.opacity = (.86 + .14 * Math.sin(t * 13) * Math.sin(t * 5.3)) * fl1;
+    if (has('dies')) {{ const dd = t - E.lampout; L.style.opacity = dd >= 0 ? 0 : dd > -1.1 ? (hash(Math.floor(t * 22)) > .45 ? 1 : .08) : .9 + .1 * Math.sin(t * 13); }}
+    if (has('lit')) {{ const dd = t - E.black; L.style.opacity = dd >= 0 ? 0 : dd > -.25 ? (hash(Math.floor(t * 30)) > .5 ? 1 : 0) : 1; }}
+    if (has('appear')) L.style.opacity = ease(clamp((t - E.eyes) / .5, 0, 1));
+    if (has('dieseq')) L.style.opacity = (1 - E.die.filter(x => t >= x).length / 3) * fl1;
   }});
   // ---- the hook banner: 0.0-5.0 s, already up on the very first frame (no fade-in, no flash)
   const hk = $('hook');
@@ -333,7 +341,7 @@ function setTime(t) {{
   const scr = $('scratch');
   if (hash(Math.floor(fr / 3) + 3.3) > .72) {{ scr.style.display = 'block'; scr.style.left = (80 + hash(Math.floor(fr / 3)) * 920) + 'px'; }}
   else scr.style.display = 'none';
-  $('content').style.filter = `sepia(.3) saturate(.95) contrast(1.08) brightness(${{(1.02 + .025 * (hash(fr * .37) - .5)).toFixed(3)}})`;
+  $('content').style.filter = `sepia(.3) saturate(.95) contrast(1.08) brightness(${{(1.1 + .025 * (hash(fr * .37) - .5)).toFixed(3)}})`;
 }}
 window.setTime = setTime;
 </script>

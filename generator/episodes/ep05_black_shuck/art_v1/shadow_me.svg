@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0a0d16"/><stop offset=".3" stop-color="#121a2a"/><stop offset="1" stop-color="#0a0d14"/>
+  </linearGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1d2638"/><stop offset=".6" stop-color="#162030"/><stop offset="1" stop-color="#0e141f"/>
+  </linearGradient>
+  <linearGradient id="pillar" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#11161f"/><stop offset=".35" stop-color="#3a4458"/><stop offset=".6" stop-color="#262e3e"/><stop offset="1" stop-color="#0d1118"/>
+  </linearGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1c2232"/><stop offset=".4" stop-color="#10141d"/><stop offset="1" stop-color="#05070a"/>
+  </linearGradient>
+  <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff1cf" stop-opacity=".55"/><stop offset=".55" stop-color="#ffe7b0" stop-opacity=".16"/>
+    <stop offset="1" stop-color="#ffe7b0" stop-opacity=".05"/>
+  </linearGradient>
+  <radialGradient id="pool" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#fff0c8" stop-opacity=".35"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="alarm" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#ff2b22" stop-opacity=".75"/><stop offset=".35" stop-color="#d0101a" stop-opacity=".3"/>
+    <stop offset="1" stop-color="#600010" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="amber" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset=".15" stop-color="#ffa53a" stop-opacity=".5"/>
+    <stop offset=".5" stop-color="#b8560d" stop-opacity=".14"/><stop offset="1" stop-color="#5a1a05" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="vig" cx=".5" cy=".48" r=".72">
+    <stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".9"/>
+  </radialGradient>
+  <linearGradient id="floorFade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0b0e15" stop-opacity="0"/><stop offset=".55" stop-color="#07090d" stop-opacity=".9"/><stop offset="1" stop-color="#05060a"/>
+  </linearGradient>
+  <pattern id="haz" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="44" height="44" fill="#e0a800"/><rect width="22" height="44" fill="#111"/>
+  </pattern>
+  <filter id="b3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="b10" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="b24" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="glow" x="-300%" y="-300%" width="700%" height="700%">
+    <feGaussianBlur stdDeviation="5" result="b"/><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="c"/>
+    <feMerge><feMergeNode in="c"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="fog" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".005 .016" numOctaves="4" seed="11"/>
+    <feColorMatrix values="0 0 0 0 .45  0 0 0 0 .5  0 0 0 0 .62  0 0 0 1.5 -.72"/>
+  </filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.16"/>
+  </filter>
+  <filter id="grunge" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".02 .06" numOctaves="3" seed="5"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -.55"/>
+  </filter>
+</defs>
+
+<defs>
+  <filter id="ink" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="8" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feMorphology in="d" operator="dilate" radius="2.6" result="dil"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="1" seed="3" result="n2"/>
+    <feDisplacementMap in="dil" in2="n2" scale="3" xChannelSelector="R" yChannelSelector="G" result="dil2"/>
+    <feFlood flood-color="#170e08" result="inkc"/>
+    <feComposite in="inkc" in2="dil2" operator="in" result="outline"/>
+    <feMerge><feMergeNode in="outline"/><feMergeNode in="d"/></feMerge>
+  </filter>
+  <filter id="paper" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="12" result="f"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves="3" seed="4" result="b"/>
+    <feComposite in="f" in2="b" operator="arithmetic" k1="0" k2=".55" k3=".45" k4="0"/>
+    <feColorMatrix values="0 0 0 0 .42  0 0 0 0 .32  0 0 0 0 .22  .9 .3 0 0 -.38"/>
+  </filter>
+  <filter id="hatch" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".004 .25" numOctaves="2" seed="9"/>
+    <feColorMatrix values="0 0 0 0 .1  0 0 0 0 .07  0 0 0 0 .05  0 0 1.6 0 -.95"/>
+  </filter>
+  <radialGradient id="lampWarm" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#ffd890" stop-opacity=".75"/><stop offset=".4" stop-color="#e7a24a" stop-opacity=".25"/><stop offset="1" stop-color="#e7a24a" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="warmCone" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffe2a8" stop-opacity=".55"/><stop offset=".6" stop-color="#f0b860" stop-opacity=".16"/><stop offset="1" stop-color="#f0b860" stop-opacity=".04"/>
+  </linearGradient>
+  <linearGradient id="concrete" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4a4a4c"/><stop offset=".6" stop-color="#3a3a3e"/><stop offset="1" stop-color="#26262a"/>
+  </linearGradient>
+  <linearGradient id="pedSide" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#3a3836"/><stop offset=".35" stop-color="#7a766e"/><stop offset=".7" stop-color="#5a5650"/><stop offset="1" stop-color="#2a2826"/>
+  </linearGradient>
+  <linearGradient id="nightWarm" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0d1018"/><stop offset=".6" stop-color="#1c2230"/><stop offset="1" stop-color="#2a2a30"/>
+  </linearGradient>
+  <radialGradient id="blueCast" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#7ad8ff" stop-opacity=".6"/><stop offset=".5" stop-color="#2f7dff" stop-opacity=".2"/><stop offset="1" stop-color="#2f7dff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="doorWarm" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#ffcf80" stop-opacity=".7"/><stop offset="1" stop-color="#ffcf80" stop-opacity="0"/>
+  </radialGradient>
+</defs><rect width="1080" height="1920" fill="none"/><g opacity=".85"><path d="M500,1960 C500,1700 510,1420 522,1230 L512,1190 C514,1170 530,1160 540,1160 C550,1160 566,1170 568,1190 L558,1230 C570,1420 580,1700 580,1960 Z" fill="#050304"/><path d="M520,1260 L470,1460 L480,1466 L530,1290 Z M560,1260 L610,1460 L600,1466 L550,1290 Z" fill="#050304"/></g></svg>
