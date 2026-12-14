@@ -286,14 +286,14 @@ def lamp():
     b = [HATCH(), night("skl", 1300)]
     b.append(f'<rect x="0" y="1300" width="1080" height="700" fill="#0a0c0e"/>')
     b.append(tree(140, 1500, 1300, .25, 21, "#06070a", 110))
-    b.append(lamppost(700, 1900, 1650, True))
+    b.append(lamppost(700, 1900, 1650, False))
     b.append(hedge2(-1, 22))
     b.append(f'<g opacity=".95">{place(shuck_sil("closed"), 250, 1780, .55, 540, 1490)}</g>')   # low in the verge, under the lamp
     b.append(ground_mist(1520, 260, .3, 23, "#4a5464"))
     return finish(b, .42)
 
 def lamp_glow1():  # (mode: dies) flickers, then goes out on "out."
-    return layer(lamp_glow(700, 1900, 1650) + "".join(
+    return layer(lamppost(700, 1900, 1650, True) + lamp_glow(700, 1900, 1650) + "".join(
         f'<circle cx="{700 + 160*math.cos(a):.0f}" cy="{530 + 120*math.sin(a):.0f}" r="4" fill="#ffe8c0" opacity=".7"/>' for a in (0.4, 1.9, 3.3, 5.1)))   # moths
 
 def lamp_eyes():
