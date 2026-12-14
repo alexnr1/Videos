@@ -1,0 +1,24 @@
+{
+ "note": "elevator floors -01..-13 (shuffled, seeded); -14 = the breached floor, THE ALTERNATE. Fresh: nuckelavee, flatwoods, baba_yaga",
+ "floors": [
+  "gerald",
+  "baba_yaga",
+  "krampus",
+  "cheems",
+  "hat_man",
+  "mothman",
+  "siren",
+  "bloody_mary",
+  "scp096",
+  "goose",
+  "nuckelavee",
+  "skinwalker",
+  "flatwoods"
+ ],
+ "breach": "alternate",
+ "fresh": [
+  "nuckelavee",
+  "flatwoods",
+  "baba_yaga"
+ ]
+}

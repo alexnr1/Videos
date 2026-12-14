@@ -1,0 +1,71 @@
+@font-face{font-family:Anton;src:url('../../fonts/Anton-Regular.ttf')}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+#content{position:absolute;inset:0;filter:sepia(.22) saturate(.95) contrast(1.06) brightness(1.04)}
+/* ---- elevator drop (screen space) */
+#elev{position:absolute;inset:0;overflow:hidden;background:#050404;transform-origin:540px 900px}
+#elev>*{position:absolute;left:0;top:0}
+#shaft{width:1080px;height:1920px;overflow:hidden}
+#shaft img.fl{position:absolute;left:0;width:1080px;height:1500px}
+#elev img.alt{position:absolute;left:0;width:1080px;height:1500px;opacity:0}
+#sparks,#gate{width:1080px;height:1920px}
+#frame{width:1080px;height:1920px}
+#bulb{left:80px;width:200px;height:700px;transform-origin:100px 0}
+#bglow{width:1080px;height:1920px;mix-blend-mode:screen;background:radial-gradient(circle at 180px 600px, rgba(255,214,150,.30) 0px, rgba(255,200,130,.10) 420px, rgba(0,0,0,0) 900px)}
+#edark{width:1080px;height:1920px;opacity:0}
+#nixie{left:782px;top:540px;width:262px;height:186px;box-sizing:border-box;background:linear-gradient(#4a3a26,#2a2016);border:6px solid #0c0907;border-radius:10px;
+  box-shadow:inset 0 0 0 3px #a8823c, 0 8px 0 rgba(0,0,0,.6);text-align:center}
+#nixie .lb{font-family:Anton;font-size:22px;letter-spacing:6px;color:#e8c878;line-height:30px;margin-top:4px}
+#nixie .tubes{display:flex;justify-content:center;gap:8px}
+#nixie .tb{width:66px;height:118px;border-radius:30px 30px 8px 8px;background:radial-gradient(ellipse at 50% 40%,#3a1c10,#120a06 70%);border:3px solid #0c0907;
+  box-shadow:inset 0 0 12px rgba(255,140,60,.25), inset 6px 0 0 rgba(255,255,255,.06);position:relative;overflow:hidden}
+#nixie .tb:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 2px,transparent 2px 7px),repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 2px,transparent 2px 7px)}
+#nixie .tb span{position:absolute;left:0;right:0;top:8px;font-family:Anton;font-size:92px;line-height:100px;color:#ffb05a;
+  text-shadow:0 0 6px #ff7a1a,0 0 16px #ff5a0a,0 0 30px #ff3a00}
+#nixie .tb i{position:absolute;left:0;right:0;top:8px;font-family:Anton;font-size:92px;line-height:100px;font-style:normal;color:rgba(255,140,60,.07)}
+#nixie .ar{position:absolute;left:12px;top:40px;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:20px solid #ff3a20;filter:drop-shadow(0 0 8px #ff3a20)}
+#hook{position:absolute;left:0;top:398px;width:1080px;text-align:center;display:none}
+#hook span{display:inline-block;font-family:Anton;font-size:84px;line-height:104px;letter-spacing:3px;color:#ffd21c;background:#c41c12;padding:0 34px;
+  border:6px solid #000;box-shadow:0 8px 0 #000;transform:rotate(-2deg);-webkit-text-stroke:10px #000;paint-order:stroke fill}
+/* ---- 2D story scenes */
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;transform-origin:0 0}
+.L{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+/* ---- film look */
+.warm{position:absolute;inset:0;background:#d6b07a;opacity:.14;mix-blend-mode:multiply}
+.lift{position:absolute;inset:0;background:#2e2012;opacity:.16;mix-blend-mode:screen}
+.vig2{position:absolute;inset:0;background:radial-gradient(ellipse 80% 72% at 50% 46%, rgba(0,0,0,0) 50%, rgba(16,8,3,.5) 82%, rgba(6,3,1,.82) 100%)}
+.grain{position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay}
+.dust{position:absolute;inset:0;opacity:.85}
+#scratch{position:absolute;top:0;width:3px;height:1920px;background:rgba(255,246,220,.35);display:none}
+#black{position:absolute;inset:0;background:#000;opacity:0}
+#flash{position:absolute;inset:0;background:#fff2dc;opacity:0}
+#torch{position:absolute;inset:0;opacity:0;pointer-events:none}
+/* ---- channel plaque (corridor + reveal) */
+#header{position:absolute;left:0;top:150px;width:1080px;text-align:center}
+#header .plq{position:relative;display:inline-block;padding:12px 44px 14px;background:rgba(16,12,10,.92);border:4px solid #6e1a12;
+  box-shadow:0 0 26px rgba(255,120,40,.25), inset 0 0 18px rgba(255,90,30,.12)}
+#header .t{font-family:Anton;font-size:108px;line-height:1;color:#efe3c8;letter-spacing:6px}
+#header .t span{color:#e0321e}
+#header .f{display:block;margin:10px -14px 2px;background:linear-gradient(#c42a1c,#8e1810);color:#f8ecd2;font-family:Anton;font-size:56px;line-height:1.08;letter-spacing:30px;padding:2px 0 6px 30px;border:4px solid #140a06;box-shadow:inset 0 2px 0 rgba(255,200,150,.35), 0 0 22px rgba(255,70,30,.35);text-shadow:0 3px 0 #3a0a06}
+#header .rv{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d8c8a8,#5a4a3a);box-shadow:0 0 0 2px #140a06}
+/* ---- live HUD pills (story) */
+#hud{position:absolute;left:0;top:218px;width:1080px;text-align:center;display:none}
+#hud>div{display:inline-block;font-family:Anton;border-radius:40px;margin-bottom:10px;white-space:nowrap}
+#hud .p1{font-size:30px;line-height:50px;padding:0 30px;color:#f2c45a;letter-spacing:3px;background:linear-gradient(#3a2414,#24160c);border:3px solid #a8782c;box-shadow:0 4px 0 rgba(0,0,0,.6)}
+#hud .p2{font-size:40px;line-height:62px;padding:0 34px 0 30px;color:#fff;letter-spacing:2px;background:rgba(12,10,9,.88);border:3px solid #4a4038;box-shadow:0 4px 0 rgba(0,0,0,.6)}
+#hud .p2 i{display:inline-block;width:18px;height:18px;border-radius:50%;background:#ff3326;margin:0 16px 6px 0;vertical-align:middle;box-shadow:0 0 12px #ff3326}
+#hud .p3{font-size:28px;line-height:46px;padding:0 26px;color:#efe3c8;letter-spacing:4px;background:rgba(20,16,12,.86);border:3px solid #a8782c}
+/* ---- title card */
+#title{position:absolute;left:0;width:1080px;top:1210px;text-align:center;display:none}
+#title .n{font-family:Anton;font-size:156px;line-height:1;color:#fff;letter-spacing:2px;-webkit-text-stroke:14px #000;paint-order:stroke fill;
+  text-shadow:0 10px 0 #000, 0 0 40px rgba(0,0,0,.9)}
+#title .n .g2{color:#ffd21c}
+#title .c{margin-top:22px}
+#title .c span{display:inline-block;min-width:10px;font-family:Anton;font-size:56px;line-height:76px;letter-spacing:8px;color:#fff;background:#c41c12;padding:0 30px;
+  border:5px solid #000;box-shadow:0 8px 0 #000;transform:rotate(-2deg)}
+/* ---- captions: chunky white, key words yellow, heavy outline */
+#cap{position:absolute;left:40px;width:1000px;top:1400px;transform:translateY(-50%);text-align:center;text-transform:uppercase;white-space:nowrap;
+  font-family:Anton;font-size:96px;line-height:1.05;color:#fff;letter-spacing:1px;
+  -webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:0 8px 0 #000, 0 10px 26px rgba(0,0,0,.9)}
+#cap b{color:#ffd21c;font-weight:400}
+#cap.intro{top:1660px}

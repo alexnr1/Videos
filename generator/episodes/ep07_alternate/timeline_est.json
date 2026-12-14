@@ -1,0 +1,599 @@
+[
+ {
+  "id": "i01",
+  "voice": "N",
+  "text": "Lights *out.*",
+  "start": 0.1,
+  "dur": 0.733,
+  "scene": "elevator",
+  "cam": null,
+  "sents": [
+   "Lights *out.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "i02",
+  "voice": "N",
+  "text": "The elevator just stopped on Floor *Fourteen.*",
+  "start": 1.033,
+  "dur": 2.933,
+  "scene": "elevator",
+  "cam": null,
+  "sents": [
+   "The elevator just stopped on Floor *Fourteen.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "i03",
+  "voice": "N",
+  "text": "Guess which floor before the brakes *lock...*",
+  "start": 4.116,
+  "dur": 2.867,
+  "scene": "elevator",
+  "cam": null,
+  "sents": [
+   "Guess which floor before the brakes *lock...*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "i04",
+  "voice": "N",
+  "text": "it's...",
+  "start": 7.9,
+  "dur": 0.467,
+  "scene": "elevator",
+  "cam": null,
+  "sents": [
+   "it's..."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "i05",
+  "voice": "N",
+  "text": "The Alternate.",
+  "start": 8.6,
+  "dur": 0.933,
+  "scene": "elevator",
+  "cam": null,
+  "sents": [
+   "The Alternate."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s01",
+  "voice": "N",
+  "text": "You're *Leo.*",
+  "start": 10.0,
+  "dur": 0.733,
+  "scene": "leo",
+  "cam": [
+   1.04,
+   540,
+   820,
+   1.12,
+   540,
+   760
+  ],
+  "sents": [
+   "You're *Leo.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s02",
+  "voice": "N",
+  "text": "Night-shift emergency services *dispatcher.*",
+  "start": 10.933,
+  "dur": 2.8,
+  "scene": "leo",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.12,
+   560,
+   900
+  ],
+  "sents": [
+   "Night-shift emergency services *dispatcher.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s03",
+  "voice": "N",
+  "text": "At two-fourteen AM, a call comes in from a woman whispering from inside her *bedroom closet.*",
+  "start": 13.983,
+  "dur": 6.067,
+  "scene": "call",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.14,
+   540,
+   900
+  ],
+  "sents": [
+   "At two-fourteen AM, a call comes in from a woman whispering from inside her *bedroom closet.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s04",
+  "voice": "N",
+  "text": "She says someone broke into her house... and it sounds exactly like her *husband* downstairs.",
+  "start": 20.25,
+  "dur": 6.3,
+  "scene": "closet",
+  "cam": [
+   1.04,
+   540,
+   900,
+   1.14,
+   540,
+   860
+  ],
+  "sents": [
+   "She says someone broke into her house...",
+   "and it sounds exactly like her *husband* downstairs."
+  ],
+  "offs": [
+   0.0,
+   2.967
+  ]
+ },
+ {
+  "id": "s05",
+  "voice": "N",
+  "text": "You check the *caller ID* on your screen.",
+  "start": 26.85,
+  "dur": 2.6,
+  "scene": "callerid",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.12,
+   540,
+   920
+  ],
+  "sents": [
+   "You check the *caller ID* on your screen."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s06",
+  "voice": "N",
+  "text": "*Her husband's phone* is the one calling you.",
+  "start": 29.7,
+  "dur": 2.867,
+  "scene": "callerid2",
+  "cam": [
+   1.08,
+   540,
+   900,
+   1.22,
+   540,
+   880
+  ],
+  "sents": [
+   "*Her husband's phone* is the one calling you."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s07",
+  "voice": "N",
+  "text": "Then a *second line* rings.",
+  "start": 32.867,
+  "dur": 1.667,
+  "scene": "lines",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.14,
+   540,
+   920
+  ],
+  "sents": [
+   "Then a *second line* rings."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s08",
+  "voice": "N",
+  "text": "Same number. Same voice. Same exact words... *word for word,* like a recording.",
+  "start": 34.734,
+  "dur": 5.833,
+  "scene": "wave",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.12,
+   540,
+   940
+  ],
+  "sents": [
+   "Same number.",
+   "Same voice.",
+   "Same exact words...",
+   "*word for word,* like a recording."
+  ],
+  "offs": [
+   0.0,
+   1.1,
+   2.133,
+   3.7
+  ]
+ },
+ {
+  "id": "s09",
+  "voice": "N",
+  "text": "You tell her: do not make a *sound,*",
+  "start": 40.867,
+  "dur": 2.5,
+  "scene": "leo_talk",
+  "cam": [
+   1.04,
+   540,
+   840,
+   1.12,
+   540,
+   800
+  ],
+  "sents": [
+   "You tell her:",
+   "do not make a *sound,*"
+  ],
+  "offs": [
+   0.0,
+   1.167
+  ]
+ },
+ {
+  "id": "s10",
+  "voice": "N",
+  "text": "and whatever you do, *do not look* through the closet slats.",
+  "start": 43.517,
+  "dur": 3.867,
+  "scene": "slats",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.18,
+   540,
+   920
+  ],
+  "sents": [
+   "and whatever you do, *do not look* through the closet slats."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s11",
+  "voice": "N",
+  "text": "Why? Because Alternates don't break down *doors...*",
+  "start": 47.684,
+  "dur": 3.5,
+  "scene": "dossier",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.14,
+   540,
+   900
+  ],
+  "sents": [
+   "Why?",
+   "Because Alternates don't break down *doors...*"
+  ],
+  "offs": [
+   0.0,
+   0.567
+  ]
+ },
+ {
+  "id": "s12",
+  "voice": "N",
+  "text": "they wait for you to *see their face* so they can *steal yours.*",
+  "start": 51.384,
+  "dur": 4.0,
+  "scene": "face",
+  "cam": [
+   1.04,
+   540,
+   900,
+   1.2,
+   540,
+   860
+  ],
+  "sents": [
+   "they wait for you to *see their face* so they can *steal yours.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s13",
+  "voice": "N",
+  "text": "You hear footsteps coming up her stairs on *speakerphone.*",
+  "start": 55.734,
+  "dur": 3.733,
+  "scene": "stairs",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.14,
+   540,
+   900
+  ],
+  "sents": [
+   "You hear footsteps coming up her stairs on *speakerphone.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s14",
+  "voice": "N",
+  "text": "Slow. *Heavy.*",
+  "start": 59.667,
+  "dur": 1.033,
+  "scene": "stairs2",
+  "cam": [
+   1.1,
+   540,
+   1000,
+   1.22,
+   540,
+   980
+  ],
+  "sents": [
+   "Slow.",
+   "*Heavy.*"
+  ],
+  "offs": [
+   0.0,
+   0.633
+  ]
+ },
+ {
+  "id": "s15",
+  "voice": "N",
+  "text": "The closet door *creaks open.*",
+  "start": 60.95,
+  "dur": 1.867,
+  "scene": "closet_open",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.16,
+   540,
+   920
+  ],
+  "sents": [
+   "The closet door *creaks open.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s16",
+  "voice": "N",
+  "text": "*Silence.*",
+  "start": 63.167,
+  "dur": 0.533,
+  "scene": "silence",
+  "cam": [
+   1.06,
+   540,
+   840,
+   1.12,
+   540,
+   820
+  ],
+  "sents": [
+   "*Silence.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s17",
+  "voice": "N",
+  "text": "Then a calm voice whispers into the *receiver:*",
+  "start": 64.05,
+  "dur": 3.0,
+  "scene": "receiver",
+  "cam": [
+   1.04,
+   540,
+   900,
+   1.16,
+   540,
+   860
+  ],
+  "sents": [
+   "Then a calm voice whispers into the *receiver:*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s18",
+  "voice": "N",
+  "text": "\"Thanks for keeping her *quiet,* Leo.",
+  "start": 67.3,
+  "dur": 2.333,
+  "scene": "receiver2",
+  "cam": [
+   1.12,
+   540,
+   880,
+   1.24,
+   540,
+   860
+  ],
+  "sents": [
+   "\"Thanks for keeping her *quiet,* Leo."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s19",
+  "voice": "N",
+  "text": "I'm heading to *your building* next.\"",
+  "start": 69.833,
+  "dur": 2.333,
+  "scene": "map",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.16,
+   540,
+   920
+  ],
+  "sents": [
+   "I'm heading to *your building* next.\""
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s20",
+  "voice": "N",
+  "text": "The dispatcher line goes *dead.*",
+  "start": 72.466,
+  "dur": 2.0,
+  "scene": "dead",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.12,
+   540,
+   940
+  ],
+  "sents": [
+   "The dispatcher line goes *dead.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s21",
+  "voice": "N",
+  "text": "Your office hallway motion sensor turns *red...*",
+  "start": 74.766,
+  "dur": 3.067,
+  "scene": "sensor",
+  "cam": [
+   1.04,
+   540,
+   960,
+   1.16,
+   540,
+   920
+  ],
+  "sents": [
+   "Your office hallway motion sensor turns *red...*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s22",
+  "voice": "N",
+  "text": "and a voice that sounds exactly like your own knocks on your *glass door:*",
+  "start": 78.033,
+  "dur": 4.8,
+  "scene": "glassdoor",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.14,
+   540,
+   920
+  ],
+  "sents": [
+   "and a voice that sounds exactly like your own knocks on your *glass door:*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "s23",
+  "voice": "N",
+  "text": "\"Hey Leo... you forgot your *keys.*\"",
+  "start": 83.133,
+  "dur": 2.5,
+  "scene": "keys",
+  "cam": [
+   1.06,
+   540,
+   900,
+   1.3,
+   540,
+   820
+  ],
+  "sents": [
+   "\"Hey Leo...",
+   "you forgot your *keys.*\""
+  ],
+  "offs": [
+   0.0,
+   1.033
+  ]
+ }
+]
