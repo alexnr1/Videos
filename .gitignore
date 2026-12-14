@@ -1,1 +1,3 @@
 work/
+# Local secrets written by `elevenlabs onboard`
+/.env
