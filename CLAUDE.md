@@ -62,6 +62,10 @@ with a one-line reminder of where the Schedule option is on YouTube, TikTok and 
 Every kit also includes an **Instagram comment poll** (question + 4 options, pinned): options that make people
 reply with their own pick or argue (e.g. "MY month got robbed") work best.
 
+**Exception: The Quiet Kid** (and other story series for the second YouTube channel) is posted **only on the second
+YouTube channel**. Its kit is YouTube-only: title, description, pinned comment, a schedule time and a YouTube
+Community-post poll for the next part's A/B choice. No TikTok or Instagram text for it.
+
 ## Quality and "credits"
 
 - When the user says to be careful with credits, they mean **Claude session usage**: plan well, check contact
