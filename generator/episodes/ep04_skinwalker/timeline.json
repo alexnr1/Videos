@@ -1,0 +1,338 @@
+[
+ {
+  "id": "l01",
+  "voice": "N",
+  "text": "Lights out. Which *menace* broke containment tonight?",
+  "start": 0.15,
+  "dur": 3.308,
+  "scene": "hall",
+  "cam": null,
+  "sents": [
+   "Lights out.",
+   "Which *menace* broke containment tonight?"
+  ],
+  "offs": [
+   0.0,
+   0.801
+  ]
+ },
+ {
+  "id": "l02",
+  "voice": "N",
+  "text": "Oh... lock your *doors.*",
+  "start": 5.3,
+  "dur": 1.393,
+  "scene": "hall",
+  "cam": null,
+  "sents": [
+   "Oh...",
+   "lock your *doors.*"
+  ],
+  "offs": [
+   0.0,
+   0.592
+  ]
+ },
+ {
+  "id": "l03",
+  "voice": "N",
+  "text": "If you live anywhere near the woods, you've heard the rule: if you hear someone calling your name outside at night... *no you didn't.*",
+  "start": 7.9,
+  "dur": 6.442,
+  "scene": "woods",
+  "cam": [
+   1.04,
+   540,
+   900,
+   1.16,
+   560,
+   820
+  ],
+  "sents": [
+   "If you live anywhere near the woods, you've heard the rule:",
+   "if you hear someone calling your name outside at night...",
+   "*no you didn't.*"
+  ],
+  "offs": [
+   0.0,
+   2.858,
+   5.551
+  ]
+ },
+ {
+  "id": "l04",
+  "voice": "N",
+  "text": "In Navajo tradition, a Skinwalker isn't a mindless monster. Many won't even say its *name* out loud.",
+  "start": 14.642,
+  "dur": 5.894,
+  "scene": "mesa",
+  "cam": [
+   1.04,
+   540,
+   940,
+   1.18,
+   700,
+   860
+  ],
+  "sents": [
+   "In Navajo tradition, a Skinwalker isn't a mindless monster.",
+   "Many won't even say its *name* out loud."
+  ],
+  "offs": [
+   0.0,
+   3.893
+  ]
+ },
+ {
+  "id": "l05",
+  "voice": "N",
+  "text": "It's a witch who gave up its humanity for one sick power: wearing the *skin*... and the *voice*... of anything it *kills.*",
+  "start": 20.735,
+  "dur": 6.945,
+  "scene": "pelt",
+  "cam": [
+   1.04,
+   540,
+   900,
+   1.16,
+   540,
+   820
+  ],
+  "sents": [
+   "It's a witch who gave up its humanity for one sick power:",
+   "wearing the *skin*...",
+   "and the *voice*...",
+   "of anything it *kills.*"
+  ],
+  "offs": [
+   0.0,
+   3.466,
+   4.569,
+   5.544
+  ]
+ },
+ {
+  "id": "l06",
+  "voice": "N",
+  "text": "Coyotes. Deer. Even your own *dog.*",
+  "start": 27.98,
+  "dur": 3.281,
+  "scene": "animals",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.08,
+   580,
+   930
+  ],
+  "sents": [
+   "Coyotes.",
+   "Deer.",
+   "Even your own *dog.*"
+  ],
+  "offs": [
+   0.0,
+   1.214,
+   2.27
+  ]
+ },
+ {
+  "id": "l07",
+  "voice": "N",
+  "text": "Here's how you spot one before it's *too late.*",
+  "start": 31.461,
+  "dur": 2.521,
+  "scene": "notebook",
+  "cam": [
+   1.05,
+   540,
+   900,
+   1.16,
+   540,
+   860
+  ],
+  "sents": [
+   "Here's how you spot one before it's *too late.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "l08",
+  "voice": "N",
+  "text": "First: the *eyes.* Animal eyes only shine when your flashlight hits them. A Skinwalker's eyes glow on their own... dead *amber*... and they *never blink.*",
+  "start": 34.182,
+  "dur": 10.631,
+  "scene": "eyes",
+  "cam": [
+   1.04,
+   540,
+   900,
+   1.14,
+   420,
+   860
+  ],
+  "sents": [
+   "First:",
+   "the *eyes.* Animal eyes only shine when your flashlight hits them.",
+   "A Skinwalker's eyes glow on their own...",
+   "dead *amber*...",
+   "and they *never blink.*"
+  ],
+  "offs": [
+   0.0,
+   0.739,
+   5.186,
+   7.798,
+   9.087
+  ]
+ },
+ {
+  "id": "l09",
+  "voice": "N",
+  "text": "Second: the *joints.* Watch how it walks. Its legs bend the wrong way for the animal it's pretending to be... or it stands up on *two legs* when it thinks nobody's watching.",
+  "start": 45.013,
+  "dur": 11.238,
+  "scene": "joints",
+  "cam": [
+   1.04,
+   540,
+   920,
+   1.14,
+   600,
+   860
+  ],
+  "sents": [
+   "Second:",
+   "the *joints.* Watch how it walks.",
+   "Its legs bend the wrong way for the animal it's pretending to be...",
+   "or it stands up on *two legs* when it thinks nobody's watching."
+  ],
+  "offs": [
+   0.0,
+   0.975,
+   3.738,
+   7.605
+  ]
+ },
+ {
+  "id": "l10",
+  "voice": "N",
+  "text": "Third: the *voice.* It doesn't understand words. It just replays sounds it stole. Like a *broken tape recorder.*",
+  "start": 56.451,
+  "dur": 7.663,
+  "scene": "tape",
+  "cam": [
+   1.05,
+   540,
+   900,
+   1.16,
+   540,
+   880
+  ],
+  "sents": [
+   "Third:",
+   "the *voice.* It doesn't understand words.",
+   "It just replays sounds it stole.",
+   "Like a *broken tape recorder.*"
+  ],
+  "offs": [
+   0.0,
+   0.43,
+   3.204,
+   5.794
+  ]
+ },
+ {
+  "id": "l11",
+  "voice": "N",
+  "text": "So tonight, when your dog is already curled up asleep at the foot of your *bed*...",
+  "start": 64.414,
+  "dur": 4.429,
+  "scene": "bed",
+  "cam": [
+   1.04,
+   540,
+   940,
+   1.16,
+   560,
+   1000
+  ],
+  "sents": [
+   "So tonight, when your dog is already curled up asleep at the foot of your *bed*..."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "l12",
+  "voice": "N",
+  "text": "...and you hear your dog scratching and whimpering outside your *front door*...",
+  "start": 69.143,
+  "dur": 3.682,
+  "scene": "hallway",
+  "cam": [
+   1.06,
+   540,
+   900,
+   1.3,
+   540,
+   960
+  ],
+  "sents": [
+   "...and you hear your dog scratching and whimpering outside your *front door*..."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "l13",
+  "voice": "N",
+  "text": "Do not *open it.*",
+  "start": 73.125,
+  "dur": 1.207,
+  "scene": "window",
+  "cam": [
+   1.08,
+   540,
+   860,
+   1.3,
+   540,
+   820
+  ],
+  "sents": [
+   "Do not *open it.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "l14",
+  "voice": "N",
+  "text": "Because whatever is on your porch... just learned how to *bark.*",
+  "start": 74.632,
+  "dur": 3.295,
+  "scene": "climax",
+  "cam": [
+   1.1,
+   540,
+   920,
+   1.24,
+   560,
+   900
+  ],
+  "sents": [
+   "Because whatever is on your porch...",
+   "just learned how to *bark.*"
+  ],
+  "offs": [
+   0.0,
+   2.017
+  ]
+ }
+]
