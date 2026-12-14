@@ -67,3 +67,16 @@ proxy (without it the placeholder reaches Google unchanged and fails with "API k
 `NODE_USE_ENV_PROXY=1 GEMINI_API_KEY=proxy-injected node --no-warnings scripts/gemini-media.mjs ...`.
 Use it for `speech` only; images go through Pollinations (above). Generation spends the user's Google
 credits: state the planned calls and get approval first.
+
+## Channel branding: Lights Out Files (all episodes)
+
+Every horror episode is branded for the TikTok channel **Lights Out Files**:
+
+- Hallway header sign (top of the scrolling cell hallway): `LIGHTS OUT` (OUT in red) over `FILES`,
+  in the bold industrial sign style (Anton 108px on a dark plaque with a red border and warm glow,
+  JetBrains Mono subtitle). Never `WARD 9 / CONTAINMENT`.
+- Cell stencils read `LOF-01`, `LOF-02` … and the end bulkhead `LOF-END`.
+- The generator keeps this in one place, `brand.py` (`header_html()`, `CELL_PREFIX`); new episodes copy it.
+- Keep the template: Kokoro `am_fenrir` narrator pacing (until the user supplies their own `voice.mp3`),
+  and at 0.0–5.5 s the rapid mechanical ratchet tick-tick-tick scroll SFX with a sub-bass lock-in boom on the stop.
+- Captions never show over the title card and never carry across a cut into a different scene.
