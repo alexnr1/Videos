@@ -1,0 +1,484 @@
+[
+ {
+  "id": "l01",
+  "voice": "N",
+  "text": "Lights out. Which *menace* broke containment tonight?",
+  "start": 0.15,
+  "dur": 3.281,
+  "scene": "hall",
+  "cam": null,
+  "sents": [
+   "Lights out.",
+   "Which *menace* broke containment tonight?"
+  ],
+  "offs": [
+   0.0,
+   0.948
+  ]
+ },
+ {
+  "id": "l02",
+  "voice": "N",
+  "text": "Wait... are those *sleigh bells?*",
+  "start": 4.7,
+  "dur": 1.972,
+  "scene": "hall",
+  "cam": null,
+  "sents": [
+   "Wait...",
+   "are those *sleigh bells?*"
+  ],
+  "offs": [
+   0.0,
+   0.713
+  ]
+ },
+ {
+  "id": "l03",
+  "voice": "N",
+  "text": "In the Alps, Saint Nicholas doesn't work *alone.*",
+  "start": 7.65,
+  "dur": 2.33,
+  "scene": "alps",
+  "cam": [
+   1.05,
+   540,
+   900,
+   1.16,
+   520,
+   880
+  ],
+  "sents": [
+   "In the Alps, Saint Nicholas doesn't work *alone.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "l04",
+  "voice": "N",
+  "text": "He brings a partner. Half goat. Half demon. Zero *chill.*",
+  "start": 10.18,
+  "dur": 4.336,
+  "scene": "partner",
+  "cam": [
+   1.04,
+   540,
+   940,
+   1.16,
+   600,
+   860
+  ],
+  "sents": [
+   "He brings a partner.",
+   "Half goat.",
+   "Half demon.",
+   "Zero *chill.*"
+  ],
+  "offs": [
+   0.0,
+   1.234,
+   2.21,
+   3.336
+  ]
+ },
+ {
+  "id": "l05",
+  "voice": "N",
+  "text": "His name comes from *Krampen.* Old German for *claw.*",
+  "start": 14.716,
+  "dur": 2.896,
+  "scene": "claw",
+  "cam": [
+   1.05,
+   540,
+   940,
+   1.18,
+   560,
+   900
+  ],
+  "sents": [
+   "His name comes from *Krampen.* Old German for *claw.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "l06",
+  "voice": "N",
+  "text": "December fifth: *Krampusnacht.*",
+  "start": 17.812,
+  "dur": 1.841,
+  "scene": "calendar",
+  "cam": [
+   1.06,
+   540,
+   900,
+   1.18,
+   520,
+   860
+  ],
+  "sents": [
+   "December fifth:",
+   "*Krampusnacht.*"
+  ],
+  "offs": [
+   0.0,
+   0.947
+  ]
+ },
+ {
+  "id": "l07",
+  "voice": "N",
+  "text": "First you hear bells. Then... *chains.*",
+  "start": 19.854,
+  "dur": 2.801,
+  "scene": "chains",
+  "cam": [
+   1.05,
+   540,
+   940,
+   1.16,
+   600,
+   920
+  ],
+  "sents": [
+   "First you hear bells.",
+   "Then...",
+   "*chains.*"
+  ],
+  "offs": [
+   0.0,
+   1.26,
+   2.096
+  ]
+ },
+ {
+  "id": "l08",
+  "voice": "N",
+  "text": "Good kids get candy. Bad kids get *birch switches.*",
+  "start": 22.855,
+  "dur": 2.881,
+  "scene": "boots",
+  "cam": [
+   1.05,
+   540,
+   920,
+   1.15,
+   640,
+   900
+  ],
+  "sents": [
+   "Good kids get candy.",
+   "Bad kids get *birch switches.*"
+  ],
+  "offs": [
+   0.0,
+   1.3
+  ]
+ },
+ {
+  "id": "l09",
+  "voice": "N",
+  "text": "The really bad ones? Into the *basket.* Gone.",
+  "start": 25.936,
+  "dur": 3.548,
+  "scene": "basket",
+  "cam": [
+   1.05,
+   540,
+   900,
+   1.18,
+   560,
+   820
+  ],
+  "sents": [
+   "The really bad ones?",
+   "Into the *basket.* Gone."
+  ],
+  "offs": [
+   0.0,
+   1.435
+  ]
+ },
+ {
+  "id": "l09b",
+  "voice": "N",
+  "text": "Some stories say he drowns them. Some say he eats them. None say he brings them *back.*",
+  "start": 29.684,
+  "dur": 4.955,
+  "scene": "cave",
+  "cam": [
+   1.05,
+   540,
+   900,
+   1.16,
+   540,
+   940
+  ],
+  "sents": [
+   "Some stories say he drowns them.",
+   "Some say he eats them.",
+   "None say he brings them *back.*"
+  ],
+  "offs": [
+   0.0,
+   1.872,
+   3.324
+  ]
+ },
+ {
+  "id": "l10",
+  "voice": "N",
+  "text": "Victorians *loved* him. They mailed each other Krampus *postcards.*",
+  "start": 34.839,
+  "dur": 3.494,
+  "scene": "postcard",
+  "cam": [
+   1.05,
+   540,
+   900,
+   1.16,
+   540,
+   860
+  ],
+  "sents": [
+   "Victorians *loved* him.",
+   "They mailed each other Krampus *postcards.*"
+  ],
+  "offs": [
+   0.0,
+   1.312
+  ]
+ },
+ {
+  "id": "l11",
+  "voice": "N",
+  "text": "Basically: Merry Christmas, a demon is coming for your *kids.*",
+  "start": 38.533,
+  "dur": 3.962,
+  "scene": "postback",
+  "cam": [
+   1.05,
+   540,
+   900,
+   1.15,
+   560,
+   880
+  ],
+  "sents": [
+   "Basically:",
+   "Merry Christmas, a demon is coming for your *kids.*"
+  ],
+  "offs": [
+   0.0,
+   0.932
+  ]
+ },
+ {
+  "id": "l12",
+  "voice": "N",
+  "text": "In the nineteen thirties, Austria tried to *ban* him.",
+  "start": 42.695,
+  "dur": 2.507,
+  "scene": "ban",
+  "cam": [
+   1.05,
+   540,
+   900,
+   1.15,
+   540,
+   860
+  ],
+  "sents": [
+   "In the nineteen thirties, Austria tried to *ban* him."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "l13",
+  "voice": "N",
+  "text": "It did not *work.*",
+  "start": 45.352,
+  "dur": 0.994,
+  "scene": "ban2",
+  "cam": [
+   1.15,
+   540,
+   880,
+   1.24,
+   540,
+   860
+  ],
+  "sents": [
+   "It did not *work.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "l14",
+  "voice": "N",
+  "text": "Today, thousands run the streets in carved masks and fur, *whipping* anyone in reach.",
+  "start": 46.546,
+  "dur": 4.797,
+  "scene": "parade",
+  "cam": [
+   1.05,
+   540,
+   920,
+   1.16,
+   560,
+   900
+  ],
+  "sents": [
+   "Today, thousands run the streets in carved masks and fur, *whipping* anyone in reach."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "l15",
+  "voice": "N",
+  "text": "Every year, someone counts the runners... and gets *one too many.*",
+  "start": 51.543,
+  "dur": 3.614,
+  "scene": "runners",
+  "cam": [
+   1.04,
+   540,
+   920,
+   1.2,
+   760,
+   860
+  ],
+  "sents": [
+   "Every year, someone counts the runners...",
+   "and gets *one too many.*"
+  ],
+  "offs": [
+   0.0,
+   2.059
+  ]
+ },
+ {
+  "id": "l16",
+  "voice": "N",
+  "text": "Oh, and he keeps his own *list.*",
+  "start": 55.357,
+  "dur": 1.858,
+  "scene": "list",
+  "cam": [
+   1.06,
+   540,
+   900,
+   1.2,
+   540,
+   980
+  ],
+  "sents": [
+   "Oh, and he keeps his own *list.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "l17",
+  "voice": "K",
+  "text": "I checked it *twice.*",
+  "start": 57.465,
+  "dur": 1.254,
+  "scene": "grin",
+  "cam": [
+   1.1,
+   540,
+   900,
+   1.22,
+   540,
+   860
+  ],
+  "sents": [
+   "I checked it *twice.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "l18",
+  "voice": "N",
+  "text": "So if you hear bells on the roof tonight... and something *knocks*...",
+  "start": 58.968,
+  "dur": 3.485,
+  "scene": "roof",
+  "cam": [
+   1.05,
+   540,
+   920,
+   1.15,
+   600,
+   860
+  ],
+  "sents": [
+   "So if you hear bells on the roof tonight...",
+   "and something *knocks*..."
+  ],
+  "offs": [
+   0.0,
+   2.148
+  ]
+ },
+ {
+  "id": "l19",
+  "voice": "N",
+  "text": "don't *answer.*",
+  "start": 62.603,
+  "dur": 0.977,
+  "scene": "keyhole",
+  "cam": [
+   1.2,
+   540,
+   900,
+   1.5,
+   540,
+   900
+  ],
+  "sents": [
+   "don't *answer.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "l20",
+  "voice": "K",
+  "text": "Have you been... *good?*",
+  "start": 64.03,
+  "dur": 1.746,
+  "scene": "climax",
+  "cam": [
+   1.12,
+   560,
+   1000,
+   1.26,
+   580,
+   1040
+  ],
+  "sents": [
+   "Have you been...",
+   "*good?*"
+  ],
+  "offs": [
+   0.0,
+   1.18
+  ]
+ }
+]

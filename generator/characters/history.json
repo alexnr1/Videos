@@ -1,0 +1,77 @@
+{
+ "ep01": {
+  "breach": "hollow",
+  "cells": [
+   "hat_man",
+   "banshee",
+   "grin_tv",
+   "warden",
+   "wendigo",
+   "whiskers",
+   "mother",
+   "doll",
+   "mothman",
+   "duck"
+  ]
+ },
+ "ep02": {
+  "breach": "spring_heeled",
+  "cells": [
+   "scp173",
+   "hat_man",
+   "kuchisake",
+   "goose",
+   "krampus",
+   "bloody_mary",
+   "scp096",
+   "mothman",
+   "robert",
+   "llorona",
+   "jersey_devil",
+   "bek",
+   "wendigo",
+   "gerald",
+   "banshee"
+  ]
+ },
+ "ep02b": {
+  "breach": "spring_heeled",
+  "cells": [
+   "static_man",
+   "siren",
+   "bloody_mary",
+   "scp096",
+   "skinwalker",
+   "cheems",
+   "smile",
+   "bacteria",
+   "wendigo",
+   "plague_doctor",
+   "alternate",
+   "gerald",
+   "crawler",
+   "mothman",
+   "krampus"
+  ]
+ },
+ "ep03": {
+  "breach": "krampus",
+  "cells": [
+   "static_man",
+   "siren",
+   "bloody_mary",
+   "scp096",
+   "skinwalker",
+   "cheems",
+   "smile",
+   "bacteria",
+   "wendigo",
+   "plague_doctor",
+   "alternate",
+   "gerald",
+   "crawler",
+   "mothman",
+   "spring_heeled"
+  ]
+ }
+}

@@ -23,6 +23,12 @@ as soon as it is delivered. Do not wait to be asked.
 Keep skill project folders (assets, caches, renders in progress) in `work/` (git-ignored),
 outside the installed skill. Only the finished outputs above go into git.
 
+The Lights Out Files generator itself is committed in `generator/` (see `generator/README.md`): the character
+vault in `generator/characters/`, fonts, textures, and one folder per episode under `generator/episodes/`.
+Episodes run in place there; their renders, frames and audio are git-ignored by `generator/.gitignore`, but
+code, `timeline.json` and the paid ElevenLabs clips (`vo_el/`) are committed. Commit generator changes with
+each delivered episode so nothing lives only in a temporary session.
+
 ## Images: Pollinations (B4–B8 and A2–A9)
 
 Generate every illustration/still image for B4, B5, B6, B7, B8 and A2–A9 (scene art, character and
@@ -107,7 +113,7 @@ Goal: beat our references and feel cinematic, never rushed.
   every timed event (music cut, scare hit, black fade) is relative to the final line, never a hard-coded second.
 
 ### 2. Monster & character vault: 35+ entries, never the same 16 cells
-- Keep a `characters/` roster of **35+** distinct creatures, cryptids, historical ghosts, SCPs and meme wildcards,
+- Keep the `generator/characters/` vault (`vault.py`, currently 46) at **35+** distinct creatures, cryptids, historical ghosts, SCPs and meme wildcards,
   each drawn in our own original style (one draw function per character plus name tag and subtitle), e.g.:
   The Static Man, The Siren, Bloody Mary, SCP-096, SCP-173, The Skinwalker, Wendigo, Mothman, Krampus,
   Spring-heeled Jack, The Rake, Plague Doctor, Chupacabra, Jersey Devil, Black Shuck, Baba Yaga, Kuchisake-onna,

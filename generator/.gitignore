@@ -1,0 +1,13 @@
+# generated per episode: art renders, frames, voice clips, audio, previews
+episodes/*/art/
+episodes/*/frames/
+episodes/*/stills/
+episodes/*/vo/
+episodes/*/*.wav
+episodes/*/*.mp4
+episodes/*/*.log
+episodes/*/*.mbtree
+episodes/*/index.html
+episodes/*/shots.json
+characters/vault_sheet.svg
+__pycache__/
