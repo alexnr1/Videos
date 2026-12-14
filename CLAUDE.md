@@ -17,6 +17,9 @@ as soon as it is delivered. Do not wait to be asked.
   (for example with a higher CRF) and say so; never split it or commit a broken file.
 - Commit on the session's development branch and push it right away, then tell the user
   the path and branch.
+- **Always give the download link** for every delivered video (and sample), after the push, in this form:
+  `https://github.com/alexnr1/Videos/raw/<branch>/videos/<YYYY-MM-DD>-<short-slug>/<file>.mp4`
+  (the repo is public, so the link downloads directly). Check it answers 200 before sharing it.
 
 ## Working files
 
