@@ -28,6 +28,11 @@ DEFS = """<defs>
 <filter id="bl8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
 <filter id="bl30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
 <filter id="bl60" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="60"/></filter>
+<filter id="glow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="6" result="a"/>
+ <feMerge><feMergeNode in="a"/><feMergeNode in="a"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="bl20" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
+<pattern id="hz" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+ <rect width="40" height="40" fill="#e2b21c"/><rect width="20" height="40" fill="#151210"/></pattern>
 <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c4" stop-opacity=".6"/>
  <stop offset=".55" stop-color="#ffe2a0" stop-opacity=".16"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
 <radialGradient id="scr" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#2c5a7a"/><stop offset=".8" stop-color="#16324a"/><stop offset="1" stop-color="#0c1a28"/></radialGradient>
@@ -72,7 +77,7 @@ def console(x, y, w, sc=1.0, glow=True, chair=True):
         s.append(f'<ellipse cx="{x:.0f}" cy="{y-mh*.7:.0f}" rx="{w*.7:.0f}" ry="{mh*1.2:.0f}" fill="#5ab0e0" opacity=".1" filter="url(#bl30)"/>')
     return "".join(s)
 
-def center_bg():
+def center_bg(minute=14):
     s = ['<rect width="1080" height="1920" fill="url(#wallg)"/>', '<rect width="1080" height="1920" filter="url(#stain)" opacity=".35"/>']
     # acoustic wall panels
     for x in range(0, 1080, 135):
@@ -82,7 +87,7 @@ def center_bg():
     s.append(city_map(52, 452, 536, 306, 7))
     s.append(T(320, 820, "COUNTY 911 · CAD", 30, "#8ab4cc", "Anton", "middle", 'letter-spacing="4"'))
     s.append(f'<rect x="700" y="470" width="320" height="140" rx="8" fill="#0c0808" stroke="{OUT}" stroke-width="7"/>')
-    s.append(T(860, 584, "02:14", 108, "#ff3a24", "Anton", "middle", 'letter-spacing="8" filter="url(#gl)"'))
+    s.append(T(860, 584, f"02:{minute:02d}", 108, "#ff3a24", "Anton", "middle", 'letter-spacing="8" filter="url(#gl)"'))
     s.append(T(860, 650, "DISPATCH CENTER", 30, "#c8b890", "Anton", "middle", 'letter-spacing="4"'))
     # far rows of empty, glowing consoles
     for k, x in enumerate((150, 410, 670, 930)):
@@ -181,18 +186,20 @@ def leo(expr="calm"):
 
 def face(expr):
     s = []
-    by = {"calm": 740, "fear": 700, "talk": 726, "frozen": 690}[expr]
+    by = {"calm": 740, "fear": 700, "talk": 726, "frozen": 690, "double": 712}[expr]
     for sx in (-1, 1):   # brows
         inner = by + (-16 if expr in ("fear", "frozen") else 6 if expr == "talk" else 0)
         s.append(P(f"M{540+sx*40},{inner} C{540+sx*80},{by-18} {540+sx*126},{by-20} {540+sx*152},{by-4} "
                    f"L{540+sx*150},{by+12} C{540+sx*126},{by} {540+sx*84},{by+2} {540+sx*44},{inner+18} Z", "#2a1a10", 4))
     for sx in (-1, 1):
         ex = 540 + sx * 98
-        ry = {"calm": 30, "talk": 30, "fear": 42, "frozen": 46}[expr]
+        ry = {"calm": 30, "talk": 30, "fear": 42, "frozen": 46, "double": 44}[expr]
         s.append(P(f"M{ex-44},800 C{ex-40},{800-ry*.95:.0f} {ex+40},{800-ry*.95:.0f} {ex+44},800 C{ex+40},{800+ry*.95:.0f} {ex-40},{800+ry*.95:.0f} {ex-44},800 Z", "#f4efe4", 5))
         if expr in ("calm", "talk"):
             s.append(f'<circle cx="{ex+4}" cy="804" r="19" fill="#3a2414"/><circle cx="{ex+4}" cy="804" r="10" fill="#0e0a08"/><circle cx="{ex+10}" cy="796" r="6" fill="#fff"/>')
             s.append(P(f"M{ex-44},800 C{ex-40},{770} {ex+40},{770} {ex+44},800 C{ex+30},{786} {ex-30},{786} {ex-44},800 Z", SKIN, 4))   # heavy, tired lids
+        elif expr == "double":
+            s.append(f'<circle cx="{ex}" cy="800" r="6" fill="#0e0a08"/>')
         else:
             s.append(f'<circle cx="{ex}" cy="800" r="10" fill="#0e0a08"/><circle cx="{ex+4}" cy="796" r="3.5" fill="#fff"/>')
         s.append(L(f"M{ex-36},846 C{ex-12},862 {ex+12},862 {ex+36},846", SKIN_S, 5))   # bags under the eyes
@@ -209,6 +216,12 @@ def mouth(expr):
         return P("M500,1010 C520,1004 560,1004 580,1010 C576,1040 504,1040 500,1010 Z", "#3a120c", 5)
     if expr == "fear":
         return P("M508,1010 C518,1000 562,1000 572,1010 C578,1056 558,1074 540,1074 C522,1074 502,1056 508,1010 Z", "#2a0e08", 5)
+    if expr == "double":   # ear to ear, too many teeth
+        o = [P("M396,980 C460,1040 620,1040 684,980 C664,1066 600,1094 540,1094 C480,1094 416,1066 396,980 Z", "#2a0c0a", 5)]
+        for k in range(18):
+            x = 410 + k * 14.6; yy = 994 + 34 * math.sin(math.pi * (k + .5) / 18)
+            o.append(f'<rect x="{x:.1f}" y="{yy:.1f}" width="12" height="20" fill="#f2ecdc" stroke="{OUT}" stroke-width="1.5"/>')
+        return "".join(o)
     return L("M500,1024 L580,1024", "#3a1a10", 7)   # frozen
 
 def leo_blink():
@@ -220,6 +233,7 @@ def leo_blink():
     return "".join(s)
 
 SCENES = {
+    "leo_bg": lambda: [(f"l_center{m}", center_bg(m)) for m in (16, 17, 19)],
     "leo": lambda: [("l_center", center_bg()), ("l_leo", leo()), ("l_blink", leo_blink()), ("l_front", front_monitors()),
                     ("l_glow", screen_glow()), ("l_lamp", lamp_glow())],
 }

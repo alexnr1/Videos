@@ -113,5 +113,23 @@
    "grin_tv",
    "bloody_mary"
   ]
+ },
+ "ep07": {
+  "breach": "alternate",
+  "cells": [
+   "gerald",
+   "baba_yaga",
+   "krampus",
+   "cheems",
+   "hat_man",
+   "mothman",
+   "siren",
+   "bloody_mary",
+   "scp096",
+   "goose",
+   "nuckelavee",
+   "skinwalker",
+   "flatwoods"
+  ]
  }
 }

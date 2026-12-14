@@ -10,7 +10,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ".")  # run from this folder
 from script import LINES, HOLD
 
-VOICE, MODEL = "nPczCjzI2devNBz1zQrb", "eleven_turbo_v2_5"   # Brian: warm, calm late-night storyteller (ep06)
+VOICE, MODEL = "nPczCjzI2devNBz1zQrb", "eleven_turbo_v2_5"   # Brian: warm, calm late-night storyteller (ep06, ep07)
 SETTINGS = {"stability": 0.45, "similarity_boost": 0.75, "speed": 1.0}
 SR = 24000
 os.makedirs("vo_el", exist_ok=True); os.makedirs("vo", exist_ok=True)

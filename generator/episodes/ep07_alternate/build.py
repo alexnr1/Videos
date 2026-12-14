@@ -27,13 +27,33 @@ REVEAL = round(max(8.6, LN["i05"]["start"] + .04), 3)   # sub-bass boom + title:
 STORY_IN = round(LN["s01"]["start"] - .08, 3)
 TITLE, SUB = "THE ALTERNATE", "CASE FILE 019"
 
+LEO = lambda k, x="", m="": [(f"l_center{m}", 1), ("l_lamp|flick", 1), (f"{k}|brth{x}", 1.05), ("l_front", 1.08), ("l_glow|mon", 1)]
 SCENES = {   # 2D layer scenes: "art|modes", depth.  modes: in<a>-<b> / out<a>-<b> fade over the LINE's progress,
-             # cy<n>_<k> cycling frames, brth/tall breathing, shake, flick, mon, blink, sway, slideL/R, die, dead, ripple, pour
- "leo": [("l_center", 1), ("l_lamp|flick", 1), ("l_leo|brth", 1.05), ("l_blink|blink brth", 1.05), ("l_front", 1.08), ("l_glow|mon", 1)],
+             # cy<n>_<k> cycling frames, brth/tall breathing, shake, flick, mon, blink, sway, slideL/R, die, ring, knock
+ "leo": LEO("l_leo")[:3] + [("l_blink|blink brth", 1.05), ("l_front", 1.08), ("l_glow|mon", 1)],
+ "leo_fear": LEO("l_fear", " shake", 16), "leo_talk": LEO("l_talk", "", 17), "silence": LEO("l_frozen", "", 19),
+ "call": [("cl_screen", 1), ("cl_flash|ring", 1)],
+ "closet": [("cs_closet|brth", 1), ("cs_stripes|flick", 1)], "closet_cu": [("cs_closet|brth", 1), ("cs_stripes|flick", 1)],
+ "downstairs": [("ds_stairs", 1)],
+ "callerid": [("ci_screen", 1)], "callerid2": [("ci_screen", 1), ("ci_mark|in0.05-0.35", 1)],
+ "lines": [("ln_phone", 1), ("ln_ring|ring", 1)],
+ "wave": [("wv_screen", 1), ("wv_match|in0.3-0.4", 1)],
+ "slats": [("sl_slats", 1)],
+ "dossier": [("dx_file", 1), ("dx_marks|in0.55-0.7", 1)],
+ "face": [("fc_face|brth", 1), ("fc_gap|in0.35-0.6", 1.03)],
+ "stairs": [("st_stairs", 1), ("st_shadow|in0.1-0.9", 1)], "stairs2": [("st_feet", 1)],
+ "closet_open": [("co_bg|brth", 1), ("co_L|slideL", 1.02), ("co_R|slideR", 1.02)],
+ "receiver": [("rc_alt|brth", 1)], "receiver2": [("rc_alt|brth", 1)],
+ "map": [("mp_map", 1), ("mp_route|in0.05-0.85", 1)],
+ "dead": [("dd_screen", 1), ("dd_lit|die", 1)],
+ "sensor": [("hs_hall", 1), ("hs_red|in0.62-0.72", 1)],
+ "glassdoor": [("gd_door", 1), ("gd_knock|knock", 1)],
+ "keys": [("ky_bg", 1), ("ky_fig|brth", 1.04), ("ky_glass", 1)],
 }
-ALT_LINE = {}            # long lines: the second half cuts to a new picture (filled in once the story art exists)
-NOSPLIT = {"leo", "silence", "receiver2", "keys"}
-SWEEP = {"center", "stairs", "dead", "sensor"}   # flashlight sweep in; every other story cut is a dark blink
+ALT_LINE = {"s03": "closet", "s04": "closet_cu", "s08": "leo_fear"}   # long lines: the second half cuts to a new picture
+ALT_CAM = {"closet_cu": [1.25, 470, 960, 1.4, 450, 960]}
+NOSPLIT = {"leo", "silence", "receiver2", "keys", "face", "slats", "dossier", "closet_open", "map", "glassdoor"}
+SWEEP = {"call", "downstairs", "slats", "stairs", "dead", "sensor"}   # flashlight sweep in; every other story cut is a dark blink
 
 # ---------------------------------------------------------------- shots
 shots = [dict(scene="elevator", t0=0.0, t1=STORY_IN, cam=[1, 540, 960, 1, 540, 960])]
@@ -53,7 +73,7 @@ for s in shots:   # a fresh picture every ~2.5-3.5 s: long lines cut on a senten
         a_ = dict(s, t1=m, cam=[c[0], c[1], c[2], (c[0] + c[3]) / 2, (c[1] + c[4]) / 2, (c[2] + c[5]) / 2])
         b_ = dict(s, t0=m, cam=[c[3] * 1.06, c[4], c[5] + 30, c[3] * 1.16, c[4], c[5] - 10])
         if s.get("line") in ALT_LINE:
-            b_ = dict(b_, scene=ALT_LINE[s["line"]], cam=[1.03, 540, 960, 1.13, 540, 930], L0=m)
+            b_ = dict(b_, scene=ALT_LINE[s["line"]], cam=ALT_CAM.get(ALT_LINE[s["line"]], [1.03, 540, 960, 1.13, 540, 930]), L0=m)
         out += [a_, b_]
     else:
         out.append(s)
@@ -115,6 +135,8 @@ EV = dict(brake=BRAKE, stop=STOP, bulb0=BULB0, bulb1=BULB1, grille0=GRILLE0, rev
           sweep=[s_["t0"] for s_, p_ in zip(shots[1:], shots) if s_["scene"] != p_["scene"] and s_["scene"] in SWEEP],
           scare=round(TL[-1]["start"] + TL[-1]["dur"] + .3, 3))
 EV["boom"] = round(EV["scare"] + .5, 3)
+_kc = next(c for c in caps if "KNOCKS" in c["html"].upper())   # three knocks, right on the word
+EV["knocks"] = [round(_kc["t0"] + .12 + .3 * k, 3) for k in range(3)]
 EV["sub"] = SUB
 from script import HUD_DATE
 DATA = dict(shots=shots, caps=caps, hud=hud, ev=EV, end=END, floors=FLOORS["floors"], date=HUD_DATE)

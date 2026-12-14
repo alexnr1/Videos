@@ -54,6 +54,8 @@ function drawScene(sh, t) {
     if (has('blink')) { const p = (t + 1.3) % 3.4; op = p < .13 ? 1 : 0; }
     if (has('dead')) { const x = LUv - .86; op = x < 0 ? 0 : x < .06 ? (hash(Math.floor(t * 30)) > .5 ? 1 : 0) : 1; }   // CAM 4 dies on "dead"
     if (has('die')) { const x = LUv - .3; op = x < 0 ? .85 + .15 * Math.sin(t * 9) : x < .08 ? (hash(Math.floor(t * 26)) > .55 ? 1 : 0) : 0; }
+    if (has('ring')) op *= Math.floor(t * 5) % 2 ? 1 : .08;
+    if (has('knock')) { let k = 0; for (const kt of E.knocks) if (t >= kt) k = Math.max(k, Math.exp(-(t - kt) / .12)); op = k; }
     if (has('emerg')) { const x = LUv; op *= x < .35 ? (hash(Math.floor(t * 14)) > .5 ? 1 : .15) : .9 + .1 * Math.sin(t * 6); }
     L.style.opacity = op;
     });
@@ -189,12 +191,11 @@ function setTime(t) {
   let sh = D.shots.find(s => t >= s.t0 && t < s.t1) || D.shots[D.shots.length - 1];
   const jump = t >= E.boom && t < E.boom + .42;   // the final burst: its smile, right in your face
   document.querySelectorAll('.scene').forEach(e => e.style.display = 'none');
-  const el = sh.scene === 'elevator' || jump;
+  const el = sh.scene === 'elevator' && !jump;
   $('elev').style.display = el ? 'block' : 'none';
-  if (jump) drawElev(E.story - .05 + (t - E.boom) * .2);
+  if (jump) drawScene({ scene: 'keys', t0: E.boom, t1: E.boom + .42, cam: [1.55, 540, 900, 1.8, 540, 880] }, t);
   else if (el) drawElev(t);
   else drawScene(sh, t);
-  if (jump) $('elev').style.transform = `scale(${(1.75 + .5 * (t - E.boom)).toFixed(3)}) translate(${(hash(t * 50) - .5) * 30}px,${(hash(t * 70) - .5) * 30}px)`;
   // ---- channel plaque + hook over the drop; live HUD for the story
   $('header').style.display = t < E.story && !jump ? 'block' : 'none';
   const hk = $('hook'), hookOn = t > .25 && t < E.bulb1;
