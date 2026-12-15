@@ -1,0 +1,17 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+(async () => { const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 960, height: 540 } });
+  const errs = []; pg.on('pageerror', e => errs.push(e.message));
+  await pg.goto('file://' + __dirname + '/blackout2.html?t=0'); await pg.waitForTimeout(300);
+  const url = await pg.evaluate(() => { cv.width = 1280; cv.height = 720; SC = 1280 / 960; ctx.setTransform(SC, 0, 0, SC, 0, 0); if (!texReady) { buildTextures(); texReady = true; } const t = 2.0, mid = W / 2;
+    ctx.save(); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(mid + 40, 0); ctx.lineTo(mid - 40, H); ctx.lineTo(0, H); ctx.closePath(); ctx.clip(); street(t, { tod: 'dusk', off: 300 });
+    for (let i = 0; i < 7; i++) { const p = standPose(0, 1, { face: 'fear', lean: 0.15 }); p.hands = [Hrel(p, 24, 20), Hrel(p, 16, 30)]; GREY(30 + i * 60, 470, 0.9, p, t + i); } ctx.fillStyle = 'rgba(255,120,40,.12)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.moveTo(mid + 40, 0); ctx.lineTo(W, 0); ctx.lineTo(W, H); ctx.lineTo(mid - 40, H); ctx.closePath(); ctx.clip(); ctx.translate(80, 0); room(t, { sky: 'night', rain: 1 }); flame(790, G - 50, 1.4, t, 1); flame(768, G - 50, 1.0, t, 3); rect(760, G - 50, 64, 6, '#2a2420', 1.5);
+    darkness(0.8, [{ at: [790, G - 90], r: 300, warm: '255,120,40' }]); ctx.restore();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(mid + 40, 0); ctx.lineTo(mid - 40, H); ctx.stroke();
+    const p = holdTorch(0, 1, 'shock'); YOU(mid, 545, 1.3, p, t); torch(mid + 44, 545 - 146, -0.2, 1.3);
+    grade(t, 'cool'); vignette(0.45);
+    txt('GO', 200, 120, 120, '#ffcf33', 'center', 16); txt('STAY', 760, 120, 120, '#7fd4ff', 'center', 16);
+    ctx.save(); ctx.translate(mid, 215); ctx.rotate(-0.03); ctx.fillStyle = '#e8202a'; roundRect(-150, -30, 300, 60, 12); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.stroke(); txt('WHICH SURVIVES?', 0, 3, 34, '#fff', 'center', 0); ctx.restore();
+    txt('DAY 2', 860, 500, 40, '#fff', 'center', 9);
+    return cv.toDataURL('image/jpeg', 0.92); });
+  fs.writeFileSync(__dirname + '/the-blackout-ep2-thumb.jpg', Buffer.from(url.split(',')[1], 'base64')); console.log(errs.length ? errs : 'ok'); await b.close(); })();
