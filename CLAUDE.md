@@ -87,14 +87,16 @@ Every horror episode is branded for the TikTok channel **Lights Out Files**:
 - Cell stencils read `LOF-01`, `LOF-02` … and the end bulkhead `LOF-END`.
 - The generator keeps this in one place, `brand.py` (`header_html()`, `CELL_PREFIX`); new episodes copy it.
 - Keep the template: at 0.0–5.5 s the rapid mechanical ratchet tick-tick-tick scroll SFX with a sub-bass
-  lock-in boom on the stop. The narrator is ElevenLabs Adam (see "ElevenLabs voice" below), no longer Kokoro.
+  lock-in boom on the stop. The narrator is ElevenLabs Brian (see "ElevenLabs voice" and "Studio Quality Visual &
+  Motion Upgrade" below), no longer Kokoro.
 - Captions never show over the title card and never carry across a cut into a different scene.
 
 ## ElevenLabs voice (all narration)
 
-- Voice `Adam - Radio Announcer` (`wBXNqKUATyqu0RtYt25i`), model `eleven_turbo_v2_5`,
-  `stability 0.40`, `similarity_boost 0.75`, `speed 1.0` (natural pace; see Master Expansion Upgrade).
-- Every line in Adam's clean natural voice, monster lines included: no pitch-shift, growl or robot FX on the voice.
+- Default narrator (from ep06/ep07 on): `Brian` (`nPczCjzI2devNBz1zQrb`), model `eleven_turbo_v2_5`,
+  `stability 0.45`, `similarity_boost 0.75`, `speed 1.0` (natural pace; see Master Expansion Upgrade).
+  Earlier episodes used `Adam - Radio Announcer` (`wBXNqKUATyqu0RtYt25i`, `stability 0.40`); use Adam only when asked.
+- Every line in the narrator's clean natural voice, monster lines included: no pitch-shift, growl or robot FX on the voice.
 - Key: a network secret on the "Videos" environment for `api.elevenlabs.io`, header `xi-api-key`, no prefix;
   the proxy adds it, so requests send no key at all. The key is limited to text-to-speech (`/v1/user/*` answers
   401 `missing_permissions`, which is expected). Never put a key in code, chat or `.env` commits.
@@ -111,7 +113,7 @@ Goal: beat our references and feel cinematic, never rushed.
 - Never force a story into 60 s. Let it breathe at **65–95 s**: never under **62 s** (TikTok Creator Rewards
   needs over a minute), and use 90–95 s when a creepier story, a slow buildup or a twist earns the time.
 - The **0.0–5.0 s hook stays fast and punchy** (hallway scroll, ratchet ticks, boom).
-- The story runs at natural **1.0x** Adam speed with **0.25–0.35 s dramatic pauses** after scary reveals and
+- The story runs at natural **1.0x** narrator speed with **0.25–0.35 s dramatic pauses** after scary reveals and
   punchlines. Set the video length from the voice (speech end + ~1 s dark hold), not the other way round;
   every timed event (music cut, scare hit, black fade) is relative to the final line, never a hard-coded second.
 
@@ -136,5 +138,48 @@ Goal: beat our references and feel cinematic, never rushed.
   - `breach`: 16-cell hallway scroll, then the escaped monster's origin story (the Krampus template).
   - `survival`: 3 AM first-person POV, "3 rules to survive" the monster.
   - `matchup`: one creature that hunts you vs. one that protects you, clash and verdict.
+  - `elevator`: the Underground Containment Elevator Drop, then a second-person named-character thriller with a
+    live clock HUD (the ep07 template, `generator/episodes/ep07_alternate/`; see the Studio Quality upgrade below).
 - Every final MP4 stays **under 20 MB**: pick the two-pass x264 video bitrate from the length,
   about `20 MB × 8 / seconds − 0.2 Mbps` for audio and headroom (≈2.2 Mbps at 66 s, ≈1.45 Mbps at 95 s).
+
+## Studio Quality Visual & Motion Upgrade (all episodes from now on)
+
+Goal: every frame looks like a lit, moving camera inside a real dark space, never cardboard cut-outs sliding about.
+These rules come on top of the Master Expansion Upgrade; where they conflict, these win.
+
+### 1. Smooth easing & 3-layer parallax motion (no linear, robotic movement)
+- Never use flat `linear` pans or zooms. Every camera move, zoom, punch-in and character entrance uses a cubic
+  ease-in-out (moves between two framings) or ease-out (entrances, punch-ins, settles), so motion accelerates and
+  settles naturally. Interpolate shot cameras through an eased curve, never `a + (b - a) * u` on raw progress.
+- Split every scene into **3 parallax depth layers** and move them at different rates against the camera:
+  - background (walls, rooms, skies, maps) at **0.3x**;
+  - mid-ground (the characters and monsters) at **1.0x**;
+  - foreground (mist, dust, particles, bars, door and window frames, desk edges) at **1.4x**.
+  In the ep06/ep07 engines this is the layer `depth` value: background art goes on its own layer so it can move slower.
+- Keep a subtle handheld camera micro-sway on every story shot (a few px of eased, low-frequency drift; never jitter).
+- On every jumpscare and impact, add a **2°–3° Dutch tilt** (eased in with the hit and settling back) on top of the
+  existing shake and punch-in.
+
+### 2. Cinematic lighting, rim light & depth shading (no flat cardboard fills)
+- Light every character from a source in the scene: directional **rim light** (glowing edges on hair, shoulders and
+  monsters) from the overhead lamp, a phone or monitor screen, a red emergency lamp or a moonbeam, on the side facing
+  that source.
+- Ground every figure with a soft **contact shadow** where it touches the floor, desk or doorway, and use form shading
+  (a shadow side and a light side), not single flat fills.
+- Add atmospheric fog/haze between the depth layers and a rich vignette, so the background falls away into the dark
+  and characters sit *inside* the space instead of pasted on top of it.
+- Never let a background clock, sign, plate or HUD number be partly hidden behind a character's head or body (the ep07
+  wall clock `02:14` read as `92:14`). Place such text clear of the figure, or move the figure. Check it in the stills of
+  every shot, including after camera moves and parallax.
+
+### 3. Deeper story hooks & audio polish
+- Keep the **0.0–9.0 s Underground Elevator Drop** hook for elevator episodes: the `WHICH FLOOR STOPS?` banner,
+  the Nixie floor indicator ticking down past vault creatures, brakes, bulb out, grille open, boom on the reveal.
+- Keep the narrator `Brian` (`nPczCjzI2devNBz1zQrb`) on `eleven_turbo_v2_5` at 1.0x speed.
+- **Before rendering, check every voice line for stutters**: repeated or doubled words, clipped or swallowed syllables,
+  odd gaps inside a line. Do this for each `vo_el/<id>.json` alignment against the script text: the spoken
+  characters must match the line, no word may appear twice in a row unless the script says so, and no silence inside
+  a line may be longer than about 0.6 s unless the script puts a pause there. List any suspect line with its id and
+  timestamps. Re-requesting a line spends characters: ask the user first, save the new take under a new name
+  (e.g. `vo_el/<id>_v2.mp3`), and never overwrite or delete the paid original.
