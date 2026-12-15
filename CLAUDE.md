@@ -181,5 +181,8 @@ These rules come on top of the Master Expansion Upgrade; where they conflict, th
   odd gaps inside a line. Do this for each `vo_el/<id>.json` alignment against the script text: the spoken
   characters must match the line, no word may appear twice in a row unless the script says so, and no silence inside
   a line may be longer than about 0.6 s unless the script puts a pause there. List any suspect line with its id and
-  timestamps. Re-requesting a line spends characters: ask the user first, save the new take under a new name
+  timestamps. The alignment is built from the text that was sent, so it catches odd timing but not every audible
+  stutter: when a line sounds suspect, or before a final render if the user approves the cost, transcribe the clips
+  (`scripts/pollinations-audio.mjs transcribe`, one call per clip) and compare the words with the script.
+  Re-requesting a line spends characters: ask the user first, save the new take under a new name
   (e.g. `vo_el/<id>_v2.mp3`), and never overwrite or delete the paid original.
