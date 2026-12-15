@@ -1,0 +1,48 @@
+[
+ {
+  "n": 1,
+  "lines": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "a1",
+   "a2",
+   "a3",
+   "a4"
+  ],
+  "chip": "⚠ BLACKOUT · DAY 1 · PART 1",
+  "t1": "POWER'S OUT.",
+  "t2": "WHAT DO YOU DO?",
+  "hl": "DARK|POWER|24 HOURS|NOTHING|20 MINUTES|14%|RULE 1|LOW POWER"
+ },
+ {
+  "n": 2,
+  "lines": [
+   "c4",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "d5"
+  ],
+  "chip": "⚠ BLACKOUT · DAY 1 · PART 2",
+  "t1": "POWER'S OUT?",
+  "t2": "FILL YOUR BATHTUB.",
+  "hl": "WATER|DRY|BATHTUB|FOUR LITERS|DAYS|PUMPS"
+ },
+ {
+  "n": 3,
+  "lines": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5"
+  ],
+  "chip": "⚠ BLACKOUT · DAY 1 · PART 3",
+  "t1": "THE DEADLIEST",
+  "t2": "BLACKOUT MISTAKE",
+  "hl": "DEADLIEST|CARBON MONOXIDE|KILL|NO FLAMES|LAYERS|INSIDE"
+ }
+]
