@@ -14,6 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "../../characters"))
 os.chdir(HERE)
 import lineup2 as LU
+sys.path.insert(0, HERE)
+from rim import RIM_DEFS, contact
 from lineup2 import pts
 from vault import VAULT
 OUT = "#0c0907"
@@ -54,6 +56,7 @@ DEF = """<defs>
 <linearGradient id="post" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c1a18"/><stop offset=".45" stop-color="#4e463e"/><stop offset="1" stop-color="#181614"/></linearGradient>
 <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe8f0" stop-opacity=".14"/><stop offset=".5" stop-color="#cfe8f0" stop-opacity=".04"/><stop offset="1" stop-color="#cfe8f0" stop-opacity=".12"/></linearGradient>
 </defs>"""
+DEF = DEF.replace("</defs>", RIM_DEFS + "</defs>")
 
 def svg(name, w, h, body, defs=DEF):
     os.makedirs("art", exist_ok=True)
@@ -213,9 +216,9 @@ def landing():   # FLOOR -14: the outer doors torn open onto a dark corridor
 
 # ================================================================ THE ALTERNATE (block coords: stands in the -14 doorway)
 SK, SK_S, SK_H = "#d6cbb6", "#a89c86", "#ece4d4"
-def alternate_fig():
+def alternate_fig(rim="rimAlt", shadow=True, dim=False):
+    sh = contact(540, 1328, 200, 30, .8) if shadow else ""
     s = []
-    s.append('<ellipse cx="540" cy="1326" rx="190" ry="22" fill="#000" opacity=".7"/>')
     # legs: grey slacks, house slippers
     for sx in (-1, 1):
         s.append(P(f"M{540+sx*8},1000 L{540+sx*96},1000 L{540+sx*88},1300 L{540+sx*16},1300 Z", "#3c3a3a", 6))
@@ -275,9 +278,11 @@ def alternate_fig():
     for sx in (-1, 1):
         h.append(L(f"M{540+sx*78},{556} C{540+sx*90},{548} {540+sx*96},{540} {540+sx*98},{528}", SK_S, 4))
     s.append(f'<g transform="rotate(-9 540 600)">{"".join(h)}</g>')
+    fig = "".join(s)
+    if dim: fig = f'<g filter="url(#dim)">{fig}</g>'
+    if rim: fig = f'<g filter="url(#{rim})">{fig}</g>'
     # phone light on the cheek
-    s.append('<ellipse cx="610" cy="540" rx="70" ry="90" fill="#7aff9a" opacity=".12" filter="url(#bl20)"/>')
-    return "".join(s)
+    return sh + fig + '<ellipse cx="610" cy="540" rx="70" ry="90" fill="#7aff9a" opacity=".12" filter="url(#bl20)"/>'
 
 def alternate_eyes():   # catch-lights only (the engine shows these in the dark)
     s = []

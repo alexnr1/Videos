@@ -1,7 +1,10 @@
 // ep07 engine: D (shots, caps, hud, ev, end, floors) is defined by build.py.  window.setTime(t) draws one frame.
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const ease = u => -(Math.cos(Math.PI * clamp(u, 0, 1)) - 1) / 2;
+// Studio Quality motion: every camera move, zoom and entrance is a CUBIC ease, never linear.
+const ease = u => { u = clamp(u, 0, 1); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };   // between two framings
+const easeOut = u => 1 - Math.pow(1 - clamp(u, 0, 1), 3);                                                    // entrances, punch-ins, settles
+const easeCos = u => -(Math.cos(Math.PI * clamp(u, 0, 1)) - 1) / 2;   // the elevator's drop physics only (keeps the approved timing)
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const E = D.ev, END_T = D.end;
 
@@ -9,7 +12,15 @@ const E = D.ev, END_T = D.end;
 const SHAKES = [[.35, 9], [E.stop, 44], [E.reveal, 34], [E.story, 12], [E.scare, 40], [E.boom, 56]];
 D.shots.forEach(s => { if (s.t0 > E.story) SHAKES.push([s.t0, 7]); });
 const PUNCH = [[E.reveal, .08], [E.scare, .07], [E.boom, .12]];
-function punch(t) { let p = 0; for (const [t0, a] of PUNCH) { const d = t - t0; if (d >= 0 && d < .7) p += a * Math.exp(-d / .13); } return p; }
+function punch(t) { let p = 0; for (const [t0, a] of PUNCH) { const d = t - t0; if (d >= 0 && d < .9) p += a * easeOut(d / .07) * Math.exp(-Math.max(0, d - .07) / .16); } return p; }
+// Dutch tilt on every jumpscare / impact: eases in with the hit (0.12 s), then eases back level (0.8 s)
+function tilt(t) {
+  let r = 0;
+  for (const [t0, a] of E.tilt) { const d = t - t0; if (d < 0 || d > .95) continue; r += a * (d < .12 ? easeOut(d / .12) : 1 - ease((d - .12) / .8)); }
+  return r;
+}
+// a rotated frame must be scaled up to keep its corners covered (9:16: cos + 16/9 sin)
+const tiltCover = r => { const a = Math.abs(r) * Math.PI / 180; return Math.cos(a) + 1920 / 1080 * Math.sin(a); };
 function shake(t) {
   let x = 0, y = 0, r = 0;
   for (const [t0, a] of SHAKES) {
@@ -24,23 +35,33 @@ function drawScene(sh, t) {
   const el = $('sc-' + sh.scene); if (!el) return;
   el.style.display = 'block';
   const [sx, sy, sr] = shake(t);
-  const sway = [5 * Math.sin(t * 1.1) + 3 * Math.sin(t * 2.3), 4 * Math.sin(t * .9 + 1), .25 * Math.sin(t * .7)];
+  // handheld micro-sway: a few px of smooth, low-frequency drift (never jitter)
+  const sway = [4 * Math.sin(t * .83) + 2 * Math.sin(t * 1.37 + 2), 3 * Math.sin(t * .61 + 1) + 1.5 * Math.sin(t * 1.13), .22 * Math.sin(t * .47)];
   const c = sh.cam, k = ease(u);
   const s = Math.max(1.0, c[0] + (c[3] - c[0]) * k) * (1 + punch(t));
   const fx = c[1] + (c[4] - c[1]) * k, fy = c[2] + (c[5] - c[2]) * k;
+  // camera truck: each shot drifts sideways (alternating direction) on the same eased curve, so the
+  // 3 depth layers slide against each other: background 0.3x, characters 1.0x, foreground 1.4x
+  const dir = sh.dir || 1, trk = dir * 16 * (k - .5) * 2, ped = -6 * (k - .5) * 2;
+  // Dutch tilt + roll go on the whole scene, about the centre, scaled up just enough to hide the corners
+  const rot = sway[2] + sr + tilt(t);
+  el.style.transform = `translate(540px,960px) rotate(${rot.toFixed(3)}deg) scale(${tiltCover(rot).toFixed(4)}) translate(-540px,-960px)`;
   const fr = Math.floor(t * 12);
   el.querySelectorAll('.L').forEach(L => {
-    const d = +L.dataset.depth || 1, ls = 1 + (s - 1) * d;
+    const d = +L.dataset.depth || 1, ov = d < .9 ? 1.08 : d > 1.1 ? 1.04 : 1;   // overscan: parallax and sway never show an edge
+    const ls = (1 + (s - 1) * d) * ov;
     let lfx = 540 + (fx - 540) * d, lfy = 960 + (fy - 960) * d;
     lfx = clamp(lfx, 540 / ls + 14, 1080 - 540 / ls - 14); lfy = clamp(lfy, 960 / ls + 14, 1920 - 960 / ls - 14);
-    let tf = `translate(${540 - lfx * ls + sx + sway[0] * d}px,${960 - lfy * ls + sy + sway[1] * d}px) rotate(${sway[2] + sr}deg) scale(${ls})`;
+    const kd = .55 + .45 * d;   // shake parallax too
+    let tf = `translate(${(540 - lfx * ls + sx * kd + (sway[0] + trk) * d).toFixed(2)}px,${(960 - lfy * ls + sy * kd + (sway[1] + ped) * d).toFixed(2)}px) scale(${ls.toFixed(5)})`;
     const has = c => L.classList.contains(c);
     if (has('brth')) tf += ` translate(540px,1920px) scale(${1 + .008 * Math.sin(t * 1.6)},${1 + .014 * Math.sin(t * 1.6)}) translate(-540px,-1920px)`;
     if (has('tall')) tf += ` translate(540px,1880px) scale(${1 + .006 * Math.sin(t * 1.2)},${1 + .012 * Math.sin(t * 1.2)}) translate(-540px,-1880px)`;
     if (has('sway')) tf += ` translate(540px,960px) rotate(${1.2 * Math.sin(t * 1.3)}deg) scale(${1 + .02 * Math.sin(t * 2.1)}) translate(-540px,-960px)`;
     if (has('shake')) tf += ` translate(${4 * (hash(fr * 3.1) - .5)}px,${4 * (hash(fr * 7.7) - .5)}px)`;
-    if (has('slideL')) tf += ` translate(${-430 * ease(clamp(u / .8, 0, 1))}px,0px)`;
-    if (has('slideR')) tf += ` translate(${430 * ease(clamp(u / .8, 0, 1))}px,0px)`;
+    if (has('slideL')) tf += ` translate(${-470 * ease(clamp(u / .8, 0, 1))}px,0px)`;
+    if (has('slideR')) tf += ` translate(${470 * ease(clamp(u / .8, 0, 1))}px,0px)`;
+    if (has('drift')) tf += ` translate(${(16 * Math.sin(t * .23) + 6 * Math.sin(t * .71)).toFixed(2)}px,${(-10 * Math.sin(t * .19 + 1) - 4 * Math.sin(t * .53)).toFixed(2)}px)`;
     if (has('ripple')) tf += ` translate(540px,980px) scale(${1 + .05 * Math.sin(t * 3)}) translate(-540px,-980px)`;
     if (has('pour')) tf += ` translate(0px,${6 * Math.sin(t * 4)}px)`;
     L.style.transform = tf;
@@ -56,6 +77,7 @@ function drawScene(sh, t) {
     if (has('die')) { const x = LUv - .3; op = x < 0 ? .85 + .15 * Math.sin(t * 9) : x < .08 ? (hash(Math.floor(t * 26)) > .55 ? 1 : 0) : 0; }
     if (has('ring')) op *= Math.floor(t * 5) % 2 ? 1 : .08;
     if (has('knock')) { let k = 0; for (const kt of E.knocks) if (t >= kt) k = Math.max(k, Math.exp(-(t - kt) / .12)); op = k; }
+    if (has('haze')) op *= .8 + .2 * Math.sin(t * .4);
     if (has('emerg')) { const x = LUv; op *= x < .35 ? (hash(Math.floor(t * 14)) > .5 ? 1 : .15) : .9 + .1 * Math.sin(t * 6); }
     L.style.opacity = op;
     });
@@ -68,10 +90,10 @@ const FH = 1500, NFL = E.nfl, Y0 = 370, GT = 480, GB = 1762;
 function vraw(t) {
   if (t < .35) return 0;
   const j = clamp((t - .35) / .12, 0, 1);
-  const v = j * (.71 + 2.3 * ease((t - .35) / 4.4));
+  const v = j * (.71 + 2.3 * easeCos((t - .35) / 4.4));
   if (t < E.brake) return v;
   if (t >= E.stop) return 0;
-  const vb = .71 + 2.3 * ease((E.brake - .35) / 4.4), u = (t - E.brake) / (E.stop - E.brake);
+  const vb = .71 + 2.3 * easeCos((E.brake - .35) / 4.4), u = (t - E.brake) / (E.stop - E.brake);
   return vb * Math.pow(1 - u, 1.25);
 }
 const DT = 1 / 600, POS = [0];
@@ -181,7 +203,9 @@ function drawElev(t) {
   ax += rum * (hash(t * 61) - .5) * 2; ay += rum * (hash(t * 79 + 3) - .5) * 2;
   const [sx, sy, sr] = shake(t); ax += sx; ay += sy; ar += sr;
   let sc = 1;
-  if (t >= E.reveal) sc = 1 + .3 * ease((t - E.reveal) / Math.max(.5, E.story - E.reveal)) + punch(t);
+  if (t >= E.reveal) sc = 1 + .3 * easeOut((t - E.reveal) / Math.max(.5, E.story - E.reveal)) + punch(t);
+  ax += 3 * Math.sin(t * .83) + 1.5 * Math.sin(t * 1.37 + 2); ay += 2 * Math.sin(t * .61 + 1);   // handheld micro-sway
+  ar += tilt(t); sc *= tiltCover(ar * 1.3);
   $('elev').style.transformOrigin = `540px ${(y14 + 470).toFixed(0)}px`;
   $('elev').style.transform = `translate(${ax.toFixed(1)}px,${ay.toFixed(1)}px) rotate(${ar.toFixed(3)}deg) scale(${sc.toFixed(4)})`;
 }
@@ -200,7 +224,7 @@ function setTime(t) {
   $('header').style.display = t < E.story && !jump ? 'block' : 'none';
   const hk = $('hook'), hookOn = t > .25 && t < E.bulb1;
   hk.style.display = hookOn ? 'block' : 'none';
-  if (hookOn) hk.style.transform = `scale(${t < .45 ? 1.5 - 2.5 * (t - .25) : 1 + .03 * Math.sin(t * 9)})`;
+  if (hookOn) hk.style.transform = `scale(${t < .45 ? 1.5 - .5 * easeOut((t - .25) / .2) : 1 + .03 * Math.sin(t * 9)})`;
   const hudOn = t >= E.story && !jump && t < E.scare - .2;
   $('hud').style.display = hudOn ? 'block' : 'none';
   if (hudOn) {
@@ -210,7 +234,7 @@ function setTime(t) {
     const fl = t - h.t; cl.style.color = fl < .35 && h !== D.hud[0] && h.m !== D.hud[D.hud.indexOf(h) - 1].m ? '#ffd21c' : '#fff';
     $('loc').textContent = h.loc; $('loc').style.display = h.loc ? 'inline-block' : 'none';
     $('hud').querySelector('.p2 i').style.opacity = .55 + .45 * Math.sin(t * 6);
-    $('hud').style.transform = `scale(${t - E.story < .15 ? 1.08 - .53 * (t - E.story) : 1})`;
+    $('hud').style.transform = `scale(${1.08 - .08 * easeOut((t - E.story) / .2)})`;
   }
   // ---- title card
   const inTitle = t >= E.reveal && t < E.story && !jump;
@@ -254,7 +278,7 @@ function setTime(t) {
       const w = cap.scrollWidth; if (w > 1000) cap.style.fontSize = Math.floor(96 * 1000 / w) + 'px';
     }
     const kk = clamp((t - cp.t0) / .09, 0, 1);
-    cap.style.transform = `translateY(-50%) scale(${1.12 - .12 * kk})`; cap.style.opacity = .5 + .5 * kk;
+    cap.style.transform = `translateY(-50%) scale(${1.12 - .12 * easeOut(kk)})`; cap.style.opacity = .5 + .5 * easeOut(kk);
   } else { cap.innerHTML = ''; cap.dataset.h = ''; }
   // ---- film texture
   const fr = Math.floor(t * 30);

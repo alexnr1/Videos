@@ -6,6 +6,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "../../characters"))
 os.chdir(HERE)
 from lineup2 import pts
+sys.path.insert(0, HERE)
+from rim import RIM_DEFS, contact
 OUT = "#120c08"
 W, H = 1080, 1920
 
@@ -38,6 +40,7 @@ DEFS = """<defs>
 <radialGradient id="scr" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#2c5a7a"/><stop offset=".8" stop-color="#16324a"/><stop offset="1" stop-color="#0c1a28"/></radialGradient>
 <linearGradient id="wallg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2530"/><stop offset="1" stop-color="#121820"/></linearGradient>
 </defs>"""
+DEFS = DEFS.replace("</defs>", RIM_DEFS + "</defs>")
 
 def svg(name, body, w=W, h=H):
     os.makedirs("art", exist_ok=True)
@@ -82,13 +85,16 @@ def center_bg(minute=14):
     # acoustic wall panels
     for x in range(0, 1080, 135):
         s.append(f'<rect x="{x+4}" y="420" width="127" height="760" fill="#1a212b" stroke="#0e1218" stroke-width="4"/>')
-    # wall map display (upper left) and the red LED wall clock (upper right)
-    s.append(f'<rect x="40" y="440" width="560" height="330" fill="#0a0e12" stroke="{OUT}" stroke-width="8"/>')
-    s.append(city_map(52, 452, 536, 306, 7))
-    s.append(T(320, 820, "COUNTY 911 · CAD", 30, "#8ab4cc", "Anton", "middle", 'letter-spacing="4"'))
-    s.append(f'<rect x="700" y="470" width="320" height="140" rx="8" fill="#0c0808" stroke="{OUT}" stroke-width="7"/>')
-    s.append(T(860, 584, f"02:{minute:02d}", 108, "#ff3a24", "Anton", "middle", 'letter-spacing="8" filter="url(#gl)"'))
-    s.append(T(860, 650, "DISPATCH CENTER", 30, "#c8b890", "Anton", "middle", 'letter-spacing="4"'))
+    # Studio Quality layout: nothing with numbers or letters may sit behind Leo's head at any zoom.
+    # The red LED wall clock lives on the far LEFT wall, clear of his headset; the CAD wall map hangs on the RIGHT
+    # with its title bar above head height (the map itself may pass behind him: it carries no text).
+    s.append(f'<rect x="610" y="430" width="360" height="360" fill="#0a0e12" stroke="{OUT}" stroke-width="8"/>')
+    s.append(city_map(622, 486, 336, 292, 7))
+    s.append(f'<rect x="622" y="442" width="336" height="40" fill="#14324a"/>')
+    s.append(T(946, 472, "COUNTY 911 · CAD", 26, "#9ad4ff", "Anton", "end", 'letter-spacing="2"'))
+    s.append(f'<rect x="84" y="560" width="176" height="118" rx="8" fill="#0c0808" stroke="{OUT}" stroke-width="7"/>')
+    s.append(T(172, 648, f"02:{minute:02d}", 66, "#ff3a24", "Anton", "middle", 'letter-spacing="3" filter="url(#gl)"'))
+    s.append(T(172, 712, "LOCAL TIME", 22, "#c8b890", "Anton", "middle", 'letter-spacing="4"'))
     # far rows of empty, glowing consoles
     for k, x in enumerate((150, 410, 670, 930)):
         s.append(console(x, 1080, 220, .9, glow=k != 2))
@@ -102,7 +108,7 @@ def center_bg(minute=14):
 
 def front_monitors():   # the backs of two monitors in the near foreground corners, lighting his face
     s = []
-    for x0, x1, sx in ((-40, 230, 1), (850, 1120, -1)):
+    for x0, x1, sx in ((-60, 150, 1), (900, 1140, -1)):
         s.append(P(f"M{x0},1330 L{x1},1300 L{x1},1640 L{x0},1660 Z", "#16181c", 7))
         s.append(F(f"M{x0},1330 L{x1},1300 L{x1},1320 L{x0},1350 Z", "#2a2e34"))
     s.append(P("M330,1640 L750,1640 L770,1700 L310,1700 Z", "#202226", 5))            # keyboard
@@ -114,14 +120,18 @@ def screen_glow():   # the cold blue light of the screens on his face (flickers)
     return ('<ellipse cx="540" cy="900" rx="380" ry="460" fill="#7ac8ff" opacity=".13" filter="url(#bl60)"/>'
             '<rect x="0" y="1200" width="1080" height="500" fill="#7ac8ff" opacity=".06" filter="url(#bl60)"/>')
 
-def lamp_glow():
-    return '<ellipse cx="860" cy="560" rx="260" ry="160" fill="#ff3a24" opacity=".14" filter="url(#bl60)"/>'
+def lamp_glow():   # the wall clock's red spill on the left wall
+    return '<ellipse cx="172" cy="620" rx="230" ry="190" fill="#ff3a24" opacity=".16" filter="url(#bl60)"/>'
 
 # ======================================================================= LEO
 SKIN, SKIN_S, SKIN_H = "#d9a67c", "#b07c56", "#ecc09a"
 HAIR, HAIR_H = "#3a2618", "#5a3c26"
 
 def leo(expr="calm"):
+    """Leo with rim light: cold console blue from behind-right (red all round for the double)."""
+    return f'<g filter="url(#{"rimDbl" if expr == "double" else "rimLeo"})">{leo_body(expr)}</g>'
+
+def leo_body(expr="calm"):
     s = []
     PO, PO2, POH = "#1f3e4a", "#152c36", "#2c5664"   # dispatcher polo, dark teal
     s.append(P("M90,1940 C100,1520 200,1350 380,1280 L540,1300 L700,1280 C880,1350 980,1520 990,1940 Z", PO, 7))

@@ -27,29 +27,35 @@ REVEAL = round(max(8.6, LN["i05"]["start"] + .04), 3)   # sub-bass boom + title:
 STORY_IN = round(LN["s01"]["start"] - .08, 3)
 TITLE, SUB = "THE ALTERNATE", "CASE FILE 019"
 
-LEO = lambda k, x="", m="": [(f"l_center{m}", 1), ("l_lamp|flick", 1), (f"{k}|brth{x}", 1.05), ("l_front", 1.08), ("l_glow|mon", 1)]
+# Studio Quality depth: BACKGROUND 0.3x, shared HAZE 0.6x, CHARACTERS 1.0x, FOREGROUND (frames, rails, slats, mist) 1.4x
+BG, MID, FG = .3, 1, 1.4
+HAZE, DUST = ("fx_haze|haze", .6), ("fx_dust|drift", FG)
+LEO = lambda k, x="", m="": [(f"l_center{m}", BG), ("l_lamp|flick", BG), HAZE, (f"{k}|brth{x}", MID), ("l_glow|mon", MID), ("l_front", FG), DUST]
+DESK = lambda *mid: [("dk_room", BG), HAZE, *mid, ("dk_front", FG), DUST]
 SCENES = {   # 2D layer scenes: "art|modes", depth.  modes: in<a>-<b> / out<a>-<b> fade over the LINE's progress,
-             # cy<n>_<k> cycling frames, brth/tall breathing, shake, flick, mon, blink, sway, slideL/R, die, ring, knock
- "leo": LEO("l_leo")[:3] + [("l_blink|blink brth", 1.05), ("l_front", 1.08), ("l_glow|mon", 1)],
+             # cy<n>_<k> cycling frames, brth/tall breathing, shake, flick, mon, blink, sway, slideL/R, die, ring, knock, haze, drift
+ "leo": [("l_center", BG), ("l_lamp|flick", BG), HAZE, ("l_leo|brth", MID), ("l_blink|blink brth", MID), ("l_glow|mon", MID), ("l_front", FG), DUST],
  "leo_fear": LEO("l_fear", " shake", 16), "leo_talk": LEO("l_talk", "", 17), "silence": LEO("l_frozen", "", 19),
- "call": [("cl_screen", 1), ("cl_flash|ring", 1)],
- "closet": [("cs_closet|brth", 1), ("cs_stripes|flick", 1)], "closet_cu": [("cs_closet|brth", 1), ("cs_stripes|flick", 1)],
- "downstairs": [("ds_stairs", 1)],
- "callerid": [("ci_screen", 1)], "callerid2": [("ci_screen", 1), ("ci_mark|in0.05-0.35", 1)],
- "lines": [("ln_phone", 1), ("ln_ring|ring", 1)],
- "wave": [("wv_screen", 1), ("wv_match|in0.3-0.4", 1)],
- "slats": [("sl_slats", 1)],
- "dossier": [("dx_file", 1), ("dx_marks|in0.55-0.7", 1)],
- "face": [("fc_face|brth", 1), ("fc_gap|in0.35-0.6", 1.03)],
- "stairs": [("st_stairs", 1), ("st_shadow|in0.1-0.9", 1)], "stairs2": [("st_feet", 1)],
- "closet_open": [("co_bg|brth", 1), ("co_L|slideL", 1.02), ("co_R|slideR", 1.02)],
- "receiver": [("rc_alt|brth", 1)], "receiver2": [("rc_alt|brth", 1)],
- "map": [("mp_map", 1), ("mp_route|in0.05-0.85", 1)],
- "dead": [("dd_screen", 1), ("dd_lit|die", 1)],
- "sensor": [("hs_hall", 1), ("hs_red|in0.62-0.72", 1)],
- "glassdoor": [("gd_door", 1), ("gd_knock|knock", 1)],
- "keys": [("ky_bg", 1), ("ky_fig|brth", 1.04), ("ky_glass", 1)],
+ "call": DESK(("cl_screen", MID), ("cl_flash|ring", MID)),
+ "closet": [("cs_bg", BG), HAZE, ("cs_woman|brth", MID), ("cs_stripes|flick", MID), ("cs_door", FG), DUST],
+ "downstairs": [("ds_room", BG), HAZE, ("ds_stairs", MID), ("ds_rail", FG), DUST],
+ "callerid": DESK(("ci_screen", MID)), "callerid2": DESK(("ci_screen", MID), ("ci_mark|in0.05-0.35", MID)),
+ "lines": DESK(("ln_phone", MID), ("ln_ring|ring", MID)),
+ "wave": DESK(("wv_screen", MID), ("wv_match|in0.3-0.4", MID)),
+ "slats": [("sl_room", BG), HAZE, ("sl_alt|brth", MID), ("sl_slats", FG), DUST],
+ "dossier": [("dx_desk", BG), HAZE, ("dx_file", MID), ("dx_marks|in0.55-0.7", MID), ("dx_fg", FG), DUST],
+ "face": [("fc_bg", BG), HAZE, ("fc_face|brth", MID), ("fc_gap|in0.35-0.6", FG), DUST],
+ "stairs": [("st_bg", BG), HAZE, ("st_stairs", MID), ("st_shadow|in0.1-0.9", MID), ("st_rail", FG), DUST],
+ "stairs2": [("sf_bg", BG), HAZE, ("st_feet", MID), ("sf_front", FG), DUST],
+ "closet_open": [("co_bg", BG), HAZE, ("co_alt|brth", MID), ("co_L|slideL", FG), ("co_R|slideR", FG), DUST],
+ "receiver": [("rc_bg", BG), HAZE, ("rc_alt|brth", MID), ("rc_jambs", FG), DUST],
+ "map": DESK(("mp_map", MID), ("mp_route|in0.05-0.85", MID)),
+ "dead": DESK(("dd_screen", MID), ("dd_lit|die", MID)),
+ "sensor": [("hs_hall", BG), HAZE, ("hs_sensor", MID), ("hs_red|in0.62-0.72", MID), ("hs_fg", FG), DUST],
+ "glassdoor": [("gd_bg", BG), HAZE, ("gd_door", MID), ("gd_knock|knock", MID), ("gd_fg", FG), DUST],
+ "keys": [("ky_bg", BG), HAZE, ("ky_fig|brth", MID), ("ky_glass", FG), DUST],
 }
+SCENES["closet_cu"] = SCENES["closet"]; SCENES["receiver2"] = SCENES["receiver"]
 ALT_LINE = {"s03": "closet", "s04": "closet_cu", "s08": "leo_fear"}   # long lines: the second half cuts to a new picture
 ALT_CAM = {"closet_cu": [1.25, 470, 960, 1.4, 450, 960]}
 NOSPLIT = {"leo", "silence", "receiver2", "keys", "face", "slats", "dossier", "closet_open", "map", "glassdoor"}
@@ -78,7 +84,7 @@ for s in shots:   # a fresh picture every ~2.5-3.5 s: long lines cut on a senten
     else:
         out.append(s)
 shots = out
-for s in shots: s.pop("cutpts", None)
+for k, s in enumerate(shots): s.pop("cutpts", None); s["dir"] = 1 if k % 2 else -1
 
 # ---------------------------------------------------------------- captions: <=5 words / ~22 chars, all caps, yellow key words
 INK = [False]
@@ -138,6 +144,12 @@ EV["boom"] = round(EV["scare"] + .5, 3)
 _kc = next(c for c in caps if "KNOCKS" in c["html"].upper())   # three knocks, right on the word
 EV["knocks"] = [round(_kc["t0"] + .12 + .3 * k, 3) for k in range(3)]
 EV["sub"] = SUB
+# Dutch tilts (degrees, 2-3) on every jumpscare / impact
+def shot_t0(scene): return next(s_["t0"] for s_ in shots if s_["scene"] == scene)
+_sn = next(s_ for s_ in shots if s_["scene"] == "sensor")
+EV["tilt"] = [[STOP, 2.6], [REVEAL, -3.0], [shot_t0("callerid2"), 2.2], [shot_t0("face"), -2.6], [shot_t0("stairs2"), 2.3],
+              [shot_t0("closet_open"), -2.5], [shot_t0("receiver2"), 2.4], [round(_sn["L0"] + .66 * (_sn["L1"] - _sn["L0"]), 3), -2.2],
+              *[[kt, 2.0 * (-1) ** k] for k, kt in enumerate(EV["knocks"])], [EV["boom"], 3.0]]
 from script import HUD_DATE
 DATA = dict(shots=shots, caps=caps, hud=hud, ev=EV, end=END, floors=FLOORS["floors"], date=HUD_DATE)
 json.dump(DATA, open("shots.json", "w"), indent=1)
