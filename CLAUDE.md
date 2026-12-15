@@ -86,3 +86,9 @@ twist that rewards people who caught the clue). Sources live in `series/pick-wis
   sheets once properly, and avoid wasted render/fix loops.
 - The pipeline is 100% free: local Chatterbox voice and code-drawn visuals. No paid generation calls.
 - Every delivered video must be good: check frames before recording, QA loudness and silence after mixing.
+
+## Series format: long episode + "Full episode on YouTube" Shorts
+
+Story/survival series (e.g. The Blackout, `series/the-blackout/`) ship as one 16:9 YouTube episode plus 3 vertical parts
+cut from it (letterboxed, red chip + bold title on top, big pop captions, "FULL EPISODE ON YOUTUBE" at the bottom;
+see `series/the-blackout/ep1/shorts.sh`). The user liked this format. Next upgrade: richer scene textures and detail.
