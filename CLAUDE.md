@@ -68,6 +68,18 @@ reply with their own pick or argue (e.g. "MY month got robbed") work best.
 YouTube channel**. Its kit is YouTube-only: title, description, pinned comment, a schedule time and a YouTube
 Community-post poll for the next part's A/B choice. No TikTok or Instagram text for it.
 
+## Scripts: research like a professional
+
+Every script is checked before any voice is made: facts researched and true (no invented stats such as
+"only 3% get this right"), riddle and choice logic airtight (one fair answer, the clue given early), a hook in the first
+line, a payoff at the end, and a reason to comment. Fix weak lines before recording, not after.
+
+## TikTok: "Pick Wisely"
+
+The TikTok account is **Pick Wisely**: daily interactive choice riddles (4 options, a 3-2-1 countdown, the fails, then a
+twist that rewards people who caught the clue). Sources live in `series/pick-wisely/`. Its kit has TikTok text
+(plus Instagram text when it is also posted there), a pinned "which did you pick?" comment and a 7-8 PM schedule.
+
 ## Quality and "credits"
 
 - When the user says to be careful with credits, they mean **Claude session usage**: plan well, check contact

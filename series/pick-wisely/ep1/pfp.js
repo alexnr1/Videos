@@ -1,0 +1,15 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+(async () => { const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 540, height: 960 } });
+  const errs = []; pg.on('pageerror', e => errs.push(e.message));
+  await pg.goto('file://' + __dirname + '/door.html?t=0');
+  const url = await pg.evaluate(() => { cv.width = 1080; cv.height = 1080; SC = 2; ctx.setTransform(2, 0, 0, 2, 0, 0); const t = 1.3;
+    const g = ctx.createRadialGradient(270, 250, 30, 270, 270, 420); g.addColorStop(0, '#1c2440'); g.addColorStop(1, '#05070d'); ctx.fillStyle = g; ctx.fillRect(0, 0, 540, 540);
+    ctx.fillStyle = '#0c0f1a'; ctx.fillRect(0, 380, 540, 160);
+    for (let k = 0; k < 3; k++) door(120 + k * 150, 385, 112, 220, k, 0, t, k === 1 ? 1 : 0);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; const gr = ctx.createLinearGradient(170, 470, 270, 250); gr.addColorStop(0, 'rgba(255,240,190,.45)'); gr.addColorStop(1, 'rgba(255,240,190,.05)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(232, 418); ctx.lineTo(205, 200); ctx.lineTo(335, 200); ctx.closePath(); ctx.fill(); ctx.restore();
+    txt('?', 270, 290, 90, '#fff', 12);
+    const p = standPose(0, 1, { face: 'fear' }); p.hands = [Hrel(p, 30, -6), Hrel(p, 26, -2)]; RED(190, 600, 1.05, p, t);
+    ctx.fillStyle = '#3a3f55'; ctx.save(); ctx.translate(224, 432); ctx.rotate(-0.6); ctx.scale(1.1, 1.1); ctx.fillRect(-6, -18, 12, 30); ctx.fillStyle = '#fff3c0'; ctx.fillRect(-7, -22, 14, 6); ctx.restore();
+    const v = ctx.createRadialGradient(270, 270, 200, 270, 270, 390); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)'); ctx.fillStyle = v; ctx.fillRect(0, 0, 540, 540);
+    return cv.toDataURL('image/png'); });
+  fs.writeFileSync(__dirname + '/pick-wisely-pfp.png', Buffer.from(url.split(',')[1], 'base64')); console.log(errs.length ? errs : 'ok'); await b.close(); })();
