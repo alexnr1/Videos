@@ -62,6 +62,8 @@ with a one-line reminder of where the Schedule option is on YouTube, TikTok and 
 Every kit also includes an **Instagram comment poll** (question + 4 options, pinned): options that make people
 reply with their own pick or argue (e.g. "MY month got robbed") work best.
 
+**Exception: explainers** (long 16:9 videos such as Black Hole and Earth, and their Shorts) go on **YouTube, and maybe Instagram, never TikTok**. Their kit is YouTube (long video and Short) plus Instagram text and poll, with no TikTok text.
+
 **Exception: The Quiet Kid** (and other story series for the second YouTube channel) is posted **only on the second
 YouTube channel**. Its kit is YouTube-only: title, description, pinned comment, a schedule time and a YouTube
 Community-post poll for the next part's A/B choice. No TikTok or Instagram text for it.
