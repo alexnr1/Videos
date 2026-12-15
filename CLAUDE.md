@@ -186,3 +186,15 @@ These rules come on top of the Master Expansion Upgrade; where they conflict, th
   (`scripts/pollinations-audio.mjs transcribe`, one call per clip) and compare the words with the script.
   Re-requesting a line spends characters: ask the user first, save the new take under a new name
   (e.g. `vo_el/<id>_v2.mp3`), and never overwrite or delete the paid original.
+- **Also check the audio itself for end-of-clip blips** (free, no requests), because the alignment cannot show them.
+  ElevenLabs sometimes ends a file with up to ~0.9 s of silence and then a short noise burst. In ep07 six lines did
+  this, and it played as a hiccup: word, dead gap, "tk", hard cut.
+  - For each decoded clip, measure the level in 10–20 ms windows from the last spoken letter (the last alphanumeric
+    character's end time in the alignment) to the end of the file.
+  - Flag the clip if the silence there drops below about −60 dB and then a burst above about −35 dB follows. Also flag
+    it if the first or last sample is above ~2% of the clip's peak, which means an audible click.
+  - Fix it locally, never with a new request: end every clip 0.22 s after its last spoken letter, with an ~8 ms fade-in
+    and an ~90 ms fade-out. The reference implementation is `generator/episodes/ep07_alternate/el_vo.py`.
+  - Pin intro lines with `min_start` so that shorter clips don't shift the hook's timing.
+  - Duck the music and FX under the voice with a fast attack (~30 ms) and a slow release (~450 ms), so the bed doesn't
+    pump in the small gaps between words. The reference is `generator/episodes/ep07_alternate/audio_mix.py`.
