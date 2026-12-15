@@ -1,0 +1,692 @@
+[
+ {
+  "id": "k01",
+  "voice": "N",
+  "text": "It's eleven-thirty at night. A woman in a white mask is standing under the only *streetlight* on your way home.",
+  "start": 0.15,
+  "dur": 6.572,
+  "scene": "street_far",
+  "cam": [
+   1.0,
+   540,
+   960,
+   1.38,
+   600,
+   900
+  ],
+  "sents": [
+   "It's eleven-thirty at night.",
+   "A woman in a white mask is standing under the only *streetlight* on your way home."
+  ],
+  "offs": [
+   0.0,
+   2.23
+  ]
+ },
+ {
+  "id": "k02",
+  "voice": "N",
+  "text": "She leans in close... and whispers: *Am I pretty?*",
+  "start": 6.922,
+  "dur": 2.631,
+  "scene": "woman_close",
+  "cam": [
+   1.04,
+   540,
+   860,
+   1.2,
+   540,
+   780
+  ],
+  "sents": [
+   "She leans in close...",
+   "and whispers:",
+   "*Am I pretty?*"
+  ],
+  "offs": [
+   0.0,
+   1.12,
+   1.91
+  ]
+ },
+ {
+  "id": "k03",
+  "voice": "N",
+  "text": "Give the wrong answer... and you never make it *home.*",
+  "start": 9.853,
+  "dur": 3.013,
+  "scene": "ren_scared",
+  "cam": [
+   1.04,
+   540,
+   860,
+   1.16,
+   540,
+   800
+  ],
+  "sents": [
+   "Give the wrong answer...",
+   "and you never make it *home.*"
+  ],
+  "offs": [
+   0.0,
+   1.615
+  ]
+ },
+ {
+  "id": "k04",
+  "voice": "N",
+  "text": "Ten minutes earlier. You're *Ren,* sixteen, walking home alone from cram school.",
+  "start": 13.216,
+  "dur": 4.365,
+  "scene": "cram",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.14,
+   540,
+   1080
+  ],
+  "sents": [
+   "Ten minutes earlier.",
+   "You're *Ren,* sixteen, walking home alone from cram school."
+  ],
+  "offs": [
+   0.0,
+   1.39
+  ]
+ },
+ {
+  "id": "k05",
+  "voice": "N",
+  "text": "Your phone buzzes. It's Mom: *Take the main road. NOT the shortcut.*",
+  "start": 17.781,
+  "dur": 5.138,
+  "scene": "phone_msg",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.14,
+   540,
+   900
+  ],
+  "sents": [
+   "Your phone buzzes.",
+   "It's Mom:",
+   "*Take the main road.",
+   "NOT the shortcut.*"
+  ],
+  "offs": [
+   0.0,
+   1.524,
+   2.639,
+   4.032
+  ]
+ },
+ {
+  "id": "k06",
+  "voice": "N",
+  "text": "Because all week, every school in town has posted the same *warning.*",
+  "start": 23.119,
+  "dur": 3.221,
+  "scene": "notice",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.14,
+   540,
+   900
+  ],
+  "sents": [
+   "Because all week, every school in town has posted the same *warning.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "k07",
+  "voice": "N",
+  "text": "Kids say it's *Kuchisake-onna*... the *Slit-Mouthed Woman.*",
+  "start": 26.54,
+  "dur": 3.865,
+  "scene": "notebook",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.13,
+   540,
+   900
+  ],
+  "sents": [
+   "Kids say it's *Kuchisake-onna*...",
+   "the *Slit-Mouthed Woman.*"
+  ],
+  "offs": [
+   0.0,
+   2.592
+  ]
+ },
+ {
+  "id": "k08",
+  "voice": "N",
+  "text": "The main road takes *twenty minutes.* The shortcut takes *five.*",
+  "start": 30.655,
+  "dur": 2.91,
+  "scene": "fork",
+  "cam": [
+   1.12,
+   380,
+   960,
+   1.12,
+   720,
+   960
+  ],
+  "sents": [
+   "The main road takes *twenty minutes.*",
+   "The shortcut takes *five.*"
+  ],
+  "offs": [
+   0.0,
+   1.601
+  ]
+ },
+ {
+  "id": "k09",
+  "voice": "N",
+  "text": "You're tired. You take the *shortcut.*",
+  "start": 33.765,
+  "dur": 1.992,
+  "scene": "alley_in",
+  "cam": [
+   1.0,
+   540,
+   960,
+   1.12,
+   540,
+   900
+  ],
+  "sents": [
+   "You're tired.",
+   "You take the *shortcut.*"
+  ],
+  "offs": [
+   0.0,
+   1.037
+  ]
+ },
+ {
+  "id": "k10",
+  "voice": "N",
+  "text": "Halfway down, the streetlight *flickers*... and someone is standing under it.",
+  "start": 36.108,
+  "dur": 4.458,
+  "scene": "street_flick",
+  "cam": [
+   1.0,
+   540,
+   960,
+   1.3,
+   600,
+   920
+  ],
+  "sents": [
+   "Halfway down, the streetlight *flickers*...",
+   "and someone is standing under it."
+  ],
+  "offs": [
+   0.0,
+   2.728
+  ]
+ },
+ {
+  "id": "k11",
+  "voice": "N",
+  "text": "Long black hair. A long red coat. A white surgical *mask.*",
+  "start": 40.816,
+  "dur": 4.145,
+  "scene": "woman_full",
+  "cam": [
+   1.3,
+   540,
+   620,
+   1.12,
+   540,
+   900
+  ],
+  "sents": [
+   "Long black hair.",
+   "A long red coat.",
+   "A white surgical *mask.*"
+  ],
+  "offs": [
+   0.0,
+   1.249,
+   2.805
+  ]
+ },
+ {
+  "id": "k12",
+  "voice": "N",
+  "text": "And in her right hand... a pair of rusty *scissors.*",
+  "start": 45.161,
+  "dur": 3.529,
+  "scene": "scissors",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.16,
+   540,
+   1000
+  ],
+  "sents": [
+   "And in her right hand...",
+   "a pair of rusty *scissors.*"
+  ],
+  "offs": [
+   0.0,
+   1.382
+  ]
+ },
+ {
+  "id": "k13",
+  "voice": "N",
+  "text": "She steps into your path... and asks: *Am I pretty?*",
+  "start": 48.94,
+  "dur": 3.539,
+  "scene": "woman_close",
+  "cam": [
+   1.0,
+   540,
+   960,
+   1.18,
+   540,
+   800
+  ],
+  "sents": [
+   "She steps into your path...",
+   "and asks:",
+   "*Am I pretty?*"
+  ],
+  "offs": [
+   0.0,
+   1.881,
+   2.763
+  ]
+ },
+ {
+  "id": "k14",
+  "voice": "N",
+  "text": "Every kid at your school knows how this goes.",
+  "start": 52.829,
+  "dur": 2.245,
+  "scene": "rumor_title",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.1,
+   540,
+   900
+  ],
+  "sents": [
+   "Every kid at your school knows how this goes."
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "k15",
+  "voice": "N",
+  "text": "Say *no*... and the scissors come out.",
+  "start": 55.275,
+  "dur": 2.926,
+  "scene": "rumor_no",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.12,
+   540,
+   900
+  ],
+  "sents": [
+   "Say *no*...",
+   "and the scissors come out."
+  ],
+  "offs": [
+   0.0,
+   1.231
+  ]
+ },
+ {
+  "id": "k16",
+  "voice": "N",
+  "text": "Say *yes*... and she pulls down her mask. Her mouth is slit from *ear to ear.*",
+  "start": 58.4,
+  "dur": 4.524,
+  "scene": "rumor_yes",
+  "cam": [
+   1.03,
+   540,
+   900,
+   1.2,
+   540,
+   820
+  ],
+  "sents": [
+   "Say *yes*...",
+   "and she pulls down her mask.",
+   "Her mouth is slit from *ear to ear.*"
+  ],
+  "offs": [
+   0.0,
+   1.138,
+   2.914
+  ]
+ },
+ {
+  "id": "k17",
+  "voice": "N",
+  "text": "Then she asks again: *How about now?*",
+  "start": 63.124,
+  "dur": 2.523,
+  "scene": "rumor_again",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.14,
+   540,
+   900
+  ],
+  "sents": [
+   "Then she asks again:",
+   "*How about now?*"
+  ],
+  "offs": [
+   0.0,
+   1.525
+  ]
+ },
+ {
+  "id": "k18",
+  "voice": "N",
+  "text": "The only way out? Don't say yes. Don't say no. Tell her she looks... *average.*",
+  "start": 65.898,
+  "dur": 5.456,
+  "scene": "rumor_avg",
+  "cam": [
+   1.03,
+   540,
+   900,
+   1.12,
+   540,
+   1000
+  ],
+  "sents": [
+   "The only way out?",
+   "Don't say yes.",
+   "Don't say no.",
+   "Tell her she looks...",
+   "*average.*"
+  ],
+  "offs": [
+   0.0,
+   1.189,
+   2.141,
+   3.232,
+   4.846
+  ]
+ },
+ {
+  "id": "k19",
+  "voice": "N",
+  "text": "You swallow hard... and say it. *You look... average.*",
+  "start": 71.704,
+  "dur": 4.401,
+  "scene": "ren_speak",
+  "cam": [
+   1.04,
+   540,
+   860,
+   1.16,
+   540,
+   800
+  ],
+  "sents": [
+   "You swallow hard...",
+   "and say it.",
+   "*You look...",
+   "average.*"
+  ],
+  "offs": [
+   0.0,
+   1.278,
+   2.207,
+   3.1
+  ]
+ },
+ {
+  "id": "k20",
+  "voice": "N",
+  "text": "She tilts her head. For a long second... *nothing.*",
+  "start": 76.354,
+  "dur": 3.213,
+  "scene": "woman_tilt",
+  "cam": [
+   1.06,
+   540,
+   820,
+   1.2,
+   540,
+   780
+  ],
+  "sents": [
+   "She tilts her head.",
+   "For a long second...",
+   "*nothing.*"
+  ],
+  "offs": [
+   0.0,
+   1.288,
+   2.774
+  ]
+ },
+ {
+  "id": "k21",
+  "voice": "N",
+  "text": "Then she steps *aside.*",
+  "start": 79.867,
+  "dur": 1.194,
+  "scene": "woman_aside",
+  "cam": [
+   1.0,
+   540,
+   960,
+   1.1,
+   540,
+   960
+  ],
+  "sents": [
+   "Then she steps *aside.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "k22",
+  "voice": "N",
+  "text": "You walk past her. Don't run. Don't *look back.*",
+  "start": 81.261,
+  "dur": 3.292,
+  "scene": "walk_past",
+  "cam": [
+   1.04,
+   540,
+   900,
+   1.14,
+   540,
+   860
+  ],
+  "sents": [
+   "You walk past her.",
+   "Don't run.",
+   "Don't *look back.*"
+  ],
+  "offs": [
+   0.0,
+   1.265,
+   2.287
+  ]
+ },
+ {
+  "id": "k23",
+  "voice": "N",
+  "text": "You make it home, lock the door, and finally *breathe.*",
+  "start": 84.903,
+  "dur": 3.4,
+  "scene": "genkan",
+  "cam": [
+   1.03,
+   540,
+   900,
+   1.12,
+   540,
+   860
+  ],
+  "sents": [
+   "You make it home, lock the door, and finally *breathe.*"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "k24",
+  "voice": "N",
+  "text": "Your phone buzzes. It's *Mom.*",
+  "start": 88.553,
+  "dur": 2.177,
+  "scene": "phone_call",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.12,
+   540,
+   920
+  ],
+  "sents": [
+   "Your phone buzzes.",
+   "It's *Mom.*"
+  ],
+  "offs": [
+   0.0,
+   1.521
+  ]
+ },
+ {
+  "id": "k25",
+  "voice": "N",
+  "text": "Did you take the *main road,* like I told you?",
+  "start": 90.93,
+  "dur": 2.102,
+  "scene": "ren_phone",
+  "cam": [
+   1.03,
+   540,
+   900,
+   1.1,
+   540,
+   860
+  ],
+  "sents": [
+   "Did you take the *main road,* like I told you?"
+  ],
+  "offs": [
+   0.0
+  ]
+ },
+ {
+  "id": "k26",
+  "voice": "N",
+  "text": "You lie. *Yes.*",
+  "start": 93.282,
+  "dur": 1.089,
+  "scene": "ren_lie",
+  "cam": [
+   1.16,
+   540,
+   820,
+   1.26,
+   540,
+   800
+  ],
+  "sents": [
+   "You lie.",
+   "*Yes.*"
+  ],
+  "offs": [
+   0.0,
+   0.662
+  ]
+ },
+ {
+  "id": "k27",
+  "voice": "N",
+  "text": "And right outside your front door... a soft voice whispers: *I heard you say yes.*",
+  "start": 94.822,
+  "dur": 5.785,
+  "scene": "door_glass",
+  "cam": [
+   1.03,
+   540,
+   960,
+   1.16,
+   540,
+   880
+  ],
+  "sents": [
+   "And right outside your front door...",
+   "a soft voice whispers:",
+   "*I heard you say yes.*"
+  ],
+  "offs": [
+   0.0,
+   2.152,
+   3.719
+  ]
+ },
+ {
+  "id": "k28",
+  "voice": "N",
+  "text": "So... how about *now?*",
+  "start": 100.957,
+  "dur": 1.089,
+  "scene": "peephole",
+  "cam": [
+   1.04,
+   540,
+   940,
+   1.3,
+   540,
+   1000
+  ],
+  "sents": [
+   "So...",
+   "how about *now?*"
+  ],
+  "offs": [
+   0.0,
+   0.313
+  ]
+ }
+]

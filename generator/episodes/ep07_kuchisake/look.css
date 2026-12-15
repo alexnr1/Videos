@@ -1,0 +1,30 @@
+@font-face{font-family:Anton;src:url('../../fonts/Anton-Regular.ttf')}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+#content{position:absolute;inset:0;filter:sepia(.22) saturate(.95) contrast(1.06) brightness(1.04)}
+/* ---- 2D story scenes */
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;transform-origin:0 0}
+.L{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+/* ---- film look */
+.warm{position:absolute;inset:0;background:#d6b07a;opacity:.14;mix-blend-mode:multiply}
+.lift{position:absolute;inset:0;background:#2e2012;opacity:.16;mix-blend-mode:screen}
+.vig2{position:absolute;inset:0;background:radial-gradient(ellipse 80% 72% at 50% 46%, rgba(0,0,0,0) 50%, rgba(16,8,3,.5) 82%, rgba(6,3,1,.82) 100%)}
+.grain{position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay}
+.dust{position:absolute;inset:0;opacity:.85}
+#scratch{position:absolute;top:0;width:3px;height:1920px;background:rgba(255,246,220,.35);display:none}
+#black{position:absolute;inset:0;background:#000;opacity:0}
+#flash{position:absolute;inset:0;background:#fff2dc;opacity:0}
+#torch{position:absolute;inset:0;opacity:0;pointer-events:none}
+/* ---- live HUD pills (story) */
+#hud{position:absolute;left:0;top:218px;width:1080px;text-align:center;display:none}
+#hud>div{display:inline-block;font-family:Anton;border-radius:40px;margin-bottom:10px;white-space:nowrap}
+#hud .p1{font-size:30px;line-height:50px;padding:0 30px;color:#f2c45a;letter-spacing:3px;background:linear-gradient(#3a2414,#24160c);border:3px solid #a8782c;box-shadow:0 4px 0 rgba(0,0,0,.6)}
+#hud .p2{font-size:40px;line-height:62px;padding:0 34px 0 30px;color:#fff;letter-spacing:2px;background:rgba(12,10,9,.88);border:3px solid #4a4038;box-shadow:0 4px 0 rgba(0,0,0,.6)}
+#hud .p2 i{display:inline-block;width:18px;height:18px;border-radius:50%;background:#ff3326;margin:0 16px 6px 0;vertical-align:middle;box-shadow:0 0 12px #ff3326}
+#hud .p3{font-size:28px;line-height:46px;padding:0 26px;color:#efe3c8;letter-spacing:4px;background:rgba(20,16,12,.86);border:3px solid #a8782c}
+/* ---- captions: chunky white, key words yellow, heavy outline */
+#cap{position:absolute;left:40px;width:1000px;top:1400px;transform:translateY(-50%);text-align:center;text-transform:uppercase;white-space:nowrap;
+  font-family:Anton;font-size:96px;line-height:1.05;color:#fff;letter-spacing:1px;
+  -webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:0 8px 0 #000, 0 10px 26px rgba(0,0,0,.9)}
+#cap b{color:#ffd21c;font-weight:400}
+#rew{position:absolute;inset:0;opacity:0;mix-blend-mode:screen;pointer-events:none}
