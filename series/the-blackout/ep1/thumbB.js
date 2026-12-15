@@ -1,0 +1,15 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+(async () => { const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 960, height: 540 } });
+  const errs = []; pg.on('pageerror', e => errs.push(e.message));
+  await pg.goto('file://' + __dirname + '/blackout.html?t=0');
+  const url = await pg.evaluate(() => { cv.width = 1280; cv.height = 720; SC = 1280 / 960; ctx.setTransform(SC, 0, 0, SC, 0, 0); const t = 3.3;
+    ctx.fillStyle = '#04060c'; ctx.fillRect(0, 0, W, H); stars(t, 120, 0.8);
+    const city = (lit) => { for (let i = 0; i < 12; i++) { const bx = i * 84 - 10, bh = 160 + 200 * hash(i + 60); rect(bx, H - bh, 76, bh, lit ? '#1a2240' : '#0a0e1c', 2); for (let r = 0; r < bh / 26 - 1; r++) for (let c = 0; c < 3; c++) { ctx.fillStyle = lit && hash(i * 31 + r * 7 + c) > 0.3 ? '#ffd76a' : 'rgba(30,34,50,.9)'; ctx.fillRect(bx + 10 + c * 22, H - bh + 12 + r * 26, 10, 12); } } };
+    city(0); ctx.save(); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(420, 0); ctx.lineTo(300, H); ctx.lineTo(0, H); ctx.clip(); const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#1b2a5a'); sky.addColorStop(1, '#3a2a40'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H); city(1); ctx.restore();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(420, 0); ctx.lineTo(300, H); ctx.stroke();
+    const p = holdTorch(0, 1, 'shock'); YOU(520, 560, 1.35, p, t); torch(520 + 56, 560 - 150, -0.3, 1.35);
+    ctx.save(); ctx.beginPath(); ctx.moveTo(420, 0); ctx.lineTo(W, 0); ctx.lineTo(W, H); ctx.lineTo(300, H); ctx.closePath(); ctx.clip(); darkness(0.6, [{ at: [590, 400], cone: 1, ang: -0.3, len: 600, sp: 0.22 }, { at: [520, 420], r: 150, k: 0.7 }]); ctx.restore();
+    txt('7:41 PM', 150, 70, 40, '#fff', 'center', 10); txt('7:42 PM', 700, 85, 84, '#ff3a3a', 'center', 14);
+    txt('LIGHTS OUT.', 700, 180, 64, '#ffcf33', 'center', 12);
+    vignette(0.5); return cv.toDataURL('image/jpeg', 0.92); });
+  fs.writeFileSync(__dirname + '/the-blackout-ep1-thumb-b.jpg', Buffer.from(url.split(',')[1], 'base64')); console.log(errs.length ? errs : 'ok'); await b.close(); })();
