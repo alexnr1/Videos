@@ -50,7 +50,14 @@ clean = [l[4].replace("*", "") for l in LINES]
 out, t = [], 0.0
 for i, (lid, v, mn, gap, text, scene, cam) in enumerate(LINES):
     mp3, al = fetch(lid, clean[i], clean[i - 1] if i else None, clean[i + 1] if i + 1 < len(LINES) else None)
-    x = decode(mp3); i0, i1 = bounds(x); y = x[i0:i1]; lead = i0 / SR
+    x = decode(mp3); i0, i1 = bounds(x)
+    # End the clip just after the last spoken letter: ElevenLabs sometimes leaves up to 0.9 s of silence and then a
+    # short noise burst at the very end of a file, which played as a hiccup (word ... gap ... "tk"). Cut that off.
+    k_last = max(k for k, c in enumerate(al["characters"]) if c.isalnum())
+    i1 = min(i1, int((al["character_end_times_seconds"][k_last] + .22) * SR))
+    y = x[i0:i1].copy(); lead = i0 / SR
+    fi, fo = int(.008 * SR), int(.09 * SR)   # short fades: no click at either edge
+    y[:fi] *= np.linspace(0, 1, fi); y[-fo:] *= np.linspace(1, 0, fo) ** 2
     sents = sentences(text)
     # sentence start = time of its first character in the alignment
     chars, st = al["characters"], al["character_start_times_seconds"]

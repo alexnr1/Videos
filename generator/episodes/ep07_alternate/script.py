@@ -6,7 +6,7 @@ LINES = [
  # ---- 0-10 s: the elevator drop (a live 2D engine, cam unused), brakes at 6.5 s, stop at FLOOR -14, grille opens
  ("i01", "N", 0.1, 0,   "Lights *out.*", "elevator", None),
  ("i02", "N", 0, .2,    "The elevator won't stop until something wants *out.*", "elevator", None),
- ("i03", "N", 0, .15,   "Guess which floor before the brakes *lock...*", "elevator", None),
+ ("i03", "N", 4.577, .15,   "Guess which floor before the brakes *lock...*", "elevator", None),
  ("i04", "N", 7.9, 0,   "it's...", "elevator", None),
  ("i05", "N", 8.6, 0,  "The Alternate.", "elevator", None),
  # ---- 10 s on: you're Leo

@@ -19,7 +19,7 @@
   "voice": "N",
   "text": "The elevator won't stop until something wants *out.*",
   "start": 0.971,
-  "dur": 3.456,
+  "dur": 2.724,
   "scene": "elevator",
   "cam": null,
   "sents": [
@@ -79,7 +79,7 @@
   "voice": "N",
   "text": "You're *Leo.*",
   "start": 10.0,
-  "dur": 1.103,
+  "dur": 0.871,
   "scene": "leo",
   "cam": [
    1.04,
@@ -100,7 +100,7 @@
   "id": "s02",
   "voice": "N",
   "text": "Night-shift emergency services *dispatcher.*",
-  "start": 11.303,
+  "start": 11.071,
   "dur": 2.472,
   "scene": "leo",
   "cam": [
@@ -122,8 +122,8 @@
   "id": "s03",
   "voice": "N",
   "text": "At two-fourteen AM, a call comes in from a woman whispering from inside her *bedroom closet.*",
-  "start": 14.126,
-  "dur": 5.471,
+  "start": 13.893,
+  "dur": 5.029,
   "scene": "call",
   "cam": [
    1.04,
@@ -144,7 +144,7 @@
   "id": "s04",
   "voice": "N",
   "text": "She says someone broke into her house... and it sounds exactly like her *husband* downstairs.",
-  "start": 19.796,
+  "start": 19.122,
   "dur": 5.226,
   "scene": "downstairs",
   "cam": [
@@ -168,8 +168,8 @@
   "id": "s05",
   "voice": "N",
   "text": "You check the *caller ID* on your screen.",
-  "start": 25.522,
-  "dur": 2.005,
+  "start": 24.848,
+  "dur": 1.826,
   "scene": "callerid",
   "cam": [
    1.04,
@@ -190,7 +190,7 @@
   "id": "s06",
   "voice": "N",
   "text": "*Her husband's phone* is the one calling you.",
-  "start": 27.777,
+  "start": 26.924,
   "dur": 2.057,
   "scene": "callerid2",
   "cam": [
@@ -212,8 +212,8 @@
   "id": "s07",
   "voice": "N",
   "text": "Then a *second line* rings.",
-  "start": 30.334,
-  "dur": 1.768,
+  "start": 29.48,
+  "dur": 1.395,
   "scene": "lines",
   "cam": [
    1.04,
@@ -234,7 +234,7 @@
   "id": "s08",
   "voice": "N",
   "text": "Same number. Same voice. Same exact words... *word for word,* like a recording.",
-  "start": 32.302,
+  "start": 31.076,
   "dur": 7.14,
   "scene": "wave",
   "cam": [
@@ -262,7 +262,7 @@
   "id": "s09",
   "voice": "N",
   "text": "You tell her: do not make a *sound,*",
-  "start": 39.892,
+  "start": 38.666,
   "dur": 2.241,
   "scene": "leo_talk",
   "cam": [
@@ -286,7 +286,7 @@
   "id": "s10",
   "voice": "N",
   "text": "and whatever you do, *do not look* through the closet slats.",
-  "start": 42.283,
+  "start": 41.057,
   "dur": 3.518,
   "scene": "slats",
   "cam": [
@@ -308,7 +308,7 @@
   "id": "s11",
   "voice": "N",
   "text": "Why? Because Alternates don't break down *doors...*",
-  "start": 46.301,
+  "start": 45.075,
   "dur": 3.396,
   "scene": "dossier",
   "cam": [
@@ -332,7 +332,7 @@
   "id": "s12",
   "voice": "N",
   "text": "they wait for you to *see their face* so they can *steal yours.*",
-  "start": 49.897,
+  "start": 48.671,
   "dur": 3.024,
   "scene": "face",
   "cam": [
@@ -354,8 +354,8 @@
   "id": "s13",
   "voice": "N",
   "text": "You hear footsteps coming up her stairs on *speakerphone.*",
-  "start": 53.471,
-  "dur": 3.212,
+  "start": 52.245,
+  "dur": 2.933,
   "scene": "stairs",
   "cam": [
    1.03,
@@ -376,7 +376,7 @@
   "id": "s14",
   "voice": "N",
   "text": "Slow. *Heavy.*",
-  "start": 56.883,
+  "start": 55.378,
   "dur": 1.381,
   "scene": "stairs2",
   "cam": [
@@ -400,8 +400,8 @@
   "id": "s15",
   "voice": "N",
   "text": "The closet door *creaks open.*",
-  "start": 58.663,
-  "dur": 1.789,
+  "start": 57.159,
+  "dur": 1.58,
   "scene": "closet_open",
   "cam": [
    1.04,
@@ -422,7 +422,7 @@
   "id": "s16",
   "voice": "N",
   "text": "*Silence.*",
-  "start": 61.003,
+  "start": 59.288,
   "dur": 0.761,
   "scene": "silence",
   "cam": [
@@ -444,7 +444,7 @@
   "id": "s17",
   "voice": "N",
   "text": "Then a calm voice whispers into the *receiver:*",
-  "start": 62.314,
+  "start": 60.6,
   "dur": 2.256,
   "scene": "receiver",
   "cam": [
@@ -466,7 +466,7 @@
   "id": "s18",
   "voice": "N",
   "text": "\"Thanks for keeping her *quiet,* Leo.",
-  "start": 64.92,
+  "start": 63.205,
   "dur": 1.82,
   "scene": "receiver2",
   "cam": [
@@ -488,7 +488,7 @@
   "id": "s19",
   "voice": "N",
   "text": "I'm heading to *your building* next.\"",
-  "start": 66.94,
+  "start": 65.226,
   "dur": 1.527,
   "scene": "map",
   "cam": [
@@ -510,7 +510,7 @@
   "id": "s20",
   "voice": "N",
   "text": "The dispatcher line goes *dead.*",
-  "start": 69.017,
+  "start": 67.303,
   "dur": 1.639,
   "scene": "dead",
   "cam": [
@@ -532,7 +532,7 @@
   "id": "s21",
   "voice": "N",
   "text": "Your office hallway motion sensor turns *red...*",
-  "start": 71.156,
+  "start": 69.442,
   "dur": 2.769,
   "scene": "sensor",
   "cam": [
@@ -554,7 +554,7 @@
   "id": "s22",
   "voice": "N",
   "text": "and a voice that sounds exactly like your own knocks on your *glass door:*",
-  "start": 74.225,
+  "start": 72.511,
   "dur": 3.983,
   "scene": "glassdoor",
   "cam": [
@@ -576,7 +576,7 @@
   "id": "s23",
   "voice": "N",
   "text": "\"Hey Leo... you forgot your *keys.*\"",
-  "start": 78.808,
+  "start": 77.093,
   "dur": 2.321,
   "scene": "keys",
   "cam": [

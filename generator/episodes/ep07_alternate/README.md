@@ -1,6 +1,6 @@
 # ep07: THE ALTERNATE / CASE FILE 019 (elevator format)
 
-The final cut is 82.7 s at 1080x1920. ElevenLabs **Brian** narrates it (`nPczCjzI2devNBz1zQrb`, `eleven_turbo_v2_5`, stability .45, similarity .75, speed 1.0).
+The final cut is 81.0 s at 1080x1920. ElevenLabs **Brian** narrates it (`nPczCjzI2devNBz1zQrb`, `eleven_turbo_v2_5`, stability .45, similarity .75, speed 1.0).
 
 ## Structure
 - **0 – 9.9 s: the underground containment elevator drop (the `elevator` format, new in ep07).**
@@ -39,6 +39,13 @@ The final cut is 82.7 s at 1080x1920. ElevenLabs **Brian** narrates it (`nPczCjz
   - The CAD map title sits above head height.
   - The near monitors no longer cover the `911 DISPATCH` patch.
   - The double's keys hang clear of the `LEO` tag.
+
+## Voice clean-up
+- Six ElevenLabs takes (i02, s01, s03, s07, s13, s15) ended with up to 0.9 s of silence and then a short noise burst. It played as a hiccup: word, gap, "tk", hard cut.
+- `el_vo.py` now ends every clip 0.22 s after its last spoken letter, using the alignment, and fades both edges.
+- `i03` is pinned to its old start so the intro keeps its timing.
+- The music and FX duck under the voice with a slow release, so the bed no longer pumps in the small gaps between words.
+- This used the cached audio only: no new requests.
 
 ## Files
 | file | what |

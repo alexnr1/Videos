@@ -531,8 +531,14 @@ for l in TL:
     v, _ = sf.read(f"vo/{l['id']}_48.wav")
     v = v / (np.abs(v).max() + 1e-9) * .8
     add(vo, v, l["start"], 1.0)     # ElevenLabs Brian: clean natural voice, no FX
-venv = lp(np.abs(vo), 6)
-venv = np.clip(venv / (venv.max() + 1e-9) * 4, 0, 1)
+# ducking envelope: fast attack (30 ms), slow release (450 ms), so the music and FX settle under the voice
+# instead of pumping back up in every tiny gap between words
+_B = int(.01 * SR); _nb = len(vo) // _B + 1
+_r = np.sqrt(np.add.reduceat(np.pad(vo, (0, _nb * _B - len(vo))) ** 2, np.arange(0, _nb * _B, _B)) / _B)
+_e = np.zeros(_nb); _a, _rl = 1 - np.exp(-.01 / .03), 1 - np.exp(-.01 / .45)
+for k in range(1, _nb): _e[k] = _e[k - 1] + (_r[k] - _e[k - 1]) * (_a if _r[k] > _e[k - 1] else _rl)
+venv = np.interp(np.arange(len(vo)), np.arange(_nb) * _B, _e)
+venv = np.clip(venv / (np.percentile(_e[_e > 0], 95) + 1e-9) * 1.4, 0, 1)
 mus = music() * (1 - .5 * venv)
 fx *= (1 - .4 * venv)
 mix = vo * 1.0 + fx * .5 + mus * .9
