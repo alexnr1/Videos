@@ -1,0 +1,14 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+(async () => { const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 540, height: 960 } });
+  const errs = []; pg.on('pageerror', e => errs.push(e.message));
+  await pg.goto('file://' + __dirname + '/door.html?t=0');
+  const url = await pg.evaluate(() => { cv.width = 1080; cv.height = 1080; SC = 2; ctx.setTransform(2, 0, 0, 2, 0, 0); const t = 1.3;
+    const g = ctx.createRadialGradient(270, 230, 20, 270, 270, 400); g.addColorStop(0, '#24305a'); g.addColorStop(1, '#05070d'); ctx.fillStyle = g; ctx.fillRect(0, 0, 540, 540);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; const sp = ctx.createLinearGradient(270, 0, 270, 540); sp.addColorStop(0, 'rgba(255,240,190,.16)'); sp.addColorStop(1, 'rgba(255,240,190,.04)'); ctx.fillStyle = sp; ctx.beginPath(); ctx.moveTo(230, 0); ctx.lineTo(310, 0); ctx.lineTo(400, 540); ctx.lineTo(140, 540); ctx.closePath(); ctx.fill(); ctx.restore();
+    const chipAB = (x, y, s, c, rot) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); ctx.arc(0, 0, 52, 0, 2 * Math.PI); ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#0a0c14'; ctx.stroke(); txt(s, 0, 4, 64, '#fff', 10); ctx.restore(); };
+    chipAB(118, 250, 'A', '#e8323a', -0.15); chipAB(422, 250, 'B', '#2f7bff', 0.15);
+    txt('?', 270, 112, 110, '#ffcf33', 14);
+    const p = standPose(0, 1, { face: 'shock' }); p.hands = [Hrel(p, -46, -30), Hrel(p, 46, -30)]; RED(270, 600, 1.45, p, t);
+    const v = ctx.createRadialGradient(270, 270, 210, 270, 270, 400); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)'); ctx.fillStyle = v; ctx.fillRect(0, 0, 540, 540);
+    return cv.toDataURL('image/png'); });
+  fs.writeFileSync(__dirname + '/channel-pfp.png', Buffer.from(url.split(',')[1], 'base64')); console.log(errs.length ? errs : 'ok'); await b.close(); })();
