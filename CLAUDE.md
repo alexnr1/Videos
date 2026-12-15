@@ -92,3 +92,12 @@ twist that rewards people who caught the clue). Sources live in `series/pick-wis
 Story/survival series (e.g. The Blackout, `series/the-blackout/`) ship as one 16:9 YouTube episode plus 3 vertical parts
 cut from it (letterboxed, red chip + bold title on top, big pop captions, "FULL EPISODE ON YOUTUBE" at the bottom;
 see `series/the-blackout/ep1/shorts.sh`). The user liked this format. Next upgrade: richer scene textures and detail.
+
+## YouTube monetization safety (checked Dec 2026)
+
+- "Inauthentic content" (mass-produced, templated, near-identical uploads) is the main demonetization risk.
+  Keep every video's script, scenes and hook distinct; never re-upload anyone else's clips.
+- Cutting our own long episodes into Shorts is fine.
+- Visuals are cartoon (not realistic), so the AI-disclosure toggle stays "No"; the narrator must never imitate a real person.
+- Survival/health tips: every YouTube description ends with a short "Sources" list (CDC, USDA, NFPA, news reports).
+- Keep thumbnails and titles honest, with no gore and no misleading claims, and tragic real events told factually.
