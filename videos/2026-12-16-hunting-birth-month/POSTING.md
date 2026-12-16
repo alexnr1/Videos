@@ -8,7 +8,7 @@ Something is hunting your birth month 👂 It can't see... but it hears EVERYTHI
 #birthmonth #yourmonth #horrortok #pickwisely #animation #whichmonth #fyp
 
 **Pinned comment:** Where would YOU hide? 👇 Wrong answers get found 🤫
-**Schedule:** 7:30 PM your time (TikTok: upload → "More options" → Schedule video)
+**Schedule:** 6:30 PM (18:30) your time (TikTok: upload → "More options" → Schedule video)
 
 ## Instagram (Reels)
 **Caption:**
@@ -22,11 +22,11 @@ Which month are you, and where would you have hidden? Tell me below 👇
 3. Next to the boiler
 4. MY month got robbed 😤
 
-**Schedule:** 8:00 PM your time (Instagram: Share screen → "More options" → Schedule)
+**Schedule:** 6:30 PM (18:30) your time (Instagram: Share screen → "More options" → Schedule)
 
 ## YouTube Shorts
 **Title:** Something Is Hunting Your Birth Month 👂 #shorts
 **Description:** It can't see you. It can only hear you. Which month survives the night? Comment where YOU would hide.
 #shorts #birthmonth #animation #horror
 **Pinned comment:** Which month are you, and did you make it? 👇
-**Schedule:** 6:30 PM your time (YouTube Studio: Visibility → Schedule)
+**Schedule:** 6:30 PM (18:30) your time (YouTube Studio: Visibility → Schedule)
