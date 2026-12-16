@@ -41,11 +41,17 @@ graphics on HTML5 Canvas (or SVG / Python). **Never call an image-generation API
 
 The pipeline and the rig list live in `series/one-rule/STYLE.md`.
 
-## Voice: free local only
+## Voice: ElevenLabs (approved Dec 2026) or free local Chatterbox
 
-Narration is always the free local **Chatterbox** voice (`work/tts/cbgen.py`, venv `work/tts/cb`), checked word by word
-with local `faster-whisper` (redo any line that drops words). **Never call Google/Gemini TTS, Pollinations or any other
-paid voice or image service.**
+The user has an ElevenLabs Starter plan (about 30k credits a month, roughly 1 credit per 2 characters) and approved it
+for narration. Use the ElevenLabs MCP `creative_generate_speech` (model `eleven_v4`, `generations_count: 1`, never retry a
+call) for the voice only. **Never use ElevenLabs (or any service) for images or video**: visuals stay code-drawn.
+- Midnight Breach roulette horror: narrator "Nathaniel C - Suspense, British calm" (`AeRdCCKzvd23BpJoofzx`, the user's
+  pick); the monster's lines in "Lyan - Soft, intimate monologues" (`3YXAuwCx7wB8kSkKCqsu`). Use `[quietly]`,
+  `[whispering]` tags and `...` pauses.
+- Check every clip word by word with local `faster-whisper`. Check credits with `account_get_usage` before a batch.
+- The free local **Chatterbox** voice (`work/tts/cbgen.py`, venv `work/tts/cb`) is still fine for other series.
+- Never call Google/Gemini TTS or Pollinations.
 
 ## Test frames before any render
 
@@ -84,7 +90,7 @@ twist that rewards people who caught the clue). Sources live in `series/pick-wis
 
 - When the user says to be careful with credits, they mean **Claude session usage**: plan well, check contact
   sheets once properly, and avoid wasted render/fix loops.
-- The pipeline is 100% free: local Chatterbox voice and code-drawn visuals. No paid generation calls.
+- Visuals are 100% code-drawn. The only paid call is the ElevenLabs voice (see Voice); keep it to one take per line.
 - Every delivered video must be good: check frames before recording, QA loudness and silence after mixing.
 
 ## Series format: long episode + "Full episode on YouTube" Shorts
