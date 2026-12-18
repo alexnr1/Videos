@@ -1,0 +1,587 @@
+1
+00:00:00,800 --> 00:00:02,510
+Three cells just opened...
+
+2
+00:00:02,940 --> 00:00:05,250
+And you're the only guard on shift tonight.
+
+3
+00:00:05,680 --> 00:00:09,050
+Behind each door is a monster from a real legend.
+
+4
+00:00:09,480 --> 00:00:11,110
+Each one follows a rule.
+
+5
+00:00:11,620 --> 00:00:12,310
+Break it...
+
+6
+00:00:12,700 --> 00:00:13,890
+And you don't come back.
+
+7
+00:00:15,000 --> 00:00:16,130
+Cell zero eight.
+
+8
+00:00:16,780 --> 00:00:19,150
+Cold water spills under the door.
+
+9
+00:00:19,660 --> 00:00:20,570
+You step through...
+
+10
+00:00:20,900 --> 00:00:23,890
+And you're standing on the shore of a Scottish loch.
+
+11
+00:00:24,340 --> 00:00:26,370
+The file says: Kelpie.
+
+12
+00:00:26,720 --> 00:00:29,110
+A water spirit that looks like a horse.
+
+13
+00:00:29,680 --> 00:00:32,310
+A wet mane, even when it hasn't rained.
+
+14
+00:00:32,740 --> 00:00:34,250
+And skin like glue.
+
+15
+00:00:34,820 --> 00:00:36,050
+Whatever touches it...
+
+16
+00:00:36,120 --> 00:00:36,730
+Sticks.
+
+17
+00:00:37,260 --> 00:00:40,410
+There's an old tale about children who climbed onto one.
+
+18
+00:00:40,740 --> 00:00:43,510
+The last boy only touched it with one finger...
+
+19
+00:00:43,840 --> 00:00:46,180
+And he had to cut that finger off to stay on the
+
+20
+00:00:46,200 --> 00:00:46,750
+Shore.
+
+21
+00:00:47,140 --> 00:00:48,910
+The others went into the water.
+
+22
+00:00:49,340 --> 00:00:52,820
+The file's last line: Whoever holds the bridle...
+
+23
+00:00:52,840 --> 00:00:54,230
+Commands it.
+
+24
+00:00:54,620 --> 00:00:56,990
+A black horse walks out of the mist.
+
+25
+00:00:57,400 --> 00:00:58,790
+Its mane is dripping.
+
+26
+00:00:59,340 --> 00:01:00,300
+It lowers its head...
+
+27
+00:01:00,320 --> 00:01:02,290
+Like it wants you to ride.
+
+28
+00:01:02,740 --> 00:01:03,320
+What do you do?
+
+29
+00:01:03,340 --> 00:01:05,090
+Climb on its back?
+
+30
+00:01:05,380 --> 00:01:07,050
+Pat its neck to calm it?
+
+31
+00:01:07,100 --> 00:01:08,510
+Or grab the bridle?
+
+32
+00:01:12,200 --> 00:01:13,170
+You climb on?
+
+33
+00:01:13,420 --> 00:01:15,110
+Your legs stick to its back...
+
+34
+00:01:15,320 --> 00:01:17,150
+And it runs straight into the loch.
+
+35
+00:01:17,300 --> 00:01:18,410
+Wrong answer.
+
+36
+00:01:18,780 --> 00:01:19,830
+You pat its neck?
+
+37
+00:01:20,140 --> 00:01:21,210
+Your hand sticks.
+
+38
+00:01:21,460 --> 00:01:22,370
+One finger...
+
+39
+00:01:22,520 --> 00:01:23,770
+Then the whole palm.
+
+40
+00:01:24,200 --> 00:01:25,310
+Wrong answer.
+
+41
+00:01:25,760 --> 00:01:27,050
+You grab the bridle.
+
+42
+00:01:27,540 --> 00:01:28,730
+The horse freezes.
+
+43
+00:01:29,060 --> 00:01:29,850
+It's shaking...
+
+44
+00:01:30,120 --> 00:01:31,210
+But it can't move.
+
+45
+00:01:31,640 --> 00:01:33,290
+You lead it back through the door.
+
+46
+00:01:33,760 --> 00:01:34,650
+Cell zero eight...
+
+47
+00:01:34,980 --> 00:01:35,790
+Closed.
+
+48
+00:01:37,200 --> 00:01:38,350
+Cell zero nine.
+
+49
+00:01:39,020 --> 00:01:42,210
+Behind this door is a stone cottage in Ireland.
+
+50
+00:01:42,800 --> 00:01:44,010
+A fire is burning.
+
+51
+00:01:44,520 --> 00:01:45,450
+Next to it...
+
+52
+00:01:45,640 --> 00:01:47,570
+A pair of iron tongs.
+
+53
+00:01:47,900 --> 00:01:49,450
+Then you hear it.
+
+54
+00:01:49,840 --> 00:01:51,020
+A woman, crying...
+
+55
+00:01:51,040 --> 00:01:52,790
+Outside the window.
+
+56
+00:01:53,440 --> 00:01:54,410
+The Banshee.
+
+57
+00:01:54,840 --> 00:01:59,030
+In Irish folklore, her cry means someone is about to die.
+
+58
+00:01:59,440 --> 00:02:01,670
+On the doorstep, something shines.
+
+59
+00:02:02,140 --> 00:02:03,450
+A silver comb.
+
+60
+00:02:03,840 --> 00:02:08,020
+Irish families warned their children: Never pick up a comb you find
+
+61
+00:02:08,040 --> 00:02:08,890
+On the ground.
+
+62
+00:02:09,360 --> 00:02:10,430
+It might be hers.
+
+63
+00:02:10,720 --> 00:02:11,890
+But it's too late.
+
+64
+00:02:12,280 --> 00:02:13,930
+It's already in your hand.
+
+65
+00:02:14,280 --> 00:02:15,450
+And now she's knocking.
+
+66
+00:02:15,920 --> 00:02:16,930
+She wants it back.
+
+67
+00:02:17,400 --> 00:02:18,250
+What do you do?
+
+68
+00:02:18,620 --> 00:02:19,890
+Keep the comb and hide?
+
+69
+00:02:20,120 --> 00:02:21,950
+Open the door and hand it to her?
+
+70
+00:02:22,080 --> 00:02:22,920
+Or give it back...
+
+71
+00:02:22,940 --> 00:02:24,950
+With the iron tongs?
+
+72
+00:02:28,600 --> 00:02:29,570
+You keep it?
+
+73
+00:02:29,780 --> 00:02:31,090
+She doesn't stop.
+
+74
+00:02:31,280 --> 00:02:32,230
+Every night...
+
+75
+00:02:32,320 --> 00:02:33,070
+Closer.
+
+76
+00:02:33,600 --> 00:02:34,430
+Wrong answer.
+
+77
+00:02:34,740 --> 00:02:35,890
+You hand it to her?
+
+78
+00:02:36,060 --> 00:02:38,250
+Her fingers close around your wrist...
+
+79
+00:02:38,300 --> 00:02:39,690
+And they don't let go.
+
+80
+00:02:39,940 --> 00:02:40,870
+Wrong answer.
+
+81
+00:02:41,280 --> 00:02:42,460
+You hold the comb out...
+
+82
+00:02:42,480 --> 00:02:44,310
+In the iron tongs.
+
+83
+00:02:44,440 --> 00:02:45,570
+She snatches it.
+
+84
+00:02:45,660 --> 00:02:46,630
+Something cracks.
+
+85
+00:02:47,000 --> 00:02:48,170
+The crying fades.
+
+86
+00:02:48,620 --> 00:02:51,070
+When you look down, the tongs are bent.
+
+87
+00:02:51,160 --> 00:02:53,040
+Like she wanted your hand instead.
+
+88
+00:02:53,060 --> 00:02:54,770
+Cell zero nine...
+
+89
+00:02:55,240 --> 00:02:56,210
+Closed.
+
+90
+00:02:57,400 --> 00:02:58,570
+Last cell.
+
+91
+00:02:58,960 --> 00:02:59,570
+Ten.
+
+92
+00:03:00,020 --> 00:03:01,310
+A dark forest.
+
+93
+00:03:01,900 --> 00:03:03,670
+A fence made of bones...
+
+94
+00:03:03,920 --> 00:03:07,670
+With a skull on every post, and their eyes are glowing.
+
+95
+00:03:08,160 --> 00:03:09,070
+And a hut...
+
+96
+00:03:09,200 --> 00:03:11,410
+Standing on giant chicken legs.
+
+97
+00:03:11,840 --> 00:03:12,790
+Baba Yaga.
+
+98
+00:03:13,240 --> 00:03:15,370
+The witch of Slavic fairy tales.
+
+99
+00:03:15,860 --> 00:03:18,730
+On your way here, three riders passed you.
+
+100
+00:03:18,920 --> 00:03:19,750
+One in white.
+
+101
+00:03:19,920 --> 00:03:20,910
+One in red.
+
+102
+00:03:21,140 --> 00:03:22,030
+One in black.
+
+103
+00:03:22,420 --> 00:03:25,130
+Inside the hut, you saw something worse.
+
+104
+00:03:25,680 --> 00:03:26,230
+Hands.
+
+105
+00:03:26,840 --> 00:03:27,630
+No bodies.
+
+106
+00:03:27,940 --> 00:03:28,910
+Just hands...
+
+107
+00:03:29,020 --> 00:03:30,030
+Doing her chores.
+
+108
+00:03:30,540 --> 00:03:34,450
+In the old tale, the girl who survived asked about the riders...
+
+109
+00:03:34,760 --> 00:03:36,390
+And never about the hands.
+
+110
+00:03:36,740 --> 00:03:41,150
+Because Baba Yaga warns: Not every question has a good answer.
+
+111
+00:03:41,560 --> 00:03:42,590
+She leans in.
+
+112
+00:03:42,940 --> 00:03:44,870
+Do you have a question for me, child?
+
+113
+00:03:45,280 --> 00:03:46,330
+What do you ask?
+
+114
+00:03:46,660 --> 00:03:47,500
+What are those hands?
+
+115
+00:03:47,520 --> 00:03:49,470
+Who were the three riders?
+
+116
+00:03:49,700 --> 00:03:49,960
+Or...
+
+117
+00:03:49,980 --> 00:03:51,910
+Why is your nose so long?
+
+118
+00:03:55,600 --> 00:03:56,200
+The hands?
+
+119
+00:03:56,220 --> 00:03:57,580
+She smiles.
+
+120
+00:03:57,600 --> 00:03:59,800
+People who are too curious...
+
+121
+00:03:59,820 --> 00:04:01,100
+She eats.
+
+122
+00:04:01,120 --> 00:04:02,340
+Wrong answer.
+
+123
+00:04:02,360 --> 00:04:03,380
+Her nose?
+
+124
+00:04:03,400 --> 00:04:05,580
+You don't even finish the sentence.
+
+125
+00:04:05,600 --> 00:04:06,900
+Wrong answer.
+
+126
+00:04:06,920 --> 00:04:08,120
+The riders.
+
+127
+00:04:08,140 --> 00:04:09,620
+She nods.
+
+128
+00:04:09,640 --> 00:04:11,640
+The white rider is the dawn.
+
+129
+00:04:11,660 --> 00:04:12,900
+The red one...
+
+130
+00:04:12,920 --> 00:04:13,740
+The sun.
+
+131
+00:04:13,760 --> 00:04:15,080
+The black one...
+
+132
+00:04:15,100 --> 00:04:15,940
+The night.
+
+133
+00:04:15,960 --> 00:04:16,900
+Good.
+
+134
+00:04:16,920 --> 00:04:19,480
+You only asked about what you saw outside.
+
+135
+00:04:19,500 --> 00:04:21,160
+She lets you go.
+
+136
+00:04:21,180 --> 00:04:22,260
+Cell ten...
+
+137
+00:04:22,280 --> 00:04:23,310
+Closed.
+
+138
+00:04:24,800 --> 00:04:25,280
+Six A.M.
+
+139
+00:04:25,300 --> 00:04:26,220
+Three cells...
+
+140
+00:04:26,240 --> 00:04:27,120
+Closed.
+
+141
+00:04:27,140 --> 00:04:28,560
+You made it.
+
+142
+00:04:28,580 --> 00:04:31,930
+But on your way out, you pass cell zero seven.
+
+143
+00:04:32,020 --> 00:04:33,360
+The door is open.
+
+144
+00:04:33,380 --> 00:04:35,380
+And from very far away...
+
+145
+00:04:35,400 --> 00:04:36,540
+A whistle.
+
+146
+00:04:36,560 --> 00:04:38,840
+Which cell would you have survived?
+
+147
+00:04:38,860 --> 00:04:40,430
+Tell me in the comments.
