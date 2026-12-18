@@ -20,3 +20,4 @@ Every module has `rig(d, x, y, s, ..., P)`: it wraps each moving part in `<g id=
 - Constable: body, skirt, armT/armT2 (truncheon), armL (lantern arm), lantern, lglow, head, mouth, lid.
 - Black Shuck: body, legFF/legFN/legBF/legBN, tail, head, jaw (negative rotation opens), smoke, eyes, lid.
 `lid` and `mouth` start at scaleY 0.001 (open eye / closed mouth); scaleY 1 closes the eye or opens the shout.
+- `plains_cast.py`: El Silbón, Jason, Freddy, Myers, Ghostface, Pennywise, Slender Man, Chucky, Leatherface, farm dog (El Silbón vs 9 Saviours)
