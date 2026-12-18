@@ -139,6 +139,41 @@ def items(d):
     a('<g id="FX_z" display="none" font-family="Anton" fill="#cfe0ff" stroke="#000" stroke-width="6" paint-order="stroke"><text id="FX_z0" font-size="70">Z</text><text id="FX_z1" font-size="54">Z</text><text id="FX_z2" font-size="40">Z</text></g>')
     a('<g id="FX_ring" display="none" font-family="Anton" font-size="80" fill="#9ad4ff" stroke="#000" stroke-width="8" paint-order="stroke"><text x="0" y="0">)))</text></g>')
 
+PORT = [('JA', 1.0, 'JASON'), ('FR', .85, 'FREDDY'), ('MY', 1.0, 'MICHAEL'), ('GF', .8, 'GHOSTFACE'), ('PW', .8, 'PENNYWISE'), ('SL', 1.05, 'SLENDER'), ('CH', .55, 'CHUCKY'), ('LF', .9, 'LEATHERFACE'), ('DG', .85, 'FARM DOG')]
+HEADC = {'JA': 470, 'FR': 500, 'MY': 480, 'GF': 470, 'PW': 515, 'SL': 545, 'CH': 510, 'LF': 500}
+def portraits():
+    FN = {'JA': pc.jason, 'FR': pc.freddy, 'MY': pc.myers, 'GF': pc.ghostface, 'PW': pc.pennywise, 'SL': pc.slender, 'CH': pc.chucky, 'LF': pc.leatherface, 'DG': pc.farmdog}
+    for P, s, _ in PORT:
+        d = Doc(1); k = s * 3
+        if P == 'DG': FN[P](d, 540 + 225 * k, 960 + 75 * k, k, P, 'rimCoolR')
+        else: FN[P](d, 540, 960 + HEADC[P] * k, k, P)
+        save_svg(d, 'p_' + P)
+
+def wheel(d):
+    a = d.a; R = 380
+    a('<clipPath id="pclip"><circle r="92"/></clipPath>')
+    a('<g id="wheelG" opacity="0" transform="translate(540 1250)">')
+    a('<circle r="440" fill="#000" opacity=".7" filter="url(#blur40)"/><circle id="wGlow" r="410" fill="none" stroke="#ff2a2a" stroke-width="34" opacity=".5" filter="url(#blur20)"/>')
+    a('<g id="wheel">')
+    cols = ['#8a0e18', '#17171f', '#2a1c4a']
+    for i, (P, s, name) in enumerate(PORT):
+        a0, a1 = math.radians(-110 + i * 40), math.radians(-70 + i * 40); am = -90 + i * 40
+        a(f'<path d="M0,0 L{f(R * math.cos(a0))},{f(R * math.sin(a0))} A{R},{R} 0 0 1 {f(R * math.cos(a1))},{f(R * math.sin(a1))} Z" fill="{cols[i % 3]}" stroke="#040406" stroke-width="6"/>')
+        a(f'<path d="M0,0 L{f(R * math.cos(a0))},{f(R * math.sin(a0))}" stroke="#d8b060" stroke-width="3" opacity=".7"/>')
+        rx, ry = 238 * math.cos(math.radians(am)), 238 * math.sin(math.radians(am))
+        a(f'<g transform="translate({f(rx)} {f(ry)}) rotate({am + 90})"><circle r="98" fill="#0a0a12"/><image href="layers/p_{P}.png" x="-96" y="-96" width="192" height="192" clip-path="url(#pclip)"/>'
+          f'<circle r="96" fill="none" stroke="#d8b060" stroke-width="7"/><circle r="96" fill="none" stroke="#040406" stroke-width="2"/>'
+          f'<text y="-112" text-anchor="middle" font-family="Anton" font-size="{30 if len(name) < 9 else 25}" fill="#fff" stroke="#000" stroke-width="6" paint-order="stroke" letter-spacing="2">{name}</text></g>')
+    a(f'<circle r="{R + 12}" fill="none" stroke="url(#brass)" stroke-width="28"/><circle r="{R + 26}" fill="none" stroke="#040406" stroke-width="4"/><circle r="{R - 2}" fill="none" stroke="#040406" stroke-width="4"/>')
+    for k in range(18):
+        an = math.radians(k * 20); a(f'<circle class="b{k % 2}" cx="{f((R + 12) * math.cos(an))}" cy="{f((R + 12) * math.sin(an))}" r="8" fill="#fff4c0" stroke="#040406" stroke-width="2"/>')
+    a('<circle r="74" fill="url(#brass)" stroke="#040406" stroke-width="6"/><circle r="50" fill="#120406" stroke="#040406" stroke-width="4"/>'
+      '<circle cx="-16" cy="-4" r="9" fill="url(#pcEye)"/><circle cx="16" cy="-4" r="9" fill="url(#pcEye)"/>')
+    a('</g>')
+    a(f'<path id="wHi" opacity="0" d="M0,0 L{f(R * math.cos(math.radians(-110)))},{f(R * math.sin(math.radians(-110)))} A{R},{R} 0 0 1 {f(R * math.cos(math.radians(-70)))},{f(R * math.sin(math.radians(-70)))} Z" fill="#fff" stroke="#ffe080" stroke-width="12"/>')
+    a(f'<g id="wPtr" data-px="0" data-py="{-R - 70}"><path d="M-44,{-R - 70} L44,{-R - 70} L0,{-R + 26} Z" fill="#ff2a2a" stroke="#040406" stroke-width="7"/><circle cy="{-R - 70}" r="20" fill="url(#brass)" stroke="#040406" stroke-width="5"/></g>')
+    a('</g>')
+
 def build_page():
     d = Doc(77); a = d.a
     a('<g id="cam">')
@@ -153,6 +188,7 @@ def build_page():
     a('</g>')
     a('<g id="fogF" opacity=".7"><image href="layers/fog.png" x="-1080" y="250" width="3240" height="1920" preserveAspectRatio="none"/></g>')
     a('<image id="fg" href="layers/fg_grass.png" x="0" y="0" width="1080" height="1920"/>')
+    wheel(d)
     a('</g>')
     # darkness layer with eyes (above the world)
     a('<rect id="blk" width="1080" height="1920" fill="#000" opacity="0"/>')
@@ -192,6 +228,7 @@ def build_page():
     print('page', len(svg) // 1000, 'KB')
 
 if __name__ == '__main__':
+    if 'port' in sys.argv: portraits(); print('portraits html'); sys.exit()
     if 'bg' in sys.argv:
         for n, fn in (('bg_plains', bg_plains), ('fg_grass', fg_grass), ('fog', fog), ('grade', grade_layer)):
             d = Doc(sum(map(ord, n))); fn(d); save_svg(d, n)

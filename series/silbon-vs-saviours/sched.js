@@ -24,8 +24,9 @@ function scheduleSound(T0) {
   drone(T0, 0, END - 1, 38, 1.1); wind(T0, 0, END - 0.5, 0.9);
   for (const [a, b] of [[3.4, 6.0], [7.7, 12], [24.9, 33], [35.4, 38.2], [47.8, 51.3], [57.3, 61.5], [76.9, 79.2], [92.5, 94.0], [99.0, 104.8], [108.8, 112.5]]) crickets(T0, a, b, 0.6);
   // hook
-  at(0.02, SFX.boom); at(0.02, SFX.stinger); at(0.0, SFX.whoosh, 0.5); at(0.15, loudW);
-  at(1.6, SFX.slam); at(1.6, SFX.boom); for (let t = 1.7; t < 3.4; t += 0.9) at(t, stomp, 0.35);
+  at(0.02, SFX.boom); at(0.02, SFX.stinger); at(0.0, SFX.whoosh, 0.5);
+  { let last = -1; for (let t = 0; t < SPIN_T; t += 0.004) { const n = Math.floor((spinR(t) + 20) / 40); if (n !== last) { if (last >= 0) at(t, tick, false); last = n; } } }
+  at(SPIN_T + 0.05, SFX.slam); at(SPIN_T + 0.05, SFX.boom); at(SPIN_T + 0.1, SFX.ding); at(3.1, quietW);
   rustle(T0, 3.4, 6.0, 0.18, 0.8); at(6.1, SFX.stinger); at(6.1, tone, 45, 1.4, { f2: 30, gain: 0.4 });
   at(7.7, cut); at(9.4, loudW); at(12.4, quietW); heart(T0, 12.2, 13.9, 70, 110, 0.6, 1); at(13.95, scare); at(15.3, SFX.whoosh, 0.4);
   // heroes: whoosh + low hit on every punch-in

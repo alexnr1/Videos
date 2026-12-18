@@ -107,17 +107,23 @@ const SHOTS = [];
 const SH = (t0, fn) => SHOTS.push([t0, fn]);
 const LOST = [25.2, 40.0, 48.0, 57.4, 66.3, 75.5, 83.2, 92.6];
 REDS.push(0.05, 13.95, 21.45, 24.2, 38.3, 47.2, 56.5, 65.8, 73.3, 91.9, 114.0);
-FLASHES.push(0.05, 1.6, 13.95, 24.2, 38.3, 47.2, 56.5, 63.35, 73.3, 91.9, 101.15, 114.0);
-SHAKES.push([0.05, 26], [1.65, 14], [13.95, 30], [21.45, 10], [24.2, 26], [38.3, 24], [47.2, 26], [56.5, 26], [63.35, 18], [73.3, 22], [83.0, 10], [91.9, 26], [106.7, 22], [107.25, 18], [114.0, 30]);
+FLASHES.push(0.05, 2.9, 13.95, 24.2, 38.3, 47.2, 56.5, 63.35, 73.3, 91.9, 101.15, 114.0);
+SHAKES.push([0.05, 26], [2.9, 12], [13.95, 30], [21.45, 10], [24.2, 26], [38.3, 24], [47.2, 26], [56.5, 26], [63.35, 18], [73.3, 22], [83.0, 10], [91.9, 26], [106.7, 22], [107.25, 18], [114.0, 30]);
 
 // ===== HOOK
-SH(0.0, (lt, t, d) => {   // lineup + header, fast zoom out from his eyes
-  lineup(t); const k = eo(lt / 1.1); cam(540, lerp(640, 960, k), lerp(2.3, 1.0, k));
-  const h = back((lt - 0.15) / 0.35); op('hdr', clamp((lt - 0.12) / 0.06)); T('hdr', 0, h, h); RED0 = 0.35 + 0.25 * S(t * 9);
-});
-SH(1.6, (lt, t, d) => {   // he walks out of the fog, ESCAPED stamp
-  face('SB', 560, lerp(820, 760, lt / d), 1.55); pSB(t, { walk: 0.55, amp: 10 }); cam(540, 960, 1.04 + lt * 0.03);
-  const k = back((lt - 0.15) / 0.3); op('stampE', clamp((lt - 0.15) / 0.05)); T('stampE', 0, 2 - k, 2 - k); RED0 = 0.25;
+const SPIN_T = 2.85, SPIN_TOT = 360 * 5;
+const spinR = t => SPIN_TOT * (1 - Math.pow(1 - clamp(t / SPIN_T), 3.4));
+SH(0.0, (lt, t, d) => {   // the wheel: who goes in first? Silbón looms behind it
+  face('SB', 540, 600, 1.75); pSB(t, { eyeS: 1.2 + 0.2 * S(t * 6) }); dark(0.2);
+  const g = $('wheelG'), k = back(lt / 0.35); op('wheelG', 1); g.setAttribute('transform', `translate(540 1250) scale(${0.35 + 0.65 * k})`);
+  const r = spinR(lt); $('wheel').setAttribute('transform', `rotate(${-r})`);
+  const fr = ((r + 20) % 40) / 40; T('wPtr', lt < SPIN_T ? -22 * Math.pow(1 - fr, 6) : 0);
+  const on = Math.floor(t * 9) % 2; document.querySelectorAll('.b0').forEach(e => e.setAttribute('opacity', on ? 1 : .25)); document.querySelectorAll('.b1').forEach(e => e.setAttribute('opacity', on ? .25 : 1));
+  op('wGlow', 0.4 + 0.3 * S(t * 10)); const land = pulse(lt, SPIN_T + 0.05, 0.02, 0.35); op('wHi', land * 0.55 + (lt > SPIN_T ? 0.12 : 0));
+  const z = eo(lt / 0.9); cam(540, lerp(1250, 960, z), lerp(1.7, 1.0, z));
+  if (lt < SPIN_T + 0.05) { const h = back((lt - 0.12) / 0.35); op('hdr', clamp((lt - 0.1) / 0.06)); T('hdr', 0, h, h); }
+  else chip('JASON GOES FIRST', lt - SPIN_T - 0.05);
+  RED0 = lt < SPIN_T ? 0.3 + 0.2 * S(t * 9) : 0.15; CAPY = 1770;
 });
 SH(3.4, (lt, t, d) => {   // nine saviours walk into the plains
   const row = ['JA', 'FR', 'MY', 'GF', 'PW', 'SL', 'CH', 'LF', 'DG'];
@@ -288,7 +294,7 @@ SH(112.6, (lt, t, d) => {   // and it's quiet...
 SH(115.1, (lt, t, d) => { lineup(t, { nums: true }); dark(0.3); const k = back(lt / 0.35); op('endq', 1); T('endq', 0, k, k); cam(540, 960, 1.0); });
 
 // ---------------------------------------------------------------- HUD + captions
-let capIdx = -2;
+let capIdx = -2, CAPY = 1420, capY = -1;
 function hud(t) {
   if (t < 15.6 || t >= 115.1) return; op('hud', 1);
   const n = 9 - LOST.filter(x => t >= x).length; $('hudT').textContent = n;
@@ -296,10 +302,10 @@ function hud(t) {
   for (let i = 0; i < 9; i++) $('pip' + i).setAttribute('fill', i < n ? '#6ae08a' : '#e02a2a');
 }
 function captions(t) {
-  const CY = 1420; let i = -1; for (let k = 0; k < CAPS.length; k++) if (t >= CAPS[k][0] && t < CAPS[k][1]) { i = k; break; }
+  const CY = CAPY; PIV.cap = [540, CY]; let i = -1; for (let k = 0; k < CAPS.length; k++) if (t >= CAPS[k][0] && t < CAPS[k][1]) { i = k; break; }
   if (t >= 115.1) i = -1;
   const g = $('cap');
-  if (i !== capIdx) { capIdx = i; g.innerHTML = '';
+  if (i !== capIdx || CY !== capY) { capIdx = i; capY = CY; g.innerHTML = '';
     if (i >= 0) { const [, , txt, red] = CAPS[i]; const ws = txt.split(' '); const sz = txt.length > 11 ? 112 : 132;
       const sp = ws.map((w, j) => `<tspan fill="${red[j] ? '#ff2a2a' : '#ffffff'}">${w}</tspan>`).join(' ');
       g.innerHTML = `<text x="540" y="${CY + 12}" text-anchor="middle" font-family="Anton" font-size="${sz}" fill="#000" opacity=".7" filter="url(#blur8)">${txt}</text>` +
@@ -308,7 +314,7 @@ function captions(t) {
 }
 
 window.__frame = function (t) {
-  resetAll(); SHK = 0; RED0 = 0; CAM = [540, 960, 1];
+  resetAll(); CAPY = 1420; SHK = 0; RED0 = 0; CAM = [540, 960, 1];
   let k = 0; for (let j = 0; j < SHOTS.length; j++) if (SHOTS[j][0] <= t) k = j;
   const t0 = SHOTS[k][0], t1 = k + 1 < SHOTS.length ? SHOTS[k + 1][0] : END;
   SHOTS[k][1](t - t0, t, t1 - t0);

@@ -15,7 +15,7 @@ Sources: Wikipedia "El Silbón"; Cultura Genial, "Leyenda del Silbón"
 
 ## Instagram
 **Caption:** Which saviour would YOU send? 👇 #elsilbon #horror #legend
-**Cover:** use "Edit cover" and pick the hook frame (the lineup with the header).
+**Cover:** use "Edit cover" and pick the wheel frame with the header.
 **Comment poll (pin it):** Who would've survived El Silbón?
 1. Jason, he just needed a quieter plan
 2. Freddy, if he hadn't fallen asleep
