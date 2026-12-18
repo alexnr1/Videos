@@ -2,8 +2,8 @@
 
 Files:
 - `midnight-breach-full-night-16x9.mp4`: the long episode (4:44, 16:9, 30 fps) for **YouTube**.
-- `midnight-breach-full-night-part1-9x16.mp4` (Kelpie), `-part2-` (Banshee), `-part3-` (Baba Yaga): three vertical parts cut
-  from it, each ending on "FULL EPISODE ON YOUTUBE". They go on YouTube Shorts, TikTok and Instagram Reels.
+- `midnight-breach-full-night-part1-9x16.mp4` (Kelpie), `-part2-` (Banshee), `-part3-` (Baba Yaga): three vertical parts (1:35–1:42),
+  each opening with the episode intro and ending on "FULL EPISODE ON YOUTUBE". They go on YouTube Shorts, TikTok and Instagram Reels.
 - `midnight-breach-full-night-16x9.srt` / `.vtt`: captions for the long video (upload them in YouTube Studio → Subtitles).
 
 **Schedule (all 18:30 your time; change it in each app's scheduler if you want):**
