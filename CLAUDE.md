@@ -65,6 +65,8 @@ descriptions** (each written for that app, with its own hashtags) and also a **s
 never 2:30 AM (the user does not post then): suggest an evening slot in the user's local time per app (TikTok 7–8 PM)
 and let them adjust it in each app's scheduler,
 with a one-line reminder of where the Schedule option is on YouTube, TikTok and Instagram.
+**Keep kits short (user's preference):** YouTube gets a title plus a short description (the Sources list stays); TikTok is just a title,
+one quick line and hashtags; Instagram is mainly the poll.
 Every kit also includes an **Instagram comment poll** (question + 4 options, pinned): options that make people
 reply with their own pick or argue (e.g. "MY month got robbed") work best.
 
