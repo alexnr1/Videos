@@ -333,6 +333,7 @@ def farmdog(d, x, y, s, P='DG', rim='rimWarmSoft', flip=False):
     a(f'<path d="M-130,-40 L-150,-110 L-170,-170 L-130,-140 L-110,-110 Z" fill="#3a2410" stroke="{OL}" stroke-width="4"/>')
     a(f'<path d="M-120,-20 C-120,-110 -200,-130 -240,-100 L-310,-80 C-330,-70 -326,-44 -306,-38 L-230,-24 C-200,10 -140,20 -120,-20 Z" fill="url(#pcFur)" stroke="{OL}" stroke-width="5"/>')
     a('<path d="M-306,-82 C-320,-78 -322,-66 -312,-62 C-300,-64 -298,-78 -306,-82 Z" fill="#050505"/><circle cx="-214" cy="-88" r="9" fill="#ffe8a0"/><circle cx="-216" cy="-88" r="4" fill="#000"/>')
+    a(f'<g id="{P}_peye" opacity="0"><circle cx="-214" cy="-88" r="26" fill="url(#pcEye)"/><circle cx="-214" cy="-88" r="9" fill="#ffd030"/><circle cx="-213" cy="-88" r="3.5" fill="#000"/></g>')
     a(f'<path d="M-180,-110 L-170,-180 L-140,-120 Z" fill="#3a2410" stroke="{OL}" stroke-width="4"/>')
     a(f'<path d="M-128,-70 C-140,-30 -146,0 -150,10 L-128,16 C-120,-10 -112,-40 -104,-66 Z" fill="#c81a1a" stroke="{OL}" stroke-width="4"/><circle cx="-140" cy="18" r="9" fill="#e8c040" stroke="{OL}" stroke-width="3"/>')
     _G(a, P, 'jaw', -220, -40)
