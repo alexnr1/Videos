@@ -41,11 +41,12 @@ def cell(a, i, k):
     for y in range(520, 1440, 120): a(f'<path d="M-188,{y} L188,{y}" stroke="#0a0c10" stroke-width="3" opacity=".6"/>')
     a('<path d="M-60,450 L60,450 L180,1440 L-180,1440 Z" fill="url(#coneC)"/>')
     a('<g clip-path="url(#cellClip)">')
-    if k == 'EMPTY':
-        a('<g transform="translate(0 1180)"><path d="M-110,40 C-150,40 -150,-20 -110,-24 C-110,-80 -30,-90 -10,-50 C10,-100 100,-90 100,-30 C150,-30 150,40 110,40 Z" fill="#f2f4fa" stroke="#040406" stroke-width="6"/>'
-          '<path d="M-50,0 Q-36,10 -22,0 M22,0 Q36,10 50,0" stroke="#040406" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-10,22 Q0,28 10,22" stroke="#040406" stroke-width="4" fill="none"/>'
-          '<text x="90" y="-80" font-family="Anton" font-size="44" fill="#cfe0ff">Z</text><text x="124" y="-118" font-family="Anton" font-size="30" fill="#cfe0ff">z</text>'
-          '<path d="M130,-170 a26,26 0 1 0 30,34 a20,20 0 1 1 -30,-34 Z" fill="#ffe07a" stroke="#040406" stroke-width="4"/></g>')
+    if k == 'EMPTY':   # an empty cell: open shackles, a snapped chain, scratches, fog on the floor
+        a('<path d="M-60,450 L-60,700 M60,450 L60,640" stroke="#3a3e48" stroke-width="10"/><circle cx="-60" cy="720" r="22" fill="none" stroke="#5a606c" stroke-width="9"/>'
+          '<path d="M60,640 l-10,18 l14,14 l-12,20" stroke="#5a606c" stroke-width="9" fill="none"/>'
+          '<path d="M-150,900 l60,120 M-130,890 l60,120 M-110,884 l60,120" stroke="#0a0c10" stroke-width="7" opacity=".8"/>'
+          '<path d="M90,1200 l40,-80 M110,1210 l40,-80" stroke="#0a0c10" stroke-width="6" opacity=".7"/>')
+        a('<rect x="-190" y="1010" width="380" height="440" fill="url(#fogC)"/>')
     else:
         a(f'<image id="cellImg{i}" href="layers/p_{k}.png" x="-210" y="660" width="420" height="420"/>')
         a('<rect x="-190" y="1010" width="380" height="440" fill="url(#fogC)"/>')
@@ -54,7 +55,7 @@ def cell(a, i, k):
     for sx in (-1, 1): a(f'<rect x="{-226 if sx < 0 else 190}" y="420" width="36" height="1060" fill="url(#hazard)" stroke="#040406" stroke-width="5"/>')
     a('<rect x="-226" y="404" width="452" height="44" fill="#2a2e38" stroke="#040406" stroke-width="5"/><rect x="-40" y="404" width="80" height="24" fill="#fff6d8"/><circle cx="0" cy="452" r="70" fill="url(#warm)" opacity=".5"/>')
     a('<rect x="-226" y="1440" width="452" height="70" fill="#2a2e38" stroke="#040406" stroke-width="5"/>')
-    if k == 'EMPTY': plate, col, name = 'JUST A DREAM', '#ffd84a', 'EMPTY'
+    if k == 'EMPTY': plate, col, name = 'NO THREAT', '#6ae08a', 'EMPTY'
     else:
         name, thr = ROST[k]; plate, col = ('THREAT: EXTREME', '#ff3a2a') if thr >= 5 else (('THREAT: HIGH', '#ff8a1e') if thr == 4 else ('THREAT: MODERATE', '#c8b03a'))
     a(f'<rect x="-170" y="1456" width="340" height="40" rx="6" fill="#0a0a0e" stroke="{col}" stroke-width="3"/><text x="0" y="1486" text-anchor="middle" font-family="Anton" font-size="26" fill="{col}" letter-spacing="2">{plate}</text>')
