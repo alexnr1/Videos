@@ -55,6 +55,11 @@ call). ElevenLabs images/video need the user's OK first (credits); see Visuals.
 - The free local **Chatterbox** voice (`work/tts/cbgen.py`, venv `work/tts/cb`) is still fine for other series.
 - Never call Google/Gemini TTS or Pollinations.
 
+## Detail: a lot of it, every video (user, Dec 2026)
+Every scene gets rich detail: textured walls and floors, props, lighting (glows, cast shadows, rim light), weather and
+particles (snow, dust, embers), foreground layers, and small motion (flicker, sway, breath). Use the new skills for this
+(film-style grain and grading, pixelfx particles, shotcraft camera moves). Never ship a plain or empty-looking scene.
+
 ## Test frames before any render
 
 Before any full MP4 render, show the user single 1080x1920 PNG test frames of the key moments (for example the hook,
