@@ -118,3 +118,17 @@ The videos the user showed as targets are saved as contact sheets + transcripts 
 second-person slow-burn story, one half-worn rule, captions 1–3 words with one orange keyword, no HUD/meters/choice cards,
 twist ending, next episode's reel straight after. Breakdown: `series/midnight-breach/FORMAT.md`. Before building an episode,
 write its shot list against the reference and get the user's OK.
+
+## Extra video skills (added Dec 2026, in `.claude/skills/`)
+Project skills that load in every session from this repo. Our rules above still win: visuals 100% code-drawn
+(skip any style or step that needs an image/video generator), voice from ElevenLabs/Chatterbox, test frames first.
+- **lemo-opuscar**: 99 code-made film styles (grain, watercolour, ukiyo-e, etc.); on first use its `scripts/setup.sh`
+  fetches the style library into `~/lemo-opuscar`. Avoid ✦ styles (they need an image generator).
+- **video-shotcraft**: 124 Remotion shot cards (camera moves, transitions, beat sync, sound design). Third-party BGM
+  and sample videos were left out. Never use its `publish/` uploader.
+- **pixelfx**: 244 code-drawn pixel-art effects (fire, lightning, impacts, spawns) to drop into scenes; MIT.
+- **hallmark**: anti-"AI slop" design rules for title cards, end cards, thumbnails and pages; MIT.
+- Libraries to install on demand in `work/` (not skills): `pip install librosa` (beat detection to cut on the beat),
+  `pip install manim` (math/explainer animation), `npm i @react-three/rapier` (3D physics with three.js).
+- Not added: anything2explainer (PolyForm Noncommercial: not allowed on monetised channels without the author's OK)
+  and Blender MCP (needs the Blender desktop app on the user's computer).
