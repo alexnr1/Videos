@@ -23,11 +23,12 @@ as soon as it is delivered. Do not wait to be asked.
 Keep skill project folders (assets, caches, renders in progress) in `work/` (git-ignored),
 outside the installed skill. Only the finished outputs above go into git.
 
-## Visuals: 100% code-drawn (no image APIs)
+## Visuals: code-drawn by default, other sources allowed
 
-Every visual (backgrounds, props, characters, monsters, title cards) is drawn in code: layered 2D vector
-graphics on HTML5 Canvas (or SVG / Python). **Never call an image-generation API** of any kind
-(Gemini, ElevenLabs or any other service); there is no image key in this environment. Rules for every episode:
+Visuals do NOT have to be 100% code-drawn (user, Dec 2026). Code-drawn layered 2D (Canvas / SVG / Python) is the default,
+mixed with whatever makes the video better: the video skills in `.claude/skills/`, Manim, three.js, real public-domain
+or licensed footage/photos. AI image/video generation (e.g. ElevenLabs images/video) costs credits: ask the user once
+before the first paid batch. Never call Pollinations (key removed). Rules for every episode:
 
 1. **Art style:** clean flat 2D vector art with bold dark outlines (2–4 px), layered shading, and moody lighting
    (dark blues, deep shadows, spotlights, fog), never plain bright backgrounds.
@@ -45,7 +46,7 @@ The pipeline and the rig list live in `series/one-rule/STYLE.md`.
 
 The user has an ElevenLabs Starter plan (about 30k credits a month, roughly 1 credit per 2 characters) and approved it
 for narration. Use the ElevenLabs MCP `creative_generate_speech` (model `eleven_v4`, `generations_count: 1`, never retry a
-call) for the voice only. **Never use ElevenLabs (or any service) for images or video**: visuals stay code-drawn.
+call). ElevenLabs images/video need the user's OK first (credits); see Visuals.
 - Midnight Breach roulette horror: narrator "Nathaniel C - Suspense, British calm" (`AeRdCCKzvd23BpJoofzx`, the user's
   pick); the monster's lines in "Lyan - Soft, intimate monologues" (`3YXAuwCx7wB8kSkKCqsu`). Use `[quietly]`,
   `[whispering]` tags and `...` pauses.
@@ -94,7 +95,7 @@ twist that rewards people who caught the clue). Sources live in `series/pick-wis
 
 - When the user says to be careful with credits, they mean **Claude session usage**: plan well, check contact
   sheets once properly, and avoid wasted render/fix loops.
-- Visuals are 100% code-drawn. The only paid call is the ElevenLabs voice (see Voice); keep it to one take per line.
+- Paid calls: ElevenLabs voice and SFX (one take per line/sound); images/video only with the user's OK.
 - Every delivered video must be good: check frames before recording, QA loudness and silence after mixing.
 
 ## Series format: long episode + "Full episode on YouTube" Shorts
@@ -120,10 +121,10 @@ twist ending, next episode's reel straight after. Breakdown: `series/midnight-br
 write its shot list against the reference and get the user's OK.
 
 ## Extra video skills (added Dec 2026, in `.claude/skills/`)
-Project skills that load in every session from this repo. Our rules above still win: visuals 100% code-drawn
-(skip any style or step that needs an image/video generator), voice from ElevenLabs/Chatterbox, test frames first.
+Project skills that load in every session from this repo. Our rules above still win: no Pollinations, paid image/video
+generation only with the user's OK, voice from ElevenLabs/Chatterbox, test frames first.
 - **lemo-opuscar**: 99 code-made film styles (grain, watercolour, ukiyo-e, etc.); on first use its `scripts/setup.sh`
-  fetches the style library into `~/lemo-opuscar`. Avoid ✦ styles (they need an image generator).
+  fetches the style library into `~/lemo-opuscar`. ✦ styles need an image generator (ask before paid generation).
 - **video-shotcraft**: 124 Remotion shot cards (camera moves, transitions, beat sync, sound design). Third-party BGM
   and sample videos were left out. Never use its `publish/` uploader.
 - **pixelfx**: 244 code-drawn pixel-art effects (fire, lightning, impacts, spawns) to drop into scenes; MIT.
