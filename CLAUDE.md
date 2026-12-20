@@ -49,6 +49,8 @@ call) for the voice only. **Never use ElevenLabs (or any service) for images or 
 - Midnight Breach roulette horror: narrator "Nathaniel C - Suspense, British calm" (`AeRdCCKzvd23BpJoofzx`, the user's
   pick); the monster's lines in "Lyan - Soft, intimate monologues" (`3YXAuwCx7wB8kSkKCqsu`). Use `[quietly]`,
   `[whispering]` tags and `...` pauses.
+- Sound effects: ElevenLabs SFX are approved too (Dec 2026, "if it's not that expensive"): `creative_generate_in_flow`
+  with node_type `sfx`, model `eleven_text_to_sound_v3`, one call per sound, about 8 credits each.
 - Check every clip word by word with local `faster-whisper`. Check credits with `account_get_usage` before a batch.
 - The free local **Chatterbox** voice (`work/tts/cbgen.py`, venv `work/tts/cb`) is still fine for other series.
 - Never call Google/Gemini TTS or Pollinations.
