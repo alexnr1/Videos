@@ -1,0 +1,74 @@
+[   0.0] Nightmare just came true. Your nightmare just came true. Tonight, it's...
+[   5.0] El Zibon.
+[   7.0] You wake up in long grass, slumped against an old fence post.
+[  11.0] Something's carved into the post.
+[  14.0] When he sounds far, the rest is worn away.
+[  19.0] The fence runs along the edge of some trees.
+[  22.0] Way off at the end of it, a farmhouse.
+[  25.0] One window lit.
+[  27.0] A dog's barking somewhere near it.
+[  30.0] You start walking.
+[  33.0] But the light never seems to get any closer.
+[  36.0] So you count the posts.
+[  38.0] One, two, three...
+[  47.0] It's so close you feel it in your teeth.
+[  50.0] You spin round.
+[  52.0] Nothing.
+[  54.0] Just grass. Just the trees.
+[  63.0] It's moving off.
+[  65.0] You keep walking.
+[  68.0] Faster.
+[  70.0] Eight, nine, ten...
+[  74.0] Further now, you let yourself breathe.
+[  83.0] Then, in the trees, on the other side of the fence...
+[  90.0] Something's being dragged through the dark.
+[  93.0] Something knocking around inside it.
+[  97.0] Hollow, like sticks. They're not sticks.
+[ 103.0] It's keeping pace with you.
+[ 106.0] You stop.
+[ 108.0] It stops.
+[ 111.0] You take one step.
+[ 121.0] That whistle.
+[ 122.0] Further away than ever.
+[ 125.0] When he sounds far, you run.
+[ 129.0] The posts whip past.
+[ 131.0] Fifteen. Sixteen.
+[ 133.0] Behind you.
+[ 136.0] The farmhouse light gets bigger.
+[ 139.0] Then, nothing behind you.
+[ 142.0] And up ahead...
+[ 146.0] You don't stop.
+[ 148.0] Twenty. Twenty-one.
+[ 151.0] Your legs give out at the last two posts before the yard.
+[ 154.0] You curl up between them.
+[ 156.0] Hand over your mouth.
+[ 158.0] No crickets.
+[ 160.0] No dog.
+[ 162.0] Then...
+[ 169.0] A whistle.
+[ 171.0] So faint it could be miles away.
+[ 175.0] The posts either side of you are thinner than the others.
+[ 178.0] Taller.
+[ 180.0] They go up and up into the trees.
+[ 184.0] They twitch.
+[ 189.0] Your nightmare just came true.
+[ 191.0] Tonight it's...
+[ 193.0] Your nightmare just came true.
+[ 195.0] Tonight it's...
+[ 196.0] Dancing lady.
+[ 198.0] You wake up.
+[ 199.0] Dark.
+[ 200.0] A flat you don't recognize.
+[ 202.0] Three in the morning.
+[ 205.0] Outside.
+[ 206.0] Down on the street.
+[ 208.0] Heels.
+[ 209.0] You go to the window.
+[ 211.0] Four floors down.
+[ 213.0] One street light is on.
+[ 215.0] And under it, a woman.
+[ 217.0] In the middle of the road.
+[ 219.0] Arms out.
+[ 220.0] Back to you.
+[ 221.0] And she's dancing.
+[ 223.0] Small slow steps.

@@ -111,3 +111,10 @@ see `series/the-blackout/ep1/shorts.sh`). The user liked this format. Next upgra
 - Visuals are cartoon (not realistic), so the AI-disclosure toggle stays "No"; the narrator must never imitate a real person.
 - Survival/health tips: every YouTube description ends with a short "Sources" list (CDC, USDA, NFPA, news reports).
 - Keep thumbnails and titles honest, with no gore and no misleading claims, and tragic real events told factually.
+
+## Reference videos: copy the format exactly
+The videos the user showed as targets are saved as contact sheets + transcripts in `references/` (see its README).
+**Midnight Breach copies reference A (Mr. Elsewhere "Nightmare Roulette") shot for shot**: cell-wall reel opener,
+second-person slow-burn story, one half-worn rule, captions 1–3 words with one orange keyword, no HUD/meters/choice cards,
+twist ending, next episode's reel straight after. Breakdown: `series/midnight-breach/FORMAT.md`. Before building an episode,
+write its shot list against the reference and get the user's OK.

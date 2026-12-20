@@ -1,0 +1,14 @@
+[   0.0] One of these monsters escaped and it's coming for you. Please, just a false alarm.
+[   7.2] Get back.
+[   9.2] Me no ta.
+[  12.0] You're cooked.
+[  13.6] You wake up in a stone maze. A red thread is tied to your wrist.
+[  18.6] It leads into the dark on the wall, a clay tablet.
+[  23.1] Follow the thread. If you hear hooves, don't move. If it snorts, run, then
+[  29.6] hooves far away.
+[  32.0] You don't move. They fade. You follow the thread. The hooves again, closer.
+[  39.1] Hot breath.
+[  40.8] Then a snort.
+[  42.6] You run. Behind you. Hold and scrape the stone.
+[  46.5] It charges.
+[  48.6] Left. Right. The thread leads on. Light ahead. An opening. The hooves.
