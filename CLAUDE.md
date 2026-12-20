@@ -27,8 +27,7 @@ outside the installed skill. Only the finished outputs above go into git.
 
 Visuals do NOT have to be 100% code-drawn (user, Dec 2026). Code-drawn layered 2D (Canvas / SVG / Python) is the default,
 mixed with whatever makes the video better: the video skills in `.claude/skills/`, Manim, three.js, real public-domain
-or licensed footage/photos. AI image/video generation (e.g. ElevenLabs images/video) costs credits: ask the user once
-before the first paid batch. Never call Pollinations (key removed). Rules for every episode:
+or licensed footage/photos. No AI image/video generation (ElevenLabs visuals not wanted, user Dec 2026): credits stay for voice and SFX. Never call Pollinations (key removed). Rules for every episode:
 
 1. **Art style:** clean flat 2D vector art with bold dark outlines (2–4 px), layered shading, and moody lighting
    (dark blues, deep shadows, spotlights, fog), never plain bright backgrounds.
