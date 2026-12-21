@@ -219,10 +219,11 @@ def build_page():
     a('<g id="cap" data-px="540" data-py="1400"></g><g id="sub"></g>')
     svg = f'<svg id="S" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>{DEFS}</defs>' + ''.join(d.O) + '</svg>'
     W = '/home/user/Videos/work'
-    fs = open(f'{W}/fullnight/fsched.js').read(); fs = fs[:fs.index('function scheduleSound')]
+    A = '/home/user/Videos/series/midnight-breach/audio'
+    fs = open(f'{A}/fsched.js').read(); fs = fs[:fs.index('function scheduleSound')]
     js = ('window.CAPS=' + json.dumps(json.load(open('caps.json'))) + ';\nwindow.SUBS=' + json.dumps(json.load(open('subs.json'))) + ';\nwindow.WT=' + json.dumps(json.load(open('wt.json'))) +
           ';\nwindow.GEO=' + json.dumps(GEO) + ';\nwindow.NCELL=' + str(len(STRIP)) + ';window.WIN=' + str(WIN) + ';window.WIN2=' + str(WIN2) + ';\n'
-          + open('ep.js').read() + '\n' + open(f'{W}/months/sound.js').read() + '\n' + fs + '\n' + open('sched.js').read())
+          + open('ep.js').read() + '\n' + open(f'{A}/sound.js').read() + '\n' + fs + '\n' + open('sched.js').read())
     open('ep.html', 'w').write('<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000">' + svg + '<script>' + js + '</script></body></html>')
     print('page', len(svg) // 1000, 'KB', 'cells', len(STRIP), 'win', WIN, WIN2)
 
