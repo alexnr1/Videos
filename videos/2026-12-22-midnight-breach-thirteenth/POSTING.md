@@ -5,7 +5,7 @@
 - TikTok: Post screen → **More options → Schedule** (TikTok Studio on desktop).
 - Instagram: Reel share screen → **More options → Schedule**.
 
-**Cover:** `midnight-breach-thirteenth-cover.png` (TikTok: Edit cover → Upload. Instagram: Edit cover → Add from camera roll. YouTube Shorts: pick the frame at 0:09.)
+**Cover:** `midnight-breach-thirteenth-cover.png` (TikTok: Edit cover → Upload. Instagram: Edit cover → Add from camera roll. YouTube Shorts: pick the frame at 1:03.)
 
 **If fans ask for SCP-173** (the last video's reel landed on it): "Something else got out of its cell tonight 👀"
 
