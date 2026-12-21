@@ -3,6 +3,7 @@
  "title": "THE THIRTEENTH", "subtitle": "IT KEEPS THE COLLECTION FULL",
  "rigs": ["statues.js", "thirteenth.js"], "js": ["hall.js", "story.js"],
  "busts": ["BOG", "MUM", "BAN", "WRW", "LLO", "DUT", "BAB", "MOT", "REA", "KAP", "ZOM", "HAT", "BMY", "DUL", "JDV", "HHM", "KRA", "DRA"],
+ "voice_gain": 1.8,
  "fps": 30, "tail": 1.1,
  "loud_at": {"ALIVE": -20, "REV": -18, "SCRAPE": -24, "EIGHT": -20, "COMING": -19, "CRACK": -24, "JOIN": -19, "KRAMPUS": -18},
  "whisper_ok": ["'st...'", "Krampus"],

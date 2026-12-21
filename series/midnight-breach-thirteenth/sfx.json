@@ -10,7 +10,7 @@
  {"f": "scrape", "at": "EIGHT+0.2", "ss": 2.8, "len": 1.0, "gain": 0.5, "lp": 1800},
  {"f": "scrape", "at": "SLIDE", "ss": 2.1, "len": 2.0, "gain": 1.05, "pan": 0.15, "out": 0.25},
  {"f": "breath", "at": "LISTEN", "ss": 1.4, "len": 2.2, "gain": 6},
- {"f": "door", "at": "LOCKED+0.2", "ss": 1.0, "len": 1.7, "gain": 1.0},
+ {"f": "door", "at": "LOCKED+1.1", "ss": 1.0, "len": 1.2, "gain": 0.8},
  {"f": "stomp", "at": "COMING", "ss": 2.5, "end": "CLIMB", "gain": 0.9, "out": 0.4},
  {"f": "scrape", "at": "COMING+0.1", "ss": 1.5, "len": 3.2, "gain": 0.85, "out": 0.6},
  {"f": "stomp", "at": "CLIMB", "ss": 6.0, "end": "ARRIVE", "gain": 0.45, "lp": 700, "out": 0.3},
