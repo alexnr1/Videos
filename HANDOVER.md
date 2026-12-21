@@ -145,7 +145,7 @@ Also include:
 | 1 | Sources pointed at git-ignored `work/` | Font and sound paths point into the repo; the Samara, Wendigo and SCP-096 build and render scripts run from their own folder; `midnight-breach-scp096/prep.sh` rebuilds its layers. **Still lost with `work/`:** the old reel portraits (`p_*.png`), and the inputs of the early `ep1`, `roulette-ep1` and `hook` experiments, so those three cannot be rebuilt. |
 | 2 | Every episode copied the engine | One engine in `series/midnight-breach/engine/`; END and the frame count are computed |
 | 3 | Word lookup hit the first match | Named cues; a repeated word is an error until you say which one |
-| 4 | 45 min renders, files over 100 MB | Canvas drawing, 4 parallel jobs, CRF 20 with a bitrate cap, `+faststart`, `--only` re-renders |
+| 4 | 45 min renders, files over 100 MB | Canvas drawing, 4 parallel jobs, CRF 20 with a bitrate cap worked out from the length, `+faststart`, `--only` re-renders |
 | 5 | Manual QA | `qa.py` |
 | 6 | Front-only kid | `engine/kid.js`: any angle, walking away, hands in front of face and props, worried by default (old rig too) |
 | 7 | SCP-096 knee bolts and crossing legs | Smoothed joints and a smaller swing in the rig |

@@ -10,7 +10,7 @@ function scheduleSound(T0) { bus = AC.createGain(); bus.connect(master);
   const c = cue, at = (t, fn, ...a) => { if (t >= 0 && t < END) fn(T0 + t, ...a); }, stepsS = (a, b, hz, v) => { for (let t = a; t < b; t += 1 / (hz * 2)) at(t, sock, v); }, word = (k, i) => WT[k][i][1];
   // hook + reel
   at(.02, SFX.hit); at(.05, tone, 44, 2.6, { f2: 60, gain: .35, a: .1 }); choirL(T0, .1, 3, 1.3); at(.12, SFX.whoosh, .3); heart(T0, .5, c('ALIVE'), 70, 100, .6, .9); at(c('ALIVE'), scareS, .9);
-  const reelS = (t0, t1, stop) => { let k0 = -1; const p = t => (1 - (1 - Math.min(1, (t - t0) / (t1 - t0))) ** 3.2) * stop; for (let t = t0 + .5; t < t1 + .02; t += 1 / 240) { const k = Math.floor(p(t) + .5); if (k !== k0) { at(t, clackR, 1.1); k0 = k; } } at(t1, clang, 1.6); at(t1, stoneT, 1); };
+  const reelS = (t0, t1, stop, pw = 3.2) => { let k0 = -1; const p = t => (1 - (1 - Math.min(1, (t - t0) / (t1 - t0))) ** pw) * stop; for (let t = t0 + .5; t < t1 + .02; t += 1 / 240) { const k = Math.floor(p(t) + .5); if (k !== k0) { at(t, clackR, 1.1); k0 = k; } } at(t1, clang, 1.6); at(t1, stoneT, 1); };
   reelS(c('REEL') - .5, c('RSTOP'), 12); at(c('REEL'), SFX.whoosh, .5); drone(T0, c('REEL'), c('CARD'), 46, .8); at(c('RSTOP') + .15, creakL, 1.3, 1.4);
   at(c('CARD'), cutW, .5); at(c('CARD') + .3, SFX.scribble, .5); heart(T0, c('CARD') + .3, c('REV'), 80, 110, .6, 1); at(c('REV'), scareS, 1.2); at(c('REV') + .5, SFX.rumble, 1.8); choirL(T0, c('REV') + .2, c('LIE'), 1.6); drone(T0, c('REV') + .5, c('LIE'), 34, .9);
   // the museum bed: thinner in the listening moments
@@ -32,5 +32,5 @@ function scheduleSound(T0) { bus = AC.createGain(); bus.connect(master);
   at(c('FOOT'), SFX.hit); at(c('FOOT'), tone, 42, 2, { f2: 30, gain: .5 }); heart(T0, c('FOOT'), c('HALF') - .2, 110, 150, .6, 1); choirL(T0, c('FOOT'), c('HALF'), 2); at(c('HALF') - .06, stoneT, 1.6); at(c('HALF') - .06, SFX.boom);
   at(c('JOIN') + .2, SFX.whoosh, .4); at(c('JOIN') + .5, clang, 1.5); at(c('JOIN') + .9, scareS, .9); at(c('FULL') + .5, clang, .7); at(c('FULL') + .5, SFX.ding); choirL(T0, c('FULL'), c('ASK'), 1.8); at(c('EYES') + .3, SFX.stinger);
   for (let i = 0; i < 4; i++) at(c('ASK') + .25 + i * .28, SFX.pop); musicBox(T0, c('ASK') + .3, c('NEXT') - .2, .5, 84); at(c('ASK') + 2.3, SFX.ding);
-  reelS(c('NEXT') - .5, c('KRAMPUS'), 7); at(c('NEXT'), SFX.whoosh, .5); heart(T0, c('NEXT') + 1.2, c('KRAMPUS'), 90, 120, .6, 1); at(c('KRAMPUS'), scareS, 1.2); for (let i = 0; i < 5; i++) at(c('KRAMPUS') + .3 + i * .16, tone, 2600 + 300 * (i % 2), .1, { type: 'triangle', gain: .05 });
+  reelS(c('NEXT') - .5, c('KRAMPUS'), 7, 1.7); at(c('KRAMPUS') + .2, tone, 41, 3.2, { f2: 36, gain: .5 }); drone(T0, c('KRAMPUS'), END + 1.5, 36, 1.4); at(c('NEXT'), SFX.whoosh, .5); heart(T0, c('NEXT') + 1.2, c('KRAMPUS'), 90, 120, .6, 1); at(c('KRAMPUS'), scareS, 1.2); for (let i = 0; i < 5; i++) at(c('KRAMPUS') + .3 + i * .16, tone, 2600 + 300 * (i % 2), .1, { type: 'triangle', gain: .05 });
 }
