@@ -1,0 +1,27 @@
+{
+ "slug": "midnight-breach-thirteenth",
+ "title": "THE THIRTEENTH", "subtitle": "IT KEEPS THE COLLECTION FULL",
+ "rigs": ["statues.js", "thirteenth.js"], "js": ["hall.js", "story.js"],
+ "busts": ["BOG", "MUM", "BAN", "WRW", "LLO", "DUT", "BAB", "MOT", "REA", "KAP", "ZOM", "HAT", "BMY", "DUL", "JDV", "HHM", "KRA", "DRA"],
+ "fps": 30, "tail": 1.1,
+ "loud_at": {"ALIVE": -20, "REV": -18, "SCRAPE": -24, "EIGHT": -20, "COMING": -19, "CRACK": -24, "JOIN": -19, "KRAMPUS": -18},
+ "whisper_ok": ["'st...'", "Krampus"],
+ "clips": [
+  {"id": "c1", "gap": 0.15, "text": "[intense] Something in this museum was alive yesterday. [quietly] Tonight, one cell is open... and the card on the door says... The Thirteenth."},
+  {"id": "c2", "gap": 1.5, "text": "You wake up on a cold marble floor. A museum, long after closing. [quietly] And all around you... statues."},
+  {"id": "c3", "gap": 0.6, "text": "There's a brass plaque on the wall, snapped in half. There must always be twelve. If you hear the thirteenth... do not st... [quietly] The rest is gone."},
+  {"id": "c4", "gap": 0.6, "text": "The exit is at the far end of the hall. So you walk. And you count. One... two... three."},
+  {"id": "c5", "gap": 0.5, "text": "The fourth one is strange. Its hands are up. And on its stone wrist... there's a real watch. [whispering] Still ticking.", "pauses": {"watch.": 0.5}},
+  {"id": "c6", "gap": 1.3, "text": "Five... six... seven. You stop to look back. [quietly] And stone scrapes on stone.", "pauses": {"back.": 1.5}},
+  {"id": "c7", "gap": 1.0, "text": "You've passed seven statues. [quietly] You count eight."},
+  {"id": "c8", "gap": 1.4, "text": "You walk. Silence. ... You stop. ... [whispering] It scrapes. ... It must be listening for your footsteps.", "pauses": {"walk.": 0.5, "Silence.": 1.0, "stop.": 1.7, "scrapes.": 0.4}},
+  {"id": "c9", "gap": 0.8, "text": "Eight... nine... ten... eleven. The exit. [quietly] Locked.", "pauses": {"exit.": 1.4}},
+  {"id": "c10", "gap": 0.9, "text": "And beside it, the last plinth. Number twelve. [quietly] It's empty."},
+  {"id": "c11", "gap": 1.0, "text": "[intense] It's coming. There's nowhere left to run. [whispering] So you climb up. You raise your hands. And you hold... perfectly... still."},
+  {"id": "c12", "gap": 1.8, "text": "[whispering] It stops in front of you. It leans in close. ... And then... it walks away. [quietly] You did it.", "pauses": {"close.": 2.3, "away.": 1.5}},
+  {"id": "c13", "gap": 1.0, "text": "You try to step down. ... [whispering] Your foot won't move.", "pauses": {"down.": 0.8}},
+  {"id": "c14", "gap": 1.6, "text": "And there, on the floor, is the other half of the plaque. Do not stand still. [quietly] There must always be twelve.", "pauses": {"plaque.": 0.4, "still.": 0.9}},
+  {"id": "c15", "gap": 1.8, "text": "What did you think the missing word was? Comment below. ... [intense] And next time... he's checking his list. [quietly] Krampus.", "pauses": {"below.": 1.1, "list.": 0.3}}
+ ],
+ "key": ["ALIVE", "OPEN", "THIRTEENTH", "MARBLE", "MUSEUM", "STATUES", "BRASS", "SNAPPED", "TWELVE", "GONE", "EXIT", "WALK", "COUNT", "ONE", "TWO", "THREE", "STRANGE", "HANDS", "WATCH", "TICKING", "FIVE", "SIX", "SEVEN", "STOP", "SCRAPES", "EIGHT", "SILENCE", "LISTENING", "FOOTSTEPS", "NINE", "TEN", "ELEVEN", "LOCKED", "PLINTH", "EMPTY", "COMING", "RUN", "CLIMB", "STILL", "FRONT", "CLOSE", "AWAY", "DID", "DOWN", "MOVE", "FLOOR", "HALF", "MISSING", "COMMENT", "LIST", "KRAMPUS", "ST—"]
+}

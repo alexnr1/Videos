@@ -30,7 +30,7 @@ function kd(t, o = {}) {
   if (o.R) ik(P, 'R', o.R[0], o.R[1], o.R[2] ?? -1); else if (w) ik(P, 'R', 120, -40 - sw * 50, -1); else ik(P, 'R', 96 - br * 2, 18, -1);
   T(P + '_head', (o.head || 0) + S(t * 1.1) * 2 + (o.shiver ? noise1(t * 3, 9) * 2 : 0), 1, 1, o.hx || 0, o.hy || 0);
   // face
-  const m = o.m || 'mN'; for (const k of MOUTHS) op(P + '_' + k, k === m ? 1 : 0);
+  const m = o.m || 'mF'; for (const k of MOUTHS) op(P + '_' + k, k === m ? 1 : 0);
   const b = o.brow || 0;   // +1 worried (inner up), -1 angry, 0 neutral; o.bu lifts both
   T(P + '_bL', -16 * b, 1, 1, 0, -(o.bu || 0)); T(P + '_bR', 16 * b, 1, 1, 0, -(o.bu || 0));
   const lk = o.look || [0, 0]; T(P + '_pup', 0, 1, 1, lk[0], lk[1]);

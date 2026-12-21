@@ -21,3 +21,7 @@ Every module has `rig(d, x, y, s, ..., P)`: it wraps each moving part in `<g id=
 - Black Shuck: body, legFF/legFN/legBF/legBN, tail, head, jaw (negative rotation opens), smoke, eyes, lid.
 `lid` and `mouth` start at scaleY 0.001 (open eye / closed mouth); scaleY 1 closes the eye or opens the shout.
 - `plains_cast.py`: El Silbón, Jason, Freddy, Myers, Ghostface, Pennywise, Slender Man, Chucky, Leatherface, farm dog (El Silbón vs 9 Saviours)
+- `thirteenth.js` (canvas): **The Thirteenth**, our own monster. 2.8 m of black basalt under a carved ivory veil; a gold-lit crack opens on one amber eye (`crack` 0..1,
+  `look`), two endless arms (`L`/`R` targets), two small folded ones, brass number tags at its waist, `back` view. *The Thirteenth.*
+- `statues.js` (canvas): `figure(o)` poses any stone person from joints; `statue(1..11)` are the museum's visitors (4 wears the ticking watch).
+- `kid.py` is the old front-only SVG kid. New episodes use the canvas kid in `../engine/kid.js` (any angle, walks away from camera, hands in front).

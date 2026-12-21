@@ -136,6 +136,6 @@ if __name__ == '__main__':
     svg = f'<svg id="S" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>{BASE_DEFS}{lib.EXTRA}</defs>' + ''.join(d.O) + '</svg>'
     caps = json.load(open('/home/user/Videos/work/hook/caps.json'))
     ST = '/home/user/Videos/work/story/sched5.js'; s5 = open(ST).read(); s5 = s5[:s5.index('function scheduleSound')]
-    js = 'window.CAPS=' + json.dumps(caps) + ';\n' + open('hook.js').read() + '\n' + open('/home/user/Videos/work/months/sound.js').read() + '\n' + s5 + '\n' + open('hook_sched.js').read()
+    js = 'window.CAPS=' + json.dumps(caps) + ';\n' + open('hook.js').read() + '\n' + open('/home/user/Videos/series/midnight-breach/audio/sound.js').read() + '\n' + s5 + '\n' + open('hook_sched.js').read()
     open('hook.html', 'w').write('<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000">' + svg + '<script>' + js + '</script></body></html>')
     print(len(svg) // 1000, 'KB')

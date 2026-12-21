@@ -4,8 +4,8 @@ function pS9(t, o = {}) {   // SCP-096: o.walk (Hz), o.back (back view), o.cover
   const w = o.walk || 0, ph = t * 2 * PI * w, br = S(t * 2 * PI * 0.35), sh = o.shiver ? noise1(t * 3, 4) * o.shiver : 0;
   const sob = o.sob ? Math.max(0, S(t * 2 * PI * 1.6)) * o.sob : 0;
   T('S9_body', (o.lean || 0) + sh * 1.4 + S(t * 0.9) * 0.8, 1, 1 + br * 0.01 - sob * 0.012, 0, (w ? -Math.abs(S(ph)) * 16 : 0) + sob * 8);
-  T('S9_legL', (w ? S(ph) * 24 : 0) + (o.legL || 0)); T('S9_legR', (w ? -S(ph) * 24 : 0) + (o.legR || 0));
-  T('S9_shinL', w ? Math.max(0, -S(ph)) * 34 : 0); T('S9_shinR', w ? Math.max(0, S(ph)) * 34 : 0);
+  T('S9_legL', (w ? S(ph) * 14 : 0) + (o.legL || 0)); T('S9_legR', (w ? -S(ph) * 14 : 0) + (o.legR || 0));
+  T('S9_shinL', w ? Math.max(0, -S(ph)) * 26 : 0); T('S9_shinR', w ? Math.max(0, S(ph)) * 26 : 0);
   T('S9_armL', (o.armL || 0) - (w ? S(ph) * 16 : 0) + S(t * 1.1) * 2); T('S9_armR', (o.armR || 0) + (w ? S(ph) * 16 : 0) - S(t * 1.2 + 1) * 2);
   T('S9_foreL', (o.foreL || 0) + S(t * 1.3) * 3); T('S9_foreR', (o.foreR || 0) - S(t * 1.4) * 3);
   T('S9_head', (o.head || 0) + S(t * 0.8) * 1.5 + sh * 2.5);
@@ -118,8 +118,8 @@ SH(RL + 0.62, (lt, t, d) => {   // reveal: SCP-096 alone in its cell, hands over
 SH(C2, (lt, t, d) => {   // top-down: you, lying on cold concrete, eyes opening; a red beacon sweeps over you
   item('IT_floor', 0, 0, 1); const sw = Math.max(0, S(t * 2 * PI * 0.55));
   op('FL_red', 0.18 + 0.6 * sw); T('FL_red', 0, 1, 1, S(t * 2 * PI * 0.275) * 260, 0); op('redwash', 0.25 * sw);
-  kid(540, 1740, 1.9, { lid: 1 - eo((t - 13.8) / 0.45), noBlink: t < 14.4, look: [0, -2], brow: 0.35 + 0.4 * clamp((t - 14.6) / 0.3), L: [-150, 70, 1], R: [140, 90, -1], legL: 6, legR: -8, head: -4 }, t);
-  cam(540, lerp(705, 1180, eio((lt - 1.4) / 2.0)), lerp(3.0, 1.02, eio((lt - 1.4) / 2.0)));
+  kid(540, 1740, 1.9, { lid: 1 - eo((t - 13.8) / 0.45), noBlink: t < 14.4, look: [0, -2], brow: 0.35 + 0.4 * clamp((t - 14.6) / 0.3), L: [-150, 70, 1], R: [140, 90, -1], legL: 10, legR: -14, head: -4 }, t); $('KD').setAttribute('transform', `translate(600,1180) rotate(-58) scale(1.45) translate(0,40)`);   // lying diagonally across the floor
+  cam(540, lerp(960, 1180, eio((lt - 1.4) / 2.0)), lerp(1.5, 1.0, eio((lt - 1.4) / 2.0)));
   motes(t, 0.3);
 });
 SH(RED, (lt, t, d) => {   // the red beacon turning
@@ -229,7 +229,7 @@ SH(BACK, (lt, t, d) => {   // its back is turned: you hold your breath
   cam(540, 600, lerp(1.3, 1.45, eio(lt / d)));
 });
 SH(DTA, (lt, t, d) => {   // you don't turn around: far behind you, out of focus, something pale stands with its back turned
-  setBG('corrB', 0.45); dark(0.12); s9(700, 1165, 0.2, { back: 1 }, t, 0.55); $('S9').setAttribute('filter', 'url(#blur3)');
+  setBG('corrB', 0.45); dark(0.12); s9(730, 1190, 0.3, { back: 1 }, t, 0.92); $('S9').setAttribute('filter', 'url(#blur3)');
   kidCam(380, KCU[1], KCU[2], { brow: 1, pup: 0.65, sweat: 1, shiver: 0.8, look: [0, 12] }, t);
   cam(lerp(500, 540, lt / d), lerp(700, 640, lt / d), lerp(1.0, 1.12, eio(lt / d)));
 });
@@ -278,7 +278,7 @@ SH(C11, (lt, t, d) => {
   let out = 0;
   LBN.forEach((n, i) => { const tOff = SCRM + 0.1 + i * 0.21, fl = t > tOff - 0.25 && t < tOff ? (rnd(Math.floor(t * 30) + n) > 0.5 ? 1 : 0.2) : 1;
     const o = t >= tOff ? 0 : fl; op('LB' + n, 0.85 * o); op('LD' + n, t >= tOff ? 0.95 : 0); if (t >= tOff) out++; });
-  op('IT_dark', 0.0); item('IT_dark', 0, 0, 1, 0, 0.9 * out / LBN.length);
+  op('IT_dark', 0.0); item('IT_dark', 0, 0, 1, 0, 0.35 * (out > 0) + 0.6 * out / LBN.length); SHK = out && out < LBN.length ? 3 : 0;   // every lamp that dies takes a clear bite out of the light
   op('dayv', 0.2); cam(540, lerp(980, 1010, eio(lt / d)), lerp(1.0, t > RUN ? 1.4 : 1.2, eio(lt / d)) + (t > RUN ? 0.25 * eio((t - RUN) / 1.4) : 0));
   if (t > JUMP - 0.22 && t < BLACK) { const k = clamp((t - JUMP + 0.22) / 0.34);   // it rushes the doorway, mouth open
     face('S9', 540 + noise1(t, 8) * 10, lerp(900, 760, eio(k)), lerp(0.5, 3.4, eio(k)), false, 1, noise1(t * 2, 3) * 6); pS9(t, { jaw: 1, armL: -40, armR: 40, shiver: 2 }); op('redwash', 0.5); }

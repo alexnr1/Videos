@@ -28,14 +28,13 @@ def scp096(d, x, y, s, P='S9', rim='rimCoolR'):
     a = d.a; R = d.R
     a(f'<g id="{P}" transform="translate({f(x)},{f(y)}) scale({f(s)})"><g id="{P}_body" data-px="0" data-py="-780"><g filter="url(#{rim})">')
     a('<ellipse cx="0" cy="6" rx="200" ry="22" fill="#000" opacity=".45"/>')
-    # legs: long and thin, knobbly knees, long bare feet
+    # legs: long and thin, smooth knees, long bare feet
     for n, sd in (('legL', -1), ('legR', 1)):
         _G(a, P, n, sd * 46, -770)
-        a(f'<ellipse cx="{sd * 60}" cy="-402" rx="23" ry="27" fill="#dcd7ce" stroke="{OL}" stroke-width="5"/>')
         a(f'<path d="{blade([(sd * 46, -770), (sd * 60, -580), (sd * 58, -400)], [44, 34, 30])}" fill="url(#s9Limb)" stroke="{OL}" stroke-width="6"/>')
         _G(a, P, 'shin' + n[-1], sd * 58, -400)
         a(f'<path d="{blade([(sd * 58, -400), (sd * 52, -200), (sd * 46, -36)], [30, 24, 20])}" fill="url(#s9Limb)" stroke="{OL}" stroke-width="6"/>')
-        a(f'<path d="M{sd * 52},-418 q8,10 0,24" stroke="#8a857c" stroke-width="3" fill="none"/>')
+        a(f'<ellipse cx="{sd * 58}" cy="-402" rx="12" ry="19" fill="#d3cec4"/><path d="M{sd * 53},-414 q7,9 0,20" stroke="#8a857c" stroke-width="3" fill="none"/>')   # one smooth joint: skin over the seam, no bolt
         a(f'<path d="M{sd * 30},-40 C{sd * 28},-10 {sd * 40},0 {sd * 70},2 L{sd * 120},4 C{sd * 132},-6 {sd * 120},-20 {sd * 96},-24 L{sd * 64},-44 Z" fill="url(#s9Limb)" stroke="{OL}" stroke-width="5"/>')
         for j in range(4): a(f'<path d="M{sd * (96 + j * 7)},-12 l{sd * 4},14" stroke="#8a857c" stroke-width="2.5"/>')
         a('</g></g>')
@@ -59,11 +58,12 @@ def scp096(d, x, y, s, P='S9', rim='rimCoolR'):
     # arms: shoulder -> elbow -> wrist, hands hang below the knees
     for n, sd in (('L', -1), ('R', 1)):
         _G(a, P, 'arm' + n, sd * 118, -1248)
-        a(f'<circle cx="{sd * 112}" cy="-1240" r="32" fill="url(#s9Skin)" stroke="{OL}" stroke-width="5"/><circle cx="{sd * 168}" cy="-900" r="21" fill="#dcd7ce" stroke="{OL}" stroke-width="5"/>')
+        a(f'<circle cx="{sd * 112}" cy="-1240" r="32" fill="url(#s9Skin)" stroke="{OL}" stroke-width="5"/>')
         a(f'<path d="{blade([(sd * 118, -1248), (sd * 150, -1080), (sd * 168, -900)], [40, 30, 28])}" fill="url(#s9Limb)" stroke="{OL}" stroke-width="6"/>')
         a(f'<path d="M{sd * 90},-1262 C{sd * 110},-1270 {sd * 130},-1262 {sd * 140},-1240" stroke="url(#s9Skin)" stroke-width="10" fill="none"/>')
         _G(a, P, 'fore' + n, sd * 168, -900)
         a(f'<path d="{blade([(sd * 168, -900), (sd * 172, -730), (sd * 160, -560)], [28, 24, 22])}" fill="url(#s9Limb)" stroke="{OL}" stroke-width="6"/>')
+        a(f'<ellipse cx="{sd * 168}" cy="-900" rx="11" ry="17" fill="#d3cec4"/>')
         _hand(a, sd, sd * 160, -560)
         a('</g></g>')
     # neck + head

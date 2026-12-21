@@ -1,4 +1,4 @@
-cd /home/user/Videos/work/scp
+cd "$(dirname "$0")"; mkdir -p out
 node rec.js out/p1.mp4 0 942 > out/log1.txt 2>&1 &
 node rec.js out/p2.mp4 942 1884 > out/log2.txt 2>&1 &
 node rec.js out/p3.mp4 1884 2826 > out/log3.txt 2>&1 &

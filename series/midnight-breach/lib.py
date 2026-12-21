@@ -4,7 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 1080, 1920
 def f(x): return f'{x:.1f}'
 GEN = open(os.path.join(HERE, 'gen.py')).read()
-FONT = base64.b64encode(open('/home/user/Videos/work/legend/font/package/files/anton-latin-400-normal.woff2', 'rb').read()).decode()
+FONT = base64.b64encode(open('/home/user/Videos/series/midnight-breach/assets/Anton.ttf', 'rb').read()).decode()
 
 # the approved defs from gen.py, plus extras for streets, doors and the wheel
 BASE_DEFS = re.search(r"a\(f'''<defs>(.*?)</defs>'''\)", GEN, re.S).group(1).replace('{{', '{').replace('}}', '}').replace('{FONT}', FONT)

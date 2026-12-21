@@ -1,0 +1,17 @@
+{
+ "ALIVE": "c1:alive-0.05", "REEL": "c1:Tonight-0.3", "RSTOP": "c1:open", "CARD": "c1:card-0.35", "REV": "c1:Thirteenth-0.45",
+ "LIE": "c2-0.45", "MUS": "c2:museum-0.25", "STA": "c2:And-0.1",
+ "PLAQ": "c3-0.2", "TWELVE": "c3:There-0.05", "HEAR": "c3:If-0.05", "DONT": "c3:do-0.1", "GONE": "c3:rest-0.2",
+ "EXITG": "c4-0.2", "WALK1": "c4:walk-0.3", "ONE": "c4:One", "TWO": "c4:two", "THREE": "c4:three",
+ "FOUR": "c5-0.05", "HANDS": "c5:hands-0.2", "WRIST": "c5:wrist-0.55", "TICKING": "c5:Still",
+ "FIVE": "c6-0.5", "STOPA": "c6:stop-0.2", "SCRAPE": "c6:And-0.75",
+ "SEVEN": "c7-0.15", "EIGHT": "c7:count-0.25",
+ "WALK2": "c8-0.7", "STOPB": "c8:stop-0.05", "SLIDE": "c8:scrapes-1.35", "LISTEN": "c8:must-0.35", "FEET": "c8:footsteps-0.65",
+ "N8": "c9-0.15", "N9": "c9:nine-0.12", "N10": "c9:ten-0.12", "N11": "c9:eleven-0.12", "EXIT": "c9:exit-0.35", "LOCKED": "c9:Locked-0.5",
+ "BESIDE": "c10-0.35", "EMPTY": "c10:empty-0.6",
+ "COMING": "c11-0.3", "NOWHERE": "c11:nowhere-0.4", "CLIMB": "c11:climb-0.45", "RAISE": "c11:raise-0.2", "HOLD": "c11:hold-0.25", "STILL": "c11:still",
+ "ARRIVE": "c12-0.9", "LEAN": "c12:leans-0.15", "CRACK": "c12:close+0.75", "AWAY": "c12:And-0.35", "DID": "c12:did-0.45",
+ "DOWN": "c13-0.3", "FOOT": "c13:foot-0.45", "CREEP": "c13.end+0.05",
+ "HALF": "c14-0.35", "JOIN": "c14:stand-0.35", "FULL": "c14:There#2-0.75", "EYES": "c14.end+0.05",
+ "ASK": "c15-0.2", "NEXT": "c15:And-0.4", "KRAMPUS": "c15:Krampus-0.1"
+}

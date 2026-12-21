@@ -6,11 +6,11 @@ O = []                      # svg body
 def a(s): O.append(s)
 def f(x): return f'{x:.1f}'
 
-FONT = base64.b64encode(open('/home/user/Videos/work/legend/font/package/files/anton-latin-400-normal.woff2', 'rb').read()).decode()
+FONT = base64.b64encode(open('/home/user/Videos/series/midnight-breach/assets/Anton.ttf', 'rb').read()).decode()
 
 # ------------------------------------------------------------------ defs
 a(f'''<defs>
-<style>@font-face{{font-family:Anton;src:url(data:font/woff2;base64,{FONT}) format('woff2');}}</style>
+<style>@font-face{{font-family:Anton;src:url(data:font/ttf;base64,{FONT});}}</style>
 <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.10"/></feComponentTransfer></filter>
 <filter id="grime" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="11"/><feColorMatrix values="0 0 0 0 0.02  0 0 0 0 0.03  0 0 0 0 0.02  0 0 0 -2.2 1.25"/></filter>
 <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>

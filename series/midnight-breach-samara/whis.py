@@ -1,6 +1,6 @@
 import json,re,difflib,soundfile as sf
 from faster_whisper import WhisperModel
-D='/home/user/Videos/work/rsam/'; S=json.load(open(D+'script.json')); m=WhisperModel('base.en',device='cpu',compute_type='int8'); W={}
+import os; D=os.path.dirname(os.path.abspath(__file__))+'/'; S=json.load(open(D+'script.json')); m=WhisperModel('base.en',device='cpu',compute_type='int8'); W={}
 norm=lambda s:re.sub(r"[^a-z' ]",' ',re.sub(r'\[[a-z ]+\]','',s.lower()).replace('ó','o')).split()
 for k in S:
     a=sf.read(D+f'vo/{k}_16.wav',dtype='float32')[0]

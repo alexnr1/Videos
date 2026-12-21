@@ -1,6 +1,7 @@
 # Videos
 
-> New chat? Read `HANDOVER.md` first (where everything is, the pipeline, open problems). Work is on branch `claude/brave-cannon-1mcycq`.
+> New chat? Read `HANDOVER.md` first (where everything is, the pipeline, open problems). Work is on branch `claude/charming-bell-8ywcbx`.
+> New Midnight Breach episodes use the shared canvas engine: `series/midnight-breach/engine/README.md`.
 
 Stickman videos made with the `directing-stickman-videos` skill
 (installed to `~/.claude/skills/` by the "Videos" cloud environment's setup script).

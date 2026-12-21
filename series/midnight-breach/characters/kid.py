@@ -78,7 +78,7 @@ def face_parts(a, P):
         'mH': f'<path d="M-30,-240 Q0,-238 30,-240 Q24,-206 0,-204 Q-24,-206 -30,-240 Z" fill="#4a1012" stroke="{OL}" stroke-width="5"/><path d="M-26,-238 Q0,-236 26,-238 L24,-230 Q0,-228 -24,-230 Z" fill="#fff"/>',
         'mW': f'<path d="M-24,-228 q6,-8 12,0 q6,8 12,0 q6,-8 12,0 q6,8 12,0" stroke="#4a1a14" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',   # wobbly
     }
-    for k, v in M.items(): a(f'<g id="{P}_{k}" opacity="{1 if k == "mN" else 0}">{v}</g>')
+    for k, v in M.items(): a(f'<g id="{P}_{k}" opacity="{1 if k == "mF" else 0}">{v}</g>')
     a(f'<g id="{P}_sweat" opacity="0"><path d="M100,-372 C112,-350 116,-336 104,-330 C92,-334 94,-350 100,-372 Z" fill="#bfe4ff" stroke="{OL}" stroke-width="4"/></g>')
     a(f'<g id="{P}_tear" opacity="0"><path d="M-52,-266 C-44,-250 -44,-238 -54,-236 C-64,-238 -62,-250 -52,-266 Z" fill="#bfe4ff" stroke="{OL}" stroke-width="3"/></g>')
 
