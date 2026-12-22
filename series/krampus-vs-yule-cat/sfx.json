@@ -1,0 +1,214 @@
+[
+{
+"f": "purr",
+"ss": 1.0,
+"len": 2.2,
+"at": 0.05,
+"gain": 0.68,
+"in": 0.02,
+"out": 0.6
+},
+{
+"f": "bells",
+"ss": 0,
+"len": 1.6,
+"at": 0.1,
+"gain": 0.48,
+"out": 0.6
+},
+{
+"f": "bells",
+"ss": 0,
+"len": 2.4,
+"at": "KRULE",
+"gain": 0.48,
+"out": 0.6
+},
+{
+"f": "purr",
+"ss": 0.2,
+"len": 1.4,
+"at": "CRULE",
+"gain": 0.75,
+"out": 0.3
+},
+{
+"f": "chomp",
+"ss": 0.45,
+"len": 1.0,
+"at": "EATS+0.0",
+"gain": 0.6,
+"out": 0.4
+},
+{
+"f": "roof",
+"ss": 0,
+"len": 1.2,
+"at": "EATS+0.42",
+"gain": 0.52,
+"out": 0.6
+},
+{
+"f": "roof",
+"ss": 0,
+"len": 1.6,
+"at": "FIRST",
+"gain": 0.98,
+"in": 0.002,
+"out": 0.6
+},
+{
+"f": "chain",
+"ss": 0,
+"len": 1.4,
+"at": "CH-0.05",
+"gain": 0.78,
+"out": 0.4
+},
+{
+"f": "breath",
+"ss": 0,
+"len": 2.2,
+"at": "UP+0.5",
+"gain": 0.9,
+"out": 0.6
+},
+{
+"f": "roof",
+"ss": 0,
+"len": 2.6,
+"at": "ROOF",
+"gain": 1.2,
+"in": 0.002,
+"out": 0.8
+},
+{
+"f": "purr",
+"ss": 1.0,
+"len": 2.2,
+"at": "ROOF+0.6",
+"gain": 1.05,
+"in": 0.2,
+"out": 0.6
+},
+{
+"f": "chain",
+"ss": 0,
+"len": 2.6,
+"at": "SWING",
+"gain": 0.78,
+"out": 0.5
+},
+{
+"f": "bells",
+"ss": 0,
+"len": 1.6,
+"at": "BAT",
+"gain": 0.66,
+"out": 0.6
+},
+{
+"f": "sniffs",
+"ss": 0,
+"len": 2.4,
+"at": "SNIFF",
+"gain": 0.96,
+"out": 0.4
+},
+{
+"f": "bells",
+"ss": 0,
+"len": 1.0,
+"at": "BELLS",
+"gain": 0.48,
+"rate": 0.75,
+"out": 0.5
+},
+{
+"f": "chain",
+"ss": 0.4,
+"len": 1.0,
+"at": "CHAINS",
+"gain": 0.48,
+"rate": 0.8,
+"out": 0.5
+},
+{
+"f": "purr",
+"ss": 2.0,
+"len": 2.2,
+"at": "REAL",
+"gain": 0.75,
+"in": 0.2,
+"out": 0.5
+},
+{
+"f": "chomp",
+"ss": 0.33,
+"len": 1.6,
+"at": "JAWS-0.03",
+"gain": 1.27,
+"in": 0.01,
+"out": 0.5
+},
+{
+"f": "bells",
+"ss": 0,
+"len": 0.9,
+"at": "BELL+0.14",
+"gain": 0.54,
+"out": 0.4
+},
+{
+"f": "purr",
+"ss": 1.0,
+"len": 2.2,
+"at": "TURN",
+"gain": 0.98,
+"in": 0.05,
+"out": 0.6
+},
+{
+"f": "sniffs",
+"ss": 0,
+"len": 1.2,
+"at": "SNF2",
+"gain": 0.9,
+"out": 0.2
+},
+{
+"f": "purr",
+"ss": 0,
+"len": 2.6,
+"at": "WIN",
+"gain": 0.98,
+"in": 0.05,
+"out": 0.6
+},
+{
+"f": "bells",
+"ss": 0,
+"len": 3.2,
+"at": "BUMP-0.05",
+"gain": 0.96,
+"lp": 1700,
+"out": 0.8
+},
+{
+"f": "breath",
+"ss": 0,
+"len": 2.0,
+"at": "ASK",
+"gain": 0.9,
+"out": 0.4
+},
+{
+"f": "purr",
+"ss": 1.0,
+"len": 2.3,
+"at": "YOU2",
+"gain": 0.9,
+"in": 0.3,
+"out": 0.2
+}
+]

@@ -1,0 +1,161 @@
+{
+ "slug": "krampus-vs-the-yule-cat",
+ "title": "KRAMPUS VS THE YULE CAT",
+ "subtitle": "WHO SURVIVES?",
+ "rigs": [],
+ "js": [
+  "../inside-your-body/cast.js",
+  "../oh-no/cast.js",
+  "lib.js",
+  "cast.js",
+  "story.js"
+ ],
+ "voice_gain": 1.7,
+ "whisper": "medium.en",
+ "fps": 30,
+ "tail": 0.7,
+ "clips": [
+  {
+   "id": "n1",
+   "gap": 0.2,
+   "text": "[quietly] Krampus and the Yule Cat... both want you tonight.",
+   "pauses": {
+    "Cat...": -0.25
+   }
+  },
+  {
+   "id": "n2",
+   "gap": 0.22,
+   "text": "[intense] Krampus takes anyone who's been naughty.",
+   "pauses": {}
+  },
+  {
+   "id": "n3",
+   "gap": 0.22,
+   "text": "[intense] The Yule Cat eats anyone with nothing new to wear.",
+   "pauses": {}
+  },
+  {
+   "id": "n4",
+   "gap": 0.28,
+   "text": "You've been bad all year. In the same old socks.",
+   "pauses": {
+    "year.": -0.25
+   }
+  },
+  {
+   "id": "n5",
+   "gap": 0.5,
+   "text": "[intense] Krampus gets there first. Chains. Birch sticks. And a basket... just your size.",
+   "pauses": {
+    "first.": -0.25,
+    "sticks.": -0.15,
+    "basket...": -0.2
+   }
+  },
+  {
+   "id": "n6",
+   "gap": 0.5,
+   "text": "[whispering] Then something bigger than your house... looks in.",
+   "pauses": {
+    "house...": -0.2
+   }
+  },
+  {
+   "id": "n7",
+   "gap": 0.9,
+   "text": "[intense] Krampus swings his chain. The cat thinks it's a toy.",
+   "pauses": {
+    "chain.": -0.1
+   }
+  },
+  {
+   "id": "n8",
+   "gap": 0.8,
+   "text": "[quietly] Then it sniffs him. Old bells. Old chains. The same old fur... for hundreds of years.",
+   "pauses": {
+    "him.": -0.25,
+    "bells.": -0.15,
+    "chains.": -0.2,
+    "fur...": -0.3
+   }
+  },
+  {
+   "id": "n9",
+   "gap": 0.7,
+   "text": "Krampus has nothing new to wear.",
+   "pauses": {}
+  },
+  {
+   "id": "k1",
+   "gap": 0.05,
+   "text": "[nervous] Nice... kitty.",
+   "pauses": {
+    "Nice...": -0.15
+   }
+  },
+  {
+   "id": "n10",
+   "gap": 2.05,
+   "text": "[whispering] Now it looks at you. One present left.",
+   "pauses": {
+    "you.": -0.45
+   }
+  },
+  {
+   "id": "kid",
+   "gap": 0.75,
+   "text": "[relieved] NEW socks!",
+   "pauses": {}
+  },
+  {
+   "id": "n11",
+   "gap": 1.45,
+   "text": "[quietly] The cat wins. But listen... to its belly.",
+   "pauses": {
+    "wins.": -0.15,
+    "listen...": -0.12
+   }
+  },
+  {
+   "id": "n12",
+   "gap": 1.0,
+   "text": "[whispering] He's still in there.",
+   "pauses": {}
+  },
+  {
+   "id": "n13",
+   "gap": 0.5,
+   "text": "So be honest. Are YOU wearing anything new?",
+   "pauses": {
+    "honest.": -0.12
+   }
+  }
+ ],
+ "key": [
+  "YOU",
+  "KRAMPUS",
+  "NAUGHTY",
+  "EATS",
+  "NEW",
+  "BAD",
+  "SOCKS",
+  "FIRST",
+  "CHAINS",
+  "BIRCH",
+  "BASKET",
+  "SIZE",
+  "BIGGER",
+  "TOY",
+  "BELLS",
+  "FUR",
+  "HUNDREDS",
+  "NOTHING",
+  "KITTY",
+  "PRESENT",
+  "WINS",
+  "BELLY",
+  "STILL",
+  "HONEST"
+ ]
+}
