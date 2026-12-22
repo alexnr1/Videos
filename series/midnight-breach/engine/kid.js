@@ -55,7 +55,7 @@ function kid(t, o = {}) {
   const lo = []; for (let a = -90; a <= 90; a += 7.5) lo.push([123 * sin(a * PI / 180), HL(a - hp * 180 / PI)]); const pth = new Path2D(); pth.moveTo(...lo[0]); pth.bezierCurveTo(-140, -420, -60, -452, 4, -442); pth.bezierCurveTo(74, -446, 140, -412, lo.at(-1)[0], lo.at(-1)[1]); for (let i = lo.length - 2; i >= 0; i--) { const q = lo[i + 1], r = lo[i]; pth.quadraticCurveTo(lerp(q[0], r[0], .5), min(q[1], r[1]) - 9 * (i % 2), r[0], r[1]); } pth.closePath();
   const hf = lin(-90, -440, 100, -230, ...p.hair); ink(pth, hf, 6); C.save(); C.clip(pth); for (let i = 0; i < 9; i++) { const a = -80 + i * 20; line(`M${100 * sin(a * PI / 180) * .3 + 4},-438 Q${112 * sin(a * PI / 180)},-400 ${118 * sin(a * PI / 180)},-300`, 4, p.hair[2], .45); } line('M-66,-414 C-34,-434 10,-434 40,-424', 7, mix(p.hair[0], '#ffffff', .25), .7); C.restore(); ink(D(`M${-6 - hs * 6},-440 C-20,-480 10,-494 ${24 - hs * 30},-474 C10,-480 2,-466 8,-440 Z`), p.hair[1], 5);
   if (o.sweat) { const k = (t * .55 + .2) % 1; fade(min(1, (1 - k) * 3), () => G(hx(62, 112), -372 + k * 70, 1, 0, () => ink(D('M0,-22 C12,0 16,14 4,20 C-8,16 -6,0 0,-22 Z'), '#bfe4ff', 4))); } if (o.tear) { const k = (t * .7) % 1; ink(oval(hx(-22), -262 + k * 40, 7, 10), '#bfe4ff', 3); }
-  C.restore(); [0, 1].filter(n => over.includes('LR'[n])).forEach(arm); C.restore();
+  o.headTop?.(hs, hc, hx); C.restore(); [0, 1].filter(n => over.includes('LR'[n])).forEach(arm); C.restore();
 }
 const kidAt = (t, x, footY, s, o = {}, flip = false) => G(x, footY - 230 * s, s, 0, () => kid(t, o), flip);
 // half flesh, half stone: everything below local y = lvl is stone, with a glowing jagged edge

@@ -13,7 +13,7 @@ Pinned comment on every Short: "Full episode is on @stickchoiceyt 👆"
 - Fri 25: 12:00 part 5, 18:30 part 3
 - Sat 26: 12:00 part 6, 18:30 part 7
 
-Instagram, 11:00: Wed 23 part 4, Thu 24 part 1, Fri 25 part 2, Sat 26 part 5.
+Instagram, 11:00: Thu 24 part 4, Fri 25 part 1, Sat 26 part 2, Sun 27 part 5 (Wed 23 at 11:00 is The Cracked Window).
 
 Where: YouTube = Visibility > Schedule. Instagram = Advanced settings / More options > Schedule.
 

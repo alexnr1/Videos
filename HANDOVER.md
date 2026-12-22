@@ -132,6 +132,7 @@ Engine API (in `engine_top.js` / `helpers.js` / `story.js`):
   **Never suggest re-using older videos to fill gaps** (user, 22 Dec: "focus on these ones that we started making"; the old ones "weren't that good").
   Plan: Tue 22 The Thirteenth 18:30; Wed 23 Mari Lwyd 18:30; Thu 24 a Christmas Eve Midnight Breach special (The Yule Cat) 18:30; Fri 25 or Sat 26 the monster viewers pick under Mari Lwyd.
   Instagram's 11:00 slot: cavemen Shorts (never on TikTok, and on YouTube only on You'd Never Last).
+- **New series "Oh No" (22 Dec):** 30-second dialogue stories, a disaster that turns into a win (format reference F, nateassets). Ep 1 The Cracked Window delivered, Wed 23 Dec 11:00 on all three main accounts. Series notes, cast and voices: `series/oh-no/README.md`. It fills the 11:00 slot.
 - **Next episode:** the viewers choose. The ending shows four cells (Headless Horseman, Banshee, Bloody Mary, Kappa); make the one the comments and poll pick.
 - Earlier Midnight Breach episodes: El Silbón, Full Night, Samara, Wendigo. Others: Pick Wisely riddles, versus videos,
   The Quiet Kid (second YouTube channel only), The Blackout, explainers (YouTube/Instagram only, never TikTok).
