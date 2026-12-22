@@ -13,5 +13,5 @@
  "ARRIVE": "c12-0.9", "LEAN": "c12:leans-0.15", "CRACK": "c12:close+0.75", "AWAY": "c12:And-0.35", "DID": "c12:did-0.45",
  "DOWN": "c13-0.3", "FOOT": "c13:foot-0.45", "CREEP": "c13.end+0.05",
  "HALF": "c14-0.35", "JOIN": "c14:stand-0.35", "FULL": "c14:There#2-0.75", "EYES": "c14.end+0.05",
- "ASK": "c15-0.2", "NEXT": "c15:And-0.4", "KRAMPUS": "c15:Krampus-0.1"
+ "ASK": "c15a-0.2", "NEXT": "c16:And-0.4", "TEASE": "c16:Mari-0.1"
 }

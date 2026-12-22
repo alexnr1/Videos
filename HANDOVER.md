@@ -117,10 +117,12 @@ Engine API (in `engine_top.js` / `helpers.js` / `story.js`):
   which **must stay in every caption**.
 - **Delivered:** `videos/2026-12-22-midnight-breach-thirteenth/`, "The Thirteenth" (2:20), an original living-statue monster made in the slot SCP-096
   teased for SCP-173. We use our own monsters or folklore from here on: no SCP or film characters in stories, reels or teases.
-- **Next episode already teased:** the reel lands on **Krampus** (folklore), best posted 23 or 24 Dec.
+- **Delivered 22 Dec:** `videos/2026-12-23-midnight-breach-mari-lwyd/`, "Mari Lwyd" (2:11), the Welsh Christmas horse skull. It replaced Krampus, which the user had already done.
+  "The Thirteenth" has a second file, `...-mari-tease-9x16.mp4`, whose ending teases Mari Lwyd; the first file still teases Krampus.
+- **Next episode:** the viewers choose. The ending shows four cells (Headless Horseman, Banshee, Bloody Mary, Kappa); make the one the comments and poll pick.
 - Earlier Midnight Breach episodes: El Silbón, Full Night, Samara, Wendigo. Others: Pick Wisely riddles, versus videos,
   The Quiet Kid (second YouTube channel only), The Blackout, explainers (YouTube/Instagram only, never TikTok).
-- **ElevenLabs credits:** about 14.9k of the ~30k/month Starter plan left after this episode (check with `account_get_usage`).
+- **ElevenLabs credits:** about 13k of the ~30k/month Starter plan left after Mari Lwyd (check with `account_get_usage`).
   No AI image/video generation. Never call Pollinations or Google TTS.
 
 ## 5. Posting kit format (every video)

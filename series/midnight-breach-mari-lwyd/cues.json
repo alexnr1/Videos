@@ -1,0 +1,20 @@
+{
+ "KN1": "hook-0.2", "DEAD": "hook:It's-0.3", "RHYME": "hook:and-0.15",
+ "REEL": "name-0.35", "RSTOP": "name:Mari-0.1", "REV": "name:The#2-0.45",
+ "FIRE": "wake-0.35", "COT": "wake:A#2-0.3", "SNOW": "wake:Snow-0.35",
+ "BEAM": "rule-0.25", "FIN": "rule:Finish+0.3", "BUT": "rule:But-0.1", "LAST": "rule:The#2-0.1",
+ "KNOCK": "rule.end+0.75", "THREE": "knock-0.25", "PEEK": "knock:You-0.35", "HOLE": "knock:keyhole+0.5", "RED": "knock:Red-0.3", "SKULL": "knock:And-0.2", "SMILE": "knock:smiling+0.05",
+ "SPLIT": "r1-0.5", "NIGHTL": "r1:night-0.35", "STAND": "r1:Stand-0.3", "B1": "r1.end+0.42",
+ "SONG": "a1-0.12", "SHUT": "a1:jaw-0.15", "SNAP": "a1:shut", "RIGHT": "a1:Right-0.3",
+ "STOPS": "window-0.3", "AGAIN": "window:Then-0.3", "TAP": "window.end+0.15",
+ "PANE": "r2-0.55", "RIB": "r2:ribbons-0.35", "SLEEP": "r2:You-0.3", "B2": "r2.end+0.42",
+ "BED": "a2-0.12", "BACK": "a2:She-0.3", "GOOD": "a2:You're-0.3",
+ "CANDLE": "candle-0.35", "OUT": "candle:out", "MOUTH": "candle:And-0.3",
+ "THINW": "r3-0.4", "WALLS": "r3:walls-0.4", "PLAYED": "r3:You've-0.3", "B3": "r3.end+0.42",
+ "WIN": "win-0.12", "LIFT": "r4-0.4", "B4": "r4.end+0.15", "IN": "in-0.1",
+ "OOPS": "oops-0.6", "RHYMED": "oops:It#2-0.25",
+ "LATCH": "latch-0.35", "SWING": "latch:The#2-0.3", "OPEN": "latch:swings", "NOBODY": "latch:And-0.3", "ONLY": "latch:Only-0.25",
+ "PRINTS": "prints-0.35", "WET": "prints:Wet-0.3", "AWAYP": "prints:They#1-0.3", "PAST": "prints:They#2-0.3",
+ "BEHIND": "prints.end+0.35", "NEVER": "never-0.4", "INB": "never:in", "LUNGE": "never.end+0.45",
+ "ASK": "out-0.35", "NEXT": "out:And-0.3", "FOUR": "out:you#2-0.1"
+}

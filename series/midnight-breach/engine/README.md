@@ -19,6 +19,7 @@ Example to copy: `series/midnight-breach-thirteenth/`.
 ## Rules that stop the old mistakes
 - **Time lives in one place.** Never type seconds or frame counts. Name a moment in `cues.json` (`"c6:scrapes-0.75"`, `"c6:one#2"`, `"c6.end"`) and use the
   name everywhere: `SH('SCRAPE', ...)`, `cue('SCRAPE')`, `sfx.json`. A word said twice is an error until you pick which one.
+- **Misheard words:** `"whisper": "medium.en"` in `episode.json` uses a better model, `whisper_ok` lists accepted sound-alikes, and `word_fix` sets a word's time by hand (names).
 - **SFX:** ask for the length and structure the shot needs, look at its loudness over time, then place the good part with `ss`/`len`. Put key moments in
   `loud_at` in `episode.json`; `qa.py` fails if they are too quiet.
 - After changing cues, rebuild the bed and the mix, then render.
@@ -27,5 +28,7 @@ Example to copy: `series/midnight-breach-thirteenth/`.
 - `core.js`: canvas helpers, `actor()` (rim light, shade, tint, blur), camera, shake, mist, motes, grade, film grain, captions, `SH()`.
 - `kid.js`: "you". `yaw` 0 front, 45 three-quarter, 90 side, 180 back; `headYaw`; `run`; hand targets `L`/`R`; `over: 'R'` puts a hand in front of the face or a
   prop; `hold` draws a prop under the hands; `stone`; the default face is worried.
-- `reel.js`: the cell-wall reel (portraits from `characters/busts.py`, listed under `busts` in `episode.json`).
+- `reel.js`: the cell-wall reel (portraits from `characters/busts.py`, listed under `busts` in `episode.json`). A canvas rig gets a cell with
+  `PORT.MAR = ['MARI LWYD', 5, drawFn]`.
+- `CAPCOL` (in `core.js`): set it inside a shot to colour that shot's captions, for a monster's own lines.
 - Rigs in `../characters/*.js` are canvas rigs; the `.py` ones are SVG rigs for the older episodes.

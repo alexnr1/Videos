@@ -53,7 +53,7 @@ function actor(draw, o = {}) {
 }
 
 // ---------------------------------------------------------------- 2D camera, shake, flashes
-let SHK = 0, CAPY = 1420, VIG = 1, GRADE = ['#1c3a66', .18]; const SHAKES = [], REDS = [], FLASHES = [];
+let SHK = 0, CAPCOL = '#fff', CAPY = 1420, VIG = 1, GRADE = ['#1c3a66', .18]; const SHAKES = [], REDS = [], FLASHES = [];
 const shakeAt = t => { let a = SHK; for (const [s, k] of SHAKES) a += k * pulse(t, s, .02, .3); return [wob(t, 1) * a, wob(t, 2) * a]; };
 const cam = (t, x, y, z, rot = 0) => { const [sx, sy] = shakeAt(t); C.setTransform(1, 0, 0, 1, 0, 0); C.translate(W / 2 + sx, H / 2 + sy); C.rotate(rot * PI / 180); C.scale(z, z); C.translate(-x, -y); };
 const flat = () => C.setTransform(1, 0, 0, 1, 0, 0);
@@ -78,14 +78,14 @@ function captions(t) {
   if (CAPY > 2000 || window.NOCAP) return; flat(); const c = CAPS.find(c => t >= c[0] && t < c[1]), s = SUBS.find(s => t >= s[0] && t < s[1]);
   if (c) { const [t0, , text, hot] = c, sz = text.length > 13 ? 100 : 124, ws = text.split(' '), k = .55 + .45 * back((t - t0) / .12); C.save(); C.translate(W / 2, CAPY - 40); C.scale(k, k); C.font = `${sz}px Anton`; C.letterSpacing = '2px'; C.textAlign = 'left'; C.lineJoin = 'round';
     const wd = C.measureText(text).width, sp = C.measureText(' ').width; let x = -wd / 2; C.save(); C.shadowColor = 'rgba(0,0,0,.85)'; C.shadowBlur = 22; C.shadowOffsetY = 10; C.lineWidth = sz * .17; C.strokeStyle = '#000'; C.strokeText(text, x, 40); C.restore();
-    ws.forEach((w, i) => { C.fillStyle = hot[i] ? '#ff8a1e' : '#fff'; C.fillText(w, x, 40); x += C.measureText(w).width + sp; }); C.restore(); }
+    ws.forEach((w, i) => { C.fillStyle = hot[i] ? '#ff8a1e' : CAPCOL; C.fillText(w, x, 40); x += C.measureText(w).width + sp; }); C.restore(); }
   if (s) txt(s[2].toUpperCase(), W / 2, CAPY + 92, s[2].length > 34 ? 36 : 41, '#dfe4ee', { sw: 9, ls: 1.5 });
 }
 
 // ---------------------------------------------------------------- shots.  SH('CUE' or 'CUE+0.3', (lt, t, d) => {...})   lt = seconds into the shot, d = its length
 const SHOTS = []; const at = q => { if (typeof q === 'number') return q; const m = q.match(/^(\w+)([+-][\d.]+)?$/); return cue(m[1]) + (+m[2] || 0); };
 const SH = (q, fn) => { const t = at(q); if (SHOTS.length && t <= SHOTS.at(-1)[0]) throw new Error(`shot ${q} (${t}) is not after the previous one (${SHOTS.at(-1)[0]})`); SHOTS.push([t, fn]); };
-window.__frame = t => { SHK = 0; CAPY = 1420; VIG = 1; GRADE = ['#1c3a66', .18]; C = MAIN; LI = 0; C.setTransform(1, 0, 0, 1, 0, 0); C.globalAlpha = 1; C.globalCompositeOperation = 'source-over'; C.filter = 'none'; C.fillStyle = '#05060c'; C.fillRect(0, 0, W, H);
+window.__frame = t => { SHK = 0; CAPCOL = '#fff'; CAPY = 1420; VIG = 1; GRADE = ['#1c3a66', .18]; C = MAIN; LI = 0; C.setTransform(1, 0, 0, 1, 0, 0); C.globalAlpha = 1; C.globalCompositeOperation = 'source-over'; C.filter = 'none'; C.fillStyle = '#05060c'; C.fillRect(0, 0, W, H);
   let k = 0; SHOTS.forEach((s, i) => { if (s[0] <= t + 1e-6) k = i; }); const t0 = SHOTS[k][0], t1 = SHOTS[k + 1]?.[0] ?? END; SHOTS[k][1](t - t0, t, t1 - t0); post(t); captions(t); };
 window.__jpg = (t, q) => { window.__frame(t); return MAIN.canvas.toDataURL('image/jpeg', q).split(',')[1]; };
 const IMG = {}; window.addEventListener('load', async () => { const f = new FontFace('Anton', `url(data:font/ttf;base64,${FONT64})`); document.fonts.add(await f.load()); await Promise.all(Object.entries(IMAGES).map(async ([k, v]) => { const i = new Image(); i.src = v; await i.decode(); IMG[k] = i; })); document.body.appendChild(MAIN.canvas); __frame(0); window.READY = true; });

@@ -1,12 +1,12 @@
 {
  "slug": "midnight-breach-thirteenth",
  "title": "THE THIRTEENTH", "subtitle": "IT KEEPS THE COLLECTION FULL",
- "rigs": ["statues.js", "thirteenth.js"], "js": ["hall.js", "story.js"],
+ "rigs": ["statues.js", "thirteenth.js", "mari.js"], "js": ["hall.js", "story.js"],
  "busts": ["BOG", "MUM", "BAN", "WRW", "LLO", "DUT", "BAB", "MOT", "REA", "KAP", "ZOM", "HAT", "BMY", "DUL", "JDV", "HHM", "KRA", "DRA"],
  "voice_gain": 1.8,
  "fps": 30, "tail": 1.1,
- "loud_at": {"ALIVE": -20, "REV": -18, "SCRAPE": -24, "EIGHT": -20, "COMING": -19, "CRACK": -24, "JOIN": -19, "KRAMPUS": -18},
- "whisper_ok": ["'st...'", "Krampus"],
+ "loud_at": {"ALIVE": -20, "REV": -18, "SCRAPE": -24, "EIGHT": -20, "COMING": -19, "CRACK": -24, "JOIN": -19, "TEASE": -18},
+ "whisper_ok": ["'st...'", "Lwyd"],
  "clips": [
   {"id": "c1", "gap": 0.15, "text": "[intense] Something in this museum was alive yesterday. [quietly] Tonight, one cell is open... and the card on the door says... The Thirteenth."},
   {"id": "c2", "gap": 1.5, "text": "You wake up on a cold marble floor. A museum, long after closing. [quietly] And all around you... statues."},
@@ -22,7 +22,8 @@
   {"id": "c12", "gap": 1.8, "text": "[whispering] It stops in front of you. It leans in close. ... And then... it walks away. [quietly] You did it.", "pauses": {"close.": 2.3, "away.": 1.5}},
   {"id": "c13", "gap": 1.0, "text": "You try to step down. ... [whispering] Your foot won't move.", "pauses": {"down.": 0.8}},
   {"id": "c14", "gap": 1.6, "text": "And there, on the floor, is the other half of the plaque. Do not stand still. [quietly] There must always be twelve.", "pauses": {"plaque.": 0.4, "still.": 0.9}},
-  {"id": "c15", "gap": 1.8, "text": "What did you think the missing word was? Comment below. ... [intense] And next time... he's checking his list. [quietly] Krampus.", "pauses": {"below.": 1.1, "list.": 0.3}}
+  {"id": "c15a", "gap": 1.8, "text": "What did you think the missing word was? Comment below."},
+  {"id": "c16", "gap": 1.3, "text": "[intense] And next time... there's a horse at your front door. [quietly] Mari Lwyd."}
  ],
- "key": ["ALIVE", "OPEN", "THIRTEENTH", "MARBLE", "MUSEUM", "STATUES", "BRASS", "SNAPPED", "TWELVE", "GONE", "EXIT", "WALK", "COUNT", "ONE", "TWO", "THREE", "STRANGE", "HANDS", "WATCH", "TICKING", "FIVE", "SIX", "SEVEN", "STOP", "SCRAPES", "EIGHT", "SILENCE", "LISTENING", "FOOTSTEPS", "NINE", "TEN", "ELEVEN", "LOCKED", "PLINTH", "EMPTY", "COMING", "RUN", "CLIMB", "STILL", "FRONT", "CLOSE", "AWAY", "DID", "DOWN", "MOVE", "FLOOR", "HALF", "MISSING", "COMMENT", "LIST", "KRAMPUS", "ST—"]
+ "key": ["ALIVE", "OPEN", "THIRTEENTH", "MARBLE", "MUSEUM", "STATUES", "BRASS", "SNAPPED", "TWELVE", "GONE", "EXIT", "WALK", "COUNT", "ONE", "TWO", "THREE", "STRANGE", "HANDS", "WATCH", "TICKING", "FIVE", "SIX", "SEVEN", "STOP", "SCRAPES", "EIGHT", "SILENCE", "LISTENING", "FOOTSTEPS", "NINE", "TEN", "ELEVEN", "LOCKED", "PLINTH", "EMPTY", "COMING", "RUN", "CLIMB", "STILL", "FRONT", "CLOSE", "AWAY", "DID", "DOWN", "MOVE", "FLOOR", "HALF", "MISSING", "COMMENT", "HORSE", "DOOR", "LWYD", "ST—"]
 }

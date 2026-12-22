@@ -24,4 +24,6 @@ Every module has `rig(d, x, y, s, ..., P)`: it wraps each moving part in `<g id=
 - `thirteenth.js` (canvas): **The Thirteenth**, our own monster. 2.8 m of black basalt under a carved ivory veil; a gold-lit crack opens on one amber eye (`crack` 0..1,
   `look`), two endless arms (`L`/`R` targets), two small folded ones, brass number tags at its waist, `back` view. *The Thirteenth.*
 - `statues.js` (canvas): `figure(o)` poses any stone person from joints; `statue(1..11)` are the museum's visitors (4 wears the ticking watch).
+- `mari.js` (canvas): **Mari Lwyd**, 2.5 m horse skull, sheet, ribbons, holly and bells. `mari(t, o)` front, `mariSide(t, o)` faces left, `skullF`/`skullS` heads only;
+  `jaw`, `eye`, `head`, `hx`/`hy`, `lean`, `sway`, `look`. *Mari Lwyd.*
 - `kid.py` is the old front-only SVG kid. New episodes use the canvas kid in `../engine/kid.js` (any angle, walks away from camera, hands in front).

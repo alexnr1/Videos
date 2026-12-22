@@ -8,4 +8,4 @@ listens for footsteps, climb the empty twelfth plinth and hold perfectly still. 
 - `hall.js` the museum in true perspective (camera in metres, looks both ways). `story.js` 40 shots.
 - Rigs: `../midnight-breach/characters/thirteenth.js` (the monster) and `statues.js` (eleven stone visitors).
 - `assets/vo`, `assets/sfx` are the paid clips (about 830 credits). Build steps: `../midnight-breach/engine/README.md`.
-- Ends on the next cell: **Krampus** (folklore, free to use).
+- Ends on the next cell: **Mari Lwyd**. The first delivery teased Krampus (its clip is in git history, commit 97a4b08, `assets/vo/c15.mp3`).

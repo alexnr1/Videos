@@ -9,7 +9,7 @@ os.chdir(sys.argv[1]); EP = json.load(open('episode.json'))
 NUM = {'1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', '11': 'eleven', '12': 'twelve', '13th': 'thirteenth', '4th': 'fourth'}
 nm = lambda s: (lambda x: NUM.get(x, x))(re.sub(r"[^a-z0-9]", '', s.lower()))
 def script_words(txt): return [w for w in re.sub(r'\[[a-z ]+\]', '', txt).split() if re.search(r'\w', w)]
-m = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=2, num_workers=2)
+m = WhisperModel(EP.get('whisper', 'small.en'), device='cpu', compute_type='int8', cpu_threads=2, num_workers=2)
 def load(p): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
 def one(c):
     sw = script_words(c['text']); segs, _ = m.transcribe(load(f"assets/vo/{c['id']}.mp3"), word_timestamps=True, beam_size=5, language='en')
@@ -24,6 +24,8 @@ def one(c):
             tm[i] = (p + 0.02, max(p + 0.2, n - 0.02))
     return c['id'], [[w, round(s, 3), round(e, 3)] for w, (s, e) in zip(sw, tm)], bad
 with ThreadPoolExecutor(2) as ex: R = list(ex.map(one, EP['clips']))
+for k, v, _ in R:   # hand-set times for words whisper cannot place (names): episode.json "word_fix": {"clip": {"4": [start, end]}}
+    for i, (a, b) in EP.get('word_fix', {}).get(k, {}).items(): v[int(i)][1:] = [a, b]
 json.dump({k: v for k, v, _ in R}, open('assets/vo/words.json', 'w'), indent=0)
 allowed = EP.get('whisper_ok', []); fail = 0
 for k, v, bad in R:
