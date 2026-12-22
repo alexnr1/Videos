@@ -133,6 +133,11 @@ Engine API (in `engine_top.js` / `helpers.js` / `story.js`):
   Plan: Tue 22 The Thirteenth 18:30; Wed 23 Mari Lwyd 18:30; Thu 24 a Christmas Eve Midnight Breach special (The Yule Cat) 18:30; Fri 25 or Sat 26 the monster viewers pick under Mari Lwyd.
   Instagram's 11:00 slot: cavemen Shorts (never on TikTok, and on YouTube only on You'd Never Last).
 - **New series "Oh No" (22 Dec):** 30-second dialogue stories, a disaster that turns into a win (format reference F, nateassets). Ep 1 The Cracked Window delivered, Wed 23 Dec 11:00 on all three main accounts. Series notes, cast and voices: `series/oh-no/README.md`. It fills the 11:00 slot.
+- **Channel numbers (user's screenshots, 22 Dec):** account names are YouTube `stickchoiceyt` (216 subs), TikTok "Light Out Files", Instagram `stickchoice_ig` (126.1K views in 30 days).
+  - YouTube Shorts: every visible one sits at 1.0-1.3K. Long videos: 1-35 views.
+  - The one hit is **Pennywise vs El Silbon** (64 s): Instagram 61.7K, TikTok 3,888. Next best on TikTok: El Silbon vs 9 Saviours (120 s) 2,064 and vs 8 Nightmares (96 s) 679. Everything else on TikTok 219-345, on Instagram about 1.1-2.6K.
+  - Myers vs Black Shuck used the same "vs" format (84 s) and got only 246 / 2,049, so "vs" alone is not enough. Likely helpers, not proven: two names people know, shorter length, first use of the idea.
+  - To test next: main-account Shorts of 30-60 s (Midnight Breach has been 90-140 s), both names or the danger clear in the first second. No retention data seen yet: ask for the Studio "viewed vs swiped away" and average % viewed screenshots.
 - **Next episode:** the viewers choose. The ending shows four cells (Headless Horseman, Banshee, Bloody Mary, Kappa); make the one the comments and poll pick.
 - Earlier Midnight Breach episodes: El Silbón, Full Night, Samara, Wendigo. Others: Pick Wisely riddles, versus videos,
   The Quiet Kid (second YouTube channel only), The Blackout, explainers (YouTube/Instagram only, never TikTok).
