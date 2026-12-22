@@ -11,5 +11,6 @@ Make our own art, names and stories; copy the format and pacing only.
 | C | CursedCells, Minotaur ("one of these monsters escaped") | 0:54 | — | Escaped-cell opener, red thread + a clay-tablet rule ("hooves: don't move; snort: run"). |
 | D | Creepy Dilemmas, "man under your bed" | 3:39 | 200K | Second-person survival story with rules and choices. |
 | E | El Silbón wheel opener (blue wheel = saviour, red wheel = nightmare) | 0:12 | — | The spin-wheel intro. |
+| F | nateassets, "Oh no" paint bucket (3D AI look) | 0:25 | 526K | **Short "disaster turns into a win" stories** for the 11:00 slot: beats in `F/NOTES.md`. Format only. |
 
 `A/intro.jpg` = the cell-wall reel landing on El Silbón (first 8 s); `A/end.jpg` = the twist and the next episode's reel.
