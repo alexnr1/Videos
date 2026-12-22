@@ -1,5 +1,7 @@
 # How Did Cavemen Survive Winter? (YouTube long video + 3 Shorts, Instagram for the Shorts, not TikTok)
 
+**AI question when posting:** YouTube No, Instagram Yes (AI voice).
+
 **Schedule (your time):** long video **today, Tue 22 Dec, 20:00**. Shorts (YouTube and Instagram): part 1 Wed 23 Dec 20:30, part 2 Thu 24 Dec 20:30, part 3 Fri 25 Dec 18:30.
 Where: YouTube = Visibility > Schedule. Instagram = Advanced settings / More options > Schedule.
 When you upload each Short, set **Related video** to the long one.

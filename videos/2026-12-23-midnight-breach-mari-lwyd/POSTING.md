@@ -1,5 +1,7 @@
 # Midnight Breach: MARI LWYD, The Grey Mare (9:16, 2:11)
 
+**AI question when posting:** YouTube No, TikTok No, Instagram Yes (AI voice).
+
 **Schedule:** Wed 23 Dec, 18:30 on all three apps.
 - YouTube: Upload → Visibility → **Schedule**.
 - TikTok: Post screen → **More options → Schedule** (TikTok Studio on desktop).

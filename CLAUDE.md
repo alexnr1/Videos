@@ -117,7 +117,9 @@ see `series/the-blackout/ep1/shorts.sh`). The user liked this format. Next upgra
 - "Inauthentic content" (mass-produced, templated, near-identical uploads) is the main demonetization risk.
   Keep every video's script, scenes and hook distinct; never re-upload anyone else's clips.
 - Cutting our own long episodes into Shorts is fine.
-- Visuals are cartoon (not realistic), so the AI-disclosure toggle stays "No"; the narrator must never imitate a real person.
+- Visuals are cartoon (not realistic), so the AI-disclosure toggle stays "No" on **YouTube and TikTok**; the narrator must never imitate a real person.
+  **Instagram: turn the AI label ON** (checked 22 Dec 2026: Meta requires it for realistic-sounding AI audio, and unlabelled posts can lose reach).
+  Every posting kit says which answer to pick per app.
 - Survival/health tips: every YouTube description ends with a short "Sources" list (CDC, USDA, NFPA, news reports).
 - Keep thumbnails and titles honest, with no gore and no misleading claims, and tragic real events told factually.
 

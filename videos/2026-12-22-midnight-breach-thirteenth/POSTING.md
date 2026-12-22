@@ -1,5 +1,7 @@
 # Midnight Breach: THE THIRTEENTH (9:16, 2:20)
 
+**AI question when posting:** YouTube No, TikTok No, Instagram Yes (AI voice).
+
 **Schedule:** Tue 22 Dec, 18:30 on all three apps (the evening slot; the next one, Mari Lwyd, is Wed 23 Dec, 18:30).
 **File to post:** `midnight-breach-thirteenth-mari-tease-9x16.mp4` (its ending teases Mari Lwyd). The other file is the same video with the old Krampus ending.
 - YouTube: Upload → Visibility → **Schedule**.
