@@ -1,3 +1,5 @@
+> **NOT USED.** Replaced by `videos/2026-12-24-spin-krampus-vs-yule-cat/` (same slot, new two-wheel story). Do not post both.
+
 # KRAMPUS VS THE YULE CAT (9:16, 0:57)
 
 **AI question when posting:** YouTube No, TikTok No, Instagram Yes (AI voices).

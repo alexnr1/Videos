@@ -1,0 +1,270 @@
+{
+ "slug": "spin-krampus-vs-the-yule-cat",
+ "title": "KRAMPUS VS THE YULE CAT",
+ "subtitle": "WHO SAVES YOU?",
+ "rigs": [
+  "mari.js"
+ ],
+ "busts": [
+  "WEN",
+  "LLO",
+  "MOT",
+  "BAB",
+  "BAN",
+  "DUL",
+  "REA",
+  "HHM",
+  "WRW",
+  "DRA",
+  "MUM",
+  "FRK",
+  "JDV",
+  "BOG",
+  "BMY",
+  "DUT"
+ ],
+ "js": [
+  "../../inside-your-body/cast.js",
+  "../../oh-no/cast.js",
+  "../../krampus-vs-yule-cat/lib.js",
+  "../../krampus-vs-yule-cat/cast.js",
+  "../wheel.js",
+  "story.js"
+ ],
+ "voice_gain": 1.7,
+ "whisper": "medium.en",
+ "fps": 30,
+ "tail": 0.8,
+ "clips": [
+  {
+   "id": "a1",
+   "gap": 0.15,
+   "text": "[intense] The blue wheel picks who SAVES you.",
+   "pauses": {}
+  },
+  {
+   "id": "a2",
+   "gap": 0.42,
+   "text": "[intense] Krampus!",
+   "pauses": {}
+  },
+  {
+   "id": "a3",
+   "gap": 0.85,
+   "text": "[intense] The red wheel picks what HUNTS you.",
+   "pauses": {}
+  },
+  {
+   "id": "a4",
+   "gap": 0.42,
+   "text": "[quietly] The Yule Cat.",
+   "pauses": {}
+  },
+  {
+   "id": "a5",
+   "gap": 0.85,
+   "text": "[intense] Will you see Christmas morning?",
+   "pauses": {}
+  },
+  {
+   "id": "b1",
+   "gap": 0.7,
+   "text": "[quietly] You wake up in a cabin. Christmas Eve. Six minutes to midnight.",
+   "pauses": {
+    "cabin.": -0.259,
+    "Eve.": -0.332
+   }
+  },
+  {
+   "id": "b2",
+   "gap": 0.3,
+   "text": "[quietly] There's a note. It eats anyone wearing nothing new. It leaves at midnight. The rest is burnt.",
+   "pauses": {
+    "note.": -0.322,
+    "new.": -0.322,
+    "midnight.": -0.249
+   }
+  },
+  {
+   "id": "b3",
+   "gap": 0.25,
+   "text": "You look down. Old hoodie. Old socks.",
+   "pauses": {
+    "down.": -0.292,
+    "hoodie.": -0.144
+   }
+  },
+  {
+   "id": "b4",
+   "gap": 0.4,
+   "text": "[whispering] Then the window goes green. Northern lights?",
+   "pauses": {
+    "green.": -0.264
+   }
+  },
+  {
+   "id": "b5",
+   "gap": 0.55,
+   "text": "[whispering] It blinks.",
+   "pauses": {}
+  },
+  {
+   "id": "b6",
+   "gap": 0.55,
+   "text": "[intense] The roof comes off like a lid!",
+   "pauses": {}
+  },
+  {
+   "id": "c1",
+   "gap": 0.75,
+   "text": "[quietly] Then... bells. And chains.",
+   "pauses": {
+    "Then...": -0.232,
+    "bells.": -0.269
+   }
+  },
+  {
+   "id": "c2",
+   "gap": 0.35,
+   "text": "[intense] Krampus! He came to save you. But your name is still on his list.",
+   "pauses": {
+    "Krampus!": -0.184,
+    "you.": -0.259
+   }
+  },
+  {
+   "id": "c3",
+   "gap": 0.3,
+   "text": "So into the basket you go.",
+   "pauses": {
+    "So": -0.185
+   }
+  },
+  {
+   "id": "c4",
+   "gap": 0.35,
+   "text": "[intense] His chain wraps round its paw. Then its jaws. He's WINNING!",
+   "pauses": {
+    "paw.": -0.193
+   }
+  },
+  {
+   "id": "n8",
+   "gap": 0.7,
+   "text": "[quietly] Then it sniffs him. Old bells. Old chains. The same old fur... for hundreds of years.",
+   "pauses": {
+    "him.": -0.506,
+    "bells.": -0.122,
+    "chains.": -0.198,
+    "fur...": -0.276
+   }
+  },
+  {
+   "id": "n9",
+   "gap": 0.68,
+   "text": "Krampus has nothing new to wear.",
+   "pauses": {}
+  },
+  {
+   "id": "k1",
+   "gap": 0.05,
+   "text": "[nervous] Nice... kitty.",
+   "pauses": {
+    "Nice...": -0.17
+   }
+  },
+  {
+   "id": "d1",
+   "gap": 1.6,
+   "text": "[whispering] One minute left. It turns to the basket. You dig. Something soft. A present... with your name on it.",
+   "pauses": {
+    "left.": -0.322,
+    "basket.": -0.249,
+    "dig.": -0.322,
+    "soft.": -0.176,
+    "present...": -0.249
+   }
+  },
+  {
+   "id": "kid",
+   "gap": 0.6,
+   "text": "[relieved] NEW socks!",
+   "pauses": {}
+  },
+  {
+   "id": "d2",
+   "gap": 0.55,
+   "text": "[quietly] It sniffs. Midnight. It's gone.",
+   "pauses": {
+    "sniffs.": -0.342,
+    "Midnight.": -0.113
+   }
+  },
+  {
+   "id": "d3",
+   "gap": 0.35,
+   "text": "Krampus saved you after all.",
+   "pauses": {}
+  },
+  {
+   "id": "d4",
+   "gap": 0.4,
+   "text": "[quietly] Then you find the other half of the note. It comes back every night. For thirteen nights.",
+   "pauses": {
+    "note.": -0.287,
+    "night.": -0.214
+   }
+  },
+  {
+   "id": "d5",
+   "gap": 0.35,
+   "text": "[whispering] And socks are only new once.",
+   "pauses": {}
+  }
+ ],
+ "key": [
+  "BLUE",
+  "SAVES",
+  "KRAMPUS",
+  "RED",
+  "HUNTS",
+  "CAT",
+  "CHRISTMAS",
+  "MORNING?",
+  "CABIN",
+  "EVE",
+  "MIDNIGHT",
+  "EATS",
+  "NOTHING",
+  "BURNT",
+  "OLD",
+  "SOCKS",
+  "GREEN",
+  "LIGHTS?",
+  "BLINKS",
+  "ROOF",
+  "LID",
+  "BELLS",
+  "CHAINS",
+  "SAVE",
+  "LIST",
+  "BASKET",
+  "PAW",
+  "JAWS",
+  "WINNING",
+  "FUR",
+  "HUNDREDS",
+  "KITTY",
+  "MINUTE",
+  "DIG",
+  "PRESENT",
+  "NAME",
+  "NEW",
+  "GONE",
+  "SAVED",
+  "HALF",
+  "EVERY",
+  "THIRTEEN",
+  "ONCE"
+ ]
+}

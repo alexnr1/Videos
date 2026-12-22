@@ -1,0 +1,222 @@
+[
+{
+"f": "chain",
+"ss": 0,
+"len": 0.9,
+"at": "KREV",
+"gain": 0.5,
+"out": 0.3
+},
+{
+"f": "purr",
+"ss": 1,
+"len": 1.0,
+"at": "CREV+0.02",
+"gain": 0.9,
+"out": 0.4
+},
+{
+"f": "breath",
+"ss": 0,
+"len": 2.2,
+"at": "GREEN+0.4",
+"gain": 0.7,
+"out": 0.6
+},
+{
+"f": "purr",
+"ss": 1,
+"len": 1.2,
+"at": "BLINK+0.35",
+"gain": 0.9,
+"in": 0.05,
+"out": 0.3
+},
+{
+"f": "roof",
+"ss": 0,
+"len": 2.4,
+"at": "ROOF",
+"gain": 1.2,
+"in": 0.002,
+"out": 0.8
+},
+{
+"f": "purr",
+"ss": 0.5,
+"len": 2.0,
+"at": "ROOF+0.7",
+"gain": 0.95,
+"in": 0.2,
+"out": 0.6
+},
+{
+"f": "bells",
+"ss": 0,
+"len": 1.8,
+"at": "HEAR+0.35",
+"gain": 0.8,
+"out": 0.5
+},
+{
+"f": "chain",
+"ss": 0,
+"len": 1.3,
+"at": "RIDGE",
+"gain": 0.8,
+"out": 0.4
+},
+{
+"f": "roof",
+"ss": 0,
+"len": 1.6,
+"at": "KLAND+0.12",
+"gain": 1.0,
+"in": 0.002,
+"out": 0.6
+},
+{
+"f": "bells",
+"ss": 0,
+"len": 1.0,
+"at": "KLAND+0.2",
+"gain": 0.5,
+"out": 0.4
+},
+{
+"f": "chain",
+"ss": 0,
+"len": 1.9,
+"at": "PAW+0.15",
+"gain": 0.6,
+"out": 0.4
+},
+{
+"f": "chain",
+"ss": 0.5,
+"len": 1.2,
+"at": "MUZ+0.05",
+"gain": 0.42,
+"out": 0.4
+},
+{
+"f": "bells",
+"ss": 0,
+"len": 1.0,
+"at": "WINN",
+"gain": 0.6,
+"out": 0.4
+},
+{
+"f": "chain",
+"ss": 0.2,
+"len": 0.7,
+"at": "SNIFF",
+"gain": 0.9,
+"out": 0.4
+},
+{
+"f": "sniffs",
+"ss": 0,
+"len": 2.2,
+"at": "SNIFF+0.25",
+"gain": 0.96,
+"out": 0.4
+},
+{
+"f": "bells",
+"ss": 0,
+"len": 1.0,
+"at": "BELLS",
+"gain": 0.48,
+"rate": 0.75,
+"out": 0.5
+},
+{
+"f": "chain",
+"ss": 0.4,
+"len": 1.0,
+"at": "CHAINS",
+"gain": 0.48,
+"rate": 0.8,
+"out": 0.5
+},
+{
+"f": "purr",
+"ss": 2.0,
+"len": 2.2,
+"at": "REAL",
+"gain": 0.75,
+"in": 0.2,
+"out": 0.5
+},
+{
+"f": "chomp",
+"ss": 0.33,
+"len": 1.6,
+"at": "JAWS-0.03",
+"gain": 1.27,
+"in": 0.01,
+"out": 0.5
+},
+{
+"f": "purr",
+"ss": 1,
+"len": 2.0,
+"at": "LOOK2",
+"gain": 0.8,
+"in": 0.05,
+"out": 0.5
+},
+{
+"f": "sniffs",
+"ss": 0.3,
+"len": 1.0,
+"at": "DIG",
+"gain": 0.45,
+"out": 0.3
+},
+{
+"f": "sniffs",
+"ss": 0,
+"len": 1.5,
+"at": "SNF2",
+"gain": 0.9,
+"out": 0.2
+},
+{
+"f": "purr",
+"ss": 0,
+"len": 2.4,
+"at": "GONE",
+"gain": 0.45,
+"in": 0.2,
+"out": 1
+},
+{
+"f": "bells",
+"ss": 0,
+"len": 2.0,
+"at": "SAVED+0.1",
+"gain": 0.8,
+"lp": 1700,
+"out": 0.6
+},
+{
+"f": "breath",
+"ss": 0,
+"len": 1.8,
+"at": "THIRT+0.4",
+"gain": 0.7,
+"out": 0.5
+},
+{
+"f": "purr",
+"ss": 1,
+"len": 1.6,
+"at": "ONCE-0.2",
+"gain": 0.95,
+"in": 0.2,
+"out": 0.15
+}
+]
