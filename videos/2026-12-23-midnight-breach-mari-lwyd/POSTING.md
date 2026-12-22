@@ -5,7 +5,7 @@
 - TikTok: Post screen → **More options → Schedule** (TikTok Studio on desktop).
 - Instagram: Reel share screen → **More options → Schedule**.
 
-**Cover:** `midnight-breach-mari-lwyd-cover.png` (TikTok: Edit cover → Upload. Instagram: Edit cover → Add from camera roll. YouTube Shorts: pick the frame with her name on it.)
+**Cover:** `midnight-breach-mari-lwyd-cover.png` (TikTok: Edit cover → Upload. Instagram: Edit cover → Add from camera roll. YouTube Shorts: pick the frame at 0:11, with her name on it.)
 
 **Say it:** "MARR-ee LOO-id" (Welsh).
 
