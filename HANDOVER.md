@@ -129,7 +129,7 @@ Engine API (in `engine_top.js` / `helpers.js` / `story.js`):
 - **Next episode:** the viewers choose. The ending shows four cells (Headless Horseman, Banshee, Bloody Mary, Kappa); make the one the comments and poll pick.
 - Earlier Midnight Breach episodes: El Silbón, Full Night, Samara, Wendigo. Others: Pick Wisely riddles, versus videos,
   The Quiet Kid (second YouTube channel only), The Blackout, explainers (YouTube/Instagram only, never TikTok).
-- **ElevenLabs credits:** about 12.5k of the ~30k/month Starter plan left after the Christmas dinner video (check with `account_get_usage`).
+- **ElevenLabs credits:** about 12.5k of the ~30k/month Starter plan left after the cavemen video (check with `account_get_usage`).
   No AI image/video generation. Never call Pollinations or Google TTS.
 
 ## 5. Posting kit format (every video)

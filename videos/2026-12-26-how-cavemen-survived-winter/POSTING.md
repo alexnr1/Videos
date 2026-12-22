@@ -37,9 +37,9 @@ Sources
 ## Shorts (YouTube) and Reels (Instagram)
 | File | YouTube title | Instagram caption |
 |---|---|---|
-| part1 | They Built Houses Out Of Mammoths 🦣 #shorts | Flat pack furniture, but it's a mammoth. 🦣 |
-| part2 | The Most Disgusting Clock In Science 🪳 #shorts | Lice worked out when we started wearing clothes. Sorry. |
-| part3 | Their Cupboard Was Full Of Legs 🍖 #shorts | Ice Age meal prep. Would you? 🍖 |
+| `...-part1-9x16.mp4` | They Built Houses Out Of Mammoths 🦣 #shorts | Flat pack furniture, but it's a mammoth. 🦣 |
+| `...-part2-9x16.mp4` | The Most Disgusting Clock In Science 🪳 #shorts | Lice worked out when we started wearing clothes. Sorry. |
+| `...-part3-9x16.mp4` | Their Cupboard Was Full Of Legs 🍖 #shorts | Ice Age meal prep. Would you? 🍖 |
 
 **YouTube Short description:** Full episode on the channel. #iceage #history #cavemen
 **Instagram hashtags:** #iceage #history #funfacts #cavemen #prehistoric
