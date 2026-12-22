@@ -4,7 +4,7 @@
 
 **AI question when posting:** YouTube No, Instagram Yes (AI voice).
 
-**Schedule:** Thu 24 Dec, 18:30 your time (YouTube) and 19:00 (Instagram).
+**Schedule:** Thu 24 Dec, 18:30 your time (YouTube) and 20:30 (Instagram).
 Where: YouTube = Visibility > Schedule. Instagram = Advanced settings / More options > Schedule.
 
 ## YouTube

@@ -128,6 +128,8 @@ Engine API (in `engine_top.js` / `helpers.js` / `story.js`):
   Both go on YouTube + Instagram, never TikTok.
 - **Posting pace (user, 22 Dec):** wants to post more often, so schedule a finished video for the same or next evening, not days later. The user loved the cavemen video: keep that look for the long ones.
 - **Second YouTube channel rebranded (22 Dec):** now "You'd Never Last", home of the cavemen and Inside Your Body videos. Name, art, description and the which-video-goes-where table: `channel/youd-never-last/CHANNEL.md`.
+- **Main accounts (YouTube Pick Wisely, TikTok, Instagram): 2 Shorts a day, 11:00 and 18:30, same video on all three.** Plan: Tue 22 SCP-096 (posted 11:00), The Thirteenth 18:30;
+  Wed 23 Escape The Poolrooms 11:00, Mari Lwyd 18:30; Thu 24 Survive Night 1 11:00, Birth Month Monster 18:30 (these three if the user had not posted them on 20 Dec). **From Fri 25 on: nothing ready, 2 new videos a day needed.**
 - **Next episode:** the viewers choose. The ending shows four cells (Headless Horseman, Banshee, Bloody Mary, Kappa); make the one the comments and poll pick.
 - Earlier Midnight Breach episodes: El Silbón, Full Night, Samara, Wendigo. Others: Pick Wisely riddles, versus videos,
   The Quiet Kid (second YouTube channel only), The Blackout, explainers (YouTube/Instagram only, never TikTok).

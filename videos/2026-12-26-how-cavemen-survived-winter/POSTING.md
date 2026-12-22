@@ -6,7 +6,7 @@ Pinned comment on every Short: "Full episode is on @stickchoiceyt 👆"
 
 **AI question when posting:** YouTube No, Instagram Yes (AI voice).
 
-**Schedule (your time), 2 Shorts a day (YouTube and Instagram):**
+**Schedule (your time), 2 Shorts a day, YouTube only (Instagram already gets the main channel's 2 a day; the captions below are spare):**
 - Tue 22 Dec: 20:30 part 4
 - Wed 23: 12:00 part 8, 20:30 part 1
 - Thu 24: 18:30 Christmas Dinner (its own kit), 20:30 part 2
