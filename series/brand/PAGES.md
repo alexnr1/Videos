@@ -12,7 +12,7 @@ The shared hook for every format: **you pick, then you see what happens.**
 - TikTok: **Pick Wisely** (keep it)
 - Instagram: **Pick Wisely**
 - YouTube main channel: **Pick Wisely** (handle stays @stickchoiceyt)
-- Second YouTube channel (The Quiet Kid): unchanged; it has its own audience.
+- Second YouTube channel: **You'd Never Last** (see `channel/youd-never-last/CHANNEL.md`).
 
 ## Bios
 

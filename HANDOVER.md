@@ -127,6 +127,7 @@ Engine API (in `engine_top.js` / `helpers.js` / `story.js`):
   (vertical Shorts from a 16:9 episode, list them under `"shorts"` in episode.json).
   Both go on YouTube + Instagram, never TikTok.
 - **Posting pace (user, 22 Dec):** wants to post more often, so schedule a finished video for the same or next evening, not days later. The user loved the cavemen video: keep that look for the long ones.
+- **Second YouTube channel rebranded (22 Dec):** now "You'd Never Last", home of the cavemen and Inside Your Body videos. Name, art, description and the which-video-goes-where table: `channel/youd-never-last/CHANNEL.md`.
 - **Next episode:** the viewers choose. The ending shows four cells (Headless Horseman, Banshee, Bloody Mary, Kappa); make the one the comments and poll pick.
 - Earlier Midnight Breach episodes: El Silbón, Full Night, Samara, Wendigo. Others: Pick Wisely riddles, versus videos,
   The Quiet Kid (second YouTube channel only), The Blackout, explainers (YouTube/Instagram only, never TikTok).

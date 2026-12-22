@@ -83,6 +83,10 @@ reply with their own pick or argue (e.g. "MY month got robbed") work best.
 
 **Exception: explainers** (long 16:9 videos such as Black Hole and Earth, and their Shorts) go on **YouTube, and maybe Instagram, never TikTok**. Their kit is YouTube (long video and Short) plus Instagram text and poll, with no TikTok text.
 
+**Second YouTube channel = "You'd Never Last"** (rebranded 22 Dec 2026, was Nobody Saw It Coming; see `channel/youd-never-last/CHANNEL.md`):
+cavemen / ancient humans, Inside Your Body, and new long explainers with their Shorts go there. Horror, riddles and battles stay on the main channel.
+Never upload the same file to both YouTube channels. Every kit names the channel.
+
 **Exception: The Quiet Kid** (and other story series for the second YouTube channel) is posted **only on the second
 YouTube channel**. Its kit is YouTube-only: title, description, pinned comment, a schedule time and a YouTube
 Community-post poll for the next part's A/B choice. No TikTok or Instagram text for it.

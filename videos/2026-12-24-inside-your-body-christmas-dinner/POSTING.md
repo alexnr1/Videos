@@ -1,5 +1,7 @@
 # Inside Your Body: Christmas Dinner (YouTube Short + Instagram, not TikTok)
 
+**YouTube channel:** You'd Never Last (the second channel), not Pick Wisely.
+
 **AI question when posting:** YouTube No, Instagram Yes (AI voice).
 
 **Schedule:** Thu 24 Dec, 18:30 your time (YouTube) and 19:00 (Instagram).
