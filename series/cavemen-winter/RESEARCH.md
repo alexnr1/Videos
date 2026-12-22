@@ -1,0 +1,14 @@
+# "How did cavemen survive winter?" research notes (checked 22 Dec 2026)
+Format: funny 8-12 min 16:9 YouTube explainer, then Shorts cut from it. YouTube (+ maybe Instagram), never TikTok.
+
+- **"Cavemen" mostly did not live in caves:** natural rock shelters, weatherproofed with modifications, plus tents/huts. history.com/articles/ice-age-human-survival
+- **Clothing:** lice DNA puts clothing at ~170,000 years ago (Reed, Univ. of Florida; an earlier 2003 estimate said ~107,000) floridamuseum.ufl.edu/science/lice-study-dates-first-clothing-at-170000-years. Eyed needles ~40,000 years ago, Siberia (Gilligan 2024) sydney.edu.au/news-opinion/news/2024/06/29/the-beginnings-of-fashion.html. Fitted, layered clothes (3-4 layers, reindeer, arctic fox, hare) history.com link above.
+- **Making fire:** Barnham, Suffolk, ~400,000 years ago: scorched earth, cracked flint axes, 2 bits of iron pyrite (probably early Neanderthals). Before that the oldest proof was ~50,000. nhm.ac.uk/discover/news/2025/december/earliest-fire-making-dating-back-400-000-years-unearthed-in-suffolk-england.html . Using fire is older; "oldest evidence found so far", not "first fire".
+- **Mammoth-bone houses:** Mezhyrich, Ukraine, ~18,248-17,764 years ago, used for UP TO 429 years (maybe a few visits) ncbi.nlm.nih.gov/pmc/articles/PMC12639289 . Many bones were scavenged.
+- **Bone "tin cans":** Qesem Cave, Israel, ~420,000-200,000 years ago: deer bones kept with skin on, marrow stayed good up to 9 weeks in the autumn test. Occupants NOT known to be Neanderthals. smithsonianmag.com/smart-news/prehistoric-deer-bones-may-offer-earliest-evidence-ancient-food-storage-180973313
+- **"Fat factory":** Neumark-Nord, Germany, ~125,000 years ago, Neanderthals, bones of at least 172 large animals crushed and heated in water for grease. universiteitleiden.nl/en/news/2025/07/neanderthals-ran-fat-factories-125000-years-ago
+- **Why fat:** lean meat alone makes you ill ("rabbit starvation"). hekint.org/2022/01/26/rabbit-starvation-protein-poisoning
+- **Beds:** Border Cave, South Africa, at least 200,000 years ago: grass on ash (ash bothers crawling insects), camphor bush smoke. theconversation.com/grass-on-ash-uncovering-200-000-year-old-beds-from-south-africa-145347 . Can't be proven they slept on it, very likely.
+- **Winter hunting:** Kammern-Grubgraben, Austria: reindeer hunted almost only in winter (antler evidence). livescience.com/archaeology/ancient-humans-waited-out-last-ice-age-in-frigid-central-europe-surprising-study-finds
+- **Long dark evenings:** Ju/'hoansi night talk was 81% stories vs 6% by day (Wiessner, PNAS 2014; modern people, so only a hint about the past). ncbi.nlm.nih.gov/pmc/articles/PMC4191796
+- **Hibernation claim:** (Sima de los Huesos, 2020) heavily disputed: use as a "did they hibernate? probably not" joke only.

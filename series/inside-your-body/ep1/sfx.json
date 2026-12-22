@@ -1,0 +1,21 @@
+[
+ {"f":"snore","ss":0.5,"len":2.2,"at":"MORN+0.1","gain":2.2,"out":0.4},
+ {"f":"gurgle","ss":0.4,"len":1.6,"at":"IDEA+0.05","gain":0.55,"out":0.5},
+ {"f":"eat","ss":0.2,"len":1.1,"at":"ONE+0.1","gain":2.6,"out":0.2},
+ {"f":"eat","ss":1.0,"len":2.6,"at":"POT+0.3","gain":1.6,"out":0.4},
+ {"f":"gurgle","ss":0.3,"len":3.2,"at":"STRETCH","gain":0.7,"out":0.6},
+ {"f":"phone","ss":0.7,"len":1.35,"at":"CALL-0.1","gain":3.2,"out":0.1},
+ {"f":"phone","ss":3.65,"len":0.5,"at":"BRAIN","gain":2.6,"out":0.1},
+ {"f":"eat","ss":0.2,"len":3.6,"at":"FORK","gain":2.8,"rate":1.25,"out":0.3},
+ {"f":"eat","ss":0.3,"len":1.8,"at":"KEPT","gain":2.4,"rate":1.6,"out":0.3},
+ {"f":"snore","ss":0.5,"len":4.4,"at":"THREE+0.2","gain":3.4,"out":0.5},
+ {"f":"court","ss":2.2,"len":0.95,"at":"BLAME+0.0","gain":1.1,"out":0.3},
+ {"f":"court","ss":3.45,"len":1.0,"at":"BLAME+0.75","gain":0.8,"out":0.3},
+ {"f":"court","ss":0.25,"len":1.2,"at":"INNOC+0.25","gain":1.0,"out":0.4},
+ {"f":"court","ss":5.2,"len":1.2,"at":"ALONG+0.35","gain":1.2,"out":0.5},
+ {"f":"party","ss":0.45,"len":1.9,"at":"PARTY-0.05","gain":0.9,"out":0.4},
+ {"f":"gurgle","ss":1.4,"len":2.2,"at":"GAS+0.2","gain":0.45,"out":0.5},
+ {"f":"fart","ss":0.45,"len":2.0,"at":"FART+0.05","gain":4.2,"out":0.5},
+ {"f":"snore","ss":6.7,"len":2.2,"at":"FART+1.0","gain":3,"in":0.3,"out":0.4},
+ {"f":"gurgle","ss":0.3,"len":3.0,"at":"DAY+0.2","gain":0.35,"out":0.6}
+]

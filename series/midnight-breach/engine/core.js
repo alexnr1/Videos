@@ -53,6 +53,7 @@ function actor(draw, o = {}) {
 }
 
 // ---------------------------------------------------------------- 2D camera, shake, flashes
+let CAPHOT = '#ff8a1e', SUBLINE = true;      // set once per series: the keyword colour, and whether the small sentence line shows
 let SHK = 0, CAPCOL = '#fff', CAPY = 1420, VIG = 1, GRADE = ['#1c3a66', .18]; const SHAKES = [], REDS = [], FLASHES = [];
 const shakeAt = t => { let a = SHK; for (const [s, k] of SHAKES) a += k * pulse(t, s, .02, .3); return [wob(t, 1) * a, wob(t, 2) * a]; };
 const cam = (t, x, y, z, rot = 0) => { const [sx, sy] = shakeAt(t); C.setTransform(1, 0, 0, 1, 0, 0); C.translate(W / 2 + sx, H / 2 + sy); C.rotate(rot * PI / 180); C.scale(z, z); C.translate(-x, -y); };
@@ -78,8 +79,8 @@ function captions(t) {
   if (CAPY > 2000 || window.NOCAP) return; flat(); const c = CAPS.find(c => t >= c[0] && t < c[1]), s = SUBS.find(s => t >= s[0] && t < s[1]);
   if (c) { const [t0, , text, hot] = c, sz = text.length > 13 ? 100 : 124, ws = text.split(' '), k = .55 + .45 * back((t - t0) / .12); C.save(); C.translate(W / 2, CAPY - 40); C.scale(k, k); C.font = `${sz}px Anton`; C.letterSpacing = '2px'; C.textAlign = 'left'; C.lineJoin = 'round';
     const wd = C.measureText(text).width, sp = C.measureText(' ').width; let x = -wd / 2; C.save(); C.shadowColor = 'rgba(0,0,0,.85)'; C.shadowBlur = 22; C.shadowOffsetY = 10; C.lineWidth = sz * .17; C.strokeStyle = '#000'; C.strokeText(text, x, 40); C.restore();
-    ws.forEach((w, i) => { C.fillStyle = hot[i] ? '#ff8a1e' : CAPCOL; C.fillText(w, x, 40); x += C.measureText(w).width + sp; }); C.restore(); }
-  if (s) txt(s[2].toUpperCase(), W / 2, CAPY + 92, s[2].length > 34 ? 36 : 41, '#dfe4ee', { sw: 9, ls: 1.5 });
+    ws.forEach((w, i) => { C.fillStyle = hot[i] ? CAPHOT : CAPCOL; C.fillText(w, x, 40); x += C.measureText(w).width + sp; }); C.restore(); }
+  if (s && SUBLINE) txt(s[2].toUpperCase(), W / 2, CAPY + 92, s[2].length > 34 ? 36 : 41, '#dfe4ee', { sw: 9, ls: 1.5 });
 }
 
 // ---------------------------------------------------------------- shots.  SH('CUE' or 'CUE+0.3', (lt, t, d) => {...})   lt = seconds into the shot, d = its length

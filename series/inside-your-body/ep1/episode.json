@@ -1,0 +1,22 @@
+{
+ "slug": "inside-your-body-christmas-dinner",
+ "title": "CHRISTMAS DINNER", "subtitle": "INSIDE YOUR BODY",
+ "rigs": [], "js": ["../cast.js", "story.js"],
+ "voice_gain": 1.8, "whisper": "medium.en",
+ "loud_at": {"COMING": -20, "MORE": -16, "STOP": -16, "INNOC": -16, "PARTY": -16, "FART": -17},
+ "whisper_ok": ["p.m.", "'twenty'"],
+ "word_fix": {"c2": {"0": [0.02, 0.28], "1": [0.32, 0.7]}, "c6": {"0": [0.02, 0.45], "1": [0.52, 1.1]}, "c7": {"0": [0.02, 0.42], "1": [0.52, 1.1]}},
+ "fps": 30, "tail": 1.5,
+ "clips": [
+  {"id": "c1", "gap": 0.15, "text": "[playfully] This is your stomach on Christmas morning. It's the size of your fist... and it has no idea what's coming."},
+  {"id": "c2", "gap": 0.7, "text": "[excited] One p.m. Turkey! Potatoes! More potatoes! It can stretch to hold up to four litres."},
+  {"id": "c3", "gap": 0.6, "text": "[urgently] So it calls your brain. Stop! We're full! ... [deadpan] But the message can take twenty minutes... and your fork doesn't wait."},
+  {"id": "c4", "gap": 0.45, "text": "[mischievously] Then comes dessert. Scientists gave sugar to mice that were already full. A reward switch flipped in their brains... and they kept eating."},
+  {"id": "c5", "gap": 0.35, "text": "[amused] You've got the same wiring. So your dessert stomach is real. ... It's just in your head."},
+  {"id": "c6", "gap": 0.6, "text": "[sleepily] Three p.m. You pass out on the sofa. And everyone blames the turkey. ... [dramatically] The turkey is innocent. Chicken has just as much of the sleepy stuff. It was the giant meal... all along."},
+  {"id": "c7", "gap": 0.6, "text": "[excited] Nine p.m. The sprouts reach your gut bacteria. They throw a party... [deadpan] and the party makes gas."},
+  {"id": "c8", "gap": 2.0, "text": "[playfully] And all that food takes about a day to get through you. So when the leftover sandwich arrives tomorrow... [deadpan] Christmas dinner is still in there."},
+  {"id": "c9", "gap": 0.45, "text": "[grumpily] Budge up. ... [playfully] Be honest. What do you always have room for?"}
+ ],
+ "key": ["STOMACH", "FIST", "COMING", "TURKEY", "POTATOES", "LITRES", "STOP", "FULL", "TWENTY", "FORK", "DESSERT", "SUGAR", "MICE", "SWITCH", "EATING", "REAL", "HEAD", "SOFA", "INNOCENT", "CHICKEN", "GIANT", "SPROUTS", "BACTERIA", "PARTY", "GAS", "DAY", "SANDWICH", "STILL", "BUDGE", "HONEST", "ROOM"]
+}
