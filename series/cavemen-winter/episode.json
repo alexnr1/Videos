@@ -1,0 +1,362 @@
+{
+ "clips": [
+  {
+   "id": "h1",
+   "gap": 0.5,
+   "text": "It's minus twenty. You're wearing pyjamas."
+  },
+  {
+   "id": "h2",
+   "gap": 0.35,
+   "text": "And the nearest radiator is eighteen thousand years away."
+  },
+  {
+   "id": "h3",
+   "gap": 0.7,
+   "text": "You have no coat, no lighter, and no idea."
+  },
+  {
+   "id": "h4",
+   "gap": 0.4,
+   "text": "But the people who live here do this every single winter."
+  },
+  {
+   "id": "h5",
+   "gap": 0.35,
+   "text": "So how do they survive it? And how long would you last?"
+  },
+  {
+   "id": "a1",
+   "gap": 2.7,
+   "text": "Your first idea is a good one. Find a cave. They're cavemen. It's in the name."
+  },
+  {
+   "id": "a2",
+   "gap": 0.5,
+   "text": "Bad news. Deep caves are dark, damp, and sometimes... already taken."
+  },
+  {
+   "id": "a3",
+   "gap": 1.3,
+   "text": "Most people didn't live deep inside caves at all."
+  },
+  {
+   "id": "a4",
+   "gap": 0.3,
+   "text": "They used rock shelters. A big overhang with a view, like a balcony with no landlord."
+  },
+  {
+   "id": "a5",
+   "gap": 0.4,
+   "text": "And they improved them, blocking out the wind to keep the warm air in."
+  },
+  {
+   "id": "a6",
+   "gap": 0.6,
+   "text": "And where there was no rock? They built houses. Out of mammoths."
+  },
+  {
+   "id": "a7",
+   "gap": 0.8,
+   "text": "In Ukraine, there are rings of mammoth bones about eighteen thousand years old."
+  },
+  {
+   "id": "a8",
+   "gap": 0.3,
+   "text": "Skulls, jaws and leg bones, stacked up like the world's worst flat pack furniture."
+  },
+  {
+   "id": "a9",
+   "gap": 0.5,
+   "text": "Many of those bones were probably collected from animals that were already dead. Which is still a very heavy hobby."
+  },
+  {
+   "id": "a10",
+   "gap": 0.5,
+   "text": "And one of them may have been used, on and off, for up to four hundred years."
+  },
+  {
+   "id": "a11",
+   "gap": 0.4,
+   "text": "Your sofa has a two year guarantee."
+  },
+  {
+   "id": "b1",
+   "gap": 2.7,
+   "text": "So you've got walls. You're still freezing. You need fire."
+  },
+  {
+   "id": "b2",
+   "gap": 0.4,
+   "text": "You rub two sticks together. You get... a blister."
+  },
+  {
+   "id": "b3",
+   "gap": 0.8,
+   "text": "Here's how old this trick is."
+  },
+  {
+   "id": "b4",
+   "gap": 0.3,
+   "text": "In an old clay pit in England, scientists found burnt earth, cracked flint, and two little pieces of a mineral called pyrite."
+  },
+  {
+   "id": "b5",
+   "gap": 0.4,
+   "text": "Hit pyrite with flint, and it makes sparks."
+  },
+  {
+   "id": "b6",
+   "gap": 0.6,
+   "text": "But pyrite is rare around there. So somebody went and got it. On purpose."
+  },
+  {
+   "id": "b7",
+   "gap": 0.4,
+   "text": "Four hundred thousand years ago."
+  },
+  {
+   "id": "b8",
+   "gap": 0.6,
+   "text": "It's the oldest proof of fire making ever found. And it probably wasn't even our species."
+  },
+  {
+   "id": "b9",
+   "gap": 0.3,
+   "text": "It was probably early Neanderthals."
+  },
+  {
+   "id": "b10",
+   "gap": 0.6,
+   "text": "So while you're crying at two sticks, remember. That was already an old trick."
+  },
+  {
+   "id": "c1",
+   "gap": 2.7,
+   "text": "Now you're toasty at the front. Your back is an ice lolly."
+  },
+  {
+   "id": "c2",
+   "gap": 0.3,
+   "text": "Fire doesn't follow you around. Clothes do."
+  },
+  {
+   "id": "c3",
+   "gap": 0.5,
+   "text": "And we know roughly how old clothes are, thanks to the most disgusting clock in science. Lice."
+  },
+  {
+   "id": "c4",
+   "gap": 0.5,
+   "text": "Head lice live in hair. Clothing lice live in clothes. So when did they split up?"
+  },
+  {
+   "id": "c5",
+   "gap": 0.4,
+   "text": "Their DNA says about a hundred and seventy thousand years ago. No clothes, no clothing lice."
+  },
+  {
+   "id": "c6",
+   "gap": 0.6,
+   "text": "But a loose fur is just a blanket with ambitions. The wind walks straight in."
+  },
+  {
+   "id": "c7",
+   "gap": 0.7,
+   "text": "The fix was tiny. A needle... with an eye."
+  },
+  {
+   "id": "c8",
+   "gap": 0.4,
+   "text": "The oldest ones we know come from Siberia, about forty thousand years ago."
+  },
+  {
+   "id": "c9",
+   "gap": 0.4,
+   "text": "Now you can sew clothes that actually fit. Layers. Hoods. Trousers with no draught."
+  },
+  {
+   "id": "c10",
+   "gap": 0.5,
+   "text": "You're not just surviving any more. You're wearing the winter collection."
+  },
+  {
+   "id": "d1",
+   "gap": 2.7,
+   "text": "But now you're hungry. So you catch a rabbit. And another. And another."
+  },
+  {
+   "id": "d2",
+   "gap": 0.5,
+   "text": "And you start to feel... terrible."
+  },
+  {
+   "id": "d3",
+   "gap": 0.5,
+   "text": "It's called rabbit starvation. Eat nothing but very lean meat, and your body can't cope."
+  },
+  {
+   "id": "d4",
+   "gap": 0.3,
+   "text": "You can be completely stuffed, and still be in trouble."
+  },
+  {
+   "id": "d5",
+   "gap": 0.4,
+   "text": "What you need in winter is the bit you cut off your bacon. Fat."
+  },
+  {
+   "id": "d6",
+   "gap": 0.6,
+   "text": "And they knew it. By a lake in Germany, a hundred and twenty five thousand years ago, Neanderthals smashed up the bones of at least a hundred and seventy two big animals."
+  },
+  {
+   "id": "d7",
+   "gap": 0.3,
+   "text": "Then they heated them in water to get the grease out. Scientists call it a fat factory."
+  },
+  {
+   "id": "d8",
+   "gap": 0.7,
+   "text": "They may even have had tins. In a cave in Israel, people seem to have saved deer leg bones with the skin still on."
+  },
+  {
+   "id": "d9",
+   "gap": 0.3,
+   "text": "So scientists tried it. In autumn weather, the marrow inside kept for up to nine weeks."
+  },
+  {
+   "id": "d10",
+   "gap": 0.5,
+   "text": "So your cupboard is a pile of legs. Congratulations! You have a pantry."
+  },
+  {
+   "id": "d11",
+   "gap": 0.7,
+   "text": "And when it ran out, you went hunting. In the coldest part of the Ice Age, people in Austria hunted reindeer mostly in winter."
+  },
+  {
+   "id": "d12",
+   "gap": 0.3,
+   "text": "They didn't hide from the cold. They went to work in it."
+  },
+  {
+   "id": "e1",
+   "gap": 2.7,
+   "text": "Now it's night. It's long, it's dark, and your bed is a rock."
+  },
+  {
+   "id": "e2",
+   "gap": 0.4,
+   "text": "So make a better one. In South Africa, people were laying down thick grass at least two hundred thousand years ago. On top of ash."
+  },
+  {
+   "id": "e3",
+   "gap": 0.4,
+   "text": "Why ash? Because it helps keep crawling insects out."
+  },
+  {
+   "id": "e4",
+   "gap": 0.5,
+   "text": "They burned camphor bush too, and people still use that to keep bugs away."
+  },
+  {
+   "id": "e5",
+   "gap": 0.4,
+   "text": "So your average caveman had a mattress, a bug barrier, and a scented candle."
+  },
+  {
+   "id": "e6",
+   "gap": 0.3,
+   "text": "You have a phone that falls on your face."
+  },
+  {
+   "id": "f1",
+   "gap": 1.6,
+   "text": "But there's one more thing. And without it, none of this works."
+  },
+  {
+   "id": "f2",
+   "gap": 0.7,
+   "text": "Because you can have the walls, the fire, the furs, the fat and the bed... and on your own, you're still finished."
+  },
+  {
+   "id": "f3",
+   "gap": 1.0,
+   "text": "Someone sewed your hood. Someone found that pyrite."
+  },
+  {
+   "id": "f4",
+   "gap": 0.3,
+   "text": "And someone taught someone, who taught someone, for thousands of winters."
+  },
+  {
+   "id": "f5",
+   "gap": 0.7,
+   "text": "We can't hear what they said around those fires. But one scientist listened to hunter gatherers in the Kalahari."
+  },
+  {
+   "id": "f6",
+   "gap": 0.4,
+   "text": "In the daytime, they talked about work, and moaned about each other."
+  },
+  {
+   "id": "f7",
+   "gap": 0.4,
+   "text": "But at night, by the fire, eighty one percent of the talk... was stories."
+  },
+  {
+   "id": "f8",
+   "gap": 1.6,
+   "text": "So how did cavemen survive winter?"
+  },
+  {
+   "id": "f9",
+   "gap": 0.4,
+   "text": "They weren't tougher than you. Most of them weren't even in caves."
+  },
+  {
+   "id": "f10",
+   "gap": 0.4,
+   "text": "They had a very good coat, a very old fire... and each other."
+  },
+  {
+   "id": "g1",
+   "gap": 1.3,
+   "text": "So be honest. Dropped into the Ice Age tonight, in what you're wearing right now... how long do you last?"
+  }
+ ],
+ "slug": "how-cavemen-survived-winter",
+ "title": "HOW DID CAVEMEN SURVIVE WINTER?",
+ "size": [
+  1920,
+  1080
+ ],
+ "rigs": [],
+ "js": [
+  "../inside-your-body/cast.js",
+  "world.js",
+  "story1.js",
+  "story2.js"
+ ],
+ "voice_gain": 1.8,
+ "whisper": "small.en",
+ "whisper_ok": [
+  "20.",
+  "pajamas",
+  "000",
+  "400",
+  "firemaking",
+  "draft",
+  "anymore",
+  "172",
+  "Marow",
+  "81 %"
+ ],
+ "loud_at": {},
+ "fps": 30,
+ "tail": 6.5,
+ "preset": "fast",
+ "max_mb": 92,
+ "key": []
+}

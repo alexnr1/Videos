@@ -121,7 +121,10 @@ Engine API (in `engine_top.js` / `helpers.js` / `story.js`):
   "The Thirteenth" has a second file, `...-mari-tease-9x16.mp4`, whose ending teases Mari Lwyd; the first file still teases Krampus.
 - **New niches (user, 22 Dec):** (1) **Inside Your Body** (`series/inside-your-body/`, voice "Robert"), first one delivered:
   `videos/2026-12-24-inside-your-body-christmas-dinner/` (1:14). (2) **How Ancient Humans Lived**: long funny 16:9 explainer
-  "How did cavemen survive winter?"; script and checked facts are in `series/cavemen-winter/`, nothing recorded yet.
+  **"How Did Cavemen Survive Winter?"** delivered in `videos/2026-12-26-how-cavemen-survived-winter/` (5:04 plus 3 Shorts), sources in `series/cavemen-winter/`.
+  New look (firelight + living cave paintings, the user said the older long videos "weren't that good"), free local voice (`series/cavemen-winter/voice/README.md`),
+  code-made music. The engine now does 16:9 (`"size": [1920, 1080]` in episode.json), chunked sound rendering for long videos, and `shorts.mjs`
+  (vertical Shorts from a 16:9 episode, list them under `"shorts"` in episode.json).
   Both go on YouTube + Instagram, never TikTok.
 - **Next episode:** the viewers choose. The ending shows four cells (Headless Horseman, Banshee, Bloody Mary, Kappa); make the one the comments and poll pick.
 - Earlier Midnight Breach episodes: El Silbón, Full Night, Samara, Wendigo. Others: Pick Wisely riddles, versus videos,

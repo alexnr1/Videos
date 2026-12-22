@@ -71,7 +71,8 @@ for k in WT:
             subs += [[p[0][1], p[-1][2] + 0.45, ' '.join('st—' if w[0] == 'st...' else w[0] for w in p)] for p in split(cur)]; cur = []
     if cur: subs += [[p[0][1], p[-1][2] + 0.45, ' '.join(w[0] for w in p)] for p in split(cur)]
 for a, b in zip(subs, subs[1:]): a[1] = round(min(a[1], b[0]), 3)
-json.dump({'END': END, 'FRAMES': FR, 'FPS': EP['fps'], 'CUE': CUE, 'WT': WT, 'SPAN': SPAN, 'PIECES': PIECES, 'CAPS': caps, 'SUBS': subs}, open('build/timing.json', 'w'))
+SZ = EP.get('size', [1080, 1920])
+json.dump({'SIZE': SZ, 'NAME': f"{EP['slug']}-{'16x9' if SZ[0] > SZ[1] else '9x16'}", 'END': END, 'FRAMES': FR, 'FPS': EP['fps'], 'CUE': CUE, 'WT': WT, 'SPAN': SPAN, 'PIECES': PIECES, 'CAPS': caps, 'SUBS': subs}, open('build/timing.json', 'w'))
 print(f'END {END:.2f}s  frames {FR}  captions {len(caps)}  lines {len(subs)}')
 if '-v' in sys.argv:
     print(' '.join(f'{k}={v[0]:.1f}' for k, v in SPAN.items())); print(' | '.join(c[2] for c in caps)); print('\n'.join(f'{a:6.2f} {s}' for a, b, s in subs))

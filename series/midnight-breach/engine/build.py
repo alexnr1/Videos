@@ -14,7 +14,7 @@ if EP.get('busts'):   # reel portraits: SVG from characters/busts.py, embedded a
         IM[k] = 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode()).decode()
     NAMES = {k: busts.ROSTER[k][:2] for k in EP['busts']}
 else: NAMES = {}
-js = [f'const TIMING = {R(D + "/build/timing.json")}, FONT64 = "{base64.b64encode(open(E + "/../assets/Anton.ttf", "rb").read()).decode()}", IMAGES = {json.dumps(IM)}, NAMES = {json.dumps(NAMES)};', R(f'{E}/core.js'), R(f'{E}/kid.js'), R(f'{E}/reel.js')]
+js = [f'window.SIZE = {json.dumps(EP.get("size", [1080, 1920]))}; const TIMING = {R(D + "/build/timing.json")}, FONT64 = "{base64.b64encode(open(E + "/../assets/Anton.ttf", "rb").read()).decode()}", IMAGES = {json.dumps(IM)}, NAMES = {json.dumps(NAMES)};', R(f'{E}/core.js'), R(f'{E}/kid.js'), R(f'{E}/reel.js')]
 js += [R(f'{E}/../characters/{r}') for r in EP.get('rigs', [])] + [R(f'{D}/{j}') for j in EP['js']]
 snd = [R(f'{E}/../audio/sound.js'), fs, R(f'{D}/sched.js') if os.path.exists(f'{D}/sched.js') else 'function scheduleSound() {}']
 open(f'{D}/build/ep.html', 'w').write('<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><script>' + '\n'.join(js) + '</script><script>' + '\n'.join(snd) + '</script></body></html>')

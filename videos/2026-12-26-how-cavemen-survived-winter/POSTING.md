@@ -1,0 +1,48 @@
+# How Did Cavemen Survive Winter? (YouTube long video + 3 Shorts, Instagram for the Shorts, not TikTok)
+
+**Schedule (your time):** long video Sat 26 Dec, 18:00. Shorts one a day at 19:00: part 1 Sun 27, part 2 Mon 28, part 3 Tue 29 Dec (YouTube and Instagram).
+Where: YouTube = Visibility > Schedule. Instagram = Advanced settings / More options > Schedule.
+When you upload each Short, set **Related video** to the long one.
+
+## YouTube, long video (16:9, 5:04)
+**Title:** How Did Cavemen Survive Winter? (You'd Last 3 Hours)
+**Thumbnail:** `how-cavemen-survived-winter-thumbnail.png`. **Subtitles:** upload the `.srt`.
+
+**Description:**
+It's minus twenty, you're in pyjamas, and the nearest radiator is 18,000 years away. Here's how Ice Age people really did it.
+
+0:00 You have 3 hours
+0:16 Find a home
+1:08 Make fire
+1:47 Get dressed
+2:34 Eat
+3:37 Sleep
+4:07 The real answer
+
+Sources
+- Ice Age shelters: https://www.history.com/articles/ice-age-human-survival
+- Mammoth-bone houses, Mezhyrich: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12639289
+- Oldest fire making, Barnham: https://www.nhm.ac.uk/discover/news/2025/december/earliest-fire-making-dating-back-400-000-years-unearthed-in-suffolk-england.html
+- Lice and clothes: https://www.floridamuseum.ufl.edu/science/lice-study-dates-first-clothing-at-170000-years
+- Eyed needles: https://www.sydney.edu.au/news-opinion/news/2024/06/29/the-beginnings-of-fashion.html
+- Rabbit starvation: https://hekint.org/2022/01/26/rabbit-starvation-protein-poisoning
+- Neanderthal fat factory: https://www.universiteitleiden.nl/en/news/2025/07/neanderthals-ran-fat-factories-125000-years-ago
+- Bone marrow "tins", Qesem Cave: https://www.smithsonianmag.com/smart-news/prehistoric-deer-bones-may-offer-earliest-evidence-ancient-food-storage-180973313
+- Winter reindeer hunters, Austria: https://www.livescience.com/archaeology/ancient-humans-waited-out-last-ice-age-in-frigid-central-europe-surprising-study-finds
+- Grass beds, Border Cave: https://theconversation.com/grass-on-ash-uncovering-200-000-year-old-beds-from-south-africa-145347
+- Stories by the fire: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4191796
+
+**Pinned comment:** Be honest: Ice Age, tonight, in what you're wearing right now. How long do you last? ❄️👇
+
+## Shorts (YouTube) and Reels (Instagram)
+| File | YouTube title | Instagram caption |
+|---|---|---|
+| part1 | They Built Houses Out Of Mammoths 🦣 #shorts | Flat pack furniture, but it's a mammoth. 🦣 |
+| part2 | The Most Disgusting Clock In Science 🪳 #shorts | Lice worked out when we started wearing clothes. Sorry. |
+| part3 | Their Cupboard Was Full Of Legs 🍖 #shorts | Ice Age meal prep. Would you? 🍖 |
+
+**YouTube Short description:** Full episode on the channel. #iceage #history #cavemen
+**Instagram hashtags:** #iceage #history #funfacts #cavemen #prehistoric
+
+**Instagram comment poll (pin it):** Ice Age, tonight, what you're wearing now. How long do you last?
+A) 10 minutes 🥶  B) 3 hours 🧦  C) One week 🐇  D) I'd run the place 🔥

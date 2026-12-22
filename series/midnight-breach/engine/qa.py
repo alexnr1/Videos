@@ -2,7 +2,7 @@
 """All delivery checks on build/<slug>-9x16.mp4. usage: qa.py <episode dir>   (exit 1 when a check fails)"""
 import json, os, re, subprocess as sp, sys
 from concurrent.futures import ThreadPoolExecutor
-os.chdir(sys.argv[1]); EP = json.load(open('episode.json')); T = json.load(open('build/timing.json')); V = f"build/{EP['slug']}-9x16.mp4"; bad = []
+os.chdir(sys.argv[1]); EP = json.load(open('episode.json')); T = json.load(open('build/timing.json')); V = f"build/{T['NAME']}.mp4"; bad = []
 ck = lambda ok, msg: (print('  ok ' if ok else 'FAIL', msg), ok or bad.append(msg))
 ff = lambda *a: sp.run(['ffmpeg', '-hide_banner', '-i', V, *a], capture_output=True, text=True).stderr
 nm = lambda s: re.sub(r"[^A-Z0-9' ]", '', s.upper()).split(); script = nm(' '.join(re.sub(r'\[[a-z ]+\]', '', c['text']) for c in EP['clips']))
@@ -13,7 +13,7 @@ with ThreadPoolExecutor(4) as ex:
     a, s, k, _ = a.result(), s.result(), k.result(), c.result()
 p = json.loads(sp.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration,size:stream=codec_type,width,height,nb_frames,r_frame_rate', '-of', 'json', V], capture_output=True, text=True).stdout); v = next(x for x in p['streams'] if x['codec_type'] == 'video')
 I, P = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', a)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+)', a)[-1]); mb = int(p['format']['size']) / 1e6; dur = float(p['format']['duration'])
-ck((v['width'], v['height']) == (1080, 1920) and v['r_frame_rate'] == f"{EP['fps']}/1", f"{v['width']}x{v['height']} @ {v['r_frame_rate']}"); ck(int(v['nb_frames']) == T['FRAMES'], f"{v['nb_frames']} frames (want {T['FRAMES']})"); ck(abs(dur - T['END']) < .15, f"duration {dur:.2f}s (want {T['END']:.2f})")
+ck([v['width'], v['height']] == T['SIZE'] and v['r_frame_rate'] == f"{EP['fps']}/1", f"{v['width']}x{v['height']} @ {v['r_frame_rate']}"); ck(int(v['nb_frames']) == T['FRAMES'], f"{v['nb_frames']} frames (want {T['FRAMES']})"); ck(abs(dur - T['END']) < .15, f"duration {dur:.2f}s (want {T['END']:.2f})")
 ck(mb < 95, f'{mb:.1f} MB'); ck(-15.2 <= I <= -13.8, f'loudness {I} LUFS'); ck(P <= -1.5, f'peak {P} dBFS')
 cap = nm(' '.join(c[2] for c in T['CAPS'])); sub = nm(' '.join(x[2] for x in T['SUBS'])); ck(cap == script, f'captions = script ({len(cap)} words)'); ck(sub == script, 'sentence line = script'); ck(all(len(x[2]) <= 40 for x in T['SUBS']), 'sentence lines fit')
 sil = [(float(x), float(y)) for x, y in zip(re.findall(r'silence_start: ([\d.]+)', s), re.findall(r'silence_duration: ([\d.]+)', s))]; plan = EP.get('silence_ok', [])

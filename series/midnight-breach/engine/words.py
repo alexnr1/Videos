@@ -18,6 +18,9 @@ def one(c):
         if op != 'equal' and (i2 > i1 or any(nm(w[0]) for w in ww[j1:j2])): bad.append(f"{' '.join(sw[i1:i2])!r} heard as {' '.join(w[0] for w in ww[j1:j2])!r}")
         if op == 'equal' or (op == 'replace' and i2 - i1 == j2 - j1):
             for d in range(i2 - i1): tm[i1 + d] = (ww[j1 + d][1], ww[j1 + d][2])
+        elif op == 'replace':   # numbers: 'eighteen thousand' heard as '18,000' -> share the time out by word length
+            a, b, L = ww[j1][1], ww[j2 - 1][2], [len(w) + 1 for w in sw[i1:i2]]; q = a
+            for d, l in enumerate(L): tm[i1 + d] = (q, q + (b - a) * l / sum(L)); q += (b - a) * l / sum(L)
     for i in range(len(sw)):
         if tm[i] is None:
             p = next((tm[j][1] for j in range(i - 1, -1, -1) if tm[j]), 0.0); n = next((tm[j][0] for j in range(i + 1, len(sw)) if tm[j]), p + 0.5)
