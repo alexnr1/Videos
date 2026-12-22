@@ -119,10 +119,14 @@ Engine API (in `engine_top.js` / `helpers.js` / `story.js`):
   teased for SCP-173. We use our own monsters or folklore from here on: no SCP or film characters in stories, reels or teases.
 - **Delivered 22 Dec:** `videos/2026-12-23-midnight-breach-mari-lwyd/`, "Mari Lwyd" (2:11), the Welsh Christmas horse skull. It replaced Krampus, which the user had already done.
   "The Thirteenth" has a second file, `...-mari-tease-9x16.mp4`, whose ending teases Mari Lwyd; the first file still teases Krampus.
+- **New niches (user, 22 Dec):** (1) **Inside Your Body** (`series/inside-your-body/`, voice "Robert"), first one delivered:
+  `videos/2026-12-24-inside-your-body-christmas-dinner/` (1:14). (2) **How Ancient Humans Lived**: long funny 16:9 explainer
+  "How did cavemen survive winter?"; script and checked facts are in `series/cavemen-winter/`, nothing recorded yet.
+  Both go on YouTube + Instagram, never TikTok.
 - **Next episode:** the viewers choose. The ending shows four cells (Headless Horseman, Banshee, Bloody Mary, Kappa); make the one the comments and poll pick.
 - Earlier Midnight Breach episodes: El Silbón, Full Night, Samara, Wendigo. Others: Pick Wisely riddles, versus videos,
   The Quiet Kid (second YouTube channel only), The Blackout, explainers (YouTube/Instagram only, never TikTok).
-- **ElevenLabs credits:** about 13k of the ~30k/month Starter plan left after Mari Lwyd (check with `account_get_usage`).
+- **ElevenLabs credits:** about 12.5k of the ~30k/month Starter plan left after the Christmas dinner video (check with `account_get_usage`).
   No AI image/video generation. Never call Pollinations or Google TTS.
 
 ## 5. Posting kit format (every video)
