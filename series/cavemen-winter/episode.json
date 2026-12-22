@@ -423,6 +423,56 @@
     "A CUPBOARD",
     "FULL OF LEGS"
    ]
+  },
+  {
+   "id": "part4",
+   "fit": 1,
+   "from": 18.5,
+   "to": "a6-0.1",
+   "top": [
+    "THE CAVE IS",
+    "ALREADY TAKEN"
+   ]
+  },
+  {
+   "id": "part5",
+   "fit": 1,
+   "from": 72.12,
+   "to": "C3-0.1",
+   "top": [
+    "THIS TRICK IS",
+    "400,000 YEARS OLD"
+   ]
+  },
+  {
+   "id": "part6",
+   "fit": 1,
+   "from": 158.32,
+   "to": "d5-0.1",
+   "top": [
+    "COMPLETELY STUFFED",
+    "STILL IN TROUBLE"
+   ]
+  },
+  {
+   "id": "part7",
+   "fit": 1,
+   "from": "e1",
+   "to": "f1-1.4",
+   "top": [
+    "A 200,000 YEAR OLD",
+    "BUG-PROOF BED"
+   ]
+  },
+  {
+   "id": "part8",
+   "fit": 1,
+   "from": "f5",
+   "to": 280.75,
+   "top": [
+    "WHAT PEOPLE SAY",
+    "AROUND A FIRE"
+   ]
   }
  ],
  "peak": 0.6

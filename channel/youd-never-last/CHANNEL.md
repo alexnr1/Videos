@@ -21,3 +21,8 @@ New videos every week. Tell us how long you'd last. 👇
 | **You'd Never Last** | How Ancient Humans Lived (cavemen), Inside Your Body, new long explainers and their Shorts |
 
 Instagram stays one account for everything. The Quiet Kid's five parts stay up in their own playlist.
+
+## Pace (user, 22 Dec 2026)
+**2 Shorts a day (12:00 and an evening slot) and a long video every few days.** One long video gives about 8 Shorts (cut every chapter, `"fit": 1`), so plan the
+script in chapters that each work alone: a hook in the chapter's first line and a punchline at the end. Fill the other slots with Inside Your Body Shorts.
+Next: Inside Your Body "brain freeze", long "How Did Cavemen Survive Without Doctors?" (for Sun 27 Dec), Inside Your Body "staying up all night" (31 Dec).

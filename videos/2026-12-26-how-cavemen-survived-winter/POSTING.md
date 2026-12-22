@@ -1,10 +1,17 @@
-# How Did Cavemen Survive Winter? (YouTube long video + 3 Shorts, Instagram for the Shorts, not TikTok)
+# How Did Cavemen Survive Winter? (YouTube long video + 8 Shorts, Instagram for the Shorts, not TikTok)
 
 **YouTube channel:** You'd Never Last (the second channel), not Pick Wisely.
 
 **AI question when posting:** YouTube No, Instagram Yes (AI voice).
 
-**Schedule (your time):** long video **today, Tue 22 Dec, 20:00**. Shorts (YouTube and Instagram): part 1 Wed 23 Dec 20:30, part 2 Thu 24 Dec 20:30, part 3 Fri 25 Dec 18:30.
+**Schedule (your time), 2 Shorts a day (YouTube and Instagram):**
+- Tue 22 Dec 20:00 long video
+- Wed 23: 12:00 part 4, 20:30 part 1
+- Thu 24: 18:30 Christmas Dinner (its own kit), 20:30 part 2
+- Fri 25: 12:00 part 5, 18:30 part 3
+- Sat 26: 12:00 part 6, 18:30 part 7
+- Sun 27: 12:00 part 8
+
 Where: YouTube = Visibility > Schedule. Instagram = Advanced settings / More options > Schedule.
 When you upload each Short, set **Related video** to the long one.
 
@@ -44,6 +51,11 @@ Sources
 | `...-part1-9x16.mp4` | They Built Houses Out Of Mammoths 🦣 #shorts | Flat pack furniture, but it's a mammoth. 🦣 |
 | `...-part2-9x16.mp4` | The Most Disgusting Clock In Science 🪳 #shorts | Lice worked out when we started wearing clothes. Sorry. |
 | `...-part3-9x16.mp4` | Their Cupboard Was Full Of Legs 🍖 #shorts | Ice Age meal prep. Would you? 🍖 |
+| `...-part4-9x16.mp4` | This Cave Is Already Taken 🐻 #shorts | Free cave. One small problem. 🐻 |
+| `...-part5-9x16.mp4` | This Trick Is 400,000 Years Old 🔥 #shorts | Older than our species, and you still can't do it. 🔥 |
+| `...-part6-9x16.mp4` | Why You Can't Live On Rabbit 🐇 #shorts | Completely stuffed. Still in trouble. 🐇 |
+| `...-part7-9x16.mp4` | The 200,000 Year Old Bug-Proof Bed 🛏️ #shorts | Mattress, bug barrier, scented candle. Five stars. ⭐ |
+| `...-part8-9x16.mp4` | What Do People Talk About Around A Fire? 🔥 #shorts | By day: moaning. By night: this. 🔥 |
 
 **YouTube Short description:** Full episode on the channel. #iceage #history #cavemen
 **Instagram hashtags:** #iceage #history #funfacts #cavemen #prehistoric

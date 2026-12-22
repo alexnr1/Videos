@@ -37,4 +37,4 @@ Example to copy: `series/midnight-breach-thirteenth/`.
 - `"size": [1920, 1080]` in episode.json; `"max_mb": 92` caps the file; `"peak": 0.6` lowers the limiter. `CAPON = false` in the world file turns burned-in captions off.
 - Videos over 100 s render their sound in parallel 24 s chunks (12 s of work for 5 minutes).
 - **`sweep.mjs <dir>` before every full render**: draws the whole timeline sparsely and lists script errors (30 s). Never pipe render.mjs into `tail`: it hides a crash.
-- `shorts.mjs <dir>` cuts the vertical Shorts listed under `"shorts"` (`--still`, `--only part3:34-47`, `--join`), then `qa_shorts.py <dir>`. `window.VSHORT` is true inside them; the sides of the 16:9 frame are cropped 6% each.
+- `shorts.mjs <dir>` cuts the vertical Shorts listed under `"shorts"` (`--still`, `--only part3:34-47`, `--join`), then `qa_shorts.py <dir>`. `window.VSHORT` is true inside them; the sides of the 16:9 frame are cropped 6% each, unless the short has `"fit": 1` (full width; the better default). `--still --dense` shows a frame every 2 s, `--ids part4,part5` picks some.
