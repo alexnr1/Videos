@@ -3,7 +3,7 @@
 import { open, grab } from './browser.mjs'; import { spawn, execFileSync } from 'child_process'; import fs from 'fs'; import path from 'path'; import os from 'os';
 const a = process.argv.slice(2), dir = path.resolve(a[0]), opt = k => { const i = a.indexOf(k); return i < 0 ? null : a[i + 1]; };
 const T = JSON.parse(fs.readFileSync(dir + '/build/timing.json')), EPJ = JSON.parse(fs.readFileSync(dir + '/episode.json')), F = T.FPS, SEG = 5 * F, n = Math.ceil(T.FRAMES / SEG), sd = dir + '/build/seg'; fs.mkdirSync(sd, { recursive: true });
-const KB = Math.min(9000, Math.floor((EPJ.max_mb || 80) * 8000 / T.END) - 192);   // bitrate cap that keeps any length safely under GitHub's 100 MB
+const KB = Math.min(9000, Math.floor((EPJ.max_mb || 80) * 7650 / T.END) - 192);   // bitrate cap that keeps any length safely under GitHub's 100 MB
 const seg = i => `${sd}/s${String(i).padStart(3, '0')}.mp4`, only = opt('--only')?.split('-').map(Number), jobs = +(opt('--jobs') || os.cpus().length), t0 = Date.now();
 const todo = [...Array(n).keys()].filter(i => !only || !fs.existsSync(seg(i)) || (i * 5 < only[1] && (i + 1) * 5 > only[0])), all = []; let done = 0;
 await Promise.all([...Array(Math.min(jobs, todo.length))].map(async () => { const { b, p, errs } = await open(dir);
@@ -13,5 +13,5 @@ await Promise.all([...Array(Math.min(jobs, todo.length))].map(async () => { cons
   all.push(...errs); await b.close(); }));
 if (all.length) { console.error('PAGE ERRORS', [...new Set(all)]); process.exit(1); }
 fs.writeFileSync(sd + '/list.txt', [...Array(n).keys()].map(i => `file '${seg(i)}'`).join('\n')); const out = `${dir}/build/${T.NAME}.mp4`;
-execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', sd + '/list.txt', '-i', dir + '/build/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out]);
+execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', sd + '/list.txt', '-i', dir + '/build/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-aac_tns', '0', '-aac_pns', '0', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out]);
 console.log('rendered', out, (fs.statSync(out).size / 1e6).toFixed(1), 'MB in', ((Date.now() - t0) / 1000).toFixed(0), 's');

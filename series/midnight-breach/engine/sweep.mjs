@@ -1,0 +1,4 @@
+// node sweep.mjs <episode dir> [step seconds]   draw the whole timeline sparsely on 4 pages and list every script error BEFORE a full render
+import { open } from './browser.mjs'; import path from 'path'; const dir = path.resolve(process.argv[2]), st = +(process.argv[3] || .4), bad = new Map(); let n = 0;
+await Promise.all([0, 1, 2, 3].map(async k => { const { b, p, errs } = await open(dir); const r = await p.evaluate(async ([k, st]) => { const out = []; let n = 0; const S = END / 4; for (let t = k * S; t < (k + 1) * S; t += st) { try { __frame(t); n++; } catch (e) { out.push([t.toFixed(1), e.message]); } } return [n, out]; }, [k, st]); n += r[0]; for (const [t, m] of r[1]) bad.set(m, [...(bad.get(m) || []), t]); errs.forEach(e => bad.set(e, ['page'])); await b.close(); }));
+console.log(`sweep: ${n} frames ok`, bad.size ? [...bad].map(([m, t]) => `\nFAIL ${m} @ ${t.slice(0, 5).join(', ')}`).join('') : 'no errors'); process.exit(bad.size ? 1 : 0);

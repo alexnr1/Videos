@@ -39,7 +39,7 @@ mix = (fx + vo[:, None] * EP.get('voice_gain', 1.5))[:int(D * SR)]; fo = int(.5 
 sp.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', 'build/raw.wav'], input=mix.astype(np.float32).tobytes(), check=True)
 j = sp.run(['ffmpeg', '-hide_banner', '-i', 'build/raw.wav', '-af', 'loudnorm=I=-14.5:TP=-2.6:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j = json.loads(j[j.rindex('{'):j.rindex('}') + 1])
 def master(gain):
-    sp.run(['ffmpeg', '-y', '-v', 'error', '-i', 'build/raw.wav', '-af', f'volume={gain}dB,aresample=192000,alimiter=limit=0.7:level=false:attack=0.3:release=40,aresample=48000', '-c:a', 'pcm_s16le', 'build/final.wav'], check=True)
+    sp.run(['ffmpeg', '-y', '-v', 'error', '-i', 'build/raw.wav', '-af', f'volume={gain}dB,aresample=192000,alimiter=limit={EP.get("peak", 0.7)}:level=false:attack=0.3:release=40,aresample=48000', '-c:a', 'pcm_s16le', 'build/final.wav'], check=True)
     r = sp.run(['ffmpeg', '-hide_banner', '-i', 'build/final.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+)', r)[-1])
 G = -14.5 - float(j['input_i']); I, P = master(G)
