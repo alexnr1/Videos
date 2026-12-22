@@ -1,19 +1,19 @@
 # How Did Cavemen Survive Winter? (YouTube long video + 8 Shorts, Instagram for the Shorts, not TikTok)
 
-**YouTube channel:** You'd Never Last (the second channel), not Pick Wisely.
+**YouTube channels:** the long video is already up on **Pick Wisely** (main, posted 22 Dec). The 8 Shorts go on **You'd Never Last**.
+There, make a playlist "Full episodes", add the long video to it, and put that playlist at the top of the Home tab.
+Pinned comment on every Short: "Full episode is on @stickchoiceyt 👆"
 
 **AI question when posting:** YouTube No, Instagram Yes (AI voice).
 
 **Schedule (your time), 2 Shorts a day (YouTube and Instagram):**
-- Tue 22 Dec 20:00 long video
-- Wed 23: 12:00 part 4, 20:30 part 1
+- Tue 22 Dec: 20:30 part 4
+- Wed 23: 12:00 part 8, 20:30 part 1
 - Thu 24: 18:30 Christmas Dinner (its own kit), 20:30 part 2
 - Fri 25: 12:00 part 5, 18:30 part 3
 - Sat 26: 12:00 part 6, 18:30 part 7
-- Sun 27: 12:00 part 8
 
 Where: YouTube = Visibility > Schedule. Instagram = Advanced settings / More options > Schedule.
-When you upload each Short, set **Related video** to the long one.
 
 ## YouTube, long video (16:9, 5:04)
 **Title:** How Did Cavemen Survive Winter? (You'd Last 3 Hours)
