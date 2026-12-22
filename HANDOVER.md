@@ -126,6 +126,7 @@ Engine API (in `engine_top.js` / `helpers.js` / `story.js`):
   code-made music. The engine now does 16:9 (`"size": [1920, 1080]` in episode.json), chunked sound rendering for long videos, and `shorts.mjs`
   (vertical Shorts from a 16:9 episode, list them under `"shorts"` in episode.json).
   Both go on YouTube + Instagram, never TikTok.
+- **Posting pace (user, 22 Dec):** wants to post more often, so schedule a finished video for the same or next evening, not days later. The user loved the cavemen video: keep that look for the long ones.
 - **Next episode:** the viewers choose. The ending shows four cells (Headless Horseman, Banshee, Bloody Mary, Kappa); make the one the comments and poll pick.
 - Earlier Midnight Breach episodes: El Silbón, Full Night, Samara, Wendigo. Others: Pick Wisely riddles, versus videos,
   The Quiet Kid (second YouTube channel only), The Blackout, explainers (YouTube/Instagram only, never TikTok).
