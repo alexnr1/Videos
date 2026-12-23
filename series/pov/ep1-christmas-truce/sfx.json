@@ -1,0 +1,250 @@
+[
+{
+"f": "front",
+"ss": 0,
+"len": 34,
+"at": "HOOK",
+"gain": 1.5,
+"loop": true,
+"in": 0.05,
+"out": 2
+},
+{
+"f": "front",
+"ss": 0,
+"len": 35,
+"at": "SHAKE",
+"gain": 0.7,
+"loop": true,
+"in": 1,
+"out": 1.5
+},
+{
+"f": "rifle",
+"ss": 0,
+"len": 2.6,
+"at": "HOOK+0.93",
+"gain": 1.3
+},
+{
+"f": "zip",
+"ss": 0.12,
+"len": 1.2,
+"at": "HOOK+0.92",
+"gain": 1.1
+},
+{
+"f": "rifle",
+"ss": 0,
+"len": 2,
+"at": "HOOK+2.7",
+"gain": 0.5,
+"lp": 1800
+},
+{
+"f": "rifle",
+"ss": 0,
+"len": 2,
+"at": "HOOK+3.15",
+"gain": 0.5,
+"lp": 1800,
+"rate": 0.9
+},
+{
+"f": "water",
+"ss": 1.7,
+"len": 2.2,
+"at": "MUD+0.1",
+"gain": 1.9,
+"out": 0.5
+},
+{
+"f": "bolt",
+"ss": 1,
+"len": 0.8,
+"at": "NEAR+2.05",
+"gain": 0.45
+},
+{
+"f": "rifle",
+"ss": 0,
+"len": 2,
+"at": "NEAR+0.7",
+"gain": 0.2,
+"lp": 700
+},
+{
+"f": "bolt",
+"ss": 1,
+"len": 0.8,
+"at": "AIM+0.05",
+"gain": 0.6
+},
+{
+"f": "water",
+"ss": 1.75,
+"len": 1,
+"at": "CLIMB+0.7",
+"gain": 0.9
+},
+{
+"f": "men",
+"ss": 0.12,
+"len": 5.6,
+"at": "SHAKE+1.75",
+"gain": 0.24,
+"in": 0.5,
+"out": 1
+},
+{
+"f": "men",
+"ss": 0.12,
+"len": 5.2,
+"at": "WAITER+2.9",
+"gain": 0.2,
+"in": 0.6,
+"out": 0.8
+},
+{
+"f": "dig",
+"ss": 0.1,
+"len": 3.4,
+"at": "BURY+0.1",
+"gain": 0.8,
+"out": 0.5
+},
+{
+"f": "ball",
+"ss": 0.22,
+"len": 1.1,
+"at": "BALL+1.07",
+"gain": 0.9
+},
+{
+"f": "ball",
+"ss": 0.8,
+"len": 2.2,
+"at": "BALL+0.1",
+"gain": 0.22
+},
+{
+"f": "men",
+"ss": 0.12,
+"len": 2.6,
+"at": "BALL+0.4",
+"gain": 0.5,
+"in": 0.3,
+"out": 0.6
+},
+{
+"f": "rifle",
+"ss": 0,
+"len": 1.6,
+"at": "THREE+0.73",
+"gain": 0.95,
+"rate": 1.12
+},
+{
+"f": "rifle",
+"ss": 0,
+"len": 1.6,
+"at": "THREE+1.35",
+"gain": 0.95,
+"rate": 1.15
+},
+{
+"f": "rifle",
+"ss": 0,
+"len": 2.2,
+"at": "THREE+1.97",
+"gain": 0.95,
+"rate": 1.1
+},
+{
+"f": "rifle",
+"ss": 0,
+"len": 1.6,
+"at": "WAR+0.33",
+"gain": 0.6,
+"lp": 1600,
+"rate": 1.05
+},
+{
+"f": "rifle",
+"ss": 0,
+"len": 1.6,
+"at": "WAR+0.78",
+"gain": 0.6,
+"lp": 1600
+},
+{
+"f": "rifle",
+"ss": 0,
+"len": 2.4,
+"at": "WAR+1.23",
+"gain": 1.1
+},
+{
+"f": "zip",
+"ss": 0.12,
+"len": 1.2,
+"at": "WAR+1.22",
+"gain": 1.1
+},
+{
+"f": "zip",
+"ss": 0.12,
+"len": 1.2,
+"at": "WAR+1.54",
+"gain": 0.8,
+"rate": 0.9
+},
+{
+"f": "rifle",
+"ss": 0,
+"len": 2,
+"at": "WAR+2.1",
+"gain": 0.3,
+"lp": 1000
+},
+{
+"f": "rifle",
+"ss": 0,
+"len": 2,
+"at": "WAR+2.45",
+"gain": 0.25,
+"lp": 800,
+"rate": 0.9
+},
+{
+"f": "bolt",
+"ss": 1,
+"len": 0.8,
+"at": "HIGH+1.3",
+"gain": 0.55
+},
+{
+"f": "rifle",
+"ss": 0,
+"len": 1.2,
+"at": "HIGH+2.48",
+"gain": 1.3,
+"out": 0.3
+},
+{
+"f": "zip",
+"ss": 0.12,
+"len": 1,
+"at": "HOOK+2.68",
+"gain": 0.5,
+"rate": 1.1
+},
+{
+"f": "zip",
+"ss": 0.12,
+"len": 1,
+"at": "HOOK+3.13",
+"gain": 0.45,
+"rate": 0.92
+}
+]

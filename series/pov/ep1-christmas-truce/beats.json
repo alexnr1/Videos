@@ -1,0 +1,22 @@
+[
+{"id":"HOOK","dur":3.7,"place":"The Trench · 24 December 1914","clock":"15:50","fear":82,"hook":1,"cap":"POV: Christmas, 1914.|You're about to shake hands|with the man *trying to kill you.*"},
+{"id":"MUD","dur":2.9,"place":"The Trench · 24 December 1914","clock":"15:52","fear":84,"cap":"The trench is knee-deep in water.|You can't feel your *feet.*"},
+{"id":"NEAR","dur":3.1,"place":"The Trench · 24 December 1914","clock":"16:10","fear":91,"cap":"The Germans are right there.|If you look over, you're *dead.*"},
+{"id":"QUIET","dur":3.0,"place":"The Trench · 24 December 1914","clock":"19:28","fear":74,"blink":1,"cap":"Then it gets dark.|And the shooting *stops.*"},
+{"id":"LIGHTS","dur":3.8,"place":"The Trench · 24 December 1914","clock":"19:30","fear":66,"cap":"Tiny lights come up on their side.|They're *Christmas trees.*"},
+{"id":"SING","dur":3.4,"place":"The Trench · 24 December 1914","clock":"19:41","fear":48,"cap":"Then they start singing.|You *know* this song."},
+{"id":"BACK","dur":3.2,"place":"The Trench · 24 December 1914","clock":"19:44","fear":35,"cap":"You don't know the German words.|You *sing back* anyway."},
+{"id":"OUT","dur":3.4,"place":"The Trench · 25 December 1914","clock":"08:47","fear":79,"blink":1,"cap":"Christmas morning.|One of them *climbs out.*"},
+{"id":"AIM","dur":3.2,"place":"The Trench · 25 December 1914","clock":"08:48","fear":97,"cap":"No rifle. Hands up.|Your finger is on the *trigger.*"},
+{"id":"CLIMB","dur":2.9,"place":"The Trench · 25 December 1914","clock":"08:49","fear":99,"cap":"You put the rifle down.|And you *climb out* too."},
+{"id":"SHAKE","dur":3.5,"place":"No Man's Land · 25 December 1914","clock":"08:51","fear":41,"cap":"You meet in the middle.|He holds out his *hand.*"},
+{"id":"WAITER","dur":3.4,"place":"No Man's Land · 25 December 1914","clock":"09:05","fear":19,"cap":"“Before the war I was a waiter,”|he says. “*In London.*”"},
+{"id":"BUTTON","dur":3.7,"place":"No Man's Land · 25 December 1914","clock":"09:20","fear":11,"cap":"He gives you a button off his coat.|You give him *yours.*"},
+{"id":"BURY","dur":3.6,"place":"No Man's Land · 25 December 1914","clock":"11:00","fear":9,"blink":1,"cap":"You bury the dead together.|*Both sides.*"},
+{"id":"BALL","dur":3.3,"place":"No Man's Land · 25 December 1914","clock":"14:15","fear":2,"blink":1,"cap":"Then somebody finds|a *football.*"},
+{"id":"THREE","dur":3.1,"place":"The Trench · 26 December 1914","clock":"08:30","fear":44,"blink":1,"cap":"Next morning, your captain|fires *three shots* at the sky."},
+{"id":"FLAGS","dur":4.2,"place":"The Trench · 26 December 1914","clock":"08:31","fear":38,"cap":"He puts up a flag: Merry Christmas.|Theirs says: *Thank you.*"},
+{"id":"WAR","dur":3.0,"place":"The Trench · 26 December 1914","clock":"08:32","fear":85,"cap":"Their captain fires two back.|The war is *on again.*"},
+{"id":"HIS","dur":3.3,"place":"The Trench · 26 December 1914","clock":"15:48","fear":93,"blink":1,"cap":"Now there's a rifle aimed at you.|It might be *his.*"},
+{"id":"HIGH","dur":3.7,"place":"The Trench · 26 December 1914","clock":"15:50","fear":90,"cap":"So when they order you to fire,|you aim *high.*"}
+]
