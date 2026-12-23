@@ -24,7 +24,8 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 4. `ep4-30-seconds`: made up. 40 s, 15 beats, four short spoken lines. The countdown runs in real time (`T0` = 0:30) and the clock in the music ticks exactly on it. Clue in frame one: the girl looks above your head, at your number. The last frame is the first frame, so it loops.
 
 ## Results (POV beats every other format so far)
-- Ep 2 rabies, about 3 hours after posting (23 Dec): Instagram 8K views, 312 likes, 37 poll answers; TikTok 1,125 views, while the five videos around it had 197-432. Still to come: "Stayed to watch" and average watch time.
+- Ep 2 rabies, about 3 hours after posting (23 Dec): Instagram 8K views, 312 likes, 37 poll answers; TikTok 1,125 views, while the five videos around it had 197-432.
+- Same video half an hour later: Instagram 14.5K, 548 likes, 71 poll answers; TikTok 2,680, 93 likes, and viewers debating who invented which vaccine in the comments. YouTube Shorts no lift: 800-1,300, the same as our other Shorts. Still to come: "Stayed to watch" and average watch time.
 
 ## Upgrades from 23 Dec (all four first used in ep 3; keep them if its % watched beats ep 1 and 2)
 - Danger already happening in frame one; a twist at the end that changes how you see the start (gives a reason to rewatch).
@@ -38,4 +39,5 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 - You're a dog home alone (meter: how sure you are they're coming back).
 
 ## True ideas (check the facts first)
+First in line, straight from the rabies comments: **"You're 8. It's 1796. The doctor is about to give you smallpox on purpose."** (James Phipps and Edward Jenner). Also John Snow and the cholera pump, 1854.
 The last hour of Pompeii; the Halifax explosion telegraph operator (1917); a ship's cook on Shackleton's *Endurance*; Typhoid Mary (you feel fine, everyone you cook for gets sick); scurvy at sea; Phineas Gage; the first person to get insulin is reference H's story, so not that one.
