@@ -5,7 +5,7 @@
 **AI question when posting:** YouTube No, TikTok No, Instagram Yes (AI voices).
 **YouTube "made for kids":** No.
 
-**Schedule:** Thu 24 Dec (Christmas Eve), 18:30 on all three main accounts (main YouTube channel, not You'd Never Last).
+**Schedule:** Thu 24 Dec (Christmas Eve), 20:00 on all three main accounts (main YouTube channel, not You'd Never Last).
 - YouTube: Upload → Visibility → **Schedule**.
 - TikTok: Post screen → **More options → Schedule** (TikTok Studio on desktop).
 - Instagram: Reel share screen → **More options → Schedule**.

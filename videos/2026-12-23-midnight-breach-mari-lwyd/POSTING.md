@@ -2,7 +2,7 @@
 
 **AI question when posting:** YouTube No, TikTok No, Instagram Yes (AI voice).
 
-**Schedule:** Wed 23 Dec, 18:30 on all three apps.
+**Schedule:** Wed 23 Dec, 20:00 on all three apps.
 **File to post:** `midnight-breach-mari-lwyd-1min-9x16.mp4` (1:06). The 2:11 file is kept, not posted: the channel's viewers watch about 45-50 s, and both hits were 64-65 s.
 - YouTube: Upload → Visibility → **Schedule**.
 - TikTok: Post screen → **More options → Schedule** (TikTok Studio on desktop).
