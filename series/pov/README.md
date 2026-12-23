@@ -27,6 +27,12 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 - Ep 2 rabies, about 3 hours after posting (23 Dec): Instagram 8K views, 312 likes, 37 poll answers; TikTok 1,125 views, while the five videos around it had 197-432.
 - Same video half an hour later: Instagram 14.5K, 548 likes, 71 poll answers; TikTok 2,680, 93 likes, and viewers debating who invented which vaccine in the comments. YouTube Shorts no lift: 800-1,300, the same as our other Shorts. Still to come: "Stayed to watch" and average watch time.
 
+- About 4 hours in: TikTok 4K. The user's own reading: "the beginning does matter a lot, I mean who doesn't know this, the hook is really good".
+
+## The hook test (every POV must pass both before the render)
+1. **Everyone already knows the subject** (rabies, Titanic, Pompeii, a snowman melting). No explaining needed.
+2. **The danger fills frame one**: the dog in your face, the rifle barrel pointed at you. Never a far-away or calm first picture. Ep 1's first second was redone on 23 Dec for this reason (barrel pointed at you instead of a distant soldier).
+
 ## Upgrades from 23 Dec (all four first used in ep 3; keep them if its % watched beats ep 1 and 2)
 - Danger already happening in frame one; a twist at the end that changes how you see the start (gives a reason to rewatch).
 - Try 35-45 s instead of 62-67 s and compare average % watched.
@@ -39,5 +45,5 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 - You're a dog home alone (meter: how sure you are they're coming back).
 
 ## True ideas (check the facts first)
-First in line, straight from the rabies comments: **"You're 8. It's 1796. The doctor is about to give you smallpox on purpose."** (James Phipps and Edward Jenner). Also John Snow and the cholera pump, 1854.
+First in line, because everyone knows it: **the lookout on the Titanic**, 14 April 1912, 23:39 (check: missing binoculars, the bell, the 37 seconds). Then, straight from the rabies comments: **"You're 8. It's 1796. The doctor is about to give you smallpox on purpose."** (James Phipps and Edward Jenner). Also John Snow and the cholera pump, 1854.
 The last hour of Pompeii; the Halifax explosion telegraph operator (1917); a ship's cook on Shackleton's *Endurance*; Typhoid Mary (you feel fine, everyone you cook for gets sick); scurvy at sea; Phineas Gage; the first person to get insulin is reference H's story, so not that one.
