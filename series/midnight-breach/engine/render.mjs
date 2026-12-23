@@ -13,5 +13,5 @@ await Promise.all([...Array(Math.min(jobs, todo.length))].map(async () => { cons
   all.push(...errs); await b.close(); }));
 if (all.length) { console.error('PAGE ERRORS', [...new Set(all)]); process.exit(1); }
 fs.writeFileSync(sd + '/list.txt', [...Array(n).keys()].map(i => `file '${seg(i)}'`).join('\n')); const out = `${dir}/build/${T.NAME}.mp4`;
-execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', sd + '/list.txt', '-i', dir + '/build/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-aac_tns', '0', '-aac_pns', '0', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out]);
+execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', sd + '/list.txt', '-i', dir + '/build/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-aac_tns', '0', '-aac_pns', '0', '-b:a', '192k', '-t', String(T.END), '-movflags', '+faststart', out]);
 console.log('rendered', out, (fs.statSync(out).size / 1e6).toFixed(1), 'MB in', ((Date.now() - t0) / 1000).toFixed(0), 's');
