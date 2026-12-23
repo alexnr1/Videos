@@ -1,0 +1,21 @@
+[
+{"id":"HOOK","dur":3.6,"place":"Alsace · 4 July 1885","clock":"08:00","fear":0,"hook":1,"cap":"POV: You're 9. It's 1885.|This dog has rabies.|There is *no cure.*"},
+{"id":"BITE","dur":2.6,"place":"Alsace · 4 July 1885","clock":"08:01","fear":1,"cap":"It knocks you down.|It bites you *14 times.*"},
+{"id":"SAVE","dur":3.0,"place":"Alsace · 4 July 1885","clock":"08:02","fear":2,"cap":"Someone drags it off you.|You're covered in its *drool.*"},
+{"id":"IN","dur":3.4,"place":"Inside your hand · 4 July 1885","clock":"08:02","fear":4,"cap":"Now the virus is inside you.|It crawls up your *nerves.*"},
+{"id":"BRAIN","dur":3.3,"place":"Inside you","clock":"WEEKS LATER?","fear":100,"cap":"It can take weeks to arrive.|If it does, you *die.*"},
+{"id":"ACID","dur":3.2,"place":"The village doctor · 4 July 1885","clock":"20:00","fear":9,"blink":1,"cap":"The doctor burns the bites|with *acid.* It's all he has."},
+{"id":"MUM","dur":3.2,"place":"The village doctor · 4 July 1885","clock":"21:15","fear":12,"cap":"Your mum hears about a man in Paris.|He saves *mad dogs.*"},
+{"id":"TRAIN","dur":2.8,"place":"Train to Paris · 6 July 1885","clock":"05:30","fear":21,"blink":1,"cap":"So she takes you there.|It's already been *two days.*"},
+{"id":"MEET","dur":3.2,"place":"Paris · 6 July 1885","clock":"15:00","fear":24,"cap":"His name is Louis Pasteur.|He's *not even a doctor.*"},
+{"id":"DOGS","dur":3.0,"place":"Paris · 6 July 1885","clock":"15:20","fear":25,"cap":"His cure works on dogs.|It has never saved *a human.*"},
+{"id":"JARS","dur":3.2,"place":"Paris · 6 July 1885","clock":"19:40","fear":27,"cap":"What's in the needle?|*More rabies.* Just weaker."},
+{"id":"NEEDLE","dur":3.2,"place":"Paris · 6 July 1885","clock":"20:00","fear":29,"cap":"Your mum says yes.|The needle *goes in.*"},
+{"id":"RACE","dur":3.4,"place":"Inside you · 7 July 1885","clock":"DAY 2","fear":38,"cap":"Now it's a race. Your body|has to *learn to fight.*"},
+{"id":"DAYS","dur":3.4,"place":"Paris · July 1885","clock":"DAY 3","clocks":[[0.85,"DAY 5"],[1.7,"DAY 8"],[2.55,"DAY 10"]],"fear":52,"cap":"A new needle every day.|Each one is *stronger.*"},
+{"id":"LAST","dur":3.4,"place":"Paris · 16 July 1885","clock":"DAY 11","fear":68,"cap":"The last one isn't weak.|It's *deadly rabies.*"},
+{"id":"WAIT","dur":3.0,"place":"Paris · 17 July 1885","clock":"03:12","fear":81,"blink":1,"cap":"Now you wait.|If you feel sick, *it's over.*"},
+{"id":"WATER","dur":3.2,"place":"Paris · Late July 1885","clock":"09:00","fear":88,"cap":"Rabies makes you scared of water.|You *pick up the glass.*"},
+{"id":"ALIVE","dur":3.6,"md":1.1,"place":"Paris · Late July 1885","clock":"09:01","fear":0,"cap":"You drink all of it.|You're *going to live.*"},
+{"id":"GATE","dur":4.4,"nometer":1,"place":"Paris · 1918","clock":"33 YEARS LATER","fear":0,"blink":1,"cap":"Years later, you get a job:|guarding *Pasteur's front gate.*"}
+]

@@ -4,7 +4,7 @@ let pw; try { pw = require('playwright'); } catch { pw = createRequire('/opt/nod
 export async function open(dir) {
   const b = await pw.chromium.launch({ args: ['--disable-gpu'] }), p = await b.newPage({ viewport: { width: 1080, height: 1920 } }), errs = [];
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-  await p.goto('file://' + dir + '/build/ep.html'); await p.waitForFunction(() => window.READY === true, null, { timeout: 60000 }).catch(() => { throw new Error('page not ready: ' + errs.join(' | ')); });
+  await p.goto('file://' + dir + '/build/ep.html'); await Promise.race([p.waitForFunction(() => window.READY === true, null, { timeout: 60000 }), new Promise((_, no) => p.on('pageerror', e => setTimeout(() => no(e), 3000)))]).catch(() => { throw new Error('page not ready: ' + errs.join(' | ')); });
   return { b, p, errs };
 }
 // draw frame t and hand back a JPEG: the canvas encodes itself, no screenshot round trip

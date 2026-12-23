@@ -6,10 +6,15 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 - `kit.js`: three.js world with hand-inked outlines (edges found from depth and normals, slightly wobbling), toon shading, `person()` (modular rig: head, face canvas, arms and legs with IK, hats), `myHand()` (your hands, camera space), `eye()` camera, `lidsAt()` blink, the HUD and boxed captions, snow, breath, flying dirt.
 - `build.py <episode>`: `beats.json` (id, length, place, clock, number, caption; `*word*` = red box, `|` = new line, `blink`) -> timing + page. Set-up once: `mkdir -p work/pov && cd work/pov && npm init -y && npm i three@0.170.0 @fontsource/baloo-2`.
 - Then the shared engine: `still.mjs`, `sweep.mjs`, `bed.mjs` + `mix.py`, `render.mjs`, `qa.py` in `series/midnight-breach/engine/`. A frame takes about 1-1.5 s here (software 3D), so a 67 s video renders in roughly 10-15 minutes.
-- The number's name ("YOUR FEAR") is in `overlay()` in `kit.js`; change it per story.
+- The meter: `"meter": {"name", "sub"}` in `episode.json`, its icon with `meterIcon = (t, value, colour) => ...` in `world.js`. In `beats.json`: `md` = delay before the number moves, `nometer` hides it, `clocks` changes the clock inside a beat.
+- `lib.js` (since ep 2, put `"../lib.js"` first in `episode.json`): lights, textures, sky, `open3`; `person({civil: 1, live: 1, iris, old, beard, fem, seed})` = expressive white eyes that blink by themselves; `dress()` = suit, coat, apron, shawl, skirt, glasses, caps, beard; `dogRig()`; `virusRig()`, `abRig()`, `cellRig()` with faces for scenes inside the body; `speed()` lines; `whip()` (kit) = smeared fast turn between two shots.
+- Grown-ups crouch with `dn`, not `lean`: lean turns the body round its feet, so more than about 10 degrees pushes the head out of frame. Keep faces right of x = 320 px (the meter) and between y = 300 and 1280 px.
+- Lamps close to people: intensity 0.3-1.5, more burns the colours out.
 
 ## Episodes
 1. `ep1-christmas-truce`: the Christmas truce, 1914. The last shot explains the first one (someone out there is aiming high too).
 
+2. `ep2-rabies`: Joseph Meister, 9, and Pasteur's rabies vaccine, 1885. The bronze dog in the last shot pushes straight into the first frame.
+
 ## Ideas (check the facts first)
-The last hour of Pompeii; the Halifax explosion telegraph operator (1917); a ship's cook on Shackleton's *Endurance*; the first person to get insulin is reference H's story, so not that one.
+The last hour of Pompeii; the Halifax explosion telegraph operator (1917); a ship's cook on Shackleton's *Endurance*; Typhoid Mary (you feel fine, everyone you cook for gets sick); scurvy at sea; Phineas Gage; the first person to get insulin is reference H's story, so not that one.
