@@ -18,7 +18,7 @@
 },
 {
 "id": "PHONE",
-"dur": 2.7,
+"dur": 3.0,
 "place": "The Titanic · 14 April 1912",
 "clock": "23:39",
 "fear": 50,
@@ -68,7 +68,7 @@
 "id": "SEATS",
 "dur": 2.9,
 "place": "The Titanic · 15 April 1912",
-"clock": "00:40",
+"clock": "00:47",
 "fear": 50,
 "cap": "2,200 people.|*1,178 seats.*"
 },
@@ -92,7 +92,7 @@
 "id": "ASK",
 "dur": 3.3,
 "place": "Washington · 23 April 1912",
-"clock": "10:30",
+"clock": "DAY 4",
 "fear": 50,
 "cap": "9 days later, they ask:|what if you'd had *binoculars?*",
 "nometer": 1
@@ -101,14 +101,22 @@
 "id": "HOW",
 "dur": 2.6,
 "place": "Washington · 23 April 1912",
-"clock": "10:30",
+"clock": "DAY 4",
 "fear": 50,
 "cap": "You say *yes.*",
 "nometer": 1
 },
 {
+"id": "BOX",
+"dur": 1.35,
+"place": "The Titanic · 14 April 1912",
+"clock": "23:39",
+"fear": 50,
+"cap": "The box was *empty.*"
+},
+{
 "id": "ANSWER",
-"dur": 4.0,
+"dur": 2.9,
 "place": "The Titanic · 14 April 1912",
 "clock": "23:39",
 "fear": 50,

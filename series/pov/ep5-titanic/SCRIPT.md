@@ -26,4 +26,8 @@ Meter: TO THE ICEBERG, 450 m -> 0, flips once to a green MISSED, then to TIME LE
 - British inquiry report: about 37 seconds and 466 yards for the turn, so the berg was seen at roughly 500 yards. https://www.titanicinquiry.org/BOTInq/BOTReport/botRepCollision.php
 - 20 boats, room for 1,178; about 2,207 aboard; sank at 02:20. https://en.wikipedia.org/wiki/Lifeboats_of_the_Titanic , https://en.wikipedia.org/wiki/Sinking_of_the_Titanic
 - Say in the description: historians still argue whether binoculars would have helped, and whether it was really 37 seconds. The quotes are shortened, not invented.
-- To check before recording: which senator asked, the exact date in Washington.
+- The empty box is real: lookout Archie Symons, British inquiry, "Was there a place for them in the Titanic?" "Yes, a box in the port after corner." (11325). The GLASSES label is ours. https://www.titanicinquiry.org/BOTInq/BOTInq10Symons01.php
+- The hearing is Day 4 of the US inquiry, Washington, 23 April 1912, nine days after the collision. The senator is a type, not a portrait.
+
+## As built (40.7 s, 15 beats)
+The table above is the first draft; `beats.json` is the final one. Changes: a BOX beat ("The box was *empty*") before the answer, the bridge asks "What did you see?", 00:20 / 00:47 / 00:55 / 02:18 on the clock with the real time left on the meter (2:00, 1:33, 1:25, 0:02). LEFT is a cutaway below the waterline, not something the lookout saw.
