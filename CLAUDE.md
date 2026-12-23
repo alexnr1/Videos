@@ -97,9 +97,10 @@ Every script is checked before any voice is made: facts researched and true (no 
 "only 3% get this right"), riddle and choice logic airtight (one fair answer, the clue given early), a hook in the first
 line, a payoff at the end, and a reason to comment. Fix weak lines before recording, not after.
 
-## TikTok: "Pick Wisely"
+## Main accounts: "Now It's You" (@nowitsyoutv, renamed 23 Dec 2026)
 
-The TikTok account is **Pick Wisely**: daily interactive choice riddles (4 options, a 3-2-1 countdown, the fails, then a
+TikTok, Instagram and the main YouTube channel share one name, picture and bio: `channel/now-its-you/PROFILES.md`. Older notes call them Pick Wisely, Light Out Files or stickchoice.
+POV stories are the main format there. **Pick Wisely** is now only the name of the riddle series: interactive choice riddles (4 options, a 3-2-1 countdown, the fails, then a
 twist that rewards people who caught the clue). Sources live in `series/pick-wisely/`. Its kit has TikTok text
 (plus Instagram text when it is also posted there), a pinned "which did you pick?" comment and a 7-8 PM schedule.
 

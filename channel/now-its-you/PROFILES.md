@@ -1,6 +1,6 @@
-# Now It's You (proposed 23 Dec 2026: one name for the main TikTok, Instagram and YouTube)
+# Now It's You (since 23 Dec 2026: one name for the main TikTok, Instagram and YouTube)
 
-Waiting for the user's yes. "You'd Never Last" (second YouTube channel) keeps its own name.
+Live on YouTube (@nowitsyoutv) and TikTok since 23 Dec; Instagram still had the old name that evening. "You'd Never Last" (second YouTube channel) keeps its own name.
 
 **Why:** the main accounts had three different names (Light Out Files, stickchoice, Pick Wisely). This one fits POV, horror, riddles and battles, so a new format never needs a new name.
 
