@@ -16,7 +16,7 @@ Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule vi
 **Description:**
 France, 1885. There is no cure for rabies, and Louis Pasteur isn't even a doctor. This is the true story of Joseph Meister, 9 years old.
 
-The percentage is our own way of showing the race. Pasteur was sure the dog had rabies, but nobody today can prove it. His notebooks show he had quietly tried the vaccine on two people before Joseph: one died, and the other may never have had rabies.
+The percentage is our own way of showing the race. The statue at the end is real: it shows Jean-Baptiste Jupille, another boy Pasteur treated in 1885. Pasteur was sure the dog had rabies, but nobody today can prove it. His notebooks show he had quietly tried the vaccine on two people before Joseph: one died, and the other may never have had rabies.
 If an animal bites you today: wash the wound with soap and water for 15 minutes and see a doctor straight away. The vaccine works.
 
 Sources: Institut Pasteur, "The history of the first rabies vaccination in 1885"; Louis Pasteur's own report to the Académie des Sciences, 26 October 1885; PBS NewsHour, "Louis Pasteur's risky move to save a boy from almost certain death"; WHO rabies fact sheet; Wikipedia, "Louis Pasteur" (his notebooks).
