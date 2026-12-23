@@ -1,5 +1,7 @@
 # SPIN: KRAMPUS SAVES YOU, THE YULE CAT HUNTS YOU (9:16, 1:07)
 
+> **On hold (23 Dec 2026): the main accounts post only POV videos for now. Do not schedule this one.**
+
 **Post this file:** `spin-krampus-vs-the-yule-cat-1min-9x16.mp4` (the 1:07 cut, on all three). The 1:22 file is the full version, only for the archive.
 
 **AI question when posting:** YouTube No, TikTok No, Instagram Yes (AI voices).

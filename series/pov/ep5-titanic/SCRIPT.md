@@ -1,4 +1,4 @@
-# POV ep 5: the lookout on the Titanic (true story, about 41 s, Sat 26 Dec 20:00)
+# POV ep 5: the lookout on the Titanic (true story, about 41 s, Fri 25 Dec 20:00)
 
 You are Frederick Fleet, 24, in the crow's nest. Hook test: everyone knows the Titanic; the iceberg fills frame one.
 

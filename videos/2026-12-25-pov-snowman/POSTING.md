@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pov-snowman-cover.png`
 
-**Schedule:** Fri 25 Dec (Christmas Day), 11:00.
+**Schedule:** Wed 23 Dec, 20:00 (moved up from Christmas Day).
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube

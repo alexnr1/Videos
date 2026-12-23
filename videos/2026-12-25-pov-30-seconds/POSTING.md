@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pov-30-seconds-cover.png`
 
-**Schedule:** Fri 25 Dec (Christmas Day), 20:00.
+**Schedule:** Thu 24 Dec (Christmas Eve, the day the story happens), 20:00.
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube

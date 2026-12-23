@@ -1,5 +1,7 @@
 # Midnight Breach: MARI LWYD, The Grey Mare (9:16, 2:11)
 
+> **On hold (23 Dec 2026): the main accounts post only POV videos for now. Do not schedule this one.**
+
 **AI question when posting:** YouTube No, TikTok No, Instagram Yes (AI voice).
 
 **Schedule:** Wed 23 Dec, 20:00 on all three apps.

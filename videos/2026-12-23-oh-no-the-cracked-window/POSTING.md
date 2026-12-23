@@ -1,5 +1,7 @@
 # Oh No: THE CRACKED WINDOW (9:16, 0:33)
 
+> **On hold (23 Dec 2026): the main accounts post only POV videos for now. Do not schedule this one.**
+
 **AI question when posting:** YouTube No, TikTok No, Instagram Yes (AI voices).
 **YouTube "made for kids":** No.
 

@@ -1,0 +1,117 @@
+[
+{
+"id": "HOOK",
+"dur": 3.4,
+"place": "The Titanic · 14 April 1912",
+"clock": "23:39",
+"fear": 50,
+"cap": "POV: You're the lookout|on the Titanic.|Nobody gave you *binoculars.*",
+"hook": 1
+},
+{
+"id": "BELL",
+"dur": 2.3,
+"place": "The Titanic · 14 April 1912",
+"clock": "23:39",
+"fear": 50,
+"cap": "You ring the bell|*three times.*"
+},
+{
+"id": "PHONE",
+"dur": 2.7,
+"place": "The Titanic · 14 April 1912",
+"clock": "23:39",
+"fear": 50,
+"cap": "You call *the bridge.*"
+},
+{
+"id": "THANKS",
+"dur": 2.2,
+"place": "The Titanic · 14 April 1912",
+"clock": "23:39",
+"fear": 50,
+"cap": "The answer is|*two words.*"
+},
+{
+"id": "TURN",
+"dur": 2.6,
+"place": "The Titanic · 14 April 1912",
+"clock": "23:40",
+"fear": 50,
+"cap": "The ship turns.|*Too slowly.*"
+},
+{
+"id": "HIT",
+"dur": 2.9,
+"place": "The Titanic · 14 April 1912",
+"clock": "23:40",
+"fear": 50,
+"cap": "It scrapes past.|*Ice falls on the deck.*"
+},
+{
+"id": "SHAVE",
+"dur": 2.6,
+"place": "The Titanic · 14 April 1912",
+"clock": "23:41",
+"fear": 50,
+"cap": "You think you|*got away with it.*"
+},
+{
+"id": "LEFT",
+"dur": 2.8,
+"place": "The Titanic · 15 April 1912",
+"clock": "00:20",
+"fear": 50,
+"cap": "You didn't. The ship has|*two hours left.*"
+},
+{
+"id": "SEATS",
+"dur": 2.9,
+"place": "The Titanic · 15 April 1912",
+"clock": "00:40",
+"fear": 50,
+"cap": "2,200 people.|*1,178 seats.*"
+},
+{
+"id": "ROW",
+"dur": 2.6,
+"place": "The Titanic · 15 April 1912",
+"clock": "00:55",
+"fear": 50,
+"cap": "They put you in a boat|*to row.*"
+},
+{
+"id": "DARK",
+"dur": 3.3,
+"place": "The Atlantic · 15 April 1912",
+"clock": "02:18",
+"fear": 50,
+"cap": "You row until|the lights *go out.*"
+},
+{
+"id": "ASK",
+"dur": 3.3,
+"place": "Washington · 23 April 1912",
+"clock": "10:30",
+"fear": 50,
+"cap": "9 days later, they ask:|what if you'd had *binoculars?*",
+"nometer": 1
+},
+{
+"id": "HOW",
+"dur": 2.6,
+"place": "Washington · 23 April 1912",
+"clock": "10:30",
+"fear": 50,
+"cap": "You say *yes.*",
+"nometer": 1
+},
+{
+"id": "ANSWER",
+"dur": 4.0,
+"place": "The Titanic · 14 April 1912",
+"clock": "23:39",
+"fear": 50,
+"cap": "*Enough to get|*out of the way.*"
+}
+]
