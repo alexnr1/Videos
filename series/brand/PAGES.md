@@ -1,5 +1,7 @@
 # Channel pages: one brand for every kind of video
 
+> 23 Dec 2026: new name proposed for all main accounts, **Now It's You**. See `channel/now-its-you/PROFILES.md`; once the user says yes it replaces the names and bios below.
+
 The apps rank each video on its own (watch time, rewatches, shares and comments), not on the bio.
 The page matters for what happens next: someone taps the profile, sees the name, bio and grid,
 and decides whether to follow. So the page should promise a **feeling** ("every video asks you

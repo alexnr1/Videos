@@ -1,0 +1,3 @@
+#!/bin/bash
+# pfp.sh   -> channel/now-its-you/profile-picture.png (1080x1080)
+cd "$(dirname "$0")"; R=$(cd ../../.. && pwd); O=$R/channel/now-its-you; mkdir -p "$O"; python3 ../../pov/build.py . && node --input-type=module -e "import { open } from '$R/series/midnight-breach/engine/browser.mjs'; import fs from 'fs'; const { b, p } = await open('$PWD'); const u = await p.evaluate(() => { window.__frame(.5); return MAIN.canvas.toDataURL('image/png').split(',')[1]; }); fs.writeFileSync('build/full.png', Buffer.from(u, 'base64')); await b.close();" && python3 -c "from PIL import Image; Image.open('build/full.png').convert('RGB').crop((0, 420, 1080, 1500)).save('$O/profile-picture.png')"

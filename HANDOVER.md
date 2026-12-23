@@ -127,6 +127,7 @@ Engine API (in `engine_top.js` / `helpers.js` / `story.js`):
   (vertical Shorts from a 16:9 episode, list them under `"shorts"` in episode.json).
   Both go on YouTube + Instagram, never TikTok.
 - **Posting pace (user, 22 Dec):** wants to post more often, so schedule a finished video for the same or next evening, not days later. The user loved the cavemen video: keep that look for the long ones.
+- **Main accounts, one name (23 Dec, waiting for the user's yes):** "Now It's You", new profile picture and banner, bios: `channel/now-its-you/PROFILES.md`.
 - **Second YouTube channel rebranded (22 Dec):** now "You'd Never Last", home of the cavemen and Inside Your Body videos. Name, art, description and the which-video-goes-where table: `channel/youd-never-last/CHANNEL.md`.
 - **Main accounts (YouTube Pick Wisely, TikTok, Instagram): 2 Shorts a day, 11:00 and 18:30.** Only use videos in the NEW style (SCP-096 onwards: Midnight Breach on the shared engine, Inside Your Body, cavemen).
   **Never suggest re-using older videos to fill gaps** (user, 22 Dec: "focus on these ones that we started making"; the old ones "weren't that good").

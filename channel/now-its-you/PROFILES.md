@@ -1,0 +1,34 @@
+# Now It's You (proposed 23 Dec 2026: one name for the main TikTok, Instagram and YouTube)
+
+Waiting for the user's yes. "You'd Never Last" (second YouTube channel) keeps its own name.
+
+**Why:** the main accounts had three different names (Light Out Files, stickchoice, Pick Wisely). This one fits POV, horror, riddles and battles, so a new format never needs a new name.
+
+**Name everywhere:** Now It's You
+**@ everywhere:** `nowitsyoutv` (looked free on YouTube and TikTok on 23 Dec; Instagram could not be checked, so try it there FIRST). If taken: `nowitsyoustories`, on all three.
+**Files:** `profile-picture.png` (all three), `youtube-banner.png`. Redraw: `series/brand/now-its-you/` (`pfp.sh`, `banner.mjs`).
+
+## TikTok bio
+```
+POV: it's happening to you 👀
+What would you do?
+New one every day
+```
+
+## Instagram bio
+```
+POV: it's happening to you 👀
+Stories, history & horror. What would you do?
+New one every day
+```
+
+## YouTube description
+```
+Now it's you. What would you do?
+
+Animated POV stories where it all happens to YOU: true history, horror, riddles and things that could never happen (probably).
+
+New Shorts every day. Tell us what you'd do. 👇
+```
+
+After changing the YouTube @, update the YouTube link in the TikTok and Instagram bios (it still points to the old one).
