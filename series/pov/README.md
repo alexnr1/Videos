@@ -22,6 +22,7 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 2. `ep2-rabies`: Joseph Meister, 9, and Pasteur's rabies vaccine, 1885. The bronze dog in the last shot pushes straight into the first frame.
 3. `ep3-snowman`: made up. 42 s, 14 beats, five short spoken lines. The carrot in frame one is thrown in again in the last frame, 22 years later, by her daughter (`carrotIn(t, k)`, k = 0 is the first frame, so the loop matches exactly).
 4. `ep4-30-seconds`: made up. 40 s, 15 beats, four short spoken lines. The countdown runs in real time (`T0` = 0:30) and the clock in the music ticks exactly on it. Clue in frame one: the girl looks above your head, at your number. The last frame is the first frame, so it loops.
+5. `ep5-titanic`: true, every spoken line is from the 1912 inquiries. 41 s, 15 beats. Meter in metres to the iceberg, then `HIT`, a green `SAFE`, then red hours until it sinks. Clue in frame one: the box marked GLASSES is empty. New tools in its `world.js`: `strip()` (hulls, decks, boats from two edge lines), `rock()` (faceted ice with a random shade per face), point stars, a water `jet`, oars, lifebelts.
 
 ## Results (POV beats every other format so far)
 - Ep 2 rabies, about 3 hours after posting (23 Dec): Instagram 8K views, 312 likes, 37 poll answers; TikTok 1,125 views, while the five videos around it had 197-432.
@@ -30,6 +31,9 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 - After 8 hours: Instagram 66.4K views, 2,503 likes, 120 shares, 514 poll answers; TikTok 12.6K, 512 likes, 71 saves; YouTube 1.5K (others about 985).
 - **Who is watching:** a TikTok comment says "there's a bit of GCSE revision", and others argue about Jenner and John Snow. UK school history (medicine through time) is a ready list of subjects these viewers already know: smallpox 1796, cholera 1854, the Black Death, the Great Plague, penicillin.
 - About 4 hours in: TikTok 4K. The user's own reading: "the beginning does matter a lot, I mean who doesn't know this, the hook is really good".
+
+## The hook must also move
+The first Titanic cut opened on a perfect frame and then stood still for 3 seconds. Give the hook at least three beats: danger (0 s), a quick look at the clue (about 1.2 s), and back to the danger, now closer (about 2.2 s).
 
 ## The hook test (every POV must pass both before the render)
 1. **Everyone already knows the subject** (rabies, Titanic, Pompeii, a snowman melting). No explaining needed.
@@ -47,5 +51,5 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 - You're a dog home alone (meter: how sure you are they're coming back).
 
 ## True ideas (check the facts first)
-First in line, because everyone knows it: **the lookout on the Titanic**, 14 April 1912, 23:39 (check: missing binoculars, the bell, the 37 seconds). Then, straight from the rabies comments: **"You're 8. It's 1796. The doctor is about to give you smallpox on purpose."** (James Phipps and Edward Jenner). Also John Snow and the cholera pump, 1854.
+The lookout on the Titanic is made (ep 5). Next, straight from the rabies comments: **"You're 8. It's 1796. The doctor is about to give you smallpox on purpose."** (James Phipps and Edward Jenner). Also John Snow and the cholera pump, 1854.
 The last hour of Pompeii; the Halifax explosion telegraph operator (1917); a ship's cook on Shackleton's *Endurance*; Typhoid Mary (you feel fine, everyone you cook for gets sick); scurvy at sea; Phineas Gage; the first person to get insulin is reference H's story, so not that one.
