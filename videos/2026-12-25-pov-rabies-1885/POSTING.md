@@ -7,7 +7,7 @@
 
 **Cover:** `pov-rabies-1885-cover.png`
 
-**Schedule:** Fri 25 Dec, 11:00.
+**Schedule:** Wed 23 Dec, 12:00 (moved up from Fri 25 Dec, 11:00).
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube
