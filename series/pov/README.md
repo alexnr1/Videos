@@ -16,5 +16,18 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 
 2. `ep2-rabies`: Joseph Meister, 9, and Pasteur's rabies vaccine, 1885. The bronze dog in the last shot pushes straight into the first frame.
 
-## Ideas (check the facts first)
+## Next upgrades (planned 23 Dec, not built yet)
+- Danger already happening in frame one; a twist at the end that changes how you see the start (gives a reason to rewatch).
+- Try 35-45 s instead of 62-67 s and compare average % watched.
+- Two or three short spoken lines from the characters (reference G; costs a few voice credits), your hands grabbing and using things more.
+- The meter is the story: a new one each time, and it must do something surprising once.
+
+## Made-up ideas (allowed since 23 Dec; never label them true)
+- You're a snowman and it's getting warmer (meter: how much of you is left). Fits 25 Dec.
+- You can see how long everyone has left (a number over every head), then your own drops.
+- You're an imaginary friend and he's growing up (meter: how well he remembers you).
+- You got bitten (meter: how human you are). The people you run to for help run from you.
+- You're a dog home alone (meter: how sure you are they're coming back).
+
+## True ideas (check the facts first)
 The last hour of Pompeii; the Halifax explosion telegraph operator (1917); a ship's cook on Shackleton's *Endurance*; Typhoid Mary (you feel fine, everyone you cook for gets sick); scurvy at sea; Phineas Gage; the first person to get insulin is reference H's story, so not that one.
