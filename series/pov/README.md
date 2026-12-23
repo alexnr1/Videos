@@ -13,6 +13,7 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 - Grown-ups crouch with `dn`, not `lean`: lean turns the body round its feet, so more than about 10 degrees pushes the head out of frame. Keep faces right of x = 320 px (the meter) and between y = 300 and 1280 px.
 - New in ep 4 (kit): `meterFn = t => ({name, v, col, sub, n})` replaces the % with any text (a countdown, `SAFE`, `???`), so the meter can change owner halfway through. In `sfx.json`, `"voice": true` on a spoken line pushes the music and effects down under it.
 - Looking towards the back of a room (+z), +x is on the LEFT of the screen.
+- No strobing: a light may dip once or sway slowly (about 1 per second), never jump between two brightnesses. `qa.py` now fails on fast flicker.
 - Lamps close to people: intensity 0.3-1.5, more burns the colours out.
 
 ## Episodes

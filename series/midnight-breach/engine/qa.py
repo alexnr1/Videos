@@ -22,4 +22,10 @@ M = [(float(x), float(y)) for x, y in re.findall(r't:\s*([\d.]+)\s.*?M:\s*(-?[\d
 for q, lo in EP.get('loud_at', {}).items():   # key moments must reach this momentary loudness
     m = max(y for x, y in M if T['CUE'][q] <= x <= T['CUE'][q] + 1.6); ck(m >= lo, f'{q} at {T["CUE"][q]:.1f}s reaches {m} LUFS (want {lo})')
 bl = re.findall(r'black_start:([\d.]+) black_end:([\d.]+)', k); ck(not bl, f'black stretches: {bl or "none"}'); fz = re.findall(r'freeze_start: ([\d.]+)', k); ck(not fz, f'frozen stretches: {fz or "none"}')
+# strobing: whole-picture brightness that keeps jumping up and down (more than 3 flashes in a second is unpleasant and can get a flashing-lights warning)
+lum = sp.run(['ffmpeg', '-v', 'error', '-i', V, '-an', '-vf', 'scale=1:1:flags=area,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout; dl = [b - a for a, b in zip(lum, lum[1:])]; fl = []
+for i in range(0, len(dl) - 30, 10):
+    w = [x for x in dl[i:i + 30] if abs(x) >= 8]
+    if sum(a * b < 0 for a, b in zip(w, w[1:])) > 6: fl.append(round(i / 30, 1))
+ck(not fl, f'fast flicker (seconds): {fl or "none"}')
 print('sheet: build/qa_sheet.jpg'); sys.exit(1 if bad else 0)
