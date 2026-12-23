@@ -28,8 +28,8 @@ wait for who opens the freezer 🥹
 Send this to someone who would keep you in their freezer. ☃️
 #pov #christmas #snowman #animation #reels
 
-**Poll (pinned comment):** Which part got you?
-1. The eye 👁️
-2. "Leave him ALONE!" 🥊
-3. The peas 🫛
-4. "Mummy... is that HIM?" 🥹
+**Poll:** Your snowman is melting. What do you do?
+1. Put him in the freezer 🧊
+2. Let him go 🥹
+3. Build a new one ⛄
+4. Move to Norway 🇳🇴
