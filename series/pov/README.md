@@ -8,6 +8,8 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 - Then the shared engine: `still.mjs`, `sweep.mjs`, `bed.mjs` + `mix.py`, `render.mjs`, `qa.py` in `series/midnight-breach/engine/`. A frame takes about 1-1.5 s here (software 3D), so a 67 s video renders in roughly 10-15 minutes.
 - The meter: `"meter": {"name", "sub"}` in `episode.json`, its icon with `meterIcon = (t, value, colour) => ...` in `world.js`. In `beats.json`: `md` = delay before the number moves, `nometer` hides it, `clocks` changes the clock inside a beat.
 - `lib.js` (since ep 2, put `"../lib.js"` first in `episode.json`): lights, textures, sky, `open3`; `person({civil: 1, live: 1, iris, old, beard, fem, seed})` = expressive white eyes that blink by themselves; `dress()` = suit, coat, apron, shawl, skirt, glasses, caps, beard; `dogRig()`; `virusRig()`, `abRig()`, `cellRig()` with faces for scenes inside the body; `speed()` lines; `whip()` (kit) = smeared fast turn between two shots.
+- New in ep 3 (kit): `"inv": 1` in the meter = low is bad (red); `"vals": [[second, value, length], ...]` in a beat = several meter moves in one shot; `bubble(text, x, y, tailX, tailY, pop)` = comic speech bubble with a short tail.
+- Spoken lines: kid voice VALF `loY1uopAz31XyhAEhNSa`, `eleven_v4`, straight to the API (at most 3 calls at once on this plan), placed as normal layers in `sfx.json` with `rate` 1.04-1.14 for a small girl and 0.85 for a teenager. Keep the music and effects low under them and check the final mix with whisper.
 - Grown-ups crouch with `dn`, not `lean`: lean turns the body round its feet, so more than about 10 degrees pushes the head out of frame. Keep faces right of x = 320 px (the meter) and between y = 300 and 1280 px.
 - Lamps close to people: intensity 0.3-1.5, more burns the colours out.
 
@@ -15,15 +17,15 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 1. `ep1-christmas-truce`: the Christmas truce, 1914. The last shot explains the first one (someone out there is aiming high too).
 
 2. `ep2-rabies`: Joseph Meister, 9, and Pasteur's rabies vaccine, 1885. The bronze dog in the last shot pushes straight into the first frame.
+3. `ep3-snowman`: made up. 42 s, 14 beats, five short spoken lines. The carrot in frame one is thrown in again in the last frame, 22 years later, by her daughter (`carrotIn(t, k)`, k = 0 is the first frame, so the loop matches exactly).
 
-## Next upgrades (planned 23 Dec, not built yet)
+## Upgrades from 23 Dec (all four first used in ep 3; keep them if its % watched beats ep 1 and 2)
 - Danger already happening in frame one; a twist at the end that changes how you see the start (gives a reason to rewatch).
 - Try 35-45 s instead of 62-67 s and compare average % watched.
 - Two or three short spoken lines from the characters (reference G; costs a few voice credits), your hands grabbing and using things more.
 - The meter is the story: a new one each time, and it must do something surprising once.
 
 ## Made-up ideas (allowed since 23 Dec; never label them true)
-- You're a snowman and it's getting warmer (meter: how much of you is left). Fits 25 Dec.
 - You can see how long everyone has left (a number over every head), then your own drops.
 - You're an imaginary friend and he's growing up (meter: how well he remembers you).
 - You got bitten (meter: how human you are). The people you run to for help run from you.

@@ -1,0 +1,16 @@
+[
+{"id":"HOOK","dur":3.3,"place":"The front garden · 24 December","clock":"15:00","fear":96,"hook":1,"vals":[[-5,100,1],[2.35,96]],"cap":"POV: You're a snowman.|You can feel everything.|It's *getting warmer.*"},
+{"id":"HUG","dur":2.7,"place":"The front garden · 24 December","clock":"15:04","fear":93,"cap":"She built you.|You're her *only friend.*"},
+{"id":"ARM","dur":2.7,"place":"The front garden · 25 December","clock":"09:00","fear":68,"blink":1,"vals":[[0.3,82,0.8],[1.2,68]],"cap":"By morning,|*your arm falls off.*"},
+{"id":"BOYS","dur":3.1,"place":"The front garden · 25 December","clock":"09:20","fear":59,"md":1.75,"cap":"Two boys want to *smash you.*|You can't run."},
+{"id":"GUARD","dur":2.9,"place":"The front garden · 25 December","clock":"09:21","fear":58,"cap":"She's half their size.|She *doesn't move.*"},
+{"id":"TRY","dur":3.3,"place":"The front garden · 25 December","clock":"11:30","fear":39,"vals":[[0.1,41,0.7],[1.1,36,0.5],[2.35,39,0.4]],"clocks":[[1.1,"12:10"],[2.2,"12:45"]],"cap":"She tries everything.|It gives you *3% back.*"},
+{"id":"EYE","dur":2.8,"place":"The front garden · 25 December","clock":"13:30","fear":21,"md":0.5,"cap":"Then your *eye* falls out."},
+{"id":"BYE","dur":3.3,"place":"The front garden · 25 December","clock":"14:40","fear":6,"vals":[[0.3,14,0.9],[1.8,6,0.9]],"cap":"You can't move.|You can't *say goodbye.*"},
+{"id":"RUN","dur":2.5,"place":"The front garden · 25 December","clock":"14:41","fear":3,"cap":"So she grabs|*what's left of you.*"},
+{"id":"PEAS","dur":2.8,"place":"The kitchen · 26 December","clock":"08:00","fear":3,"cap":"You wake up next to|*the frozen peas.*"},
+{"id":"YEARS","dur":3.6,"place":"The kitchen","clock":"IN JULY","fear":3,"clocks":[[1.2,"3 YEARS LATER"],[2.4,"9 YEARS LATER"]],"cap":"She opens the door|*every single day.*"},
+{"id":"DARK","dur":2.7,"place":"The kitchen","clock":"15 YEARS LATER","fear":1,"md":0.9,"cap":"Then one day,|the door *stops opening.*"},
+{"id":"BACK","dur":3.1,"place":"The kitchen · 24 December","clock":"22 YEARS LATER","fear":1,"cap":"Then it does.|She has a *daughter.*"},
+{"id":"NEW","dur":3.5,"place":"The front garden · 24 December","clock":"15:00","fear":100,"vals":[[0.15,100,1.5]],"cap":"You're back.|You can feel *everything.*"}
+]

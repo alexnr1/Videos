@@ -14,5 +14,6 @@ th = '(function(){' + th[:i] + 'window.THREE={' + ','.join(f'{p[-1]}:{p[0]}' for
 font = base64.b64encode(open(f'{N}/@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2', 'rb').read()).decode(); fs = R(f'{E}/../audio/fsched.js'); fs = fs[:fs.index('function scheduleSound')]
 js = [f'const TIMING = {json.dumps(T)}, BEATS = {json.dumps(B)}, METER = {json.dumps(EP.get('meter', {}))}, FONT64 = "{font}", IMAGES = {{}}, NAMES = {{}};', R(f'{E}/core.js'), R(f'{P}/kit.js')] + [R(f'{D}/{j}') for j in EP['js']]
 for j in EP['js']: subprocess.run(['node', '--check', f'{D}/{j}'], check=True)   # syntax errors show at once
+open(f'{D}/build/all.js', 'w').write('\n'.join(js)); subprocess.run(['node', '--check', f'{D}/build/all.js'], check=True)   # names used twice across files show here
 snd = [R(f'{E}/../audio/sound.js'), fs, R(f'{D}/sched.js') if os.path.exists(f'{D}/sched.js') else 'function scheduleSound() {}']
 open(f'{D}/build/ep.html', 'w').write('<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><script>' + th + '</script><script>' + '\n'.join(js) + '</script><script>' + '\n'.join(snd) + '</script></body></html>'); print(f'END {t:.2f}s, {len(B)} beats')
