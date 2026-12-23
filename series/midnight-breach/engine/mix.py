@@ -10,7 +10,7 @@ def cue(x):
     if isinstance(x, (int, float)): return float(x)
     m = re.fullmatch(r'(\w+)((?:[+-][\d.]+)*)', x.replace(' ', '')); assert m and m[1] in T['CUE'], f'sfx.json: unknown cue {x!r}'
     return T['CUE'][m[1]] + sum(float(v) for v in re.findall(r'[+-][\d.]+', m[2]))
-N = int(D * SR) + SR; vo = np.zeros(N, np.float32); el = np.zeros((N, 2), np.float32)
+N = int(D * SR) + SR; vo = np.zeros(N, np.float32); el = np.zeros((N, 2), np.float32); ve = np.zeros((N, 2), np.float32)   # ve: layers with "voice": true (spoken lines), they duck the rest
 with ThreadPoolExecutor(4) as ex:
     V = dict(zip([c['id'] for c in EP['clips']], ex.map(lambda c: load(f"assets/vo/{c['id']}.mp3"), EP['clips'])))
     SF = json.load(open('sfx.json'))
@@ -27,14 +27,14 @@ with ThreadPoolExecutor(4) as ex:
 for p in T['PIECES']:
     x = V[p['clip']][int(p['ss'] * SR):int((p['ss'] + p['len']) * SR)].copy(); f = int(.012 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); a = int(p['at'] * SR); vo[a:a + len(x)] += x[:N - a]
 for s, x in LAY:
-    a = int(cue(s['at']) * SR); x = x[:max(0, N - a)]; p = s.get('pan', 0); el[a:a + len(x), 0] += x * min(1, 1 - p); el[a:a + len(x), 1] += x * min(1, 1 + p)
+    a = int(cue(s['at']) * SR); x = x[:max(0, N - a)]; p = s.get('pan', 0); q = ve if s.get('voice') else el; q[a:a + len(x), 0] += x * min(1, 1 - p); q[a:a + len(x), 1] += x * min(1, 1 + p)
 bed = np.frombuffer(sp.run(['ffmpeg', '-v', 'error', '-i', 'build/bed.wav', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
 fx = el; n = min(len(bed), N); fx[:n] += bed[:n]
 # duck the effects under the voice (fast attack, slow release), soft-limit, sum
-h = int(.01 * SR); e = np.sqrt(np.convolve(np.pad(vo ** 2, (0, -len(vo) % h)).reshape(-1, h).mean(1), np.ones(3) / 3, 'same')); g = np.empty_like(e); cur = 1.0
+h = int(.01 * SR); vs = vo + ve.mean(1); e = np.sqrt(np.convolve(np.pad(vs ** 2, (0, -len(vs) % h)).reshape(-1, h).mean(1), np.ones(3) / 3, 'same')); g = np.empty_like(e); cur = 1.0
 for i, v in enumerate(e):
     tgt = 1.0 if v < .012 else max(.34, (.012 / v) ** .45); cur += (tgt - cur) * (.5 if tgt < cur else .035); g[i] = cur
-fx *= np.repeat(g, h)[:N, None]; fx = np.tanh(fx * 1.15) / 1.15
+fx *= np.repeat(g, h)[:N, None]; fx = fx + ve; fx = np.tanh(fx * 1.15) / 1.15
 mix = (fx + vo[:, None] * EP.get('voice_gain', 1.5))[:int(D * SR)]; fo = int(.5 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
 sp.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', 'build/raw.wav'], input=mix.astype(np.float32).tobytes(), check=True)
 j = sp.run(['ffmpeg', '-hide_banner', '-i', 'build/raw.wav', '-af', 'loudnorm=I=-14.5:TP=-2.6:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j = json.loads(j[j.rindex('{'):j.rindex('}') + 1])

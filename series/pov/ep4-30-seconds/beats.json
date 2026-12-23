@@ -1,0 +1,123 @@
+[
+{
+"id": "HOOK",
+"dur": 3.4,
+"place": "The bus home · 24 December",
+"clock": "18:30",
+"fear": 50,
+"cap": "POV: You can see how long|everyone has left.|Your bus just got *30 seconds.*",
+"hook": 1
+},
+{
+"id": "OUT",
+"dur": 2.5,
+"place": "The bus home · 24 December",
+"clock": "18:30",
+"fear": 50,
+"cap": "Everyone outside is fine.|It's *this bus.*"
+},
+{
+"id": "RUN",
+"dur": 2.4,
+"place": "The bus home · 24 December",
+"clock": "18:30",
+"fear": 50,
+"cap": "You have to find out|*why.*"
+},
+{
+"id": "WAKE",
+"dur": 2.7,
+"place": "The bus home · 24 December",
+"clock": "18:30",
+"fear": 50,
+"cap": "The driver is *asleep.*|You wake him up."
+},
+{
+"id": "STILL",
+"dur": 2.3,
+"place": "The bus home · 24 December",
+"clock": "18:30",
+"fear": 50,
+"cap": "But the numbers|*don't stop.*"
+},
+{
+"id": "TRAIN",
+"dur": 2.6,
+"place": "The bus home · 24 December",
+"clock": "18:30",
+"fear": 50,
+"cap": "He hits the brakes.|*Ice.*"
+},
+{
+"id": "PULL",
+"dur": 2.6,
+"place": "The bus home · 24 December",
+"clock": "18:30",
+"fear": 50,
+"cap": "So you pull|*everything.*"
+},
+{
+"id": "STOP",
+"dur": 2.9,
+"place": "The bus home · 24 December",
+"clock": "18:30",
+"fear": 50,
+"cap": "It stops. Everyone gets|*their years back.*"
+},
+{
+"id": "OFF",
+"dur": 2.7,
+"place": "The level crossing · 24 December",
+"clock": "18:31",
+"fear": 50,
+"cap": "You get off to breathe.|Why is *she staring?*"
+},
+{
+"id": "SELF",
+"dur": 2.6,
+"place": "The level crossing · 24 December",
+"clock": "18:31",
+"fear": 50,
+"cap": "Then you see|*your own.*"
+},
+{
+"id": "RAILS",
+"dur": 2.3,
+"place": "The level crossing · 24 December",
+"clock": "18:31",
+"fear": 50,
+"cap": "You're standing on|*the tracks.*"
+},
+{
+"id": "GRAB",
+"dur": 2.6,
+"place": "The level crossing · 24 December",
+"clock": "18:31",
+"fear": 50,
+"cap": "Somebody|*grabs you.*"
+},
+{
+"id": "PAST",
+"dur": 2.5,
+"place": "The level crossing · 24 December",
+"clock": "18:31",
+"fear": 50,
+"cap": "One second *left.*"
+},
+{
+"id": "KNOW",
+"dur": 2.9,
+"place": "The level crossing · 24 December",
+"clock": "18:31",
+"fear": 50,
+"cap": "She was never looking at you.|She was *reading your number.*"
+},
+{
+"id": "NEXT",
+"dur": 3.4,
+"place": "The 19:10 bus · 24 December",
+"clock": "19:10",
+"fear": 50,
+"cap": "So you both take|*the next bus.*"
+}
+]
