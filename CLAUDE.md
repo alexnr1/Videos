@@ -134,6 +134,9 @@ second-person slow-burn story, one half-worn rule, captions 1–3 words with one
 twist ending, next episode's reel straight after. Breakdown: `series/midnight-breach/FORMAT.md`. Before building an episode,
 write its shot list against the reference and get the user's OK.
 
+**POV true stories** (`series/pov/`, reference H) are the newest format and the user loves the look (23 Dec 2026: "this might be our new type of format").
+Use its kit for new POV episodes: inked 3D, your own hands in frame, true and sourced history or science, 55-65 s, no narrator.
+
 ## Extra video skills (added Dec 2026, in `.claude/skills/`)
 Project skills that load in every session from this repo. Our rules above still win: no Pollinations, paid image/video
 generation only with the user's OK, voice from ElevenLabs/Chatterbox, test frames first.
