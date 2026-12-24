@@ -20,4 +20,5 @@ Main source: Snow, *On the Mode of Communication of Cholera*, 2nd ed. 1855, http
 - The start: a five-month-old baby at 40 Broad Street. Her mother washed the dirty nappies and threw the water down a drain less than three feet from the well; the brickwork leaked (same UCLA page, Rev. Henry Whitehead's work). On 8 September, the day the handle came off, the baby's father fell ill in the same house.
 - Afterwards officials put the handle back and rejected Snow's idea (same Wikipedia page).
 - **Honest limits, say them in the description:** the outbreak was already falling when the handle came off, because three quarters of the people had fled.
-- **Imagined:** the exact spoken words, the germs' faces, the neighbour.
+- The baby fell ill on 28 August (same UCLA page; one line there says the 24th). The mother washed in her kitchen and emptied the pails into a sink piped to the cesspool in front of the house; the video shows the washing outside, next to the pump, so viewers can spot it.
+- **Imagined:** the exact spoken words, the germs' faces, the neighbour, the washing tub standing by the pump.
