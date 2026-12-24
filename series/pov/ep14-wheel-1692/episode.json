@@ -1,0 +1,18 @@
+{
+ "slug": "pov-wheel-1692",
+ "title": "POV: THE WHEEL PICKS A YEAR (1692)",
+ "js": [
+  "../lib.js",
+  "../shots.js",
+  "world.js",
+  "story.js"
+ ],
+ "fps": 30,
+ "clips": [],
+ "key": [],
+ "silence_ok": [],
+ "meter": {
+  "name": "WITCH",
+  "sub": ""
+ }
+}

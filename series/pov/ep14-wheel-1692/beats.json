@@ -1,0 +1,184 @@
+[
+ {
+  "id": "HOOK",
+  "dur": 3.4,
+  "place": "NOWHERE",
+  "clock": "SPIN 1",
+  "fear": 50,
+  "cap": "POV: The wheel picks a year.|*You have to survive it.*",
+  "hook": 1,
+  "nometer": true
+ },
+ {
+  "id": "WAKE",
+  "dur": 2.8,
+  "place": "SALEM, 1692",
+  "clock": "9:14 PM",
+  "fear": 50,
+  "cap": "1692. Salem.|*They hunt witches here.*",
+  "blink": true
+ },
+ {
+  "id": "HOOD",
+  "dur": 3.2,
+  "place": "SALEM, 1692",
+  "clock": "9:15 PM",
+  "fear": 50,
+  "cap": "You're still wearing|*your hoodie.*"
+ },
+ {
+  "id": "PHONE",
+  "dur": 3.2,
+  "place": "SALEM, 1692",
+  "clock": "9:16 PM",
+  "fear": 50,
+  "cap": "And your phone|*has 4% left.*"
+ },
+ {
+  "id": "SCREAM",
+  "dur": 2.6,
+  "place": "SALEM, 1692",
+  "clock": "9:17 PM",
+  "fear": 50,
+  "cap": "One scream|*wakes the whole village.*"
+ },
+ {
+  "id": "RUN",
+  "dur": 3.0,
+  "place": "SALEM, 1692",
+  "clock": "9:18 PM",
+  "fear": 50,
+  "cap": "*You run.*"
+ },
+ {
+  "id": "CAT",
+  "dur": 2.8,
+  "place": "A KITCHEN",
+  "clock": "9:31 PM",
+  "fear": 50,
+  "cap": "You hide in a kitchen.|*A black cat loves you.*"
+ },
+ {
+  "id": "BROOM",
+  "dur": 3.0,
+  "place": "A KITCHEN",
+  "clock": "9:32 PM",
+  "fear": 50,
+  "cap": "You grab a weapon.|*It's a broom.*"
+ },
+ {
+  "id": "DOOR",
+  "dur": 3.0,
+  "place": "A KITCHEN",
+  "clock": "9:33 PM",
+  "fear": 50,
+  "cap": "This does not|*look good.*"
+ },
+ {
+  "id": "JAIL",
+  "dur": 3.0,
+  "place": "THE JAIL",
+  "clock": "11:50 PM",
+  "fear": 50,
+  "cap": "Now you're in jail.|*She's done this before.*"
+ },
+ {
+  "id": "JUDGE",
+  "dur": 3.0,
+  "place": "THE COURT",
+  "clock": "2:05 AM",
+  "fear": 50,
+  "cap": "The judge has|*one question.*"
+ },
+ {
+  "id": "BORN",
+  "dur": 3.0,
+  "place": "THE COURT",
+  "clock": "2:06 AM",
+  "fear": 50,
+  "cap": "You tell|*the truth.*"
+ },
+ {
+  "id": "POND",
+  "dur": 2.8,
+  "place": "THE POND",
+  "clock": "4:40 AM",
+  "fear": 50,
+  "cap": "If you float,|*you're a witch.*"
+ },
+ {
+  "id": "SINK",
+  "dur": 3.2,
+  "place": "UNDER THE POND",
+  "clock": "4:41 AM",
+  "fear": 50,
+  "cap": "If you sink, you're innocent.|*And dead.*"
+ },
+ {
+  "id": "FLOAT",
+  "dur": 2.8,
+  "place": "THE POND",
+  "clock": "4:42 AM",
+  "fear": 50,
+  "cap": "Your hoodie|*floats.*"
+ },
+ {
+  "id": "POST",
+  "dur": 3.0,
+  "place": "THE HILL",
+  "clock": "5:57 AM",
+  "fear": 50,
+  "cap": "They tie you up.|*Sunrise is in 3 minutes.*"
+ },
+ {
+  "id": "ALARM",
+  "dur": 3.2,
+  "place": "THE HILL",
+  "clock": "5:58 AM",
+  "fear": 50,
+  "cap": "Then your phone alarm|*goes off.*"
+ },
+ {
+  "id": "GIRL",
+  "dur": 3.2,
+  "place": "THE HILL",
+  "clock": "5:59 AM",
+  "fear": 50,
+  "cap": "One person|*doesn't run.*"
+ },
+ {
+  "id": "BLAME",
+  "dur": 3.4,
+  "place": "THE HILL",
+  "clock": "5:59 AM",
+  "fear": 50,
+  "cap": "The same wheel|*sent her here too.*"
+ },
+ {
+  "id": "SUN",
+  "dur": 2.8,
+  "place": "THE HILL",
+  "clock": "6:00 AM",
+  "fear": 50,
+  "cap": "You survived.|*So you spin again.*",
+  "nometer": true
+ },
+ {
+  "id": "SAME",
+  "dur": 3.0,
+  "place": "NOWHERE",
+  "clock": "SPIN 2",
+  "fear": 50,
+  "cap": "1692.|*Again.*",
+  "nometer": true
+ },
+ {
+  "id": "END",
+  "dur": 4.0,
+  "place": "SALEM, 1692",
+  "clock": "9:14 PM",
+  "fear": 50,
+  "cap": "Someone new wakes up.|*You know what to do.*",
+  "blink": true
+ }
+]
