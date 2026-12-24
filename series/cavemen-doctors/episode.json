@@ -450,5 +450,87 @@
   "SEVENTY",
   "THIRTY",
   "EVERYBODY"
+ ],
+ "shorts": [
+  {
+   "id": "rakus",
+   "fit": 1,
+   "from": "a5",
+   "to": "C2-0.1",
+   "top": [
+    "THIS APE KNOWS",
+    "MEDICINE"
+   ]
+  },
+  {
+   "id": "dentist",
+   "fit": 1,
+   "from": "b2",
+   "to": "b8-0.1",
+   "top": [
+    "THE 59,000 YEAR OLD",
+    "DENTIST"
+   ]
+  },
+  {
+   "id": "filling",
+   "fit": 1,
+   "from": "b8",
+   "to": "C3-0.1",
+   "top": [
+    "A FILLING MADE OF",
+    "ROAD"
+   ]
+  },
+  {
+   "id": "teeth",
+   "fit": 1,
+   "from": "c2",
+   "to": "C4-0.1",
+   "top": [
+    "THE ANSWER WAS STUCK",
+    "TO THEIR TEETH"
+   ]
+  },
+  {
+   "id": "lunch",
+   "fit": 1,
+   "from": "d3",
+   "to": "d8-0.1",
+   "top": [
+    "HE SHOULD HAVE BEEN",
+    "LUNCH"
+   ]
+  },
+  {
+   "id": "tina",
+   "fit": 1,
+   "from": "EARB",
+   "to": "C5-0.1",
+   "top": [
+    "THE KINDEST THING",
+    "CAVEMEN DID"
+   ]
+  },
+  {
+   "id": "hole",
+   "fit": 1,
+   "from": "e1",
+   "to": "C6-0.1",
+   "top": [
+    "1,000 SKULLS WITH A",
+    "HOLE IN THE HEAD"
+   ]
+  },
+  {
+   "id": "leg",
+   "fit": 1,
+   "from": "f2",
+   "to": "g1-0.1",
+   "top": [
+    "THE 31,000 YEAR OLD",
+    "OPERATION"
+   ]
+  }
  ]
 }

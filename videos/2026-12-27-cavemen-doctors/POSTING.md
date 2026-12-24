@@ -43,7 +43,7 @@ Sources
 | Sun 27, 20:00 | `...-leg-9x16.mp4` | The 31,000 Year Old Operation 🦴 #shorts |
 | Mon 28, 12:00 | `...-dentist-9x16.mp4` | The 59,000 Year Old Dentist 🦷 #shorts |
 | Mon 28, 20:00 | `...-rakus-9x16.mp4` | This Ape Knows Medicine 🦧 #shorts |
-| Tue 29, 12:00 | `...-hole-9x16.mp4` | They Cured It With A Hole In The Head 💀 #shorts |
+| Tue 29, 12:00 | `...-hole-9x16.mp4` | Why 1,000 Skulls Have A Hole In Them 💀 #shorts |
 | Tue 29, 20:00 | `...-lunch-9x16.mp4` | He Should Have Been Lunch 🐻 #shorts |
 | Wed 30, 12:00 | `...-filling-9x16.mp4` | A Filling Made Of Road 🛣️ #shorts |
 | Wed 30, 20:00 | `...-teeth-9x16.mp4` | The Answer Was Stuck To Their Teeth 🌼 #shorts |
