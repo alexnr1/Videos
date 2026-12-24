@@ -23,6 +23,7 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 3. `ep3-snowman`: made up. 42 s, 14 beats, five short spoken lines. The carrot in frame one is thrown in again in the last frame, 22 years later, by her daughter (`carrotIn(t, k)`, k = 0 is the first frame, so the loop matches exactly).
 4. `ep4-30-seconds`: made up. 40 s, 15 beats, four short spoken lines. The countdown runs in real time (`T0` = 0:30) and the clock in the music ticks exactly on it. Clue in frame one: the girl looks above your head, at your number. The last frame is the first frame, so it loops.
 5. `ep5-titanic`: true, every spoken line is from the 1912 inquiries. 41 s, 15 beats. Meter in metres to the iceberg, then `HIT`, a green `SAFE`, then red hours until it sinks. Clue in frame one: the box marked GLASSES is empty. New tools in its `world.js`: `strip()` (hulls, decks, boats from two edge lines), `rock()` (faceted ice with a random shade per face), point stars, a water `jet`, oars, lifebelts.
+6. `ep6-smallpox`: true (James Phipps, Edward Jenner); the jam and the exact words are imagined. 40 s, 15 beats. The meter changes job in every scene (people left, milkmaids who catch it, how you feel, spots on you, % cow, countries). The last shot is the first shot again 39 years earlier, so it loops. New tools: `cowRig()` (tongue, ears, eyelids), `horn()`, `georgian()` (18th-century clothes, real combed hair through `locks`), `bare()` (your own arm across the frame with marks on it), `LAN()` (a blade held between two points), a globe with pins, `ghost()`.
 
 ## Results (POV beats every other format so far)
 - Ep 2 rabies, about 3 hours after posting (23 Dec): Instagram 8K views, 312 likes, 37 poll answers; TikTok 1,125 views, while the five videos around it had 197-432.
@@ -54,5 +55,5 @@ The first Titanic cut opened on a perfect frame and then stood still for 3 secon
 - You're a dog home alone (meter: how sure you are they're coming back).
 
 ## True ideas (check the facts first)
-The lookout on the Titanic is made (ep 5). Next, straight from the rabies comments: **"You're 8. It's 1796. The doctor is about to give you smallpox on purpose."** (James Phipps and Edward Jenner). Also John Snow and the cholera pump, 1854.
+The Titanic lookout (ep 5) and smallpox 1796 (ep 6) are made. Next: **John Snow and the cholera pump, 1854**; the Black Death or the Great Plague; the first penicillin patient.
 The last hour of Pompeii; the Halifax explosion telegraph operator (1917); a ship's cook on Shackleton's *Endurance*; Typhoid Mary (you feel fine, everyone you cook for gets sick); scurvy at sea; Phineas Gage; the first person to get insulin is reference H's story, so not that one.

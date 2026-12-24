@@ -13,6 +13,6 @@ True story: James Phipps, 8, the gardener's son, and Dr Edward Jenner. 41 s, 15 
 - 1757: an 8-year-old boy was given smallpox (the old method, inoculation) in Gloucestershire, had a mild case and was immune: Edward Jenner. Riedel 2005: https://pmc.ncbi.nlm.nih.gov/articles/PMC1200696/ (Children were kept in "inoculation stables".)
 - Smallpox killed about 3 in 10 (CDC); Riedel gives 20-60%. Milkmaids "never" catching it was a common country belief, so we say "milkmaids say".
 - 1802: James Gillray's cartoon shows vaccinated people sprouting cows.
-- 1967: 31 countries still had it. Last natural case: Somalia, 1977. Declared gone 8 May 1980 (WHO).
+- 1967: 31 countries or territories still had it (WHO history by Fenner et al., ch. 10: https://biotech.law.lsu.edu/blaw/bt/smallpox/who/red-book/Chp%2010%20-%20517-538.pdf). Last natural case: Somalia, 1977. Declared gone 8 May 1980 (WHO).
 - Left out: "he was tested 20 more times" (only one weak source) and "Jenner was the first" (Benjamin Jesty did it in 1774).
 - **Imagined:** the jam, "Is it safe?", the exact spoken words, faces. The description says so.
