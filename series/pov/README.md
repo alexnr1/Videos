@@ -70,9 +70,8 @@ The first Titanic cut opened on a perfect frame and then stood still for 3 secon
 
 ## Made-up ideas (allowed since 23 Dec; never label them true)
 - You're an imaginary friend and he's growing up (meter: how well he remembers you).
-- You got bitten (meter: how human you are). The people you run to for help run from you.
 - You're a dog home alone (meter: how sure you are they're coming back).
 
 ## True ideas (check the facts first)
-The Titanic lookout (ep 5), smallpox 1796 (ep 6) and cholera 1854 (ep 7) are made. The plague (Eyam 1666, ep 8) Pompeii (ep 9) and the first penicillin patient (ep 10) are made too. Next: Typhoid Mary, scurvy, Phineas Gage, or a made-up one (you got bitten: the people you run to run from you). After several sad or historical ones in a row, make the next one funny or made-up, and don't end it in "you die".
-The last hour of Pompeii; the Halifax explosion telegraph operator (1917); a ship's cook on Shackleton's *Endurance*; Typhoid Mary (you feel fine, everyone you cook for gets sick); scurvy at sea; Phineas Gage; the first person to get insulin is reference H's story, so not that one.
+The Titanic lookout (ep 5), smallpox 1796 (ep 6) and cholera 1854 (ep 7) are made. The plague (Eyam 1666, ep 8) Pompeii (ep 9) and the first penicillin patient (ep 10) are made too, and so are Bitten on New Year's Eve (ep 11, made up), Typhoid Mary (ep 12) and Tutankhamun's tomb (ep 13). Next: scurvy, Phineas Gage, or a made-up one. After several sad or historical ones in a row, make the next one funny or made-up, and don't end it in "you die".
+The last hour of Pompeii; the Halifax explosion telegraph operator (1917); a ship's cook on Shackleton's *Endurance*; scurvy at sea; Phineas Gage; the first person to get insulin is reference H's story, so not that one.
