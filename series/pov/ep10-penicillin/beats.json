@@ -1,0 +1,107 @@
+[
+ {
+  "id": "HOOK",
+  "dur": 3.4,
+  "place": "OXFORD, ENGLAND · 1941",
+  "clock": "12 FEBRUARY",
+  "fear": 50,
+  "cap": "POV: 1941.|You have a scratch.|*It's killing you.*",
+  "hook": 1
+ },
+ {
+  "id": "GROW",
+  "dur": 2.7,
+  "place": "OXFORD, ENGLAND · 1941",
+  "clock": "THE LAB",
+  "fear": 50,
+  "cap": "The medicine is *mould.*|They grow it in *bedpans.*"
+ },
+ {
+  "id": "FIGHT",
+  "dur": 3.0,
+  "place": "INSIDE YOU",
+  "clock": "12 FEBRUARY",
+  "fear": 50,
+  "cap": "You're the first person|*it ever tries to cure.*"
+ },
+ {
+  "id": "EAT",
+  "dur": 2.7,
+  "place": "OXFORD, ENGLAND · 1941",
+  "clock": "13 FEBRUARY",
+  "fear": 50,
+  "cap": "Next day,|*you're eating.*"
+ },
+ {
+  "id": "EMPTY",
+  "dur": 2.4,
+  "place": "OXFORD, ENGLAND · 1941",
+  "clock": "DAY 5",
+  "fear": 50,
+  "cap": "*The jar is empty.*"
+ },
+ {
+  "id": "WEE",
+  "dur": 3.0,
+  "place": "OXFORD, ENGLAND · 1941",
+  "clock": "DAY 5",
+  "fear": 50,
+  "cap": "But most of it comes out|*in your wee.*"
+ },
+ {
+  "id": "BIKE",
+  "dur": 3.3,
+  "place": "OXFORD, ENGLAND · 1941",
+  "clock": "DAY 5, 22:40",
+  "fear": 50,
+  "cap": "So they cycle it|*back to the lab.*"
+ },
+ {
+  "id": "AGAIN",
+  "dur": 2.5,
+  "place": "OXFORD, ENGLAND · 1941",
+  "clock": "DAY 5, MIDNIGHT",
+  "fear": 50,
+  "cap": "They clean it.|*You get it again.*"
+ },
+ {
+  "id": "LOSE",
+  "dur": 2.8,
+  "place": "INSIDE YOU",
+  "clock": "EARLY MARCH",
+  "fear": 50,
+  "cap": "It isn't enough.|*They come back.*"
+ },
+ {
+  "id": "GONE",
+  "dur": 3.2,
+  "place": "OXFORD, ENGLAND · 1941",
+  "clock": "15 MARCH",
+  "fear": 50,
+  "cap": "You almost made it.|*The medicine ran out.*"
+ },
+ {
+  "id": "MELON",
+  "dur": 2.9,
+  "place": "PEORIA, USA · 1943",
+  "clock": "THE MARKET",
+  "fear": 50,
+  "cap": "Two years later,|*one mouldy melon.*"
+ },
+ {
+  "id": "PILL",
+  "dur": 3.3,
+  "place": "YOUR DOCTOR",
+  "clock": "TODAY",
+  "fear": 50,
+  "cap": "Now a scratch|*is just a scratch.*"
+ },
+ {
+  "id": "END",
+  "dur": 2.2,
+  "place": "OXFORD, ENGLAND · 1941",
+  "clock": "BED 1",
+  "fear": 50,
+  "cap": "*You were the first.*"
+ }
+]
