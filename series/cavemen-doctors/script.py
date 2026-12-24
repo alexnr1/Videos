@@ -8,7 +8,7 @@ L = [
  ('h3', .5, "And the strangest part? The child lived."), ('h4', .45, "For at least six more years. No hospital. No soap. No doctor."),
  ('h5', .5, "So how did cavemen survive without doctors? There's only one way to find out."), ('h6', .3, "You're about to be the patient."),
  # 1 the cut
- ('a1', 2.7, "Day one. You've been in the Stone Age for nine seconds, and you've already fallen over."), ('a2', .4, "It's only a cut. At home, you'd get a plaster. Maybe one with a dinosaur on it."),
+ ('a1', 3.7, "Day one. You've been in the Stone Age for nine seconds, and you've already fallen over."), ('a2', .4, "It's only a cut. At home, you'd get a plaster. Maybe one with a dinosaur on it."),
  ('a3', .5, "But out here, a small cut is a door. And look who's waiting outside."), ('a4', .7, "Without antibiotics, one infected scratch can kill you. So what do you do?"),
  ('a5', .6, "Well, in twenty twenty two, scientists in Sumatra were watching a wild orangutan called Rakus. He had a nasty wound on his face.", "Well, in twenty twenty two, scientists in Sumatra were watching a wild orangutan called Rakoos. He had a nasty wound on his face."),
  ('a6', .4, "He picked the leaves of one particular vine. He chewed them up. And he dabbed the juice on the wound."), ('a7', .4, "Then he covered it with the mush. Like a plaster."),
@@ -56,11 +56,12 @@ L = [
 
 
 
+SHORTS = [{'id': 'rakus', 'fit': 1, 'from': 'a5', 'to': 'C2-0.1', 'top': ['THIS APE KNOWS', 'MEDICINE']}, {'id': 'dentist', 'fit': 1, 'from': 'b2', 'to': 'b8-0.1', 'top': ['THE 59,000 YEAR OLD', 'DENTIST']}, {'id': 'filling', 'fit': 1, 'from': 'b8', 'to': 'C3-0.1', 'top': ['A FILLING MADE OF', 'ROAD']}, {'id': 'teeth', 'fit': 1, 'from': 'c2', 'to': 'C4-0.1', 'top': ['THE ANSWER WAS STUCK', 'TO THEIR TEETH']}, {'id': 'lunch', 'fit': 1, 'from': 'd3', 'to': 'd8-0.1', 'top': ['HE SHOULD HAVE BEEN', 'LUNCH']}, {'id': 'tina', 'fit': 1, 'from': 'EARB', 'to': 'C5-0.1', 'top': ['THE KINDEST THING', 'CAVEMEN DID']}, {'id': 'hole', 'fit': 1, 'from': 'e1', 'to': 'C6-0.1', 'top': ['CURED BY A', 'HOLE IN THE HEAD']}, {'id': 'leg', 'fit': 1, 'from': 'f2', 'to': 'g1-0.1', 'top': ['THE 31,000 YEAR OLD', 'OPERATION']}]
 if __name__ == '__main__':
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     E = json.load(open('episode.json')) if os.path.exists('episode.json') else {}
     E['clips'] = [{'id': x[0], 'gap': x[1], 'text': x[2]} for x in L]
-    E.update({'slug': 'how-cavemen-survived-without-doctors', 'title': 'HOW DID CAVEMEN SURVIVE WITHOUT DOCTORS?', 'size': [1920, 1080], 'rigs': [], 'js': ['../inside-your-body/cast.js', '../cavemen-winter/world.js', 'world.js', 'story1.js', 'story2.js'], 'voice_gain': 1.8, 'whisper': 'small.en', 'whisper_ok': [], 'loud_at': {}, 'fps': 30, 'tail': 7, 'preset': 'fast', 'max_mb': 92, 'peak': 0.6, 'key': ['CUT', 'STONE', 'LIVED', 'DOCTOR', 'DOCTORS', 'PATIENT', 'KILL', 'ORANGUTAN', 'LEAVES', 'PLASTER', 'TOOTH', 'DRILLED', 'BITUMEN', 'HAIR', 'TOOTHPICK', 'PENICILLIN', 'ASPIRIN', 'POPLAR', 'TEETH', 'SHANIDAR', 'BLIND', 'BEAR', 'FORTIES', 'TINA', 'PERSON', 'HOLE', 'SKULLS', 'BONE', 'CROCODILE', 'INFECTION', 'BLOOD', 'LEG', 'SEVENTY', 'THIRTY', 'EVERYBODY']})
+    E.update({'slug': 'how-cavemen-survived-without-doctors', 'title': 'HOW DID CAVEMEN SURVIVE WITHOUT DOCTORS?', 'size': [1920, 1080], 'rigs': [], 'js': ['../inside-your-body/cast.js', '../cavemen-winter/world.js', 'world.js', 'story1.js', 'story2.js'], 'voice_gain': 1.8, 'whisper': 'small.en', 'whisper_ok': [], 'loud_at': {}, 'fps': 30, 'shorts': SHORTS, 'tail': 9, 'preset': 'fast', 'max_mb': 92, 'peak': 0.6, 'key': ['CUT', 'STONE', 'LIVED', 'DOCTOR', 'DOCTORS', 'PATIENT', 'KILL', 'ORANGUTAN', 'LEAVES', 'PLASTER', 'TOOTH', 'DRILLED', 'BITUMEN', 'HAIR', 'TOOTHPICK', 'PENICILLIN', 'ASPIRIN', 'POPLAR', 'TEETH', 'SHANIDAR', 'BLIND', 'BEAR', 'FORTIES', 'TINA', 'PERSON', 'HOLE', 'SKULLS', 'BONE', 'CROCODILE', 'INFECTION', 'BLOOD', 'LEG', 'SEVENTY', 'THIRTY', 'EVERYBODY']})
     import cuelist; json.dump(cuelist.CUES, open('cues.json', 'w'), indent=0)
     json.dump(E, open('episode.json', 'w'), indent=1)
     REF = '/home/user/Videos/work/tts/refs/bm_fable.wav'

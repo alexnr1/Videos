@@ -1,0 +1,9 @@
+// node thumb.mjs <out.png>   1280x720 thumbnail: the dentist and you. Bottom right stays free (duration badge).
+import { open } from '../midnight-breach/engine/browser.mjs'; import fs from 'fs'; const { b, p, errs } = await open(process.cwd());
+const u = await p.evaluate(() => { window.NOCAP = true; __frame(0); const t = 2.2; flat(); C.save(); C.translate(0, -120); clinic(t, { k: 'dusk', fx: -400 }); C.restore(); flat(); C.fillStyle = rad(960, 560, 1150, 'rgba(255,150,60,.28)', 'rgba(30,8,20,.15)', 'rgba(6,2,10,.6)'); C.fillRect(0, 0, W, H);
+  const lg = { a: '#ffc060' }; F_(t, 500, 1730, 1.8, { ...NEO, m: 'grin', brow: -.55, look: [9, 2], L: [-180, -340], R: [215, -545] }, lg); K_(t, 1430, 1810, 2.05, hurt(2, { m: 'mO', wide: 1.4, pup: .5, brow: 1, look: [-9, 0], L: [-160, -240], R: [160, -240] }), { ...lg, fx: -8 });
+  G(930, 730, 1.0, 0, () => { ink(oval(-40, 40, 92, 84), rad(-60, 10, 120, '#f0b080', '#c07a50'), 12); G(20, -20, 1.32, 4, () => { ink(poly([[-60, -44], [40, -52], [210, -4], [36, 44], [-60, 40]]), lin(0, -50, 0, 50, '#e8f0f8', '#8a98a8', '#444e5c'), 9); line('M-40,-20 L60,-26 L190,-4 M-40,16 L50,14', 6, '#ffffff', .7); }); for (let i = 0; i < 3; i++) ink(oval(-40 + i * 6, -14 + i * 44, 50, 24), '#e8a478', 9); }); star(1222, 726, 55);
+  function star(x, y, r) { glow(x, y, 180, '#fff4c0', .7); C.fillStyle = '#fff'; C.fill(poly([[x, y - r], [x + 10, y - 10], [x + r, y], [x + 10, y + 10], [x, y + r], [x - 10, y + 10], [x - r, y], [x - 10, y - 10]])); }
+  G(960, 190, 1, -3, () => txt('OPEN WIDE!', 0, 80, 262, '#ffe05a', { sw: 40 }));
+  const k = mk(1280, 720); k.drawImage(MAIN.canvas, 0, 0, 1280, 720); return k.canvas.toDataURL('image/png').split(',')[1]; });
+fs.writeFileSync(process.argv[2], Buffer.from(u, 'base64')); console.log('thumb', errs.length ? errs : 'ok'); await b.close();

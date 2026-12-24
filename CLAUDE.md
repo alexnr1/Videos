@@ -57,7 +57,7 @@ call). ElevenLabs images/video need the user's OK first (credits); see Visuals.
 - Check every clip word by word with local `faster-whisper`. Check credits with `account_get_usage` before a batch.
 - The free local **Chatterbox** voice (`work/tts/cbgen.py`, venv `work/tts/cb`) is still fine for other series.
 - Never call Google/Gemini TTS or Pollinations.
-- Long 16:9 explainers use the free local voice (set-up: `series/cavemen-winter/voice/README.md`), so credits stay for the short videos.
+- Long 16:9 explainers use the free local voice (set-up: `series/cavemen-winter/voice/README.md`), so credits stay for the short videos **No ElevenLabs at all for long videos, sound effects included** (user, 24 Dec 2026): make the sounds and music in code.
 
 ## Detail: a lot of it, every video (user, Dec 2026)
 Every scene gets rich detail: textured walls and floors, props, lighting (glows, cast shadows, rim light), weather and

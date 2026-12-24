@@ -32,7 +32,7 @@
   },
   {
    "id": "a1",
-   "gap": 2.7,
+   "gap": 3.7,
    "text": "Day one. You've been in the Stone Age for nine seconds, and you've already fallen over."
   },
   {
@@ -410,7 +410,7 @@
  "whisper_ok": [],
  "loud_at": {},
  "fps": 30,
- "tail": 7,
+ "tail": 9,
  "preset": "fast",
  "max_mb": 92,
  "peak": 0.6,
