@@ -46,7 +46,7 @@
   "place": "THE TOMB",
   "clock": "NEXT MORNING",
   "fear": 50,
-  "cap": "So you hide the hole|*with a basket.*"
+  "cap": "So you cover the hole.|*And act normal.*"
  },
  {
   "id": "MOSQ",
