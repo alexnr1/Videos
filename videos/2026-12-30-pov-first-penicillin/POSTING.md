@@ -24,11 +24,11 @@ The mouldy melon: https://en.wikipedia.org/wiki/History_of_penicillin
 
 ## TikTok
 **Title:** POV: it's 1941 and a scratch is killing you 💉
-they got the medicine back from WHERE 😭 Follow: a new POV every day
+they got the medicine back from WHERE 😭 Follow: tomorrow you get bitten on New Year's Eve 🧟
 #pov #history #medicine #truestory #fyp
 
 ## Instagram
-True story. The cure ran out, so they went and got it back 🚲💛 Follow: a new POV every day
+True story. The cure ran out, so they went and got it back 🚲💛 Follow: tomorrow you get bitten on New Year's Eve 🧟
 #pov #history #truestory #medicine #reels
 
 **Poll:** The medicine only worked on mice so far. You...

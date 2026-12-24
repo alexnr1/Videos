@@ -1,0 +1,18 @@
+{
+ "slug": "pov-typhoid-mary-1906",
+ "title": "POV: 1906. EVERYONE WHO EATS YOUR COOKING GETS SICK",
+ "js": [
+  "../lib.js",
+  "../shots.js",
+  "world.js",
+  "story.js"
+ ],
+ "fps": 30,
+ "clips": [],
+ "key": [],
+ "silence_ok": [],
+ "meter": {
+  "name": "SICK",
+  "sub": ""
+ }
+}

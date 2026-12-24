@@ -1,0 +1,179 @@
+[
+ {
+  "id": "HOOK",
+  "dur": 3.4,
+  "place": "LONG ISLAND",
+  "clock": "AUGUST 1906",
+  "fear": 50,
+  "cap": "POV: 1906. Everyone who|eats your cooking|*gets sick.*",
+  "hook": 1
+ },
+ {
+  "id": "FINE",
+  "dur": 2.4,
+  "place": "THE KITCHEN",
+  "clock": "AUGUST 1906",
+  "fear": 50,
+  "cap": "But you feel|*perfectly fine.*"
+ },
+ {
+  "id": "PEACH",
+  "dur": 3.0,
+  "place": "THE KITCHEN",
+  "clock": "AUGUST 1906",
+  "fear": 50,
+  "cap": "Your best dish:|*peach ice cream.*"
+ },
+ {
+  "id": "MOVE",
+  "dur": 3.2,
+  "place": "NEW YORK",
+  "clock": "1900 - 1907",
+  "fear": 50,
+  "cap": "People get sick.|*You find a new kitchen.*"
+ },
+ {
+  "id": "SOPER",
+  "dur": 3.2,
+  "place": "PARK AVENUE",
+  "clock": "EARLY 1907",
+  "fear": 50,
+  "cap": "Then a stranger|*works it out.*"
+ },
+ {
+  "id": "JAR",
+  "dur": 3.0,
+  "place": "PARK AVENUE",
+  "clock": "EARLY 1907",
+  "fear": 50,
+  "cap": "He wants your poo|*in a jar.*"
+ },
+ {
+  "id": "FORK",
+  "dur": 3.2,
+  "place": "PARK AVENUE",
+  "clock": "EARLY 1907",
+  "fear": 50,
+  "cap": "So you chase him|*with a fork.*"
+ },
+ {
+  "id": "COPS",
+  "dur": 3.0,
+  "place": "PARK AVENUE",
+  "clock": "MARCH 1907",
+  "fear": 50,
+  "cap": "He sends a doctor|*and five policemen.*"
+ },
+ {
+  "id": "RUN",
+  "dur": 2.6,
+  "place": "THE BACK YARD",
+  "clock": "MARCH 1907",
+  "fear": 50,
+  "cap": "*You run.*"
+ },
+ {
+  "id": "HIDE",
+  "dur": 3.6,
+  "place": "A CLOSET",
+  "clock": "3 HOURS LATER",
+  "fear": 50,
+  "cap": "You hide|*for hours.*"
+ },
+ {
+  "id": "DRESS",
+  "dur": 3.0,
+  "place": "A CLOSET",
+  "clock": "3 HOURS LATER",
+  "fear": 50,
+  "cap": "But your dress|*is stuck in the door.*"
+ },
+ {
+  "id": "SIT",
+  "dur": 3.2,
+  "place": "THE AMBULANCE",
+  "clock": "MARCH 1907",
+  "fear": 50,
+  "cap": "The doctor has to|*sit on you.*"
+ },
+ {
+  "id": "TEST",
+  "dur": 3.0,
+  "place": "THE HOSPITAL",
+  "clock": "1907",
+  "fear": 50,
+  "cap": "You're not sick.|*You're full of typhoid.*"
+ },
+ {
+  "id": "ISLE",
+  "dur": 3.2,
+  "place": "NORTH BROTHER ISLAND",
+  "clock": "1907",
+  "fear": 50,
+  "cap": "So they put you|*on an island.*"
+ },
+ {
+  "id": "FREE",
+  "dur": 3.2,
+  "place": "NEW YORK",
+  "clock": "1910",
+  "fear": 50,
+  "cap": "Three years later:|*promise never to cook.*"
+ },
+ {
+  "id": "NAME",
+  "dur": 3.2,
+  "place": "NEW YORK",
+  "clock": "1914",
+  "fear": 50,
+  "cap": "But you are a cook.|*So you change your name.*"
+ },
+ {
+  "id": "WARD",
+  "dur": 3.4,
+  "place": "SLOANE HOSPITAL",
+  "clock": "1915",
+  "fear": 50,
+  "cap": "Your new kitchen?|*A hospital.*"
+ },
+ {
+  "id": "SICK",
+  "dur": 2.8,
+  "place": "SLOANE HOSPITAL",
+  "clock": "1915",
+  "fear": 50,
+  "cap": "25 people fall ill.|*Two die.*"
+ },
+ {
+  "id": "MARY",
+  "dur": 2.8,
+  "place": "SLOANE HOSPITAL",
+  "clock": "1915",
+  "fear": 50,
+  "cap": "*He finds you again.*"
+ },
+ {
+  "id": "LIFE",
+  "dur": 3.2,
+  "place": "NORTH BROTHER ISLAND",
+  "clock": "1915 - 1938",
+  "fear": 50,
+  "cap": "This time|*it's for life.*"
+ },
+ {
+  "id": "DASH",
+  "dur": 3.2,
+  "place": "NORTH BROTHER ISLAND",
+  "clock": "DINNER TIME",
+  "fear": 50,
+  "cap": "Friends visit.|*They never stay to eat.*"
+ },
+ {
+  "id": "END",
+  "dur": 3.6,
+  "place": "NEW YORK",
+  "clock": "1938",
+  "fear": 50,
+  "cap": "400 others carried it.|*Only you got life.*"
+ }
+]
