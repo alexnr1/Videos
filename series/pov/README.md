@@ -64,7 +64,7 @@ The first Titanic cut opened on a perfect frame and then stood still for 3 secon
 
 ## Upgrades from 23 Dec (all four first used in ep 3; keep them if its % watched beats ep 1 and 2)
 - Danger already happening in frame one; a twist at the end that changes how you see the start (gives a reason to rewatch).
-- Length: whatever the story needs, up to about 60 s (see the watch-time graphs above).
+- Length: 61-70 s from ep 11 on (user, 24 Dec; TikTok Creator Rewards needs over 1 minute). About 20-22 beats, with something new every 2-3 s. Eps 3-10 (37-42 s) stay as they are.
 - Two or three short spoken lines from the characters (reference G; costs a few voice credits), your hands grabbing and using things more.
 - The meter is the story: a new one each time, and it must do something surprising once.
 
