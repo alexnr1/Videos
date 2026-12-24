@@ -117,9 +117,18 @@ Story/survival series (e.g. The Blackout, `series/the-blackout/`) ship as one 16
 cut from it (letterboxed, red chip + bold title on top, big pop captions, "FULL EPISODE ON YOUTUBE" at the bottom;
 see `series/the-blackout/ep1/shorts.sh`). The user liked this format. Next upgrade: richer scene textures and detail.
 
-## YouTube monetization safety (checked Dec 2026)
+## YouTube monetization safety (checked against YouTube Help on 24 Dec 2026)
 
-- "Inauthentic content" (mass-produced, templated, near-identical uploads) is the main demonetization risk.
+- **Getting paid (YouTube's own post):** until 31 Jan 2027 ads need 1,000 subs plus 10M Shorts views in 90 days or 4,000 watch hours in a year.
+  **From 1 Feb 2027 new channels need 20M Shorts views in 90 days or 8,000 watch hours**, and Shorts ad money is only paid in months where the
+  last 90 days had 10M+ Shorts views. The 500-sub tier (fan funding, Shopping: 3 uploads in 90 days plus 3M Shorts views or 3,000 hours) stays.
+  Hours from the Shorts feed don't count, so the realistic ad route is **long videos** (You'd Never Last).
+- Not allowed to monetize: characters "put in the same situation over and over again with the same outcome", and content that "repeatedly uses disturbing
+  themes (such as violence or loss) without building a cohesive narrative". **So vary the POV endings: not every one ends in "you die";** each needs a real story.
+- YouTube allows using AI to visualise "a unique character and narrative you invented", and says ticking the AI label does not cut reach or earnings.
+- Never present an AI voice as a doctor, lawyer or finance expert giving advice. Before applying: tidy up old look-alike uploads first, then change nothing during the review (about a month).
+
+- "Generic or repetitive content" (mass-produced, templated, near-identical uploads) is the main demonetization risk.
   Keep every video's script, scenes and hook distinct; never re-upload anyone else's clips.
 - Cutting our own long episodes into Shorts is fine.
 - Visuals are cartoon (not realistic), so the AI-disclosure toggle stays "No" on **YouTube and TikTok**; the narrator must never imitate a real person.
