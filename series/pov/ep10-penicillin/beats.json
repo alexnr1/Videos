@@ -52,7 +52,7 @@
   "id": "BIKE",
   "dur": 3.3,
   "place": "OXFORD, ENGLAND · 1941",
-  "clock": "DAY 5, 22:40",
+  "clock": "DAY 5, NIGHT",
   "fear": 50,
   "cap": "So they cycle it|*back to the lab.*"
  },
@@ -60,7 +60,7 @@
   "id": "AGAIN",
   "dur": 2.5,
   "place": "OXFORD, ENGLAND · 1941",
-  "clock": "DAY 5, MIDNIGHT",
+  "clock": "DAY 5, NIGHT",
   "fear": 50,
   "cap": "They clean it.|*You get it again.*"
  },
@@ -99,8 +99,8 @@
  {
   "id": "END",
   "dur": 2.2,
-  "place": "OXFORD, ENGLAND · 1941",
-  "clock": "BED 1",
+  "place": "YOUR DOCTOR",
+  "clock": "TODAY",
   "fear": 50,
   "cap": "*You were the first.*"
  }
