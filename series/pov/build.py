@@ -16,4 +16,5 @@ js = [f'const TIMING = {json.dumps(T)}, BEATS = {json.dumps(B)}, METER = {json.d
 for j in EP['js']: subprocess.run(['node', '--check', f'{D}/{j}'], check=True)   # syntax errors show at once
 open(f'{D}/build/all.js', 'w').write('\n'.join(js)); subprocess.run(['node', '--check', f'{D}/build/all.js'], check=True)   # names used twice across files show here
 snd = [R(f'{E}/../audio/sound.js'), fs, R(f'{D}/sched.js') if os.path.exists(f'{D}/sched.js') else 'function scheduleSound() {}']
+chk = '\n'.join(js + snd); open(f'{D}/build/chk.js', 'w').write(chk); subprocess.run(['node', '--check', f'{D}/build/chk.js'], check=True); os.remove(f'{D}/build/chk.js')   # names that clash with the sound code
 open(f'{D}/build/ep.html', 'w').write('<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#000"><script>' + th + '</script><script>' + '\n'.join(js) + '</script><script>' + '\n'.join(snd) + '</script></body></html>'); print(f'END {t:.2f}s, {len(B)} beats')

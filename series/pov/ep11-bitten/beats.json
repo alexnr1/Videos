@@ -1,0 +1,179 @@
+[
+ {
+  "id": "HOOK",
+  "dur": 3.4,
+  "place": "THE TOWN SQUARE",
+  "clock": "11:00 PM",
+  "fear": 50,
+  "cap": "POV: New Year's Eve.|You just got|*bitten.*",
+  "hook": 1
+ },
+ {
+  "id": "BITE",
+  "dur": 2.8,
+  "place": "THE TOWN SQUARE",
+  "clock": "11:00 PM",
+  "fear": 50,
+  "cap": "You have until|*midnight.*"
+ },
+ {
+  "id": "COP",
+  "dur": 3.1,
+  "place": "THE TOWN SQUARE",
+  "clock": "11:04 PM",
+  "fear": 50,
+  "cap": "So you run to|*the police.*"
+ },
+ {
+  "id": "SCAT",
+  "dur": 2.9,
+  "place": "THE TOWN SQUARE",
+  "clock": "11:09 PM",
+  "fear": 50,
+  "cap": "Nobody will|*touch you.*"
+ },
+ {
+  "id": "WARM",
+  "dur": 2.8,
+  "place": "AN ALLEY",
+  "clock": "11:21 PM",
+  "fear": 50,
+  "cap": "First, your hand|*goes warm.*"
+ },
+ {
+  "id": "HOSP",
+  "dur": 3.6,
+  "place": "THE HOSPITAL",
+  "clock": "11:34 PM",
+  "fear": 50,
+  "cap": "Then your heart|*starts beating.*"
+ },
+ {
+  "id": "FOOD",
+  "dur": 3.1,
+  "place": "THE TOWN SQUARE",
+  "clock": "11:41 PM",
+  "fear": 50,
+  "cap": "You're starving.|*But not for this.*"
+ },
+ {
+  "id": "MOB",
+  "dur": 2.9,
+  "place": "THE TOWN SQUARE",
+  "clock": "11:46 PM",
+  "fear": 50,
+  "cap": "Now the whole town|*is after you.*"
+ },
+ {
+  "id": "TRAY",
+  "dur": 3.2,
+  "place": "HIGH STREET",
+  "clock": "11:48 PM",
+  "fear": 50,
+  "cap": "You escape|*on a tea tray.*"
+ },
+ {
+  "id": "ROLL",
+  "dur": 2.6,
+  "place": "HIGH STREET",
+  "clock": "11:48 PM",
+  "fear": 50,
+  "cap": "*They try to stop you.*"
+ },
+ {
+  "id": "NAN",
+  "dur": 2.8,
+  "place": "NAN'S HOUSE",
+  "clock": "11:55 PM",
+  "fear": 50,
+  "cap": "Only one person|*opens the door.*"
+ },
+ {
+  "id": "HUG",
+  "dur": 3.5,
+  "place": "NAN'S HOUSE",
+  "clock": "11:56 PM",
+  "fear": 50,
+  "cap": "Your nan|*doesn't run.*"
+ },
+ {
+  "id": "HIDE",
+  "dur": 3.3,
+  "place": "THE CUPBOARD",
+  "clock": "11:58 PM",
+  "fear": 50,
+  "cap": "She hides you.|*They find you.*"
+ },
+ {
+  "id": "COUNT",
+  "dur": 3.6,
+  "place": "THE CUPBOARD",
+  "clock": "11:59 PM",
+  "fear": 50,
+  "cap": "Five seconds|*to midnight.*"
+ },
+ {
+  "id": "MID",
+  "dur": 2.6,
+  "place": "NAN'S HOUSE",
+  "clock": "MIDNIGHT",
+  "fear": 50,
+  "cap": "*You change.*"
+ },
+ {
+  "id": "MIRR",
+  "dur": 3.2,
+  "place": "NAN'S HOUSE",
+  "clock": "12:00 AM",
+  "fear": 50,
+  "cap": "You look in the mirror.|*You're human.*"
+ },
+ {
+  "id": "REV",
+  "dur": 3.2,
+  "place": "NAN'S HOUSE",
+  "clock": "12:00 AM",
+  "fear": 50,
+  "cap": "And everyone else|*is a zombie.*"
+ },
+ {
+  "id": "ALW",
+  "dur": 3.0,
+  "place": "EARLIER",
+  "clock": "TONIGHT",
+  "fear": 50,
+  "cap": "*They always were.*"
+ },
+ {
+  "id": "CURE",
+  "dur": 3.3,
+  "place": "NAN'S HOUSE",
+  "clock": "12:01 AM",
+  "fear": 50,
+  "cap": "She didn't attack you.|*She cured you.*"
+ },
+ {
+  "id": "GO",
+  "dur": 3.3,
+  "place": "NAN'S HOUSE",
+  "clock": "12:02 AM",
+  "fear": 50,
+  "cap": "So now you know|*what to do.*"
+ },
+ {
+  "id": "PINK",
+  "dur": 2.8,
+  "place": "NAN'S HOUSE",
+  "clock": "12:03 AM",
+  "fear": 50,
+  "cap": "Happy New Year,|*Nan.*"
+ },
+ {
+  "id": "END",
+  "dur": 3.0,
+  "place": "THE TOWN SQUARE",
+  "clock": "12:10 AM",
+  "fear": 50,
+  "cap": "One down.|*4,000 to go.*"
+ }
+]
