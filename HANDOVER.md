@@ -22,7 +22,7 @@ Then keep committing on the new session's own development branch, branched from 
 
 ## 1. Who and what
 
-- The user runs faceless horror/story channels and posts **2 videos a day**: a morning slot (10:00 or 11:00) and **18:30**.
+- The user runs faceless horror/story channels and posts **2 videos a day**: a daytime slot (**12:00** since 24 Dec, was 11:00) and **20:00** (was 18:30).
   Platforms: YouTube (main channel and a second channel for story series), TikTok, Instagram. See `channel/` for the
   channel notes. On 21 Dec YouTube was past 191 subscribers, and one Midnight Breach video reached about 45k views on Instagram.
 - The main series right now is **Midnight Breach**: one monster per episode, a second-person ("you") survival story,
@@ -129,15 +129,15 @@ Engine API (in `engine_top.js` / `helpers.js` / `story.js`):
 - **Posting pace (user, 22 Dec):** wants to post more often, so schedule a finished video for the same or next evening, not days later. The user loved the cavemen video: keep that look for the long ones.
 - **Main accounts, one name (23 Dec, live on YouTube and TikTok):** "Now It's You", new profile picture and banner, bios: `channel/now-its-you/PROFILES.md`.
 - **Second YouTube channel rebranded (22 Dec):** now "You'd Never Last", home of the cavemen and Inside Your Body videos. Name, art, description and the which-video-goes-where table: `channel/youd-never-last/CHANNEL.md`.
-- **POV ONLY on the main accounts (user and I agreed 23 Dec, after rabies hit 66K on Instagram against about 1K for the older formats).** Midnight Breach, SPIN, Oh No and riddles are on hold: never schedule them or offer them to fill a gap. Plan: Wed 23 20:00 snowman; Thu 24 11:00 Christmas 1914, 20:00 How long everyone has left; Fri 25 20:00 Titanic (`videos/2026-12-25-pov-titanic/`, source `series/pov/ep5-titanic/`); Sat 26 20:00 smallpox 1796 (`videos/2026-12-26-pov-smallpox-1796/`, source `series/pov/ep6-smallpox/`); Sun 27 20:00 cholera 1854 (`videos/2026-12-27-pov-cholera-1854/`, source `series/pov/ep7-cholera/`); next to make: the Black Death (see "Next" in `series/pov/README.md`). One good POV a day beats two mixed videos; two on days when two are ready. This replaces every older plan below.
-- **Main accounts (YouTube, TikTok, Instagram), older plan: 2 Shorts a day, 11:00 and 20:00 UK time (18:30 until 23 Dec; every later "18:30" below now means 20:00).** Only use videos in the NEW style (SCP-096 onwards: Midnight Breach on the shared engine, Inside Your Body, cavemen).
+- **POV ONLY on the main accounts (user and I agreed 23 Dec, after rabies hit 66K on Instagram against about 1K for the older formats).** Midnight Breach, SPIN, Oh No and riddles are on hold: never schedule them or offer them to fill a gap. Plan: Wed 23 20:00 snowman; Thu 24 12:00 Christmas 1914, 20:00 How long everyone has left; Fri 25 20:00 Titanic (`videos/2026-12-25-pov-titanic/`, source `series/pov/ep5-titanic/`); Sat 26 20:00 smallpox 1796 (`videos/2026-12-26-pov-smallpox-1796/`, source `series/pov/ep6-smallpox/`); Sun 27 20:00 cholera 1854 (`videos/2026-12-27-pov-cholera-1854/`, source `series/pov/ep7-cholera/`); Mon 28 20:00 the gravedigger, Eyam 1666 (`videos/2026-12-28-pov-gravedigger-1666/`, source `series/pov/ep8-gravedigger/`); Tue 29 20:00 Pompeii 79 AD (`videos/2026-12-29-pov-pompeii/`, source `series/pov/ep9-pompeii/`). The user will ask after every couple of videos what can be better: keep an honest list ready. One good POV a day beats two mixed videos; two on days when two are ready. This replaces every older plan below.
+- **Main accounts (YouTube, TikTok, Instagram), older plan: 2 Shorts a day, 12:00 (11:00 until 24 Dec) and 20:00 UK time (18:30 until 23 Dec; every later "18:30" below now means 20:00).** Only use videos in the NEW style (SCP-096 onwards: Midnight Breach on the shared engine, Inside Your Body, cavemen).
   **Never suggest re-using older videos to fill gaps** (user, 22 Dec: "focus on these ones that we started making"; the old ones "weren't that good").
   Plan: Tue 22 The Thirteenth 18:30; Wed 23 Mari Lwyd 18:30; Thu 24 SPIN: Krampus vs The Yule Cat 18:30 (delivered, `videos/2026-12-24-spin-krampus-vs-yule-cat/`; the first cut `...-krampus-vs-yule-cat/` is NOT used); Fri 25 or Sat 26 the monster viewers pick under Mari Lwyd.
-  Instagram's 11:00 slot: cavemen Shorts (never on TikTok, and on YouTube only on You'd Never Last).
+  Instagram's 12:00 slot: cavemen Shorts (never on TikTok, and on YouTube only on You'd Never Last).
 - **SPIN, the two-wheel story format (22 Dec, the user's pick):** the user likes this best: a blue wheel picks who SAVES you, a red wheel picks what HUNTS you, then a second-person story with one half-burnt rule, a big monster fight and a twist (same opener as the 61.7K hit). About 80 s. Source, wheel and notes: `series/spin/README.md`. Use it for the next main-account episodes.
   User's feedback on ep 1: "not bad, but we can improve to more scenarios". Next episodes: several different places and dangers in one story, not one room.
 - **POV stories (23 Dec, likely the new main format; they do NOT have to be true, user 23 Dec; made-up ideas and planned upgrades in `series/pov/README.md`):** the user sent two POV Reels (references G and H) and said of our first one: "Wow it looks so good this might be our new type of format". First person with your own hands, date + clock, one % on the left, boxed key word, eyelid blinks, no narrator (no voice credits), inked 3D look. Many places and dangers in one story, which also answers the "more scenarios" note.
-  Ep 1 "POV: Christmas, 1914": Thu 24 Dec 11:00, `videos/2026-12-24-pov-christmas-truce/`. Kit, build steps and ideas: `series/pov/README.md`. The pilot style (G: characters talk, heart rate, countdown) needs voices, so it costs credits.
+  Ep 1 "POV: Christmas, 1914": Thu 24 Dec 12:00, `videos/2026-12-24-pov-christmas-truce/`. Kit, build steps and ideas: `series/pov/README.md`. The pilot style (G: characters talk, heart rate, countdown) needs voices, so it costs credits.
   Ep 2 "POV: rabies, 1885" (Joseph Meister and Pasteur): posted by the user Wed 23 Dec 12:00 (moved up, so Fri 25 Dec 11:00 and 18:30 are both open), `videos/2026-12-25-pov-rabies-1885/`. The user asked for sickness stories; next candidates: Typhoid Mary, scurvy, Phineas Gage. New shared tools in `series/pov/lib.js` (blinking faces, dog, viruses, inside-the-body scenes).
   Ep 3 "POV: you're a snowman" (made up, 42 s, first one with spoken lines, a twist loop and a meter that goes up once): Fri 25 Dec 11:00, `videos/2026-12-25-pov-snowman/`. 
   Ep 4 "POV: you can see how long everyone has left" (made up, 40 s, real-time countdown, the girl's look in frame one is the clue, loops): Thu 24 Dec 20:00, `videos/2026-12-25-pov-30-seconds/`.
@@ -167,7 +167,7 @@ The kit is short:
 - **Instagram:** caption plus a pinned poll (a question and 4 options that make people argue).
 
 Also include:
-- a schedule time (10:00/11:00 or 18:30, never 2:30 AM)
+- a schedule time (12:00 or 20:00, never 2:30 AM)
 - where the Schedule option is in each app
 - the cover upload path:
   - TikTok: Edit cover → Upload

@@ -97,11 +97,19 @@
   "cap": "They open|*your oven.*"
  },
  {
+  "id": "SAVED",
+  "dur": 1.5,
+  "place": "POMPEII, ITALY",
+  "clock": "79 AD",
+  "fear": 50,
+  "cap": "You saved the dog."
+ },
+ {
   "id": "END",
-  "dur": 3.3,
-  "place": "ITALY",
+  "dur": 2.2,
+  "place": "POMPEII, ITALY",
   "clock": "TODAY",
   "fear": 50,
-  "cap": "You saved the dog.|*You forgot the bread.*"
+  "cap": "*You forgot the bread.*"
  }
 ]

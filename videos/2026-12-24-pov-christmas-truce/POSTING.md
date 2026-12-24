@@ -3,7 +3,7 @@
 **AI question when posting:** YouTube No, TikTok No, Instagram Yes (AI-made sound effects).
 **YouTube "made for kids":** No.
 
-**Schedule:** Thu 24 Dec (Christmas Eve), **11:00** on all three main accounts (main YouTube channel, not You'd Never Last).
+**Schedule:** Thu 24 Dec (Christmas Eve), **12:00** on all three main accounts (main YouTube channel, not You'd Never Last).
 - YouTube: Upload → Visibility → **Schedule**.
 - TikTok: Post screen → **More options → Schedule** (TikTok Studio on desktop).
 - Instagram: Reel share screen → **More options → Schedule**.
@@ -20,11 +20,11 @@ Music: "Silent Night" (1818, public domain), our own version.
 
 ## TikTok
 **Title:** POV: it's Christmas 1914 and the enemy starts singing 🎄
-**Line:** would you have climbed out?
+**Line:** would you have climbed out? Follow: tonight you see how long everyone has left ⏳
 **Hashtags:** #pov #history #ww1 #christmas #fyp
 
 ## Instagram
-**Caption:** This really happened, 24 December 1914. 🎄 #pov #history #ww1 #christmastruce #reels
+**Caption:** This really happened, 24 December 1914. 🎄 Follow: tonight you see how long everyone has left ⏳ #pov #history #ww1 #christmastruce #reels
 **Poll (pin it):** He climbs out with his hands up. You...
 1. Climb out too 🤝
 2. Stay down and watch 👀

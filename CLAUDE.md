@@ -73,7 +73,7 @@ the main scene and the ending) and wait for approval. The approved master look i
 
 Every delivered video's posting kit (title, description, pinned comment) gives **separate TikTok and Instagram
 descriptions** (each written for that app, with its own hashtags) and also a **schedule time**,
-never 2:30 AM (the user does not post then): the evening slot is **20:00 UK time** on all apps (changed from 18:30 on 23 Dec 2026: 15:00 in New York, 21:00 in most of Europe), the other one 11:00
+never 2:30 AM (the user does not post then): the evening slot is **20:00 UK time** on all apps (changed from 18:30 on 23 Dec 2026: 15:00 in New York, 21:00 in most of Europe), the daytime slot is **12:00 UK time** (user, 24 Dec 2026: no longer 11:00)
 and let them adjust it in each app's scheduler,
 with a one-line reminder of where the Schedule option is on YouTube, TikTok and Instagram.
 **Keep kits short (user's preference):** YouTube gets a title plus a short description (the Sources list stays); TikTok is just a title,
