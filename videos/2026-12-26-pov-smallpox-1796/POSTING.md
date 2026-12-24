@@ -26,10 +26,12 @@ WHO on smallpox: https://www.who.int/health-topics/smallpox
 ## TikTok
 **Title:** POV: it's 1796 and the doctor is giving you smallpox 💉
 you were 8. this really happened 😳
+Follow: tomorrow it's 1854 💧
 #pov #history #smallpox #truestory #fyp
 
 ## Instagram
 True story, 1796. Watch the start again after the end 👀💉
+Follow: tomorrow it's 1854 💧
 #pov #history #smallpox #truestory #reels
 
 **Poll:** It's 1796. The doctor wants to test it on you. You say...

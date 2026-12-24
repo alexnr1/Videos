@@ -38,6 +38,20 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 - **Who is watching:** a TikTok comment says "there's a bit of GCSE revision", and others argue about Jenner and John Snow. UK school history (medicine through time) is a ready list of subjects these viewers already know: smallpox 1796, cholera 1854, the Black Death, the Great Plague, penicillin.
 - About 4 hours in: TikTok 4K. The user's own reading: "the beginning does matter a lot, I mean who doesn't know this, the hook is really good".
 
+## What the watch-time graphs say (Instagram insights, 24 Dec 11:45)
+| | Rabies (62 s) | Snowman (42 s) |
+|---|---|---|
+| Views / viewers | 147,655 / 87,062 | 2,208 / 1,448 |
+| Average watch | 40 s (65%) | 23 s (55%) |
+| Still watching at 5 s / 7 s / 14 s / 40 s | 78 / 74 / 64 / 58% | 74 / 63 / 55 / 44% |
+| Likes, saves, follows | 5K, 646, 36 | 54, 0, 1 |
+- **The first 14 seconds decide it.** After that almost nobody leaves, in either video.
+- **Length is not the problem.** More than half were still there a minute into rabies, so 50-60 s is fine when the story needs it (this replaces "try 35-45 s").
+- **Second scene = the danger lands, never a calm backstory.** Rabies bites you at 3.6 s and lost 4 points between 5 and 7 s. Snowman had the hug there and lost 11. Rabies itself dips at 10-14 s, where the virus is explained.
+- **End on the last hit.** Rabies lost 6 points in its final 2 seconds (the quiet "years later" scene).
+- True history gets saved (646 against 0). Follows are tiny (36 from 87K viewers, with the old name and picture up for most of it), so captions now say what tomorrow's video is.
+- Only two videos: check these against Titanic, smallpox and cholera before treating them as rules.
+
 ## The hook must also move
 The first Titanic cut opened on a perfect frame and then stood still for 3 seconds. Give the hook at least three beats: danger (0 s), a quick look at the clue (about 1.2 s), and back to the danger, now closer (about 2.2 s).
 
@@ -47,7 +61,7 @@ The first Titanic cut opened on a perfect frame and then stood still for 3 secon
 
 ## Upgrades from 23 Dec (all four first used in ep 3; keep them if its % watched beats ep 1 and 2)
 - Danger already happening in frame one; a twist at the end that changes how you see the start (gives a reason to rewatch).
-- Try 35-45 s instead of 62-67 s and compare average % watched.
+- Length: whatever the story needs, up to about 60 s (see the watch-time graphs above).
 - Two or three short spoken lines from the characters (reference G; costs a few voice credits), your hands grabbing and using things more.
 - The meter is the story: a new one each time, and it must do something surprising once.
 

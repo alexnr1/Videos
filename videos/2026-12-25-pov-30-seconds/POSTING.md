@@ -22,12 +22,14 @@ Music: our own version of "Deck the Halls" (old Welsh tune, public domain).
 ## TikTok
 **Title:** POV: you can see how long everyone has left ⏳
 the girl knew the whole time 👀
+Follow: tomorrow you're on the Titanic 🚢
 #pov #storytime #plottwist #animation #fyp
 
 **Pinned comment:** Go back to the first second. Look where the little girl is looking 👀
 
 ## Instagram
 Would you want to see your own number? ⏳
+Follow: tomorrow you're on the Titanic 🚢
 #pov #plottwist #christmas #animation #reels
 
 **Poll (pinned comment):** You can see everyone's number. Do you tell them?
