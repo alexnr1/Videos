@@ -1,0 +1,179 @@
+[
+ {
+  "id": "HOOK",
+  "dur": 3.4,
+  "place": "EGYPT",
+  "clock": "NOVEMBER 1922",
+  "fear": 50,
+  "cap": "POV: 1922. You just opened|*a cursed tomb.*",
+  "hook": 1
+ },
+ {
+  "id": "SEE",
+  "dur": 3.2,
+  "place": "THE TOMB",
+  "clock": "NOVEMBER 1922",
+  "fear": 50,
+  "cap": "And inside:|*wonderful things.*"
+ },
+ {
+  "id": "SNAKE",
+  "dur": 3.2,
+  "place": "YOUR HOUSE",
+  "clock": "THE SAME WEEK",
+  "fear": 50,
+  "cap": "At home, a cobra|*eats your canary.*"
+ },
+ {
+  "id": "NIGHT",
+  "dur": 3.0,
+  "place": "THE TOMB",
+  "clock": "MIDNIGHT",
+  "fear": 50,
+  "cap": "You're not allowed in yet.|*You go in anyway.*"
+ },
+ {
+  "id": "GOLD",
+  "dur": 2.8,
+  "place": "THE TOMB",
+  "clock": "MIDNIGHT",
+  "fear": 50,
+  "cap": "And find a room|*full of gold.*"
+ },
+ {
+  "id": "BASK",
+  "dur": 3.4,
+  "place": "THE TOMB",
+  "clock": "NEXT MORNING",
+  "fear": 50,
+  "cap": "So you hide the hole|*with a basket.*"
+ },
+ {
+  "id": "MOSQ",
+  "dur": 3.0,
+  "place": "EGYPT",
+  "clock": "MARCH 1923",
+  "fear": 50,
+  "cap": "Then a mosquito bites|*the man who paid.*"
+ },
+ {
+  "id": "SHAVE",
+  "dur": 2.6,
+  "place": "EGYPT",
+  "clock": "MARCH 1923",
+  "fear": 50,
+  "cap": "He cuts the bite|*shaving.*"
+ },
+ {
+  "id": "DEAD",
+  "dur": 2.8,
+  "place": "CAIRO",
+  "clock": "5 APRIL 1923",
+  "fear": 50,
+  "cap": "Weeks later,|*he's dead.*"
+ },
+ {
+  "id": "DARK",
+  "dur": 2.8,
+  "place": "CAIRO",
+  "clock": "5 APRIL 1923",
+  "fear": 50,
+  "cap": "They say the lights|*went out all over Cairo.*"
+ },
+ {
+  "id": "HOWL",
+  "dur": 3.0,
+  "place": "ENGLAND",
+  "clock": "5 APRIL 1923",
+  "fear": 50,
+  "cap": "And his dog howled|*and dropped dead.*"
+ },
+ {
+  "id": "NEWS",
+  "dur": 3.0,
+  "place": "LONDON",
+  "clock": "APRIL 1923",
+  "fear": 50,
+  "cap": "The papers|*go mad.*"
+ },
+ {
+  "id": "NEXT",
+  "dur": 3.2,
+  "place": "YOUR HOUSE",
+  "clock": "2:00 AM",
+  "fear": 50,
+  "cap": "So who's next?|*You.*"
+ },
+ {
+  "id": "COFF",
+  "dur": 3.4,
+  "place": "THE TOMB",
+  "clock": "1925",
+  "fear": 50,
+  "cap": "You keep digging.|*A coffin in a coffin in a coffin.*"
+ },
+ {
+  "id": "GLUE",
+  "dur": 3.0,
+  "place": "THE TOMB",
+  "clock": "NOVEMBER 1925",
+  "fear": 50,
+  "cap": "His mask is glued on.|*You use hot knives.*"
+ },
+ {
+  "id": "KING",
+  "dur": 3.0,
+  "place": "THE TOMB",
+  "clock": "NOVEMBER 1925",
+  "fear": 50,
+  "cap": "Under the gold:|*a teenager.*"
+ },
+ {
+  "id": "WAIT",
+  "dur": 3.4,
+  "place": "LONDON",
+  "clock": "YEARS LATER",
+  "fear": 50,
+  "cap": "You wait for the curse.|*And wait.*"
+ },
+ {
+  "id": "CROWD",
+  "dur": 3.0,
+  "place": "LONDON",
+  "clock": "12 YEARS LATER",
+  "fear": 50,
+  "cap": "58 people were there.|*50 are still alive.*"
+ },
+ {
+  "id": "WALL",
+  "dur": 2.8,
+  "place": "THE TOMB",
+  "clock": "THE TRUTH",
+  "fear": 50,
+  "cap": "There was no curse|*on any wall.*"
+ },
+ {
+  "id": "CUPB",
+  "dur": 3.2,
+  "place": "LONDON",
+  "clock": "MARCH 1939",
+  "fear": 50,
+  "cap": "You die at 64.|*Then they open your cupboard.*"
+ },
+ {
+  "id": "LOOT",
+  "dur": 3.0,
+  "place": "LONDON",
+  "clock": "1939",
+  "fear": 50,
+  "cap": "18 things|*from his tomb.*"
+ },
+ {
+  "id": "END",
+  "dur": 3.6,
+  "place": "LONDON",
+  "clock": "1939",
+  "fear": 50,
+  "cap": "The curse was fake.|*The thief was you.*"
+ }
+]

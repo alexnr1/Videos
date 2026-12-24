@@ -1,0 +1,18 @@
+{
+ "slug": "pov-tutankhamun-1922",
+ "title": "POV: 1922. YOU JUST OPENED A CURSED TOMB",
+ "js": [
+  "../lib.js",
+  "../shots.js",
+  "world.js",
+  "story.js"
+ ],
+ "fps": 30,
+ "clips": [],
+ "key": [],
+ "silence_ok": [],
+ "meter": {
+  "name": "CURSED",
+  "sub": ""
+ }
+}

@@ -17,7 +17,7 @@ The true story of Mary Mallon, a cook who carried typhoid and never felt ill. Sh
 Sources:
 Mary Mallon: https://en.wikipedia.org/wiki/Mary_Mallon
 The hunt and the arrest: https://www.history.com/articles/10-things-you-may-not-know-about-typhoid-mary
-The other carriers: https://www.nationalgeographic.com/history/article/typhoid-mary-medical-history
+The other carriers: https://www.nationalgeographic.com/history/article/typhoid-mary-tragic-tale-exposed-health-impacts-super-spreaders
 #pov #history #truestory #animation #shorts
 
 **Pinned comment:** 400 others had it and went home. She got life. Was that fair? 👇
