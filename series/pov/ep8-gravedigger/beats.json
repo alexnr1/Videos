@@ -1,0 +1,117 @@
+[
+ {
+  "id": "HOOK",
+  "dur": 3.4,
+  "place": "EYAM, ENGLAND · SUMMER 1666",
+  "clock": "06:10",
+  "fear": 50,
+  "cap": "POV: It's 1666.|You're not dead yet.|*He already dug your grave.*",
+  "hook": 1
+ },
+ {
+  "id": "DRAG",
+  "dur": 2.6,
+  "place": "EYAM, ENGLAND · SUMMER 1666",
+  "clock": "06:12",
+  "fear": 50,
+  "cap": "You have the plague.|*You can't move or speak.*"
+ },
+ {
+  "id": "TAKE",
+  "dur": 2.6,
+  "place": "EYAM, ENGLAND · SUMMER 1666",
+  "clock": "06:13",
+  "fear": 50,
+  "cap": "If you die, he keeps|*everything you own.*"
+ },
+ {
+  "id": "BLINK",
+  "dur": 3.0,
+  "place": "EYAM, ENGLAND · SUMMER 1666",
+  "clock": "06:15",
+  "fear": 50,
+  "cap": "Nobody checks|if you're *still breathing.*"
+ },
+ {
+  "id": "STONE",
+  "dur": 2.7,
+  "place": "EYAM, ENGLAND · SUMMER 1666",
+  "clock": "06:20",
+  "fear": 50,
+  "cap": "Your village *locked itself in*|so the plague can't get out."
+ },
+ {
+  "id": "FIELD",
+  "dur": 2.8,
+  "place": "EYAM, ENGLAND · SUMMER 1666",
+  "clock": "06:24",
+  "fear": 50,
+  "cap": "She buried *six children*|in eight days."
+ },
+ {
+  "id": "PIT",
+  "dur": 2.6,
+  "place": "EYAM, ENGLAND · SUMMER 1666",
+  "clock": "06:26",
+  "fear": 50,
+  "cap": "You can only move|*one finger.*"
+ },
+ {
+  "id": "DIRT",
+  "dur": 2.4,
+  "place": "EYAM, ENGLAND · SUMMER 1666",
+  "clock": "06:27",
+  "fear": 50,
+  "cap": "*He isn't looking.*"
+ },
+ {
+  "id": "SAY",
+  "dur": 3.0,
+  "place": "EYAM, ENGLAND · SUMMER 1666",
+  "clock": "06:28",
+  "fear": 50,
+  "cap": "So you croak out|*four words.*"
+ },
+ {
+  "id": "TALKS",
+  "dur": 2.7,
+  "place": "EYAM, ENGLAND · SUMMER 1666",
+  "clock": "06:28",
+  "fear": 50,
+  "cap": "The giant *runs.*"
+ },
+ {
+  "id": "LIVE",
+  "dur": 2.6,
+  "place": "EYAM, ENGLAND · SUMMER 1666",
+  "clock": "THAT NIGHT",
+  "fear": 50,
+  "cap": "A posset is *hot milk and ale.*|You drink it. *You live.*"
+ },
+ {
+  "id": "AUG",
+  "dur": 3.4,
+  "place": "EYAM, ENGLAND · 1666",
+  "clock": "27 AUGUST",
+  "fear": 50,
+  "cap": "Then the plague|*comes to his house.*",
+  "clocks": [
+   [
+    0,
+    "27 AUGUST"
+   ],
+   [
+    1.65,
+    "30 AUGUST"
+   ]
+  ]
+ },
+ {
+  "id": "END",
+  "dur": 3.6,
+  "place": "EYAM, ENGLAND · 1666",
+  "clock": "30 AUGUST",
+  "fear": 50,
+  "cap": "So you bring him|*a posset.*"
+ }
+]

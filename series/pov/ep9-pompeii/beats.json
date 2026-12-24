@@ -1,0 +1,107 @@
+[
+ {
+  "id": "HOOK",
+  "dur": 3.4,
+  "place": "POMPEII, ITALY · 79 AD",
+  "clock": "13:00",
+  "fear": 50,
+  "cap": "POV: Pompeii, 79 AD.|You're a baker.|*You have 18 hours.*",
+  "hook": 1
+ },
+ {
+  "id": "STONES",
+  "dur": 2.5,
+  "place": "POMPEII, ITALY · 79 AD",
+  "clock": "14:00",
+  "fear": 50,
+  "cap": "It rains *stones.*|The sky goes black."
+ },
+ {
+  "id": "PILLOW",
+  "dur": 2.6,
+  "place": "POMPEII, ITALY · 79 AD",
+  "clock": "16:00",
+  "fear": 50,
+  "cap": "People tie *pillows*|to their heads."
+ },
+ {
+  "id": "NEIGH",
+  "dur": 2.7,
+  "place": "POMPEII, ITALY · 79 AD",
+  "clock": "18:00",
+  "fear": 50,
+  "cap": "Your neighbour says|*it's safe inside.*"
+ },
+ {
+  "id": "CRACK",
+  "dur": 2.7,
+  "place": "POMPEII, ITALY · 79 AD",
+  "clock": "21:00",
+  "fear": 50,
+  "cap": "The stones are heavy.|*The roof isn't strong.*"
+ },
+ {
+  "id": "BARK",
+  "dur": 2.2,
+  "place": "POMPEII, ITALY · 79 AD",
+  "clock": "21:30",
+  "fear": 50,
+  "cap": "Then you hear|*your dog.*"
+ },
+ {
+  "id": "BACK",
+  "dur": 3.0,
+  "place": "POMPEII, ITALY · 79 AD",
+  "clock": "21:31",
+  "fear": 50,
+  "cap": "Everyone runs out.|*You run back.*"
+ },
+ {
+  "id": "FREE",
+  "dur": 3.3,
+  "place": "POMPEII, ITALY · 79 AD",
+  "clock": "21:40",
+  "fear": 50,
+  "cap": "*The chain is stuck.*"
+ },
+ {
+  "id": "GATE",
+  "dur": 2.8,
+  "place": "POMPEII, ITALY · 79 AD",
+  "clock": "02:00",
+  "fear": 50,
+  "cap": "The stones reach|*the windows.*"
+ },
+ {
+  "id": "DAWN",
+  "dur": 2.9,
+  "place": "POMPEII, ITALY · 79 AD",
+  "clock": "07:00",
+  "fear": 50,
+  "cap": "Hour 18. *A burning cloud*|eats the whole city."
+ },
+ {
+  "id": "CHASE",
+  "dur": 2.9,
+  "place": "POMPEII, ITALY · 79 AD",
+  "clock": "07:01",
+  "fear": 50,
+  "cap": "*It's faster than you.*"
+ },
+ {
+  "id": "FIND",
+  "dur": 3.1,
+  "place": "POMPEII, ITALY · THE 1800s",
+  "clock": "ABOUT 1,780 YEARS LATER",
+  "fear": 50,
+  "cap": "They open|*your oven.*"
+ },
+ {
+  "id": "END",
+  "dur": 3.3,
+  "place": "ITALY",
+  "clock": "TODAY",
+  "fear": 50,
+  "cap": "You saved the dog.|*You forgot the bread.*"
+ }
+]
