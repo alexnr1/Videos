@@ -25,7 +25,7 @@ Instagram stays one account for everything. The Quiet Kid's five parts stay up i
 ## Pace (user, 22 Dec 2026)
 **2 Shorts a day (12:00 and an evening slot) and a long video every few days.** One long video gives about 8 Shorts (cut every chapter, `"fit": 1`), so plan the
 script in chapters that each work alone: a hook in the chapter's first line and a punchline at the end. Fill the other slots with Inside Your Body Shorts.
-Next: Inside Your Body "brain freeze", long "How Did Cavemen Survive Without Doctors?" (done, Sun 27 Dec 12:00, its 8 Shorts fill 27 to 31 Dec), Inside Your Body "staying up all night" (31 Dec).
+Next: Inside Your Body "brain freeze", long "How Did Cavemen Survive Without Doctors?" (done, Sun 27 Dec 12:00, no Shorts cut from it: user, 24 Dec), Inside Your Body "staying up all night" (31 Dec).
 
 The cavemen winter long video went up on Pick Wisely before the rebrand (22 Dec), so it stays there and must not be uploaded here. Its Shorts are here; link it with a "Full episodes" playlist.
 From the next long video on: upload long videos here, with "Related video" set on their Shorts.

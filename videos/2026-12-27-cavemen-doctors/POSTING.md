@@ -1,4 +1,4 @@
-# How Did Cavemen Survive Without Doctors? (long video + 8 Shorts)
+# How Did Cavemen Survive Without Doctors? (long video)
 
 **Channel:** You'd Never Last on YouTube. Not on the main channel, not on TikTok.
 **AI question:** YouTube No. **Made for kids:** No.
@@ -36,22 +36,3 @@ Sources
 **Pinned comment:** Be honest: the cut, the tooth, the fever, the fall or the hole in the head. Which one gets you? 👇
 
 **End screen:** put one video in each of the two boxes, plus Subscribe.
-
-## Shorts (on every one: Related video = this long video)
-| When | File | Title |
-|---|---|---|
-| Sun 27, 20:00 | `...-leg-9x16.mp4` | The 31,000 Year Old Operation 🦴 #shorts |
-| Mon 28, 12:00 | `...-dentist-9x16.mp4` | The 59,000 Year Old Dentist 🦷 #shorts |
-| Mon 28, 20:00 | `...-rakus-9x16.mp4` | This Ape Knows Medicine 🦧 #shorts |
-| Tue 29, 12:00 | `...-hole-9x16.mp4` | Why 1,000 Skulls Have A Hole In Them 💀 #shorts |
-| Tue 29, 20:00 | `...-lunch-9x16.mp4` | He Should Have Been Lunch 🐻 #shorts |
-| Wed 30, 12:00 | `...-filling-9x16.mp4` | A Filling Made Of Road 🛣️ #shorts |
-| Wed 30, 20:00 | `...-teeth-9x16.mp4` | The Answer Was Stuck To Their Teeth 🌼 #shorts |
-| Thu 31, 12:00 | `...-tina-9x16.mp4` | The Kindest Thing Cavemen Ever Did ❤️ #shorts |
-
-**Short description:** Full video on the channel. #history #cavemen #iceage
-
-## Instagram (only if you want one there; AI label Yes)
-**Caption:** Stone Age hospital. Five problems, zero doctors. 🦴 #history #cavemen #funfacts
-**Poll (pin it):** Which one would have got you?
-A) The cut 🩸  B) The tooth 🦷  C) The fall 🧗  D) The hole in the head 💀

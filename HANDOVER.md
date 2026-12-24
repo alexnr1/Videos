@@ -126,8 +126,8 @@ Engine API (in `engine_top.js` / `helpers.js` / `story.js`):
   code-made music. The engine now does 16:9 (`"size": [1920, 1080]` in episode.json), chunked sound rendering for long videos, and `shorts.mjs`
   (vertical Shorts from a 16:9 episode, list them under `"shorts"` in episode.json).
   Both go on YouTube + Instagram, never TikTok.
-- **"How Did Cavemen Survive Without Doctors?"** (24 Dec): long video for You'd Never Last, Sun 27 Dec 12:00, 7:15 plus 8 Shorts, in `videos/2026-12-27-cavemen-doctors/`, sources in `series/cavemen-doctors/`.
-  **No ElevenLabs for long videos** (user, 24 Dec): free local voice, every sound and note made in code. The user is the "patient": one injury per chapter, a "PATIENT: YOU" chart, so each chapter works alone as a Short.
+- **"How Did Cavemen Survive Without Doctors?"** (24 Dec): long video for You'd Never Last, Sun 27 Dec 12:00, 7:15, **no Shorts from it** (user, 24 Dec: "we dont need these shorts, we post the other vids"), in `videos/2026-12-27-cavemen-doctors/`, sources in `series/cavemen-doctors/`.
+  **No ElevenLabs for long videos** (user, 24 Dec): free local voice, every sound and note made in code. The user is the "patient": one injury per chapter, a "PATIENT: YOU" chart.
 - **Posting pace (user, 22 Dec):** wants to post more often, so schedule a finished video for the same or next evening, not days later. The user loved the cavemen video: keep that look for the long ones.
 - **Main accounts, one name (23 Dec, live on YouTube and TikTok):** "Now It's You", new profile picture and banner, bios: `channel/now-its-you/PROFILES.md`.
 - **Second YouTube channel rebranded (22 Dec):** now "You'd Never Last", home of the cavemen and Inside Your Body videos. Name, art, description and the which-video-goes-where table: `channel/youd-never-last/CHANNEL.md`.
