@@ -33,6 +33,7 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 - Next morning (24 Dec, 10:15, about 22 hours after posting): Instagram **136K**, TikTok **39.4K**, YouTube 2.5K. Instagram poll 607 answers by the evening before.
 - Ep 3 snowman, 14 hours after posting (23 Dec 20:00): TikTok 4,190, Instagram 2,195, YouTube 1K. Beats the old formats (249-868), but well below rabies: a real danger everyone knows, in history, pulls harder than a sweet made-up one. Lead with danger.
 - Instagram still had only 149 followers on 136K views, with the old name and picture up: the profile has to match the videos before the next hit.
+- 24 Dec, 11:01: Instagram profile now matches (new name, picture, bio, links). Rabies 142K, snowman 2.2K, 150 followers. Watch whether followers per view goes up from here.
 - **Who is watching:** a TikTok comment says "there's a bit of GCSE revision", and others argue about Jenner and John Snow. UK school history (medicine through time) is a ready list of subjects these viewers already know: smallpox 1796, cholera 1854, the Black Death, the Great Plague, penicillin.
 - About 4 hours in: TikTok 4K. The user's own reading: "the beginning does matter a lot, I mean who doesn't know this, the hook is really good".
 
