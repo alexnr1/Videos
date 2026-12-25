@@ -65,6 +65,11 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 - True history gets saved (646 against 0). Follows are tiny (36 from 87K viewers, with the old name and picture up for most of it), so captions now say what tomorrow's video is.
 - Only two videos: check these against Titanic, smallpox and cholera before treating them as rules.
 
+## Stay on this format (user, 25 Dec 2026)
+- **No phone-game or "old viral game" videos:** idea offered and turned down twice. Keep improving the POV format instead.
+- Looked up on 25 Dec: the biggest animated Shorts channel (Zack D. Films, about 30M subscribers on third-party trackers) lives on 30-45 s 3D videos about the body; its most viewed one is reported to be "How Stitches Work" (about 250M views). Our own best video is also a body story (rabies). So the next new POV should be an **everyday body danger with inside-the-body shots**, not only history. First pick: "POV: You're allergic to bees. You just got stung." (check the medical facts, list sources, you survive).
+- Instagram's head has said sends per reach (people DMing it to a friend) is one of its top signals: pick subjects people send to someone ("this is you").
+
 ## The hook must also move
 The first Titanic cut opened on a perfect frame and then stood still for 3 seconds. Give the hook at least three beats: danger (0 s), a quick look at the clue (about 1.2 s), and back to the danger, now closer (about 2.2 s).
 
