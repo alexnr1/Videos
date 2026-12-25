@@ -128,6 +128,9 @@ see `series/the-blackout/ep1/shorts.sh`). The user liked this format. Next upgra
 - YouTube allows using AI to visualise "a unique character and narrative you invented", and says ticking the AI label does not cut reach or earnings.
 - Never present an AI voice as a doctor, lawyer or finance expert giving advice. Before applying: tidy up old look-alike uploads first, then change nothing during the review (about a month).
 
+- **Instagram (read on Instagram's own policy page, 25 Dec 2026):** the account shows "unable to monetise: established presence" with 202 followers. That only means too small/new ("an authentic, established presence ... a sufficient follower base", no number given); Content policies and Community Standards both show 0 problems.
+  "Request a review" works once every 90 days: don't use it until the account is much bigger. Real risks there: fake followers or views, and "repetitive mass-posting" (content made to a template). AI tools are allowed if the video shows our own creative vision.
+
 - "Generic or repetitive content" (mass-produced, templated, near-identical uploads) is the main demonetization risk.
   Keep every video's script, scenes and hook distinct; never re-upload anyone else's clips.
 - Cutting our own long episodes into Shorts is fine.
