@@ -150,6 +150,7 @@ write its shot list against the reference and get the user's OK.
 **POV stories** (`series/pov/`, reference H) are the newest format and the user loves the look (23 Dec 2026: "this might be our new type of format").
 Use its kit for new POV episodes: inked 3D, your own hands in frame, no narrator.
 **Length: 61-70 seconds** (user, 24 Dec 2026: "shouldn't we make them 1 minute"): TikTok only pays for videos over 1 minute, and rabies (62 s) is our best one. Fill the extra time with real story (one more danger, choice or twist), never slower scenes.
+**YouTube targets (Studio, 25 Dec 2026): 75%+ stayed to watch, 85%+ watched.** New ones: 61-65 s, a scared face or danger moving in frame one, no "Part 2" titles, no slow outro.
 **They do NOT have to be true** (user, 23 Dec 2026): made-up stories are welcome. Only call a video true, or put real names and dates in it, when it is researched and sourced; a made-up one never claims to be real.
 
 ## Extra video skills (added Dec 2026, in `.claude/skills/`)
