@@ -26,12 +26,12 @@ Lifeboats: https://en.wikipedia.org/wiki/Lifeboats_of_the_Titanic
 ## TikTok
 **Title:** POV: you're the lookout on the Titanic 🧊
 the last line is what he really said 😳
-Follow: tomorrow it's 1796 💉
+Follow: tomorrow a bee lands on your nose 🐝
 #pov #titanic #history #truestory #fyp
 
 ## Instagram
 True story, 1912. His last line is real. 🧊🚢
-Follow: tomorrow it's 1796 💉
+Follow: tomorrow a bee lands on your nose 🐝
 #pov #titanic #history #truestory #reels
 
 **Poll:** Who do you blame for the Titanic?

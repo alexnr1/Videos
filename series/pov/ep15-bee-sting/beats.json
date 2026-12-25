@@ -1,0 +1,207 @@
+[
+{
+"id": "HOOK",
+"dur": 3.4,
+"place": "The field behind your house",
+"clock": "3:41 PM",
+"fear": 0,
+"cap": "POV: You're 10.|You're allergic to bees.|One sting *can kill you.*",
+"hook": 1
+},
+{
+"id": "STING",
+"dur": 2.6,
+"place": "The field behind your house",
+"clock": "0 SECONDS",
+"fear": 0,
+"cap": "It stings you.|*Then it dies.*"
+},
+{
+"id": "PUMP",
+"dur": 2.9,
+"place": "Your hand",
+"clock": "5 SECONDS",
+"fear": 0,
+"cap": "The sting stays in your skin.|It *keeps pumping venom.*"
+},
+{
+"id": "BODY",
+"dur": 2.9,
+"place": "Inside your body",
+"clock": "20 SECONDS",
+"fear": 0,
+"cap": "Your body thinks|*it's being invaded.*"
+},
+{
+"id": "BURST",
+"dur": 2.7,
+"place": "Inside your body",
+"clock": "40 SECONDS",
+"fear": 0,
+"cap": "So it sets off everything.|*All at once.*"
+},
+{
+"id": "HIVES",
+"dur": 2.8,
+"place": "The field behind your house",
+"clock": "2 MINUTES",
+"fear": 0,
+"cap": "Your skin|*starts to burn.*"
+},
+{
+"id": "THROAT",
+"dur": 3.1,
+"place": "Inside your throat",
+"clock": "4 MINUTES",
+"fear": 0,
+"cap": "Then your throat|*starts to close.*"
+},
+{
+"id": "SIS",
+"dur": 3.0,
+"place": "The field behind your house",
+"clock": "5 MINUTES",
+"fear": 0,
+"cap": "No grown-ups. Just your sister.|*She's 6.*",
+"blink": true
+},
+{
+"id": "BAG",
+"dur": 3.0,
+"place": "The field behind your house",
+"clock": "5 MINUTES",
+"fear": 0,
+"cap": "Your pen is in your bag.|*Your bag is over there.*"
+},
+{
+"id": "UP",
+"dur": 3.0,
+"place": "The field behind your house",
+"clock": "6 MINUTES",
+"fear": 0,
+"cap": "Don't stand up.|It can *stop your heart.*"
+},
+{
+"id": "HEART",
+"dur": 2.8,
+"place": "Inside your body",
+"clock": "7 MINUTES",
+"fear": 0,
+"cap": "Your blood pressure|*is crashing.*"
+},
+{
+"id": "WRONG",
+"dur": 3.3,
+"place": "The field behind your house",
+"clock": "8 MINUTES",
+"fear": 0,
+"cap": "She found it.|*It's upside down.*",
+"blink": true
+},
+{
+"id": "PEN",
+"dur": 2.9,
+"place": "The field behind your house",
+"clock": "8 MINUTES",
+"fear": 0,
+"cap": "Orange end. Thigh.|*PUSH.*"
+},
+{
+"id": "RUSH",
+"dur": 3.2,
+"place": "Inside your body",
+"clock": "8 MINUTES",
+"fear": 0,
+"cap": "Adrenaline.|It forces your throat *open.*"
+},
+{
+"id": "GASP",
+"dur": 2.8,
+"place": "The field behind your house",
+"clock": "10 MINUTES",
+"fear": 0,
+"cap": "*You can breathe.*",
+"blink": true
+},
+{
+"id": "TWO",
+"dur": 2.9,
+"place": "The field behind your house",
+"clock": "14 MINUTES",
+"fear": 0,
+"cap": "But it can come back.|That's why there are *two pens.*"
+},
+{
+"id": "AMB",
+"dur": 3.4,
+"place": "The field behind your house",
+"clock": "22 MINUTES",
+"fear": 0,
+"cap": "The ambulance comes.|They ask *who saved you.*"
+},
+{
+"id": "WARD",
+"dur": 2.8,
+"place": "The hospital",
+"clock": "2:10 AM",
+"fear": 0,
+"cap": "You have to stay the night.|*She won't go home.*",
+"blink": true
+},
+{
+"id": "VENOM",
+"dur": 3.1,
+"place": "The allergy clinic",
+"clock": "6 WEEKS LATER",
+"fear": 0,
+"cap": "Then they start giving you|*bee venom.* On purpose."
+},
+{
+"id": "YEARS",
+"dur": 2.9,
+"place": "The allergy clinic",
+"clock": "YEAR 1",
+"fear": 0,
+"cap": "A tiny bit more each time.|*For 3 years.*",
+"clocks": [
+[
+0.95,
+"YEAR 2"
+],
+[
+1.9,
+"YEAR 3"
+]
+]
+},
+{
+"id": "AGAIN",
+"dur": 3.4,
+"place": "The field behind your house",
+"clock": "3 YEARS LATER",
+"fear": 0,
+"cap": "Same field.|*Same problem.*"
+},
+{
+"id": "END",
+"dur": 3.3,
+"place": "The field behind your house",
+"clock": "0 SECONDS",
+"fear": 0,
+"cap": "But this time|*it just hurts.*",
+"clocks": [
+[
+1.0,
+"5 SECONDS"
+],
+[
+1.5,
+"2 MINUTES"
+],
+[
+2.0,
+"20 MINUTES"
+]
+]
+}
+]
