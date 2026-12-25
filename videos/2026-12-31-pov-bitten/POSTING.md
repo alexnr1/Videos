@@ -22,11 +22,11 @@ You have until midnight. Watch it twice: the clues are there from the first seco
 
 ## TikTok
 **Title:** POV: you got bitten on New Year's Eve 🧟
-watch it again, the clues were there the WHOLE time 😭 Follow: tomorrow everyone who eats your cooking gets sick 🍑
+watch it again, the clues were there the WHOLE time 😭 Follow: tomorrow you open a cursed tomb 👁️
 #pov #zombie #newyearseve #plottwist #fyp
 
 ## Instagram
-Watch it twice. The clues were there from the start 🎆 Follow: tomorrow everyone who eats your cooking gets sick 🍑
+Watch it twice. The clues were there from the start 🎆 Follow: tomorrow you open a cursed tomb 👁️
 #pov #zombie #newyearseve #plottwist #reels
 
 **Poll:** When did you work it out?

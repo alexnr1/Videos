@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pov-tutankhamun-1922-cover.png`
 
-**Schedule:** Sat 2 Jan, 20:00.
+**Schedule:** Fri 1 Jan, 20:00.
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube

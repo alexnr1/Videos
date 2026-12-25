@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pov-typhoid-mary-1906-cover.png`
 
-**Schedule:** Fri 1 Jan, 20:00.
+**Schedule:** Fri 25 Dec, 12:00 (moved up from 1 Jan).
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube
@@ -24,11 +24,11 @@ The other carriers: https://www.nationalgeographic.com/history/article/typhoid-m
 
 ## TikTok
 **Title:** POV: 1906. everyone who eats your cooking gets sick 🍑
-he asked for WHAT in the jar 😭 Follow: tomorrow you open a cursed tomb
+he asked for WHAT in the jar 😭 Follow: tonight you're on the Titanic 🚢
 #pov #history #typhoidmary #truestory #fyp
 
 ## Instagram
-True story. 400 others had it too. Only she got life 🏝️ Follow: tomorrow you open a cursed tomb
+True story. 400 others had it too. Only she got life 🏝️ Follow: tonight you're on the Titanic 🚢
 #pov #history #typhoidmary #truestory #reels
 
 **Poll:** Was it fair to lock her up?
