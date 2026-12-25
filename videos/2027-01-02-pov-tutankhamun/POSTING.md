@@ -26,11 +26,11 @@ Did the curse kill anyone? https://pmc.ncbi.nlm.nih.gov/articles/PMC139048
 
 ## TikTok
 **Title:** POV: 1922. you just opened a cursed tomb 👁️
-wait for who comes back for his ring 😭 Tomorrow a wheel picks the year 🎡
+wait for who comes back for his ring 😭 Follow for a new one every day
 #pov #history #tutankhamun #egypt #fyp
 
 ## Instagram
-The curse was fake. What they found in his cupboard wasn't 👀 Tomorrow a wheel picks the year 🎡
+The curse was fake. What they found in his cupboard wasn't 👀 Follow for a new one every day
 #pov #history #tutankhamun #egypt #reels
 
 **Poll:** You find 18 gold treasures in your uncle's cupboard. You...

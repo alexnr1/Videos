@@ -42,6 +42,9 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 - 24 Dec, 11:01: Instagram profile now matches (new name, picture, bio, links). Rabies 142K, snowman 2.2K, 150 followers. Watch whether followers per view goes up from here.
 - **Who is watching:** a TikTok comment says "there's a bit of GCSE revision", and others argue about Jenner and John Snow. UK school history (medicine through time) is a ready list of subjects these viewers already know: smallpox 1796, cholera 1854, the Black Death, the Great Plague, penicillin.
 - About 4 hours in: TikTok 4K. The user's own reading: "the beginning does matter a lot, I mean who doesn't know this, the hook is really good".
+- **25 Dec, 16:37, Instagram:** rabies **270K** (142K the day before), the old monster roulette hit (Pennywise vs El Silbón) **97.9K** (61.7K on 22 Dec), still climbing. Others: 30 seconds 3,043 (20 h), Christmas truce 2,712, snowman 2,566, Typhoid Mary 2,252 in about 4 hours (fastest start since rabies). Followers 202 (150 the day before), 397K views in 30 days.
+- So the two hits are a sickness POV and a wheel video. The other wheel videos stayed at 3.1-3.3K, so the wheel alone is not proof. That is why POV + wheel (ep 14, Salem) moved up to 26 Dec 12:00.
+- Covers: Instagram picked the scrambled-numbers frame for "30 seconds" and it looks broken in the grid. Always remind the user to upload our cover file.
 
 ## What the watch-time graphs say (Instagram insights, 24 Dec 11:45)
 | | Rabies (62 s) | Snowman (42 s) |

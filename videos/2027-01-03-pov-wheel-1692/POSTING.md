@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pov-wheel-1692-cover.png`
 
-**Schedule:** Sat 2 Jan, 20:00.
+**Schedule:** Sat 26 Dec, 12:00 (moved up from 2 Jan).
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube
