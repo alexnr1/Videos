@@ -31,6 +31,10 @@ def street_world(k=1.):
 from home3d import _brick as _B, _road, _boards, _paper, _check, _legs
 def window_frame(m, x0=-.62, x1=.62, y=.32, z0=3.55, z1=5.3):   # your own window, looking out
     b = lambda sx, sz, x, z, d=.07: rbox((sx, d, sz), m, (x, y, z), bev=.12, seg=3); b(1.5, .1, 0, z0 - .03, .22); [b(.07, z1 - z0, x, (z0 + z1) / 2) for x in (x0, x1)]; b(1.4, .07, 0, z1)
+def look_up(P, g):   # running at the window: face and arms turned up at you
+    r = P['rot']; r.update({'spine05': rot((1, 0, 0), .10), 'neck01': rot((1, 0, 0), -.38), 'neck02': rot((1, 0, 0), -.22), 'head': rot((1, 0, 0), -.42) @ rot((0, 1, 0), .22 * math.sin(g * 9)), 'jaw': rot((1, 0, 0), .42)})
+    for i, sd in enumerate('RL'): sg = -1 if sd == 'R' else 1; w = .22 * math.sin(g * 13 + 2.4 * i); P['aim'][f'upperarm01.{sd}'] = (sg * .34, -1, .12 + w); P['aim'][f'lowerarm01.{sd}'] = (-sg * .10, -1, .75 + w)
+    return P
 def street():
     hz, fire, pl = street_world(); fr = paint_('frame', '#d8d4cc', '#c8c2b6', 2, (.3, .5), False, .1, '#8a8478'); window_frame(fr); cm = tex('cur', paint('cur', lambda n: ((hexc('#5a6a74') * (1 + .10 * np.sin(np.mgrid[0:n, 0:n][1] * 2 * np.pi / 8)[..., None] + fbm(n, 1.6, 8, 4)[..., None] * .06)), .5 + .5 * np.sin(np.mgrid[0:n, 0:n][1] * 2 * np.pi / 8))), 2, .95, .3, .002, False, dirt=.2); cl, sl = cloth('cl', cm, .8, 1.95, waves=5, seed=1); cr, sr = cloth('cr', cm, .8, 1.95, waves=5, seed=2); L = Arm('L', bandage=True)
     P = []   # (person, kind, x path, y at start, speed, first second, phase)
@@ -56,11 +60,11 @@ def street():
             else: h.pose(run_pose(a, h, look=((.9 if h is P[3][0] else -.8) * eio(seg(math.sin(t * 1.4 + ph), .55, .9)), 0), scream=.2))
         s = eio(seg(t, 17.72, 17.95)); ru = seg(t, 19.0, 19.3); d = Vector((0, 0, 0))
         if ru <= 0: q = stand_pose(t, nb, 2, yaw=-1.75 * s, pitch=-.36 * s, jaw=.05 + .45 * eio(seg(t, 18.35, 18.7)), roll=lerp(.12, .42, s) - .2 * eio(seg(t, 18.3, 18.6)), arms=.15 * s); nb.pose(q); nb.root.location = NB; nb.root.rotation_euler = (0, 0, 1.75)
-        else: g = t - 19.0; y = NB.y - 5.8 * g * min(1, g * 1.4 + .25); nb.root.location = (lerp(NB.x, .5, seg(g, 0, 1.6)), y, 0); nb.root.rotation_euler = (0, 0, lerp(1.75, -.25, eio(seg(g, 0, .35)))); nb.pose(blend(stand_pose(t, nb, 2, 0, -.36, .5, .2), zrun_pose((NB.y - y) * 2.55, nb, 1.3), seg(g, 0, .3)))
+        else: g = t - 19.0; y = NB.y - 5.8 * g * min(1, g * 1.4 + .25); nb.root.location = (lerp(NB.x, .5, seg(g, 0, 1.6)), y, 0); nb.root.rotation_euler = (0, 0, lerp(1.75, -.25, eio(seg(g, 0, .35)))); nb.pose(blend(stand_pose(t, nb, 2, 0, -.36, .5, .2), look_up(zrun_pose((NB.y - y) * 2.55, nb, 1.3), g), seg(g, 0, .3)))
         vis(nb.root, t > 13.9)
         k = eio(seg(t, 9.5, 10.15)); ho = 1 - eio(seg(t, 10.35, 11.1)); L.show(ho > .02 or t > 14.2 and False); e = Vector((-.52 * k, .20, 4.18)); sl(-.95, lerp(-.02, -.60, k), .26, 3.45, 5.4, (-.05 * ho, .42), t); sr(.02 + .56 * k + .04 * k, .98, .26, 3.45, 5.4, None, t); L.set(e + Vector((-.10, -.15 - .2 * (1 - ho), -.14 - .3 * (1 - ho))), (.35, .7, .62), (-.35, -.65, .7), (1.0, 1.05, 1.1, 1.1), .55, .1)
         if t < 14.2: c = Vector((.02, lerp(-.42, -.18, eio(seg(t, 9.9, 11.2))), 4.42)) + hh(t, .012); T_ = Vector((.1, lerp(16, 8.0, eio(seg(t, 10.6, 14.0))), lerp(2.2, 1.0, eio(seg(t, 10.2, 12))))); cam(c, T_, lerp(23, 31, eio(seg(t, 10.2, 11.6))), 1.2 * math.sin(t * .8), T_, 11)
-        else: z = eio(seg(t, 14.7, 17.4)); b = eio(seg(t, 19.0, 19.5)); c = Vector((.08, -.10, 4.40)) + hh(t, .010 + .02 * b); g = nb.at('head'); hd = nb.root.matrix_basis @ Vector(g); T_ = Vector((NB.x, NB.y, 1.0)).lerp(Vector((NB.x, NB.y, 1.40)).lerp(Vector((hd.x, hd.y, hd.z + .03)), eio(seg(t, 17.3, 18.6))), z); T_ = T_.lerp(hd - Vector((0, 0, .3)), b); w = eio(seg(t, 14.2, 14.6)); T_ = Vector((-.1, 11.5, 1.0)).lerp(T_, w); cam(c, T_, lerp(lerp(25, 34, w), lerp(lerp(118, 330, eio(seg(t, 18.0, 18.8))), 30, b), z), 1.5 * math.sin(t * .7), T_, 8)
+        else: z = eio(seg(t, 14.7, 17.4)); b = eio(seg(t, 19.0, 19.5)); c = Vector((.08, -.10, 4.40)) + hh(t, .010 + .02 * b); g = nb.at('head'); hd = nb.root.matrix_basis @ Vector(g); T_ = Vector((NB.x, NB.y, 1.0)).lerp(Vector((NB.x, NB.y, 1.40)).lerp(Vector((hd.x, hd.y, hd.z + .03)), eio(seg(t, 17.3, 18.6))), z); T_ = T_.lerp(hd - Vector((0, 0, .45)), b); w = eio(seg(t, 14.2, 14.6)); T_ = Vector((-.1, 11.5, 1.0)).lerp(T_, w); cam(c, T_, lerp(lerp(25, 34, w), lerp(lerp(118, 330, eio(seg(t, 18.0, 18.8))), 78, b), z), 1.5 * math.sin(t * .7), T_, 8)
     return up
 # --- inside the house ----------------------------------------------------------------------------------------------------
 def phone_screen(name, notes, big=None):   # notes: (who, when, text, colour)
