@@ -31,8 +31,8 @@ def street_world(k=1.):
 from home3d import _brick as _B, _road, _boards, _paper, _check, _legs
 def window_frame(m, x0=-.62, x1=.62, y=.32, z0=3.55, z1=5.3):   # your own window, looking out
     b = lambda sx, sz, x, z, d=.07: rbox((sx, d, sz), m, (x, y, z), bev=.12, seg=3); b(1.5, .1, 0, z0 - .03, .22); [b(.07, z1 - z0, x, (z0 + z1) / 2) for x in (x0, x1)]; b(1.4, .07, 0, z1)
-def look_up(P, g):   # running at the window: face and arms turned up at you
-    r = P['rot']; r.update({'spine05': rot((1, 0, 0), .10), 'neck01': rot((1, 0, 0), -.38), 'neck02': rot((1, 0, 0), -.22), 'head': rot((1, 0, 0), -.42) @ rot((0, 1, 0), .22 * math.sin(g * 9)), 'jaw': rot((1, 0, 0), .42)})
+def look_up(P, g, ya=0):   # running at the window: face and arms turned up at you
+    r = P['rot']; r.update({'spine05': rot((1, 0, 0), .10), 'neck01': rot((1, 0, 0), -.38), 'neck02': rot((1, 0, 0), -.22), 'neck03': rot((0, 0, 1), ya * .4), 'spine02': rot((0, 0, 1), ya * .2), 'head': rot((0, 0, 1), ya * .4) @ rot((1, 0, 0), -.42) @ rot((0, 1, 0), .22 * math.sin(g * 9)), 'jaw': rot((1, 0, 0), .42)})
     for i, sd in enumerate('RL'): sg = -1 if sd == 'R' else 1; w = .22 * math.sin(g * 13 + 2.4 * i); P['aim'][f'upperarm01.{sd}'] = (sg * .34, -1, .12 + w); P['aim'][f'lowerarm01.{sd}'] = (-sg * .10, -1, .75 + w)
     return P
 def street():
@@ -60,7 +60,7 @@ def street():
             else: h.pose(run_pose(a, h, look=((.9 if h is P[3][0] else -.8) * eio(seg(math.sin(t * 1.4 + ph), .55, .9)), 0), scream=.2))
         s = eio(seg(t, 17.72, 17.95)); ru = seg(t, 19.0, 19.3); d = Vector((0, 0, 0))
         if ru <= 0: q = stand_pose(t, nb, 2, yaw=-1.75 * s, pitch=-.36 * s, jaw=.05 + .45 * eio(seg(t, 18.35, 18.7)), roll=lerp(.12, .42, s) - .2 * eio(seg(t, 18.3, 18.6)), arms=.15 * s); nb.pose(q); nb.root.location = NB; nb.root.rotation_euler = (0, 0, 1.75)
-        else: g = t - 19.0; y = NB.y - 5.8 * g * min(1, g * 1.4 + .25); nb.root.location = (lerp(NB.x, .5, seg(g, 0, 1.6)), y, 0); nb.root.rotation_euler = (0, 0, lerp(1.75, -.25, eio(seg(g, 0, .35)))); nb.pose(blend(stand_pose(t, nb, 2, 0, -.36, .5, .2), look_up(zrun_pose((NB.y - y) * 2.55, nb, 1.3), g), seg(g, 0, .3)))
+        else: g = t - 19.0; y = NB.y - 5.8 * g * min(1, g * 1.4 + .25); nb.root.location = (lerp(NB.x, .5, seg(g, 0, 1.6)), y, 0); nb.root.rotation_euler = (0, 0, lerp(1.75, -.25, eio(seg(g, 0, .35)))); ya = -max(0, nb.root.rotation_euler.z); nb.pose(blend(stand_pose(t, nb, 2, ya, -.36, .5, .2), look_up(zrun_pose((NB.y - y) * 2.55, nb, 1.3), g, ya), seg(g, 0, .3)))
         vis(nb.root, t > 13.9)
         k = eio(seg(t, 9.5, 10.15)); ho = 1 - eio(seg(t, 10.35, 11.1)); L.show(ho > .02 or t > 14.2 and False); e = Vector((-.52 * k, .20, 4.18)); sl(-.95, lerp(-.02, -.60, k), .26, 3.45, 5.4, (-.05 * ho, .42), t); sr(.02 + .56 * k + .04 * k, .98, .26, 3.45, 5.4, None, t); L.set(e + Vector((-.10, -.15 - .2 * (1 - ho), -.14 - .3 * (1 - ho))), (.35, .7, .62), (-.35, -.65, .7), (1.0, 1.05, 1.1, 1.1), .55, .1)
         if t < 14.2: c = Vector((.02, lerp(-.42, -.18, eio(seg(t, 9.9, 11.2))), 4.42)) + hh(t, .012); T_ = Vector((.1, lerp(16, 8.0, eio(seg(t, 10.6, 14.0))), lerp(2.2, 1.0, eio(seg(t, 10.2, 12))))); cam(c, T_, lerp(23, 31, eio(seg(t, 10.2, 11.6))), 1.2 * math.sin(t * .8), T_, 11)
@@ -190,7 +190,7 @@ def hall():   # the front door from inside; day until 30.6, then a candle
             ti = eio(seg(t, 71.5, 73.4)); sn = eio(seg(t, 73.3, 74.1)); jw = .05 + .16 * sn + .50 * lu + .07 * lu * w(23); r_ = lambda sd: 1 if sd == 'L' else -1; A = {}
             for sd, dl_ in (('L', 0), ('R', .55)): lq = seg(t, 74.42 + dl_, 74.60 + dl_); lq = lq * lq * (3 - 2 * lq); g_ = r_(sd); a0 = np.array([g_ * .20, -.05, -1.]); a1 = a0; b0 = np.array([g_ * .05, -.2, -1.]); b1 = b0; A['upperarm01.' + sd] = a0 * (1 - lq) + a1 * lq + [0, 0, .02 * w(9)]; A['lowerarm01.' + sd] = b0 * (1 - lq) + b1 * lq
             R_ = {'spine05': ((1, 0, 0), .10 * lu), 'spine02': ((1, 0, 0), .04 + .10 * ti + .12 * lu), 'neck02': ((1, 0, 0), .10 * ti - .20 * lu), 'head': rot((0, 1, 0), .42 * ti * (1 - .6 * lu) + .10 * lu * w(17)) @ rot((1, 0, 0), .16 * ti - .28 * lu) @ rot((0, 0, 1), .05 * lu * w(13)), 'jaw': ((1, 0, 0), jw - .12 * lu), **h.fingers('L', (.30, .2, .3, .4) if lu < .5 else (.12, .08, .12, .2), .2, .10), **h.fingers('R', (.30, .2, .3, .4) if lu < .5 else (.12, .08, .12, .2), .2, .10)}
-            d = lerp(max(x - .20 * lu, -.12), -.462, lu) + .05 * hit2 - .02 * lu * w(11); P_ = {'aim': A, 'rot': R_}; B = {}
+            d = lerp(max(x - .20 * lu, -.12), -.436, lu) + .05 * hit2 - .02 * lu * w(11); P_ = {'aim': A, 'rot': R_}; B = {}
             for sd, dl_ in (('L', 0), ('R', .55)):
                 lq = seg(t, 74.42 + dl_, 74.60 + dl_); lq = lq * lq * (3 - 2 * lq); g_ = r_(sd)
                 if lq > 0: a_, b_ = reach(h, P_, sd, (g_ * (.155 if sd == 'L' else .17) - .02 * w(3) * lq, -(.838 + d) + .055, 1.500 + (mez - 1.575) + (-.05 if sd == 'L' else -.13))); B['upperarm01.' + sd] = np.array(A['upperarm01.' + sd]) * (1 - lq) + a_ * lq; B['lowerarm01.' + sd] = np.array(A['lowerarm01.' + sd]) * (1 - lq) + b_ * lq; B['wrist.' + sd] = np.array(B['lowerarm01.' + sd]) * (1 - lq) + np.array([g_ * -.12, -.05, 1.]) * lq
