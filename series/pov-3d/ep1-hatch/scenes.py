@@ -27,13 +27,14 @@ def fence(x0, hf, burn=0):
     wd = surf('post', '#7a6a54' if not burn else '#1c1a18', '#584a3a' if not burn else '#141210', None, 2, (.8, .95), .5, .01, haze=True); wr = plain('wire', '#6a6a68', .4, metallic=.8); top = []
     for i in range(16): y = -4 + i * 3.1; x = x0 + i * .5; z = float(hf(np.array(x), np.array(y))); b = rbox((.1, .1, 1.35), wd, (x, y, z + .55), (.05 * math.sin(i * 3), .06 * math.sin(i * 5), i), .15, 2); top.append((x, y, z))
     for h in (.45, .8, 1.12): Tube('w', np.array(top) + [0, 0, h], .004, wr, 6)
-class Leaves:   # dead leaves on the lid, pushed off by the hand
+class Leaves:   # dead leaves on the lid, pushed off by the hand (each one goes when the palm reaches it)
     def __init__(s, n=70, seed=2, mats=None):
+        s.hk = np.linspace(0, 1, 60); s.hx = np.array([lerp(-.62, .62, eio(k)) for k in s.hk])
         r = RG(seed); s.P = np.c_[r.uniform(-.44, .44, n), np.where(np.arange(n) < n * .72, r.uniform(-.46, -.08, n), r.uniform(-.08, .45, n)), np.full(n, .19)]; s.O = []; s.r = r.uniform(0, 6, (n, 3)); u = np.linspace(-1, 1, 7); co = np.array([(x * .5 * (1 - y * y) ** .6 * (1 if abs(y) < .99 else 0), y * .8, .18 * x * x + .12 * y * y) for y in u for x in (-1, 0, 1)])
         for i in range(n): o = mesh('leaf', co * (.03 + .022 * r.random()), grid_faces(7, 3, False), mats[i % len(mats)]); s.O.append(o); o.rotation_euler = (s.r[i, 0] * .12, s.r[i, 1] * .12, s.r[i, 2])
     def push(s, hand_x, t, t0, on=True):
         for i, o in enumerate(s.O):
-            x, y, z = s.P[i]; th = t0 + (x + .55) * .75 + .06 * math.sin(i); k = max(0, t - th) * (y < -.05); z0 = .19 - .10 * (np.hypot(x, y) > .42) - .02 * abs(y); o.location = (x + min(1.5, 1.6 * k), y + .3 * k * math.sin(i * 7), z0 + max(0, .9 * k - 3.0 * k * k) - (.13 if k > .33 else 0)); o.rotation_euler = (s.r[i, 0] * .12 + 9 * k * math.sin(i), s.r[i, 1] * .12 + 7 * k, s.r[i, 2] + 3 * k); o.hide_render = bool(not on or k > 1.0)
+            x, y, z = s.P[i]; th = .05 + 1.7 * float(np.interp(x - .10, s.hx, s.hk)) + .03 * math.sin(i); k = max(0, t - th) * (y < -.05); z0 = .19 - .10 * (np.hypot(x, y) > .42) - .02 * abs(y); o.location = (x + min(1.5, 1.6 * k), y + .3 * k * math.sin(i * 7), z0 + max(0, .9 * k - 3.0 * k * k) - (.13 if k > .33 else 0)); o.rotation_euler = (s.r[i, 0] * .12 + 9 * k * math.sin(i), s.r[i, 1] * .12 + 7 * k, s.r[i, 2] + 3 * k); o.hide_render = bool(not on or k > 1.0)
 class Cloud:   # the blast: a fireball that rolls up into a cap on a stem; hot in the creases, smoke outside
     def __init__(s, at, R):
         r = RG(3); n = 96; f = np.fft.fftfreq(n) * n; k = np.sqrt(sum(a * a for a in np.meshgrid(f, f, f))); k[0, 0, 0] = 1; s.N = [(lambda x: (x - x.mean()) / x.std())(np.fft.ifftn(np.fft.fftn(r.standard_normal((n, n, n))) * np.where(k > lo, k ** -b, 0)).real).astype(np.float32) for lo, b in ((5, 2.4), (9, 2.2))]; s.n = n; s.R = R; m = M('fire'); h = m.new('Attribute', attribute_name='hot').outputs['Fac']; rp = m.new('ValToRGB'); m.l.new(h, rp.inputs[0]); e = rp.color_ramp; e.elements[0].color = C('#1a0f0c'); e.elements[0].position = .18; e.elements[1].color = C('#fff4d0'); e.elements[1].position = 1
@@ -61,10 +62,10 @@ def day():
         if t < 2.5:   # A: brushing the leaves off
             k = seg(t, .05, 1.75); x = lerp(-.62, .62, eio(k)); vis(hf_, True); place(hf_, (x, -.40 + .04 * math.sin(k * 6), .262 - .10 * x * x + .012 * math.sin(k * 9) + .25 * seg(t, 1.7, 2.2) ** 2), (.35, 1, -.10), (.1, -.02, 1), 1.15); c = Vector((.03, -1.12, 1.02)) + hh(t, .012); q = eio(seg(t, 0, 2.4)); cam(c + Vector((0, .16 * q, -.12 * q)), (0, .06, .1), 25, 3 * math.sin(t * .9), (0, -.05, .15), 4)
         elif t < 9.2:   # B: the view, the phone
-            q = t - 2.5; k = eio(seg(t, 2.5, 3.5)); g = eio(seg(t, 4.5, 5.2)); buzz = .0022 * math.sin(t * 190) * (5.0 < t < 8.6 and (t * 1.6) % 1 < .55); al = t > 5.25; cz = lerp(1.0, 1.62, k); c = Vector((.0, -1.0 + .15 * k, cz)) + hh(t, .012 + .008 * al); L = Vector((0, 1, 0)); T_ = Vector((lerp(0, 1.2, k), 30, lerp(-14, -1.6 - 1.6 * g, k))); cam(c, T_, 25, 1.4 * math.sin(t * .8), c + Vector((0, lerp(12, .36, g), -.04)), lerp(6, 3.2, g)); p = c + Vector((.012 + buzz, .355, lerp(-.42, -.065, g))) + hh(t, .003, 3)
+            q = t - 2.5; k = eio(seg(t, 2.5, 3.5)); g = eio(seg(t, 4.3, 4.95)) - eio(seg(t, 6.75, 7.3)); k3 = eio(seg(t, 6.8, 7.6)); buzz = .0022 * math.sin(t * 190) * (5.0 < t < 8.6 and (t * 1.6) % 1 < .55); al = t > 5.25;  cz = lerp(1.0, 1.62, k); c = Vector((.0, -1.0 + .15 * k, cz)) + hh(t, .012 + .008 * al); L = Vector((0, 1, 0)); T_ = Vector((lerp(0, 1.2, k), 30, lerp(-14, -1.6 - 1.6 * g, k) + 5.2 * k3)) + Vector((3.2 * math.sin((t - 6.8) * 1.5) * k3, 0, 0)); cam(c, T_, 25, 1.4 * math.sin(t * .8), c + Vector((0, lerp(12, .36, g), -.04)), lerp(6, 3.2, g)); p = c + Vector((.012 + buzz, .355, lerp(-.42, -.065, g))) + hh(t, .003, 3)
             vis(hp, g > 0); [setattr(o, 'hide_render', g <= 0) for o in ph.root.children]
             if g > 0: ph.show(al); [setattr(o, 'hide_render', False) for o in ph.root.children[:1]]; place(ph.root, p, (.05, .35, 1), (.05, -1, .35), 1); place(hp, p + Vector((-.004, .036, -.112)), (.05, .34, 1), (-.12, 1, -.36), 1.0)
-            flock(t, 6.2, (-26, 70, -6), (5, 5, 6.5), 1.5)
+            flock(t, 6.45, (-17, 62, -5), (6, 3, 7.5), 2.0)
         elif t < 13.1 or 15.0 <= t < 17.7:   # C, E: the wheel
             late = t >= 15; q = t - (15 if late else 9.2); st = math.sin(q * 31) * .5 + math.sin(q * 47) * .5; eff = (.3 + .7 * abs(math.sin(q * 2.4))); a = .5 + (.05 * eff + .010 * st * eff if not late else .1 + 5.2 * eio(seg(q, .15, 1.2)) ** 1.0); lift = eio(seg(t, 16.35, 17.5)) if late else 0; H.turn(-a); H.open(OPEN * lift); ga = 0 if not late else -((a - .6) % 1.0) * .8; wh = Vector((0, 0, .265)); sh = Vector((.004 * st, .003 * math.sin(q * 39), 0)) * eff
             for h, sg in ((hg, 1), (hg2, -1)):
