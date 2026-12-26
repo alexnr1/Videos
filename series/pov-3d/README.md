@@ -27,3 +27,12 @@ Ep 1 stays as it is. For every next one (zombie outbreak first):
 - **More POV inside the shelter / hiding place:** the climb down hand over hand, landing, locking the wheel, finding the torch, opening a can, writing on the wall, listening at the door, hands shaking. Your hands do something in nearly every shot.
 - **More detail:** props to notice, things moving in the background, clues that pay off later.
 - **Length about 80-90 s** if every second has something new happening. Count about 5 hours of rendering.
+
+## People and houses (new for episode 2)
+- `human3d.py`: real-looking people from the **MakeHuman CC0** core assets (body shapes, skins, hair, clothes, skeleton), read straight from the data files in `work/mh/` (git-ignored).
+  Setup on a new machine: clone `makehumancommunity/makehuman` with `add_repo`, plus the CC0 asset packs from its site. **Never use its `data/animations` (AGPL)**; all movement here is our own code.
+- `Human(sex, age, clothes, hair, shoes, tint, dead, shapes, seed)`; `dead=1` = grey blotchy skin and milky eyes; own hands with 5 working fingers; `sick` = dead skin that spreads from the bite.
+- `home3d.py`: painted textures (brick, boards, road, paper), street house, car, curtains, candle, screens, two-bone arm reach, run / zombie-run / stand poses.
+- Zombies: tilt the head, hang one shoulder, keep the arms different lengths; never let their eyes glow much. A face straight at the lens beats a crowd.
+- Through a mirror or a spyhole things look far smaller than you think: move them closer and test.
+- `render3d.py <ep> key t t t` renders only those final-quality frames: check them before the long render.

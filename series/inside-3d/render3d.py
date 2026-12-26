@@ -12,13 +12,16 @@ if sys.argv[2] in ('still', 'small'):
         n = at(t)[0]
         if n != cur: s = kit3d.reset(*(((360, 640), 24) if sys.argv[2] == 'still' else ((180, 320), 8))); up = scenes.SC[n](); cur = n
         up(t); s.render.filepath = f'{out}/{t:06.2f}.png'; t0 = time.time(); quiet(lambda: bpy.ops.render.render(write_still=True)); print(n, t, round(time.time() - t0, 1), 's', flush=True)
-else:
-    os.makedirs(f'{ep}/build/f', exist_ok=True)
+else:   # run scene|all; key t t t = the same final frames, but only at those times (check these before the long render)
+    os.makedirs(f'{ep}/build/f', exist_ok=True); KEY = {round(float(t) * FPS) for t in sys.argv[3:]} if sys.argv[2] == 'key' else None
     for n, a, b in scenes.CUT:
-        if sys.argv[3] not in ('all', n): continue
+        if KEY is not None:
+            if not any(round(a * FPS) <= k < round(b * FPS) for k in KEY): continue
+        elif sys.argv[3] not in ('all', n): continue
         s = kit3d.reset((720, 1280), 5); s.cycles.denoising_prefilter, s.cycles.denoising_quality, s.cycles.use_light_tree = 'FAST', 'BALANCED', False; up = scenes.SC[n]()
         for i in range(round(a * FPS), round(b * FPS)):
             p = f'{ep}/build/f/{i:05d}.png'
+            if KEY is not None and i not in KEY: continue
             if os.path.exists(p): continue
-            up(i / FPS); w = f'{ep}/build/w_{n}.png'; s.render.filepath = w; quiet(lambda: bpy.ops.render.render(write_still=True)); os.replace(w, p)   # only whole frames get a number
+            up(i / FPS); w = f'{ep}/build/w_{n}.png'; s.render.filepath = w; quiet(lambda: bpy.ops.render.render(write_still=True)); os.replace(w, p); KEY is not None and print(i / FPS, time.strftime('%H:%M:%S'), flush=True)   # only whole frames get a number
         print('done', n, time.strftime('%H:%M:%S'), flush=True)
