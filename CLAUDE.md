@@ -158,6 +158,7 @@ main accounts. Read its README before making one (a render takes about 3 hours).
 
 **POV 3D** (`series/pov-3d/`, new 26 Dec 2026, on test): realistic first-person 3D stories (your own gloves, no narrator, 61-70 s) for the main accounts.
 Read its README first. It looks realistic, so the **AI label is Yes on every app** and no real places are named. No light flicker faster than 3 times a second.
+User's notes after ep 1: more build-up before it happens, more first-person moments inside the shelter, more detail, longer is fine (80-90 s).
 
 ## Extra video skills (added Dec 2026, in `.claude/skills/`)
 Project skills that load in every session from this repo. Our rules above still win: no Pollinations, paid image/video

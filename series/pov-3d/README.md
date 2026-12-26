@@ -20,3 +20,10 @@ painted skies, grass, trees, terrain, gloves with poses, running person, hatch, 
 - No real place names and no real alert tones. AI label = Yes on every app (it looks realistic).
 - No flicker faster than 3 a second (qa3d.py checks it). `zoom`, `lift`, `cap_move` and `maxrate` in `episode.json` fix shots without a re-render; 65 s needs `maxrate` 10700k to stay under 95 MB.
 - A background run stops after 2 hours: start the same command again, it carries on.
+
+## User's feedback on episode 1 (26 Dec 2026): "not bad, but it needs more detail, it could have been longer"
+Ep 1 stays as it is. For every next one (zombie outbreak first):
+- **More before it happens:** still open on the hook (danger in the first 2 s), then 10-12 s of small signs that something is wrong, not one calm view.
+- **More POV inside the shelter / hiding place:** the climb down hand over hand, landing, locking the wheel, finding the torch, opening a can, writing on the wall, listening at the door, hands shaking. Your hands do something in nearly every shot.
+- **More detail:** props to notice, things moving in the background, clues that pay off later.
+- **Length about 80-90 s** if every second has something new happening. Count about 5 hours of rendering.
