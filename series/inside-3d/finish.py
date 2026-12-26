@@ -5,7 +5,7 @@ fix = E.get('fix', {}); W = [[fix.get(w, w), a, b] for w, a, b in W if fix.get(w
 G, cur = [], []   # 1-3 words, never across a full stop or a pause
 for i, (w, a, b) in enumerate(W):
     cur.append((w, a, b)); nx = W[i + 1] if i + 1 < len(W) else None; ln = len(' '.join(x[0] for x in cur))
-    if nx is None or w[-1] in '.,?!…' or nx[1] - b > .28 or len(cur) == 3 or ln + len(nx[0]) > 13: G.append((cur[0][1], cur[-1][2], [x[0] for x in cur])); cur = []
+    if nx is None or w[-1] in '.,?!…' or nx[1] - b > .28 or len(cur) == 3 or ln + len(nx[0].rstrip('.,?!…')) > 13: G.append((cur[0][1], cur[-1][2], [x[0] for x in cur])); cur = []
 G = [(a, min(G[i + 1][0] if i + 1 < len(G) else END, b + .35), w) for i, (a, b, w) in enumerate(G)]
 cl = lambda w: w.strip('.,?!…').upper()
 def text(lines, size, cols, stroke):   # lines of (word, colour) -> RGBA with outline and soft shadow
@@ -20,7 +20,7 @@ def text(lines, size, cols, stroke):   # lines of (word, colour) -> RGBA with ou
     sh = sh.filter(ImageFilter.GaussianBlur(9)); o = Image.new('RGBA', im.size, (0, 0, 0, 0)); o.putalpha(sh); o.alpha_composite(im); return o
 KEY = set(E['keys']); caps = []
 for a, b, ws in G: big = cl(ws[0]) in E['big']; caps.append((a, b, text([[(cl(w), E['big'][cl(w)] if big else '#ffb12a' if cl(w) in KEY else '#ffffff') for w in ws]], 230 if big else 124, 0, 14 if big else 10), big))
-head = text([[(w, c) for w, c in l] for l in E['head']], 118, 0, 11); yy, xx = np.mgrid[-1:1:1920j, -1:1:1080j]; vig = (1 - .34 * np.clip((xx ** 2 * .7 + yy ** 2 * .8) - .35, 0, 1))[..., None].astype(np.float32); GR = [np.random.default_rng(i).normal(0, 3.4, (1920, 1080, 1)).astype(np.float32) for i in range(8)]
+head = text([[(w, c) for w, c in l] for l in E['head']], 118, 0, 11); yy, xx = np.mgrid[-1:1:1920j, -1:1:1080j]; vig = (1 - .34 * np.clip((xx ** 2 * .7 + yy ** 2 * .8) - .35, 0, 1))[..., None].astype(np.float32); GR = [np.random.default_rng(i).normal(0, 2.2, (1920, 1080, 1)).astype(np.float32) for i in range(8)]
 def past(im, t_, x, y, s=1, a=1, rot=0):
     if s != 1 or rot: t_ = t_.resize((max(1, int(t_.width * s)), max(1, int(t_.height * s))), Image.LANCZOS); t_ = t_.rotate(rot, Image.BICUBIC, expand=True) if rot else t_
     if a < 1: t_ = t_.copy(); t_.putalpha(t_.getchannel('A').point(lambda v: int(v * a)))
@@ -45,7 +45,7 @@ if len(sys.argv) > 2:
 else:
     from concurrent.futures import ThreadPoolExecutor
     miss = [i for i in range(NF) if not os.path.exists(f'build/f/{i:05d}.png')]; assert not miss, f'{len(miss)} frames not rendered yet'
-    ff = sp.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-i', 'build/mix.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-t', str(END), '-movflags', '+faststart', 'build/final.mp4'], stdin=sp.PIPE)
+    ff = sp.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-i', 'build/mix.wav', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '18M', '-bufsize', '27M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-t', str(END), '-movflags', '+faststart', 'build/final.mp4'], stdin=sp.PIPE)
     with ThreadPoolExecutor(3) as ex:
         for k in range(0, NF, 24): [ff.stdin.write(im.tobytes()) for im in ex.map(frame, range(k, min(NF, k + 24)))]
     ff.stdin.close(); print('ffmpeg', ff.wait()); subs()

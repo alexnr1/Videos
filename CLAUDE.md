@@ -153,6 +153,9 @@ Use its kit for new POV episodes: inked 3D, your own hands in frame, no narrator
 **YouTube targets (Studio, 25 Dec 2026): 75%+ stayed to watch, 85%+ watched.** New ones: 61-65 s, a scared face or danger moving in frame one, no "Part 2" titles, no slow outro.
 **They do NOT have to be true** (user, 23 Dec 2026): made-up stories are welcome. Only call a video true, or put real names and dates in it, when it is researched and sourced; a made-up one never claims to be real.
 
+**Inside 3D** (`series/inside-3d/`, new 26 Dec 2026, on test): realistic 3D body shorts rendered in Blender Cycles from code, calm ElevenLabs narrator, sounds in code,
+main accounts. Read its README before making one (a render takes about 3 hours). First one: two magnets, Sun 27 Dec 12:00; decide on more after its numbers.
+
 ## Extra video skills (added Dec 2026, in `.claude/skills/`)
 Project skills that load in every session from this repo. Our rules above still win: no Pollinations, paid image/video
 generation only with the user's OK, voice from ElevenLabs/Chatterbox, test frames first.

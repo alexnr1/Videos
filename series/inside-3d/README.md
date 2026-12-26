@@ -8,7 +8,7 @@ inside the body, a calm narrator, 30-45 seconds, one "what happens if" question.
 - Set-up: Python 3.13 venv in `work/b3d` with `bpy==5.2.6 numpy scipy scikit-image pillow`.
 - Order: `voice.py` (narration to words), `tex.py epN/build/flesh.png` (full path), `render3d.py epN small <dir> t t t` for quick looks,
   `render3d.py epN still <dir> t t` for proper looks, `render3d.py epN run all` (about 12-17 s a frame on 4 cores, so 36 s of video is
-  about 3 hours; it carries on where it stopped), `sound.py`, `finish.py epN test t t`, `finish.py epN`, `wordcheck.py` on the result.
+  about 3 hours; it carries on where it stopped), `sound.py`, `finish.py epN test t t`, `finish.py epN`, `qa3d.py epN` and `wordcheck.py` on the result.
 - Run one render at a time: it uses every core.
 - What makes it look real: something big and wet close to the lens, metal that mirrors the scene, shallow focus, veins, strong side light.
 - Keep it honest and not gory: facts checked, "get medical help" in the text, dark tissue but no blood.
