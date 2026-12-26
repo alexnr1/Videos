@@ -39,7 +39,7 @@ def frame(n):
     pre = n < NC; i = round(CO['src'] * FPS) + n if pre else n - NC; t = i / FPS; p = f'{os.environ.get("FRAMES", "build/f")}/{i:05d}.png'; im = Image.open(p).convert('RGB').resize((1080, 1920), Image.LANCZOS, box=zoom(t)).point(lift(t)).filter(ImageFilter.UnsharpMask(2.2, 70, 2)); fl, cp = max(((f[1] * math.exp(-(t - f[0]) * (f[2] if len(f) > 2 else 14)), .97 if len(f) > 2 else .75) for f in E['flash'] if t >= f[0] - 1e-6), default=(0, .75)); A = glow(np.asarray(im, np.float32), E.get('glow', 0)) * vig + GR[i % 8]; A = A + (255 - A) * min(cp, fl) if fl > .01 else A; im = Image.fromarray(np.clip(A, 0, 255).astype(np.uint8)).convert('RGBA')
     a, b = E['head_time']; T_ = n / FPS
     if a <= T_ < b + OFF: past(im, head, 540, 330, a=min(1, (b + OFF - T_) / .2))
-    if pre: past(im, text([[(CO['text'], '#ffb12a')]], 190, 0, 13), 540 + 8 * math.sin(n * 2.7), E['cap_y'], rot=-4); k = max(0, (n - NC + 4) / 4); return Image.blend(im.convert('RGB'), Image.new('RGB', im.size, 'white'), .85 * k)   # frame one is the picture itself; white out at the end
+    if pre: past(im, text([[(CO['text'], '#ffb12a')]], 190, 0, 13), 540 + 8 * math.sin(n * 2.7), CO.get('y', E['cap_y']), rot=-4); k = max(0, (n - NC + 4) / 4); return Image.blend(im.convert('RGB'), Image.new('RGB', im.size, 'white'), .85 * k)   # frame one is the picture itself; white out at the end
     for a, b, c, big in caps:
         if a <= t + 1e-6 < b: k = min(1, (t - a) / .13); s = .72 + .28 * (1 - (1 - k) ** 3) + .1 * math.sin(math.pi * k); past(im, c, 540 + (10 * math.sin(i * 2.7) * math.exp(-(t - a) * 5) if big else 0), next((y for p, q, y in E.get('cap_move', []) if p <= t < q), E['cap_y']), s, rot=-5 if big else 0)
     for a, b, c, y in EV:
@@ -60,7 +60,7 @@ if len(sys.argv) > 2:
 else:
     from concurrent.futures import ThreadPoolExecutor
     miss = [i for i in range(NF - NC) if not os.path.exists(f'build/f/{i:05d}.png')]; assert not miss, f'{len(miss)} frames not rendered yet'
-    ff = sp.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-i', 'build/mix.wav', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', E.get('maxrate', '18M'), '-bufsize', '27M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-t', str(END + OFF), '-movflags', '+faststart', 'build/final.mp4'], stdin=sp.PIPE)
+    ff = sp.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-i', 'build/mix.wav', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', E.get('maxrate', '18M'), '-bufsize', '27M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-af', 'lowpass=f=16000', '-c:a', 'aac', '-aac_coder', 'fast', '-b:a', '256k', '-t', str(END + OFF), '-movflags', '+faststart', 'build/final.mp4'], stdin=sp.PIPE)
     with ThreadPoolExecutor(3) as ex:
         for k in range(0, NF, 24): [ff.stdin.write(im.tobytes()) for im in ex.map(frame, range(k, min(NF, k + 24)))]
     ff.stdin.close(); print('ffmpeg', ff.wait()); subs()

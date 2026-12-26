@@ -1,9 +1,9 @@
 {"end": 76.0, "fix": {}, "cap_y": 1400, "head_time": [0, 4.6],
- "head": [[["POV:", "#ffb12a"], ["DAY 1", "#ff3b30"]], [["OF THE ZOMBIE OUTBREAK", "#ffffff"]]], "big": {}, "flash": [],
+ "head": [[["POV:", "#ffb12a"], ["DAY 1 OF", "#ff3b30"]], [["THE ZOMBIE OUTBREAK", "#ffffff"]]], "big": {}, "flash": [],
  "glow": 0.5,
  "texts": [[0.0, 1.35, [[["THAT", "#ffffff"], ["MORNING", "#ffb12a"]]], 120, 1400],
   [37.3, 38.9, [[["THAT", "#ffffff"], ["NIGHT", "#ffb12a"]]], 150, 420],
   [43.5, 45.1, [[["YOU DON'T", "#ffffff"]], [["FEEL IT", "#ff3b30"]]], 130, 400],
   [59.2, 60.4, [[["COLD SKIN", "#ffffff"]]], 130, 420], [60.95, 61.7, [[["BLACK VEINS", "#ffffff"]]], 130, 420], [61.75, 62.6, [[["NO PAIN", "#ff3b30"]]], 150, 420]],
  "keys": ["RUN", "MISSED", "CALLS", "DON'T", "UP", "BITES", "COLD", "BLACK", "NO", "SAM", "CLEAN", "YOURS", "DOG", "INSIDE", "PAIN", "VEINS"],
- "zoom": [], "lift": [], "maxrate": "8900k", "cap_move": [[2.6, 9.2, 1560]], "cold": {"src": 74.42, "dur": 1.25, "text": "WAKE UP"}}
+ "zoom": [], "lift": [[37.2, 39.0, 0.8], [70.4, 74.42, 0.88]], "maxrate": "8900k", "cap_move": [[2.6, 9.2, 1560]], "cold": {"src": 74.5, "dur": 1.25, "y": 1660, "text": "WAKE UP"}}

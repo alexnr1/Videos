@@ -82,7 +82,7 @@ json.dump(W, open('build/words.json', 'w'))
 e = np.sqrt(np.maximum(1e-12, flt((vox ** 2).mean(1), 'lowpass', 4, 1))); k = np.clip(e / .05, 0, 1); fx = verb(fx, 1.2, .22); mus = verb(mus, 1.8, .3); mix = vox + fx * (.62 * (1 - .5 * k))[:, None] + .72 * mus * (1 - .5 * k)[:, None]; mix[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR))[:, None]
 def lufs(x): sp.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s24le', 'build/mix.wav'], input=x.astype(np.float32).tobytes()); r = sp.run(['ffmpeg', '-hide_banner', '-i', 'build/mix.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; return float(re.findall(r'I:\s+(-?[\d.]+)', r)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+)', r)[-1])
 # cold open: the last 1.25 seconds of the story first
-CO, SRC = 1.25, 74.42; nc = int(CO * SR); pre = mix[int(SRC * SR):int(SRC * SR) + nc].copy() * .92; pre[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR))[:, None]; mix = np.concatenate([pre, mix])
+CO, SRC = 1.25, 74.5; nc = int(CO * SR); pre = mix[int(SRC * SR):int(SRC * SR) + nc].copy() * .92; pre[:int(.025 * SR)] *= np.linspace(0, 1, int(.025 * SR))[:, None] ** 2; pre[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR))[:, None]; mix = np.concatenate([pre, mix])
 lim = lambda x: np.where(np.abs(x) > .42, np.sign(x) * (.42 + .24 * np.tanh((np.abs(x) - .42) / .24)), x); g = 1
 for _ in range(3): I, P = lufs(lim(mix * g)); print('LUFS', I, 'peak', P); g *= 10 ** ((-14.4 - I) / 20)
 rms = lambda x, a, b: round(20 * np.log10(np.sqrt(np.mean(x[int(a * SR):int(b * SR)] ** 2)) + 1e-9), 1)
