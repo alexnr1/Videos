@@ -18,3 +18,5 @@ painted skies, grass, trees, terrain, gloves with poses, running person, hatch, 
 - Tiny dark eyes only on far people; a dark mouth looks like a skull.
 - `episode.json` can hold `texts` (timed story text), `timer` (countdown) and slow flashes `[time, strength, decay]`.
 - No real place names and no real alert tones. AI label = Yes on every app (it looks realistic).
+- No flicker faster than 3 a second (qa3d.py checks it). `zoom`, `lift`, `cap_move` and `maxrate` in `episode.json` fix shots without a re-render; 65 s needs `maxrate` 10700k to stay under 95 MB.
+- A background run stops after 2 hours: start the same command again, it carries on.

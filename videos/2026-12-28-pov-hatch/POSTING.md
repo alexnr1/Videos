@@ -3,6 +3,8 @@
 **When:** Mon 28 Dec, 12:00 UK, on the main accounts (Now It's You): YouTube Shorts, TikTok, Instagram.
 Schedule: YouTube → Visibility → Schedule · TikTok → Post options → Schedule · Instagram → Advanced settings → Schedule.
 
+**Post:** `pov-hatch-9x16.mp4` · **Cover:** `pov-hatch-cover.png`
+
 **AI label: YES on all three** (it looks realistic, so the apps want it labelled). **Made for kids: No.**
 
 ## YouTube Shorts
