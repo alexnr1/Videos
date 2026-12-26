@@ -26,11 +26,15 @@ def past(im, t_, x, y, s=1, a=1, rot=0):
     if s != 1 or rot: t_ = t_.resize((max(1, int(t_.width * s)), max(1, int(t_.height * s))), Image.LANCZOS); t_ = t_.rotate(rot, Image.BICUBIC, expand=True) if rot else t_
     if a < 1: t_ = t_.copy(); t_.putalpha(t_.getchannel('A').point(lambda v: int(v * a)))
     im.alpha_composite(t_, (int(x - t_.width / 2), int(y - t_.height / 2)))
+def zoom(t):   # episode.json zoom: [start, end, from, to, centre x, centre y] -> slow push-in, no re-render
+    for a, b, z0, z1, cx, cy in E.get('zoom', []):
+        if a <= t < b: k = (t - a) / (b - a); z = z0 + (z1 - z0) * k * k * (3 - 2 * k); w, h = 720 / z, 1280 / z; x, y = (720 - w) * cx, (1280 - h) * cy; return (x, y, x + w, y + h)
+    return (0, 0, 720, 1280)
 def glow(A, g):   # soft halo round anything very bright
     if not g: return A
     sm = Image.fromarray(A[::4, ::4].astype(np.uint8)); h = np.asarray(sm, np.float32); h = h * np.clip((h.max(2, keepdims=True) - 205) / 50, 0, 1); h = Image.fromarray(h.astype(np.uint8)); h = np.asarray(h.filter(ImageFilter.GaussianBlur(7)).resize((1080, 1920), Image.BILINEAR), np.float32) * .5 + np.asarray(h.filter(ImageFilter.GaussianBlur(26)).resize((1080, 1920), Image.BILINEAR), np.float32) * .6; return 255 - (255 - A) * (1 - np.clip(h * g / 255, 0, 1))
 def frame(i):
-    t = i / FPS; p = f'{os.environ.get("FRAMES", "build/f")}/{i:05d}.png'; im = Image.open(p).convert('RGB').resize((1080, 1920), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2.2, 70, 2)); fl, cp = max(((f[1] * math.exp(-(t - f[0]) * (f[2] if len(f) > 2 else 14)), .97 if len(f) > 2 else .75) for f in E['flash'] if t >= f[0] - 1e-6), default=(0, .75)); A = glow(np.asarray(im, np.float32), E.get('glow', 0)) * vig + GR[i % 8]; A = A + (255 - A) * min(cp, fl) if fl > .01 else A; im = Image.fromarray(np.clip(A, 0, 255).astype(np.uint8)).convert('RGBA')
+    t = i / FPS; p = f'{os.environ.get("FRAMES", "build/f")}/{i:05d}.png'; im = Image.open(p).convert('RGB').resize((1080, 1920), Image.LANCZOS, box=zoom(t)).filter(ImageFilter.UnsharpMask(2.2, 70, 2)); fl, cp = max(((f[1] * math.exp(-(t - f[0]) * (f[2] if len(f) > 2 else 14)), .97 if len(f) > 2 else .75) for f in E['flash'] if t >= f[0] - 1e-6), default=(0, .75)); A = glow(np.asarray(im, np.float32), E.get('glow', 0)) * vig + GR[i % 8]; A = A + (255 - A) * min(cp, fl) if fl > .01 else A; im = Image.fromarray(np.clip(A, 0, 255).astype(np.uint8)).convert('RGBA')
     a, b = E['head_time']
     if a <= t < b: past(im, head, 540, 330, a=min(1, (b - t) / .2))
     for a, b, c, big in caps:
