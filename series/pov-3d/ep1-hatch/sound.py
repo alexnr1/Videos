@@ -83,6 +83,8 @@ say('letmein', 40.95, .055, lambda x: flt(x, 'lowpass', 1500) + .22 * x, (1.0, .
 json.dump(W, open('build/words.json', 'w'))
 e = np.sqrt(np.maximum(1e-12, flt((vox ** 2).mean(1), 'lowpass', 4, 1))); k = np.clip(e / .05, 0, 1); fx = verb(fx, 1.2, .22); mus = verb(mus, 1.8, .3); mix = vox + fx * (.62 * (1 - .5 * k))[:, None] + .72 * mus * (1 - .5 * k)[:, None]; mix[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR))[:, None]
 def lufs(x): sp.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s24le', 'build/mix.wav'], input=x.astype(np.float32).tobytes()); r = sp.run(['ffmpeg', '-hide_banner', '-i', 'build/mix.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; return float(re.findall(r'I:\s+(-?[\d.]+)', r)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+)', r)[-1])
+# cold open: 1.25 s of the blast and the scream first, then a hard cut to the quiet field
+CO = 1.25; nc = int(CO * SR); pre = mix[int(28.2 * SR):int(28.2 * SR) + nc].copy(); w_ = vox[int(18.0 * SR):int(18.0 * SR) + nc]; pre = pre * (.8 * (1 - .4 * np.clip(np.arange(nc) / SR / .1, 0, 1)))[:, None]; pre[:len(w_)] += 1.5 * w_; pre[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR))[:, None]; mix = np.concatenate([pre, mix])
 lim = lambda x: np.where(np.abs(x) > .42, np.sign(x) * (.42 + .24 * np.tanh((np.abs(x) - .42) / .24)), x); g = 1
 for _ in range(3): I, P = lufs(lim(mix * g)); print('LUFS', I, 'peak', P); g *= 10 ** ((-14.4 - I) / 20)
 rms = lambda x, a, b: round(20 * np.log10(np.sqrt(np.mean(x[int(a * SR):int(b * SR)] ** 2)) + 1e-9), 1)
