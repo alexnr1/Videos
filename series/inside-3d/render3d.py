@@ -16,7 +16,7 @@ else:
     os.makedirs(f'{ep}/build/f', exist_ok=True)
     for n, a, b in scenes.CUT:
         if sys.argv[3] not in ('all', n): continue
-        s = kit3d.reset((720, 1280), 5); up = scenes.SC[n]()
+        s = kit3d.reset((720, 1280), 5); s.cycles.denoising_prefilter, s.cycles.denoising_quality, s.cycles.use_light_tree = 'FAST', 'BALANCED', False; up = scenes.SC[n]()
         for i in range(round(a * FPS), round(b * FPS)):
             p = f'{ep}/build/f/{i:05d}.png'
             if os.path.exists(p): continue

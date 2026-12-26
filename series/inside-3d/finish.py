@@ -21,16 +21,24 @@ def text(lines, size, cols, stroke):   # lines of (word, colour) -> RGBA with ou
 KEY = set(E['keys']); caps = []
 for a, b, ws in G: big = cl(ws[0]) in E['big']; caps.append((a, b, text([[(cl(w), E['big'][cl(w)] if big else '#ffb12a' if cl(w) in KEY else '#ffffff') for w in ws]], 230 if big else 124, 0, 14 if big else 10), big))
 head = text([[(w, c) for w, c in l] for l in E['head']], 118, 0, 11); yy, xx = np.mgrid[-1:1:1920j, -1:1:1080j]; vig = (1 - .34 * np.clip((xx ** 2 * .7 + yy ** 2 * .8) - .35, 0, 1))[..., None].astype(np.float32); GR = [np.random.default_rng(i).normal(0, 2.2, (1920, 1080, 1)).astype(np.float32) for i in range(8)]
+EV = [(a, b, text([[tuple(x) for x in l] for l in ls], z, 0, max(7, z // 11)), y) for a, b, ls, z, y in E.get('texts', [])]; TM, tms = E.get('timer'), {}   # timed story texts; timer = [start, end, y]
 def past(im, t_, x, y, s=1, a=1, rot=0):
     if s != 1 or rot: t_ = t_.resize((max(1, int(t_.width * s)), max(1, int(t_.height * s))), Image.LANCZOS); t_ = t_.rotate(rot, Image.BICUBIC, expand=True) if rot else t_
     if a < 1: t_ = t_.copy(); t_.putalpha(t_.getchannel('A').point(lambda v: int(v * a)))
     im.alpha_composite(t_, (int(x - t_.width / 2), int(y - t_.height / 2)))
+def glow(A, g):   # soft halo round anything very bright
+    if not g: return A
+    sm = Image.fromarray(A[::4, ::4].astype(np.uint8)); h = np.asarray(sm, np.float32); h = h * np.clip((h.max(2, keepdims=True) - 205) / 50, 0, 1); h = Image.fromarray(h.astype(np.uint8)); h = np.asarray(h.filter(ImageFilter.GaussianBlur(7)).resize((1080, 1920), Image.BILINEAR), np.float32) * .5 + np.asarray(h.filter(ImageFilter.GaussianBlur(26)).resize((1080, 1920), Image.BILINEAR), np.float32) * .6; return 255 - (255 - A) * (1 - np.clip(h * g / 255, 0, 1))
 def frame(i):
-    t = i / FPS; p = f'build/f/{i:05d}.png'; im = Image.open(p).convert('RGB').resize((1080, 1920), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2.2, 70, 2)); fl = max((k * math.exp(-(t - q) * 14) for q, k in E['flash'] if t >= q - 1e-6), default=0); A = np.asarray(im, np.float32) * vig + GR[i % 8]; A = A + (255 - A) * min(.75, fl) if fl > .01 else A; im = Image.fromarray(np.clip(A, 0, 255).astype(np.uint8)).convert('RGBA')
+    t = i / FPS; p = f'{os.environ.get("FRAMES", "build/f")}/{i:05d}.png'; im = Image.open(p).convert('RGB').resize((1080, 1920), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2.2, 70, 2)); fl, cp = max(((f[1] * math.exp(-(t - f[0]) * (f[2] if len(f) > 2 else 14)), .97 if len(f) > 2 else .75) for f in E['flash'] if t >= f[0] - 1e-6), default=(0, .75)); A = glow(np.asarray(im, np.float32), E.get('glow', 0)) * vig + GR[i % 8]; A = A + (255 - A) * min(cp, fl) if fl > .01 else A; im = Image.fromarray(np.clip(A, 0, 255).astype(np.uint8)).convert('RGBA')
     a, b = E['head_time']
     if a <= t < b: past(im, head, 540, 330, a=min(1, (b - t) / .2))
     for a, b, c, big in caps:
         if a <= t + 1e-6 < b: k = min(1, (t - a) / .13); s = .72 + .28 * (1 - (1 - k) ** 3) + .1 * math.sin(math.pi * k); past(im, c, 540 + (10 * math.sin(i * 2.7) * math.exp(-(t - a) * 5) if big else 0), E['cap_y'], s, rot=-5 if big else 0)
+    for a, b, c, y in EV:
+        if a <= t + 1e-6 < b: k = min(1, (t - a) / .14); past(im, c, 540, y, .8 + .2 * (1 - (1 - k) ** 3), a=min(1, k * 1.5, (b - t) / .12))
+    if TM and TM[0] <= t < TM[1]:   # countdown: red box, shakes a little every second
+        r = TM[1] - t; n = math.ceil(r); q = n - r; c = tms.setdefault(n, text([[('IMPACT IN ', '#ffffff'), (f'0:{n:02d}', '#ff3b30')]], 96, 0, 9)); past(im, c, 540 + 7 * math.sin(i * 2.9) * math.exp(-q * 6), TM[2], 1 + .10 * math.exp(-q * 9), a=min(1, (t - TM[0]) / .15))
     return im.convert('RGB')
 def subs():
     S, c = [], []
