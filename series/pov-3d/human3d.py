@@ -53,7 +53,7 @@ def clo(p):   # .mhclo: which body points each clothes point hangs on
             while i < len(s):
                 if i + 2 < len(s) and s[i + 1] == '-': R['delete'] += range(int(s[i]), int(s[i + 2]) + 1); i += 3
                 else: R['delete'].append(int(s[i])) if s[i].isdigit() else 0; i += 1
-        elif sec == 'verts' and not s[0].lstrip('-').isdigit(): sec = ''
+        elif sec == 'verts' and s[0] == 'faces': sec = ''
     for k in ('idx', 'w', 'off'): R[k] = np.array(R[k])
     np.save(c, R, allow_pickle=True); return R
 def zskin(src, name, k=1., veins=1., seed=1):   # dead skin painted over a living one: grey-green, dark veins, bruises
@@ -95,20 +95,20 @@ ZSHAPE = [('head/head-fat-decr', .7), ('cheek/l-cheek-inner-incr', 0), ('cheek/l
 class Human:
     def __init__(s, sex='male', age='young', race='caucasian', clothes='male_casualsuit03', hair='short02', shoes='shoes01', dead=0, shapes=(), tint=None, hairk=1., skin=None, eye='brown', dirt=0, keep=None, sub=0, brow='eyebrow001', haircol=None, seed=1, build='averagemuscle-averageweight'):
         b = base(); V = b.V.copy(); s.sex = sex
-        for n, k in [(f'macrodetails/{race}-{sex}-{age}', 1), (f'macrodetails/universal-{sex}-{age}-{build}', 1)] + list(shapes): a = target(n); V[a[:, 0].astype(int)] += k * a[:, 1:]
+        for n, k in [(f'macrodetails/{q}', w) for g, w in ({'middleage': [('young', .55), ('old', .45)]}.get(age, [(age, 1)])) for q in (f'{race}-{sex}-{g}', f'universal-{sex}-{g}-{build}')] + list(shapes): a = target(n); V[a[:, 0].astype(int)] += k * a[:, 1:]
         s.dm = V; J = {k: V[v].mean(0) for k, v in b.joints.items()}; s.head = Y2Z(np.array([J[b.bones[n]['head']] for n in b.names])); s.tail = Y2Z(np.array([J[b.bones[n]['tail']] for n in b.names])); lo = Y2Z(V[[i for f, g in zip(b.F, b.G) if g == 'body' for i in f]])[:, 2].min(); s.z0 = lo; s.parts = []; hide = set(); s.root = bpy.data.objects.new('human', None); bpy.context.scene.collection.objects.link(s.root); s.J = dict(zip(b.names, range(len(b.names))))
         cl = [(f'{AS}/clothes/{c}/{c}', c) for c in (clothes, shoes) if c]
         for p, c in cl: hide |= set(clo(p + '.mhclo')['delete'])
         sk = skin or glob.glob(f'{AS}/skins/{age}_{race}_{sex}/*.png')[0]; nm = f'{age}{race}{sex}{seed}'; sk2 = zskin(sk, nm, dead, 1, seed) if dead else sk; sm = texmat('skin', sk2, None, .55 if not dead else .48, sss=.18 if not dead else .08, dark='#1c0f12' if dead else None, spec=.4)
         bf = [(f, t) for f, t, g in zip(b.F, b.FT, b.G) if g == 'body' and not all(i in hide for i in f)]; s.add('body', V, b.W, bf, b.T, sm, sub, keep)
         if dead: v = Y2Z(V); e = [np.exp(-(np.linalg.norm((v - (s.tail[s.J['eye.' + q]] + s.head[s.J['eye.' + q]]) / 2 - [0, 0, -.004]) * [1, .8, 1.15], axis=1) / .024) ** 2) for q in 'LR']; mo = s.tail[s.J['jaw']] * .35 + s.head[s.J['special04']] * .65; mv = v[b.joints['oris05____head'] if 'oris05____head' in b.joints else b.joints['jaw____tail']].mean(0); l = .9 * np.exp(-(np.linalg.norm((v - mv) * [.8, .6, .9], axis=1) / .030) ** 2); s.setattr_('body', 'dark', np.clip(.78 * e[0] + .78 * e[1] + l * dead, 0, .92))
-        em_ = zeye('z') if dead else f'{AS}/eyes/materials/{eye}_eye.png'
+        em_ = zeye('z') if dead >= .5 else f'{AS}/eyes/materials/{eye}_eye.png'
         def item(p, mat, sb=0, kp=None):
             c = clo(p + '.mhclo'); v, t, f, ft, _ = obj(glob.glob(os.path.dirname(p) + '/*.obj')[0]); I, w, o = c['idx'], c['w'].astype(float), c['off'].astype(float)
             for ax, q in (('x', 0), ('y', 1), ('z', 2)):
                 if ax in c['scale']: i, j, d = c['scale'][ax]; o[:, q] *= abs(V[i, q] - V[j, q]) / d
             X = (V[I] * w[..., None]).sum(1) + o; W = (b.W[I] * np.clip(w, 0, None)[..., None]).sum(1); W /= W.sum(1, keepdims=True); s.add(os.path.basename(p), X, W, list(zip(f, ft)), t, mat, sb, kp)
-        if keep is None or 'eyes' in keep: item(f'{AS}/eyes/high-poly/high-poly', texmat('eye', em_, None, .08, True, spec=.8, em=.12 if dead else 0)); item(f'{AS}/teeth/teeth_base/teeth_base', texmat('teeth', f'{AS}/teeth/teeth_base/teeth.png', None, .3, k=.45 if dead else .9)); item(f'{AS}/tongue/tongue01/tongue01', texmat('tongue', glob.glob(f'{AS}/tongue/tongue01/*.png')[0], None, .3, k=.35 if dead else 1))
+        if keep is None or 'eyes' in keep: item(f'{AS}/eyes/high-poly/high-poly', texmat('eye', em_, None, .08, True, spec=.8, em=.04 if dead >= .5 else 0)); item(f'{AS}/teeth/teeth_base/teeth_base', texmat('teeth', f'{AS}/teeth/teeth_base/teeth.png', None, .3, k=.45 if dead else .9)); item(f'{AS}/tongue/tongue01/tongue01', texmat('tongue', glob.glob(f'{AS}/tongue/tongue01/*.png')[0], None, .3, k=.10 if dead else 1))
         if brow and (keep is None or 'eyes' in keep): item(f'{AS}/eyebrows/{brow}/{brow}', texmat('brow', f'{AS}/eyebrows/{brow}/{brow}.png', None, .8, True)); item(f'{AS}/eyelashes/eyelashes01/eyelashes01', texmat('lash', glob.glob(f'{AS}/eyelashes/eyelashes01/*.png')[0], None, .8, True))
         if hair: ht = glob.glob(f'{AS}/hair/{hair}/*diffuse*.png')[0]; item(f'{AS}/hair/{hair}/{hair}', texmat('hair', ht, None, .45, True, k=hairk, spec=.25))
         for p, c in cl:
