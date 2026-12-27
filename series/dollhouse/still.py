@@ -1,0 +1,3 @@
+"""still.py <module> <function> <out.png> [w h spp]: quick look at any test scene in ep1"""
+import sys, os, time; H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, H + '/ep1-eight-neighbours']; import puppet3d as Q; Q.W3.BUILD = H + '/ep1-eight-neighbours/build'
+import importlib; from render_ import quiet; import bpy; w, h, sp = map(int, sys.argv[4:7]) if len(sys.argv) > 4 else (720, 720, 16); s = Q.reset((w, h), sp); t = time.time(); getattr(importlib.import_module(sys.argv[1]), sys.argv[2])(); a = time.time(); s.render.filepath = os.path.abspath(sys.argv[3]); quiet(lambda: bpy.ops.render.render(write_still=True)); print('build', round(a - t, 1), 'render', round(time.time() - a, 1), 'objects', len(bpy.data.objects))
