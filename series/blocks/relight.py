@@ -1,0 +1,6 @@
+"""Faces hidden behind a breakable block were baked black: give them soft shade light, so a broken cactus or tree leaves no black hole. usage: relight.py <episode dir>   (run after export.py)"""
+import numpy as np, json, sys; from PIL import Image
+D = sys.argv[1] + '/build/'; J = json.load(open(D + 'world.json')); n, LW = J['faces'], J['light']; K = 6; side = LW // K; d = np.fromfile(D + 'world.bin', np.float32).reshape(n, 4, 9); P = d[..., :3]; A = np.load(D + 'light.npy'); N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); c = np.floor(P.mean(1) + N * .5).astype(int)
+S = {tuple(s[:3]) for s in J['soft']}; hid = np.array([tuple(q) in S for q in c]); F = A.reshape(side, K, side, K, 3).transpose(0, 2, 1, 3, 4).reshape(-1, K, K, 3).copy(); k = np.nonzero(hid)[0]; amb = np.array([.42, .36, .42]) * np.where(N[k, 2] > .5, 1.15, .8)[:, None]; F[k] = np.maximum(F[k], amb[:, None, None]); G = F
+for a in (1, 2): G = (np.concatenate([G.take([0], a), G.take(range(K - 1), a)], a) + 2 * G + np.concatenate([G.take(range(1, K), a), G.take([K - 1], a)], a)) / 4
+A = G.reshape(side, side, K, K, 3).transpose(0, 2, 1, 3, 4).reshape(LW, LW, 3); Image.fromarray((np.clip(np.sqrt(A / 6.), 0, 1) * 255).astype(np.uint8)[::-1]).save(D + 'light.png'); print('hidden faces lit', len(k))

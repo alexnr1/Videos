@@ -1,0 +1,5 @@
+// node still.mjs <episode dir> <out dir> t1 t2 ...   |   node still.mjs <dir> info
+import { open, grab } from '../midnight-breach/engine/browser.mjs'; import fs from 'fs'; import path from 'path';
+process.on('uncaughtException', e => { console.log('ERR', e.message.slice(0, 900)); process.exit(1); });
+const [d, o, ...ts] = process.argv.slice(2), { b, p, errs } = await open(path.resolve(d)).catch(e => { console.log('ERR', e.message.slice(0, 900)); process.exit(1); }); const I = await p.evaluate(() => window.INFO()); fs.writeFileSync(path.resolve(d) + '/build/info.json', JSON.stringify(I)); if (o === 'info') console.log(I.END.toFixed(2), I.FRAMES, I.runs.map(r => `${r.k} ${r.s.toFixed(1)}+${r.len.toFixed(1)} die ${r.die.toFixed(1)}`).join(' | '));
+else for (const t of ts) { const t0 = Date.now(); fs.writeFileSync(`${o}/${(+t).toFixed(2).padStart(6, '0')}.jpg`, await grab(p, +t)); console.log(t, Date.now() - t0, 'ms'); } if (errs.length) console.log('ERR', [...new Set(errs)].join('\n').slice(0, 1500)); await b.close();
