@@ -30,6 +30,8 @@ Next: Inside Your Body "brain freeze", long "How Did Cavemen Survive Without Doc
 The cavemen winter long video went up on Pick Wisely before the rebrand (22 Dec), so it stays there and must not be uploaded here. Its Shorts are here; link it with a "Full episodes" playlist.
 From the next long video on: upload long videos here, with "Related video" set on their Shorts.
 
+**27 Dec: the user already posted the doctors video on the main channel (about 25 Dec), so it stays there and must not be uploaded here either.** Ask for its Studio numbers.
+
 ## What YouTube Studio says about our long videos (25 Dec 2026, main channel, last 28 days, 9 videos)
 - 4,035 impressions, 2.01% click rate, 0:53 average watch (17.3%).
 - Cavemen winter: 1,020 impressions, 1.76% click rate (about 18 clicks), average watch about 35 s (11.6%). Best click rate: Black Hole, 2.70%. Three Monsters: 1.61%.

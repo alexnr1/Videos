@@ -2,7 +2,7 @@
 
 **Post this file:** `two-magnets-9x16.mp4` on all three main accounts, Now It's You (main YouTube channel, not You'd Never Last).
 
-**AI question when posting:** YouTube No, TikTok No, Instagram Yes (AI voice).
+**AI question when posting:** Yes on all three (realistic 3D look).
 **YouTube "made for kids":** No.
 **Cover:** `two-magnets-cover.png`
 

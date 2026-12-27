@@ -1,6 +1,8 @@
 # How Did Cavemen Survive Without Doctors? (long video)
 
-**Channel:** You'd Never Last on YouTube. Not on the main channel, not on TikTok.
+**Already posted by the user on the MAIN channel around 25 Dec: do not upload it again on You'd Never Last.**
+
+**Channel (old plan):** You'd Never Last on YouTube. Not on the main channel, not on TikTok.
 **AI question:** YouTube No. **Made for kids:** No.
 **Long video:** Sunday 27 Dec, 12:00 (Visibility > Schedule). Upload the thumbnail and the `.srt`.
 
