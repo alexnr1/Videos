@@ -1,0 +1,403 @@
+[
+{
+"f": "opr",
+"ss": 0,
+"at": "HOOK",
+"gain": 0.5,
+"len": 6.3,
+"out": 0.3,
+"loop": true
+},
+{
+"f": "opr",
+"ss": 0,
+"at": "COUNT",
+"gain": 0.35,
+"len": 3.4,
+"out": 0.3,
+"loop": true
+},
+{
+"f": "opr",
+"ss": 0,
+"at": "TWO",
+"gain": 0.5,
+"len": 17.8,
+"out": 0.3,
+"loop": true
+},
+{
+"f": "opr",
+"ss": 0,
+"at": "FINGER",
+"gain": 0.42,
+"len": 24.6,
+"out": 1.5,
+"loop": true
+},
+{
+"f": "plip",
+"ss": 0,
+"at": "HOOK",
+"gain": 0.35,
+"len": 3,
+"out": 0.2
+},
+{
+"f": "plip",
+"ss": 0,
+"at": "SCREAM",
+"gain": 0.3,
+"len": 3,
+"out": 0.2
+},
+{
+"f": "plip",
+"ss": 0,
+"at": "LUNCH",
+"gain": 0.12,
+"len": 3,
+"out": 0.2
+},
+{
+"f": "plip",
+"ss": 0,
+"at": "TWO",
+"gain": 0.45,
+"len": 3.1,
+"out": 0.1
+},
+{
+"f": "plip",
+"ss": 0,
+"at": "LOOSE",
+"gain": 1.0,
+"len": 2.8,
+"out": 0.1
+},
+{
+"f": "blade",
+"ss": 0,
+"at": "HOOK+0",
+"gain": 0.5,
+"len": 1.2,
+"out": 0.3
+},
+{
+"f": "blade",
+"ss": 0,
+"at": "HOOK+1.86",
+"gain": 0.6,
+"len": 1.4,
+"out": 0.3
+},
+{
+"f": "strain",
+"ss": 0,
+"at": "SCREAM+0.35",
+"gain": 0.8,
+"len": 1.1,
+"out": 0.1
+},
+{
+"f": "strain",
+"ss": 0,
+"at": "SCREAM+1.5",
+"gain": 1.0,
+"len": 1.2,
+"out": 0.1
+},
+{
+"f": "trolley",
+"ss": 0,
+"at": "MUM",
+"gain": 0.75,
+"len": 4.1,
+"out": 0.2
+},
+{
+"f": "door",
+"ss": 0,
+"at": "LETGO+0.95",
+"gain": 1.1,
+"len": 1.55,
+"out": 0.2
+},
+{
+"f": "sponge",
+"ss": 0,
+"at": "PAINT+0.05",
+"gain": 0.75,
+"len": 1.5,
+"out": 0.1
+},
+{
+"f": "pen",
+"ss": 0,
+"at": "PAINT+1.6",
+"gain": 0.7,
+"len": 1.4,
+"out": 0.1
+},
+{
+"f": "tap",
+"ss": 0,
+"at": "FINGER+0.84",
+"gain": 0.9,
+"len": 0.4,
+"out": 0.1
+},
+{
+"f": "tap",
+"ss": 0,
+"at": "FINGER+1.62",
+"gain": 0.7,
+"len": 0.4,
+"out": 0.1
+},
+{
+"f": "clip",
+"ss": 0,
+"at": "PUSH+0.68",
+"gain": 1.0,
+"len": 1.2,
+"out": 0.1
+},
+{
+"f": "alarm",
+"ss": 0,
+"at": "PUSH+0.95",
+"gain": 0.62,
+"len": 3.2,
+"out": 0.05
+},
+{
+"f": "click",
+"ss": 0,
+"at": "BACK+1.25",
+"gain": 0.8,
+"len": 0.3,
+"out": 0.1
+},
+{
+"f": "blade",
+"ss": 0,
+"at": "READY+1.0",
+"gain": 0.55,
+"len": 1.5,
+"out": 0.4
+},
+{
+"f": "blade",
+"ss": 0,
+"at": "STOP+0.88",
+"gain": 0.7,
+"len": 1.1,
+"out": 0.4
+},
+{
+"f": "tap",
+"ss": 0,
+"at": "TAP+0.45",
+"gain": 1.4,
+"len": 0.45,
+"out": 0.1
+},
+{
+"f": "tap",
+"ss": 0,
+"at": "TAP+0.85",
+"gain": 1.4,
+"len": 0.45,
+"out": 0.1
+},
+{
+"f": "tap",
+"ss": 0,
+"at": "TAPS+0.45",
+"gain": 1.7,
+"len": 0.45,
+"out": 0.1
+},
+{
+"f": "tap",
+"ss": 0,
+"at": "TAPS+0.95",
+"gain": 1.7,
+"len": 0.45,
+"out": 0.1
+},
+{
+"f": "click",
+"ss": 0,
+"at": "SLEEP+0.55",
+"gain": 1.1,
+"len": 1.5,
+"out": 0.3
+},
+{
+"f": "ward",
+"ss": 0,
+"at": "WAKE",
+"gain": 2.6,
+"len": 4.0,
+"out": 0.4
+},
+{
+"f": "ward",
+"ss": 0,
+"at": "END+0.9",
+"gain": 2.4,
+"len": 2.4,
+"out": 0.2
+},
+{
+"f": "knock",
+"ss": 0,
+"at": "END+0.75",
+"gain": 1.2,
+"len": 0.5,
+"out": 0.1
+},
+{
+"f": "knock",
+"ss": 0,
+"at": "END+1.1",
+"gain": 1.2,
+"len": 0.5,
+"out": 0.1
+},
+{
+"f": "tap",
+"ss": 0,
+"at": "END+2.1",
+"gain": 1.8,
+"len": 0.5,
+"out": 0.1
+},
+{
+"f": "tap",
+"ss": 0,
+"at": "END+2.6",
+"gain": 1.8,
+"len": 0.5,
+"out": 0.1
+},
+{
+"f": "v_open",
+"ss": 0,
+"at": "HOOK+0.55",
+"gain": 1.7,
+"len": 2.4,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_hour",
+"ss": 0,
+"at": "MUM+0.5",
+"gain": 1.7,
+"len": 1.45,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_count",
+"ss": 0,
+"at": "COUNT+0.05",
+"gain": 1.7,
+"len": 2.0,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_chips",
+"ss": 0,
+"at": "LUNCH+0.1",
+"gain": 1.7,
+"len": 1.1,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_buy",
+"ss": 0,
+"at": "LUNCH+1.3",
+"gain": 1.7,
+"len": 1.45,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_fast",
+"ss": 0,
+"at": "FAST+0.15",
+"gain": 1.7,
+"len": 1.6,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_min",
+"ss": 0,
+"at": "FAST+1.95",
+"gain": 1.7,
+"len": 1.0,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_slip",
+"ss": 0,
+"at": "BACK+0.12",
+"gain": 1.7,
+"len": 1.35,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_ready",
+"ss": 0,
+"at": "READY+0.15",
+"gain": 2.0,
+"len": 0.6,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_stop",
+"ss": 0,
+"at": "STOP-0.02",
+"gain": 2.4,
+"len": 1.1,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_twice",
+"ss": 0,
+"at": "TWICE+0.15",
+"gain": 2.6,
+"len": 2.72,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_got",
+"ss": 0,
+"at": "SLEEP+1.3",
+"gain": 1.9,
+"len": 1.9,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_quick",
+"ss": 0,
+"at": "WAKE+0.5",
+"gain": 1.7,
+"len": 1.75,
+"out": 0.06,
+"voice": true
+}
+]

@@ -1,0 +1,183 @@
+[
+{
+"id": "HOOK",
+"dur": 3.5,
+"place": "Operating room 2",
+"clock": "9:14 AM",
+"fear": 0,
+"cap": "POV: You wake up|*during your operation.*|Nobody knows.",
+"hook": 1
+},
+{
+"id": "SCREAM",
+"dur": 2.8,
+"place": "Operating room 2",
+"clock": "9:14 AM",
+"fear": 0,
+"cap": "You try to scream.|*Nothing moves.*"
+},
+{
+"id": "MUM",
+"dur": 3.2,
+"place": "10 minutes ago",
+"clock": "9:04 AM",
+"fear": 0,
+"cap": "10 minutes ago|you *weren't even scared.*",
+"blink": true
+},
+{
+"id": "LETGO",
+"dur": 2.5,
+"place": "10 minutes ago",
+"clock": "9:05 AM",
+"fear": 0,
+"cap": "Then Mum had to|*let go.*"
+},
+{
+"id": "COUNT",
+"dur": 3.5,
+"place": "8 minutes ago",
+"clock": "9:06 AM",
+"fear": 0,
+"cap": "You got to|*seven.*"
+},
+{
+"id": "TWO",
+"dur": 3.2,
+"place": "Behind you",
+"clock": "9:13 AM",
+"fear": 0,
+"cap": "The white one makes you *sleep.*|The clear one makes you *still.*",
+"blink": true
+},
+{
+"id": "LOOSE",
+"dur": 2.8,
+"place": "Behind you",
+"clock": "9:14 AM",
+"fear": 0,
+"cap": "The white one|*came loose.*"
+},
+{
+"id": "LUNCH",
+"dur": 3.0,
+"place": "Operating room 2",
+"clock": "NOW",
+"fear": 0,
+"cap": "They're talking|about *lunch.*",
+"blink": true
+},
+{
+"id": "PAINT",
+"dur": 3.2,
+"place": "Operating room 2",
+"clock": "NOW",
+"fear": 0,
+"cap": "You feel the sponge.|You feel *the pen.*"
+},
+{
+"id": "FAST",
+"dur": 3.4,
+"place": "Operating room 2",
+"clock": "NOW",
+"fear": 0,
+"cap": "You *don't have* a minute."
+},
+{
+"id": "LAMP",
+"dur": 2.7,
+"place": "Operating room 2",
+"clock": "NOW",
+"fear": 0,
+"cap": "You see yourself in the lamp.|*Nobody else looks.*"
+},
+{
+"id": "FINGER",
+"dur": 2.5,
+"place": "Your right hand",
+"clock": "NOW",
+"fear": 0,
+"cap": "Then *one finger*|moves."
+},
+{
+"id": "PUSH",
+"dur": 2.9,
+"place": "Your right hand",
+"clock": "NOW",
+"fear": 0,
+"cap": "You push off the clip.|*The alarm goes off.*"
+},
+{
+"id": "BACK",
+"dur": 2.7,
+"place": "Operating room 2",
+"clock": "NOW",
+"fear": 0,
+"cap": "She puts it|*back on.*"
+},
+{
+"id": "READY",
+"dur": 2.7,
+"place": "Operating room 2",
+"clock": "NOW",
+"fear": 0,
+"cap": "The knife|*comes down.*"
+},
+{
+"id": "TAP",
+"dur": 3.0,
+"place": "Your right hand",
+"clock": "NOW",
+"fear": 0,
+"cap": "So you tap|*her hand.*"
+},
+{
+"id": "STOP",
+"dur": 2.0,
+"place": "Operating room 2",
+"clock": "NOW",
+"fear": 0,
+"cap": "*One second left.*"
+},
+{
+"id": "TWICE",
+"dur": 3.6,
+"place": "Operating room 2",
+"clock": "NOW",
+"fear": 0,
+"cap": "She looks|*right at you.*"
+},
+{
+"id": "TAPS",
+"dur": 2.5,
+"place": "Your right hand",
+"clock": "NOW",
+"fear": 0,
+"cap": "*Tap. Tap.*"
+},
+{
+"id": "SLEEP",
+"dur": 3.2,
+"place": "Operating room 2",
+"clock": "9:16 AM",
+"fear": 0,
+"cap": "This time,|*you really sleep.*"
+},
+{
+"id": "WAKE",
+"dur": 3.0,
+"place": "Ward 4",
+"clock": "11:40 AM",
+"fear": 0,
+"cap": "Mum thinks|*you slept.*",
+"blink": true
+},
+{
+"id": "END",
+"dur": 3.3,
+"place": "Ward 4",
+"clock": "11:41 AM",
+"fear": 0,
+"cap": "Only *she* knows."
+}
+]
