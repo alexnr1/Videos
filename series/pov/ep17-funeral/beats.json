@@ -1,0 +1,30 @@
+[
+ {
+  "id": "HOOK",
+  "dur": 4,
+  "place": "",
+  "clock": "",
+  "fear": 0,
+  "nohud": 1,
+  "hook": 1,
+  "cap": "POV: You wake up at|*your own funeral.*"
+ },
+ {
+  "id": "WHISPER",
+  "dur": 4,
+  "place": "",
+  "clock": "",
+  "fear": 0,
+  "nohud": 1,
+  "cap": "\"You always had|the better life. *My turn.*\""
+ },
+ {
+  "id": "CUT",
+  "dur": 4,
+  "place": "",
+  "clock": "",
+  "fear": 0,
+  "nohud": 1,
+  "cap": "Nobody knows|you're *awake.*"
+ }
+]

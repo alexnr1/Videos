@@ -31,6 +31,8 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 
 - `story-christmas`: a 12 s Instagram/TikTok **Story** (25 Dec 2026), no voice, no HUD, everything made in code. It loads `../ep3-snowman/world.js` straight from `episode.json` and adds Father Christmas, a whole snowman (`SNO`), a reindeer dog, gift boxes (`gift()`), fireworks (`fwk()`) and big pop-in words (`word()`). Copy it for the next holiday greeting. Keep words between y = 270 and 1650.
 
+17. `ep17-funeral`: made up, part by part, viewers pick 1 or 2. **First with realistic people:** `real3.js` + `real/export.py` (MakeHuman faces, bones, blinks, tears, inked by the same pass). See its SCRIPT.md.
+
 ## Results (POV beats every other format so far)
 - Ep 2 rabies, about 3 hours after posting (23 Dec): Instagram 8K views, 312 likes, 37 poll answers; TikTok 1,125 views, while the five videos around it had 197-432.
 - Same video half an hour later: Instagram 14.5K, 548 likes, 71 poll answers; TikTok 2,680, 93 likes, and viewers debating who invented which vaccine in the comments. YouTube Shorts no lift: 800-1,300, the same as our other Shorts. Still to come: "Stayed to watch" and average watch time.
