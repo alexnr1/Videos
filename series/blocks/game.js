@@ -10,7 +10,7 @@ const gl = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: tru
 const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/png;base64,' + src; });
 const tex = (i, near = true, mip = false) => { const t = new THREE.Texture(i); t.magFilter = near ? THREE.NearestFilter : THREE.LinearFilter; t.minFilter = mip ? THREE.LinearMipmapLinearFilter : near ? THREE.NearestFilter : THREE.LinearFilter; t.generateMipmaps = mip; t.colorSpace = THREE.NoColorSpace; if (mip) t.anisotropy = 4; t.needsUpdate = true; return t; };
 const SUN = V(-.80, .35, .52).normalize(), scene = new THREE.Scene(), mobs = new THREE.Scene(), glass = new THREE.Scene(), cam = new THREE.PerspectiveCamera(62, W / H, .08, 420); cam.up.set(0, 0, 1);
-const U = { gone: { value: null }, atlas: { value: null }, emis: { value: null }, light: { value: null }, sh: { value: null }, shM: { value: new THREE.Matrix4() }, time: { value: 0 }, eye: { value: V(0, 0, 0) }, boom: { value: new THREE.Vector4(0, 0, 0, 0) }, sun: { value: SUN }, expo: { value: 1 } };
+const U = { gone: { value: null }, atlas: { value: null }, emis: { value: null }, light: { value: null }, sh: { value: null }, shM: { value: new THREE.Matrix4() }, time: { value: 0 }, eye: { value: V(0, 0, 0) }, boom: { value: new THREE.Vector4(0, 0, 0, 0) }, sun: { value: SUN }, expo: { value: 1 }, subj: { value: V(0, 0, 0) } };
 const LIB = `
 uniform vec3 eye, sun; uniform float time, expo; uniform vec4 boom;
 vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
@@ -19,10 +19,10 @@ vec3 fog(vec3 c, vec3 p) { vec3 d = p - eye; float L = length(d), f = 1. - exp(-
 vec3 tone(vec3 c) { c *= expo * .80; float g = dot(c, vec3(.3, .55, .15)); c = max(vec3(0.), mix(vec3(g), c, 1.06)); c = (c * (2.51 * c + .03)) / (c * (2.43 * c + .59) + .14); return pow(clamp(c, 0., 1.), vec3(1. / 2.2)); }
 vec3 blast(vec3 p) { float d = distance(p, boom.xyz); return vec3(1., .62, .25) * boom.w * 5. / (1. + d * d * .35); }`;
 const worldMat = new THREE.ShaderMaterial({ uniforms: U, vertexShader: `
-attribute vec2 luv; attribute float shade, sid; varying vec2 vu, vl; varying float vs; varying vec3 wp; uniform sampler2D gone;
-void main() { vu = uv; vl = luv; vs = shade; wp = position; vec4 q = projectionMatrix * viewMatrix * vec4(position, 1.); if (sid >= 0. && texture2D(gone, vec2((sid + .5) / 256., .5)).r > .5) q = vec4(2., 2., 2., 1.); gl_Position = q; }`, fragmentShader: LIB + `
-varying vec2 vu, vl; varying float vs; varying vec3 wp; uniform sampler2D atlas, emis, light, sh; uniform mat4 shM;
-void main() { vec4 t = texture2D(atlas, vu); if (t.a < .5) discard; vec3 l = texture2D(light, vl).rgb; l = l * l * 6.; vec4 s = shM * vec4(wp, 1.); s.xyz = s.xyz * .5 + .5;
+attribute vec2 luv; attribute float shade, sid; varying vec2 vu, vl; varying float vs, vf; varying vec3 wp; uniform sampler2D gone; attribute float leaf;
+void main() { vf = leaf; vu = uv; vl = luv; vs = shade; wp = position; vec4 q = projectionMatrix * viewMatrix * vec4(position, 1.); if (sid >= 0. && texture2D(gone, vec2((sid + .5) / 256., .5)).r > .5) q = vec4(2., 2., 2., 1.); gl_Position = q; }`, fragmentShader: LIB + `
+varying vec2 vu, vl; varying float vs, vf; varying vec3 wp; uniform sampler2D atlas, emis, light, sh; uniform mat4 shM; uniform vec3 subj;
+void main() { if (vf > .5) { vec3 a = subj - eye, b = wp - eye; float k = dot(a, b) / dot(a, a); if ((k < .96 && k > -.1 && length(b - a * k) < 1.25) || length(b) < 1.7) discard; } vec4 t = texture2D(atlas, vu); if (t.a < .5) discard; vec3 l = texture2D(light, vl).rgb; l = l * l * 6.; vec4 s = shM * vec4(wp, 1.); s.xyz = s.xyz * .5 + .5;
   if (s.x > .01 && s.x < .99 && s.y > .01 && s.y < .99 && s.z < 1.) { float k = 0.; for (int i = 0; i < 4; i++) { vec2 o = vec2(i == 0 || i == 2 ? -.5 : .5, i < 2 ? -.5 : .5) / 512.; k += step(texture2D(sh, s.xy + o).r + .004, s.z); } l *= 1. - .25 * k * mix(.30, .74, smoothstep(.45, 1.1, dot(l, vec3(.4, .4, .2)))); }
   vec3 e = texture2D(emis, vu).rgb; float w = .86 + .14 * sin(time * 1.6 + wp.x * .9 + wp.y * .7); vec3 c = lin(t.rgb) * vs * (l * 1.12 + blast(wp)) + lin(t.rgb) * vec3(1.15, .88, .8) * e.r * 1.75 * w; gl_FragColor = vec4(tone(fog(c, wp)), 1.); }` });
 const MF = LIB + `

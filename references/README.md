@@ -14,5 +14,8 @@ Make our own art, names and stories; copy the format and pacing only.
 | F | nateassets, "Oh no" paint bucket (3D AI look) | 0:25 | 526K | **Short "disaster turns into a win" stories** for the 11:00 slot: beats in `F/NOTES.md`. Format only. |
 | G | bezi_pilot, "both pilots passed out" (3D POV) | 0:31+ | 33K | **POV danger stories**: your hands, heart-rate box, countdown, characters talking to you. `G-pov-pilot/NOTES.md` |
 | H | theblueregard, "at 11, you get diabetes" (drawn 3D POV) | 0:45+ | 60K | **POV true history**: clock + date, a falling %, one key word in a box, no narrator. Our POV series copies this one. `H-pov-diabetes/NOTES.md` |
+| I (notes only) | Block-game ragdoll reel, "which mob survives the fall?" | 0:30+ | 25K | **Format of `series/blocks/`**: mobs tumble down a mountain one by one, icon row with crosses, hearts. |
+| J (notes only) | Square race: 10 coloured squares with angry eyes, a closing coloured wall, ladder gates that open, a knife at the end | 0:50+ | 74.2K (577 comments, 2,971 shares) | Pick-a-colour race. Danger chases from behind the whole time; the leader gets the weapon and turns on the rest. |
+| K (notes only) | Two country flags bounce in a circle, pick up weapons, shields and hearts | 1:00+ | 29.2K (1,630 comments, 4,981 shares) | Countries make people comment and share. Format only: never pair countries that are really at war, no real guns. |
 
 `A/intro.jpg` = the cell-wall reel landing on El Silbón (first 8 s); `A/end.jpg` = the twist and the next episode's reel.

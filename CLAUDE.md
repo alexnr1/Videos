@@ -160,6 +160,9 @@ main accounts. Read its README before making one (a render takes about 3 hours).
 Read its README first. It looks realistic, so the **AI label is Yes on every app** and no real places are named. No light flicker faster than 3 times a second.
 User's notes after ep 1: more build-up before it happens, more first-person moments inside the shelter, more detail, longer is fine (80-90 s).
 
+**Blocks** (`series/blocks/`, new 27 Dec 2026, on test): our own block-world physics videos ("Which mob survives?") for the main accounts. Read its README first.
+Own textures, mobs and names only, never the Minecraft name or logo as if official; every mob gets a different ending; renders in about 5 minutes. AI label: YouTube No, TikTok No, Instagram Yes.
+
 ## Extra video skills (added Dec 2026, in `.claude/skills/`)
 Project skills that load in every session from this repo. Our rules above still win: no Pollinations, paid image/video
 generation only with the user's OK, voice from ElevenLabs/Chatterbox, test frames first.
