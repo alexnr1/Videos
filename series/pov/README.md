@@ -65,6 +65,16 @@ one or two short sentences per shot with one key word in a red box, eyelid blink
 - True history gets saved (646 against 0). Follows are tiny (36 from 87K viewers, with the old name and picture up for most of it), so captions now say what tomorrow's video is.
 - Only two videos: check these against Titanic, smallpox and cholera before treating them as rules.
 
+## What the first reference still does better (looked at side by side, 27 Dec 2026)
+The user: copying one hit with the same title and thumbnail is how people lose monetisation. So: **never the same title pattern, cover or story twice in a row.** Our art is already more detailed than reference H; what it does better is story:
+1. **An impossible choice in the first sentence** ("to stay alive, you have to starve"), not just a year and a fact.
+2. **Small human moments that hurt** (Mum locks the kitchen, you hear her cry; your little brother weighs more than you). At least two per video.
+3. **Your hand does something in every shot** (reaches, eats, opens, holds back), it is never only resting in frame.
+4. From reference G: people talk to you, and a new problem lands every 3-5 seconds.
+5. No germs with cartoon eyes, no smiling helpers in dangerous scenes.
+**Variety:** all the waiting history ones open with "POV: + a year". New ones should mix it up: modern, made-up, no date, different colours and a different cover layout.
+Next idea offered: you wake up during your own operation and can only move one finger (real, rare: anaesthesia awareness; check facts, no gore, you survive).
+
 ## Stay on this format (user, 25 Dec 2026)
 - **No phone-game or "old viral game" videos:** idea offered and turned down twice. Keep improving the POV format instead.
 - Looked up on 25 Dec: the biggest animated Shorts channel (Zack D. Films, about 30M subscribers on third-party trackers) lives on 30-45 s 3D videos about the body; its most viewed one is reported to be "How Stitches Work" (about 250M views). Our own best video is also a body story (rabies). So the next new POV should be an **everyday body danger with inside-the-body shots**, not only history. First pick: "POV: You're allergic to bees. You just got stung." (check the medical facts, list sources, you survive).
