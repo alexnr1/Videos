@@ -28,5 +28,6 @@ Races, falls and battles in our own block world. Everything is made by us: not a
 ```
 
 ## Plan
-1. Mon 28 Dec 12:00: Which mob survives? (`videos/2026-12-30-which-mob-survives/`)
-2. Tue 29 Dec 12:00: Who escapes the lava? (`videos/2026-12-31-lava-race/`)
+0. Sun 27 / Mon 28 Dec: the user makes the accounts (new Google account) and uses them like a normal viewer for a day first.
+1. Tue 29 Dec 12:00: Which mob survives? (`videos/2026-12-30-which-mob-survives/`)
+2. Wed 30 Dec 12:00: Who escapes the lava? (`videos/2026-12-31-lava-race/`)
