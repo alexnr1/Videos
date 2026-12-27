@@ -10,21 +10,21 @@
 
 ## TikTok bio
 ```
-6 mobs. 1 survives.
-Pick yours before it starts 👇
+Minecraft-style races, battles & fails ⚔️
+Pick your mob 👇 (not official)
 ```
 
 ## Instagram bio
 ```
-6 mobs. 1 survives. 🌋
-Pick yours before it starts 👇
+Minecraft-style races, battles & fails ⚔️
+Pick your mob 👇 (not official)
 ```
 
 ## YouTube description
 ```
-Six mobs, one survivor. Pick yours before it starts.
+Minecraft-style races, battles, falls and survival. Pick your mob before it starts.
 
-Races, falls and battles in our own block world. Everything is made by us: not an official Minecraft product, not approved by or associated with Mojang or Microsoft.
+It all happens in our own block world. Everything is made by us: not an official Minecraft product, not approved by or associated with Mojang or Microsoft.
 ```
 
 ## Plan
