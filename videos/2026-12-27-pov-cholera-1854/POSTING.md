@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pov-cholera-1854-cover.png`
 
-**Schedule:** Sun 27 Dec, 20:00.
+**Schedule:** Mon 28 Dec, 20:00 (swapped with the gravedigger).
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube
@@ -25,11 +25,11 @@ WHO on cholera: https://www.who.int/news-room/fact-sheets/detail/cholera
 
 ## TikTok
 **Title:** POV: it's 1854 and the water is killing your whole street 💧
-you know nothing, doctor snow 😭 Follow: tomorrow you get buried alive in 1666 🪦
+you know nothing, doctor snow 😭 Follow: tomorrow it's Pompeii 🌋
 #pov #history #johnsnow #truestory #fyp
 
 ## Instagram
-True story, 1854. What started it is on screen in the first second 👀💧 Follow: tomorrow you get buried alive in 1666 🪦
+True story, 1854. What started it is on screen in the first second 👀💧 Follow: tomorrow it's Pompeii 🌋
 #pov #history #johnsnow #truestory #reels
 
 **Poll:** It's 1854. Your neighbour hands you the water. You say...

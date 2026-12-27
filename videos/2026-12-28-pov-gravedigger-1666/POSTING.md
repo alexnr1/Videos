@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pov-gravedigger-1666-cover.png`
 
-**Schedule:** Mon 28 Dec, 20:00.
+**Schedule:** Sun 27 Dec, 20:00 (swapped with cholera: stronger first second).
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube
@@ -24,11 +24,11 @@ The village: https://en.wikipedia.org/wiki/Eyam
 
 ## TikTok
 **Title:** POV: it's 1666, you're not dead yet, but he already dug your grave 🪦
-the kid literally told them 😭 Follow: tomorrow it's Pompeii 🌋
+the kid literally told them 😭 Follow: tomorrow the water kills your street 💧
 #pov #history #plague #scarystory #fyp
 
 ## Instagram
-From a real plague village, 1666. Only the kid noticed 👀 Follow: tomorrow it's Pompeii 🌋
+From a real plague village, 1666. Only the kid noticed 👀 Follow: tomorrow the water kills your street 💧
 #pov #history #plague #storytime #reels
 
 **Poll:** You wake up in your own grave. Your four words are...
