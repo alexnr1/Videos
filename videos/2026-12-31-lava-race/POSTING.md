@@ -1,6 +1,6 @@
 # Who escapes the lava? (65 s)
 
-**When:** Wed 30 Dec, 12:00 UK, on the new **Last Mob Alive** accounts (not on Now It's You): YouTube Shorts, TikTok, Instagram. (The day after "Which mob survives?")
+**When:** Mon 28 Dec, 20:00 UK, on the new **Last Mob Alive** accounts (not on Now It's You): YouTube Shorts, TikTok, Instagram. (The day after "Which mob survives?")
 Schedule: YouTube → Visibility → Schedule · TikTok → Post options → Schedule · Instagram → Advanced settings → Schedule.
 
 **Post:** `lava-race-9x16.mp4` · **Cover:** `lava-race-cover.png`
