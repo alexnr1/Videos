@@ -1,6 +1,6 @@
 # Which mob survives? (62 s)
 
-**When:** Wed 30 Dec, 12:00 UK, on the main accounts (Now It's You): YouTube Shorts, TikTok, Instagram.
+**When:** Mon 28 Dec, 12:00 UK, on the new **Last Mob Alive** accounts (not on Now It's You): YouTube Shorts, TikTok, Instagram.
 Schedule: YouTube → Visibility → Schedule · TikTok → Post options → Schedule · Instagram → Advanced settings → Schedule.
 
 **Post:** `which-mob-survives-9x16.mp4` · **Cover:** `which-mob-survives-cover.png`
