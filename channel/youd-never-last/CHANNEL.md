@@ -30,7 +30,7 @@ Next: Inside Your Body "brain freeze", long "How Did Cavemen Survive Without Doc
 The cavemen winter long video went up on Pick Wisely before the rebrand (22 Dec), so it stays there and must not be uploaded here. Its Shorts are here; link it with a "Full episodes" playlist.
 From the next long video on: upload long videos here, with "Related video" set on their Shorts.
 
-**27 Dec: the user already posted the doctors video on the main channel (about 25 Dec), so it stays there and must not be uploaded here either.** Ask for its Studio numbers.
+**27 Dec, doctors video:** posted by the user on the MAIN channel about 25 Dec, 1 view in 2 days; advice on 27 Dec: set that copy to Private, then upload it on You'd Never Last at 12:00 (never public on both).
 
 ## What YouTube Studio says about our long videos (25 Dec 2026, main channel, last 28 days, 9 videos)
 - 4,035 impressions, 2.01% click rate, 0:53 average watch (17.3%).
