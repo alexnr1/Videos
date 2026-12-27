@@ -17,3 +17,9 @@ Rules that worked: danger in frame one, each run starts on the mob's face, camer
 1.2 s from a death to the next start, one near miss, one surprise (the chicken flies), last frame = a question to argue about.
 
 `mobs.py` also has `loose()`: body parts that come off and fly on their own. `../ragdoll/` is an earlier realistic version (parked).
+
+## Races (ep 2 "Who escapes the lava?", all mobs at once)
+Order: `ep2-lava-race/world.py` (terraces) → `export.py ep2-lava-race 110` + `relight.py` (30 s) → `race.py 1 pack` (20 s: who is where, who bumps, dies, jumps) → `film.js` (cameras per race time, slow motion, live ranking) → stills → `sound.py` (uses the shared `snd.py`) → render.
+Shared parts for the next race: `common.js` (mobs, running poses, captions), `pack.py`, `snd.py`, night light and moving lava glow in `game.js` (`R.night`).
+Camera rule: look for posts and cactuses between camera and mob in every death shot. Keep the lava 1.5 to 4 blocks behind the last mob that must live.
+Voice: never start a line on top of a cry or a hit; whisper then loses the first word, and so do viewers.

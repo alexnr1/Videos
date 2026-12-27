@@ -1,0 +1,4 @@
+from world import *
+import time; os.makedirs('build', exist_ok=True); W3.BUILD = sys.modules['blocks3d'].BUILD = 'build'; reset((360, 640), 16); t0 = time.time(); B, H, soft, mush, tnts = make(); uv = atlas('build/atlas'); light(); m = pixmat('blocks', 'build/atlas.png', 'build/atlas_e.png'); o = voxels('world', B, (-OX, 0, 0), uv, m); print('faces', len(o.data.polygons), 'tiles', len(T_), round(time.time() - t0, 1), flush=True)
+CAMS = [((-4.5, 30, 29.5), (-5, 18, 29.5), 24), ((.5, 100, 62), (.5, 40, 16), 26), ((-1, 45, 38), (0, 32, 22), 24), ((1, 72, 27), (0, 57, 13), 24)]
+for i, (a, b, l) in enumerate(CAMS): cam(Vector(a), Vector(b), l); s = bpy.context.scene; s.render.filepath = f'{sys.argv[1]}/{i}.png'; bpy.ops.render.render(write_still=True); print(i, round(time.time() - t0, 1), flush=True)

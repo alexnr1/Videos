@@ -53,11 +53,19 @@ def textures():
     pal('pumpkin', ['#e07c1c', '#d67216', '#ea8a28'], fn=pumpkin); pal('pumpkin_top', ['#c86a16', '#d67216', '#8a6a24'], [.5, .4, .1])
     def lamp(A, r): A[4:12, 4:12, :3] = hx('#fff3c0'); A[[0, 15], :, :3] = hx('#6a4a20'); A[:, [0, 15], :3] = hx('#6a4a20')
     pal('lamp', ['#ffce60', '#ffc04a', '#ffdc80'], fn=lamp)
+    def bri(A, r):   # stone bricks: two rows, bevelled
+        for y0, xs in ((0, (0, 8)), (8, (4, 12))):
+            A[y0 + 7, :, :3] = hx('#3c3f48'); A[y0, :, :3] *= 1.14
+            for x in xs: A[y0:y0 + 8, (x + 15) % 16, :3] = hx('#3c3f48'); A[y0:y0 + 7, x, :3] *= 1.12
+    def mossy(A, r): bri(A, r); f = fbm(16, 1.8, 21, 1); A[f > .35, :3] = np.array([hx('#4f8a3a'), hx('#5f9c44'), hx('#437a34')])[r.integers(0, 3, (f > .35).sum())]
+    def crack(A, r): bri(A, r); [A.__setitem__((y, x, slice(0, 3)), hx('#262a33')) for x, y in ((5, 1), (6, 2), (6, 3), (7, 4), (8, 5), (8, 6), (9, 8), (9, 9), (10, 10), (7, 5), (6, 6), (5, 7), (11, 11), (11, 12))]
+    pal('brick', ['#7f8594', '#767c8b', '#888e9d', '#6e7483'], fn=bri); pal('brick_moss', ['#7f8594', '#767c8b', '#888e9d'], fn=mossy); pal('brick_crack', ['#7f8594', '#767c8b', '#888e9d'], fn=crack); pal('brick_dark', ['#4a4d5c', '#434654', '#525566'], fn=bri)
+    pal('bone', ['#d9d3bd', '#cfc8b0', '#e4dfcc', '#c4bca2']); pal('soul', ['#7fe9ff', '#5fd4f4', '#a8f4ff'], fn=lambda A, r: [A.__setitem__(q, hx('#23404a')) for q in ((0, slice(None), slice(0, 3)), (15, slice(None), slice(0, 3)), (slice(None), 0, slice(0, 3)), (slice(None), 15, slice(0, 3)))])
 # block: (top, side, bottom); numbers are ids in the world array, 0 = air
-BL = ['air', 'grass', 'dirt', 'snow', 'stone', 'ice', 'terra_red', 'terra_orange', 'terra_white', 'terra_brown', 'terra_yellow', 'sand', 'cactus', 'log', 'leaf_dark', 'leaf_snow', 'mush', 'mush_stem', 'tnt', 'lava', 'magma', 'black', 'gold', 'beacon', 'plank', 'plank_dark', 'cobble', 'window', 'water', 'path', 'hay', 'pumpkin', 'lamp']
+BL = ['air', 'grass', 'dirt', 'snow', 'stone', 'ice', 'terra_red', 'terra_orange', 'terra_white', 'terra_brown', 'terra_yellow', 'sand', 'cactus', 'log', 'leaf_dark', 'leaf_snow', 'mush', 'mush_stem', 'tnt', 'lava', 'magma', 'black', 'gold', 'beacon', 'plank', 'plank_dark', 'cobble', 'window', 'water', 'path', 'hay', 'pumpkin', 'lamp', 'brick', 'brick_moss', 'brick_crack', 'brick_dark', 'bone', 'soul']
 ID = {k: i for i, k in enumerate(BL)}
 FACE = {'grass': ('grass', 'grass_side', 'dirt'), 'snow': ('snow', 'snow_side', 'stone'), 'cactus': ('cactus_top', 'cactus', 'cactus_top'), 'log': ('log_top', 'log', 'log_top'), 'mush': ('mush_red', 'mush_red', 'mush_under'), 'tnt': ('tnt_top', 'tnt', 'tnt_top'), 'hay': ('hay_top', 'hay', 'hay_top'), 'pumpkin': ('pumpkin_top', 'pumpkin', 'pumpkin_top')}
-SEE = {'leaf_dark', 'leaf_snow'}; GLOW = {'lava': 5., 'magma': 1.6, 'window': 3.2, 'beacon': 7., 'lamp': 6., 'gold': .25}
+SEE = {'leaf_dark', 'leaf_snow'}; GLOW = {'lava': 5., 'magma': 1.6, 'window': 3.2, 'beacon': 7., 'lamp': 6., 'soul': 5., 'gold': .25}
 def atlas(path):   # all tiles in one picture, each with a copied border so nothing bleeds
     textures(); n = sorted(T_); N = 8; S = 32; A = np.zeros((N * S, N * S, 4)); E = np.zeros((N * S, N * S, 4)); uv = {}
     for i, k in enumerate(n): y, x = i // N * S, i % N * S; t = np.pad(T_[k], ((8, 8), (8, 8), (0, 0)), 'wrap'); A[y:y + S, x:x + S] = t; E[y:y + S, x:x + S, :3] = t[..., :3] * min(1, GLOW.get(k, 0) / 7); E[y:y + S, x:x + S, 3] = 255; uv[k] = ((x + 8) / (N * S), 1 - (y + 24) / (N * S), 16 / (N * S))
