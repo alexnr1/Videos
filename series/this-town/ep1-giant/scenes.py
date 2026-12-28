@@ -1,8 +1,8 @@
 """In this town, nobody is allowed to make a sound: the hill they live on is a sleeping giant."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); from town3d import *; from home3d import _boards, _brick, _check; import town3d as T3
-SHOTS = [('hook', 1.7), ('street', 1.6), ('village', 1.8), ('hill', 2.6), ('face', 1.5), ('sneeze', 2.2), ('crater', 2.6), ('otis', 2.2), ('guess', 3.0), ('shoes', 1.6), ('dog', 2.0), ('sock', 2.1), ('babies', 2.8), ('plate', 2.0), ('moon', 2.0), ('moon2', 2.4), ('night', 2.4), ('party', 2.6), ('drums', 1.0), ('popcorn', 1.0), ('fight', 3.4), ('gran', 2.6), ('toe', 2.6), ('nine', 1.8), ('job', 2.6), ('pov', 3.6), ('eye', 3.6)]
-_t = np.r_[0, np.cumsum([d for _, d in SHOTS])]; CAPY = dict(dog=.745, gran=.80, shoes=.80, fight=.80)   # shots whose captions sit lower than usual, clear of a sign or a face
-CUT = [(n, float(a), float(b)) for (n, _), a, b in zip(SHOTS, _t[:-1], _t[1:])]
+import json; TM = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'timing.json')))   # made by voice.py
+CAPY = dict(dog=.745, gran=.80, shoes=.80, fight=.80)   # shots whose captions sit lower than usual, clear of a sign or a face
+CUT = [(n, a, (TM['shots'] + [[0, TM['end']]])[i + 1][1]) for i, (n, a) in enumerate(TM['shots'])]; T0 = {n: a for n, a, _ in CUT}
 KID = dict(skin='#f0b88c', top='#ffc22e', leg='#2f5fb8', hair='#6a3b1f', style='spike', sock=('#ffffff', '#e23b3b'), face='flat', print_='Zz')
 CROWD = [dict(skin='#8a5434', top='#e2506a', leg='#3a3f5c', hair='#1c1512', style='bun', sock=('#fff3a8', '#3f9a42')), dict(skin='#f3c6a0', top='#3f9a7a', leg='#5a4632', hair='#c9c5bc', style='side', beard='#d8d4ca', sock=('#5b7fe0', '#ffffff')), dict(skin='#e0a070', top='#8a5ac0', leg='#2a2e44', hair='#20140e', style='long', sock=('#ff9d3c', '#ffffff')), dict(skin='#6e4028', top='#2f8ad6', leg='#e8e2d4', hair='#14100e', style='mop', hat='cap', sock=('#e23b3b', '#ffd23c')), dict(skin='#f0b88c', top='#e8e2d4', leg='#b0503c', hair='#e0a03c', style='long', sock=('#b06be0', '#ffffff')), dict(skin='#c98a5c', top='#d8503f', leg='#33415c', hair='#3a2418', style='mop', hat='night', sock=('#3f9a42', '#ffffff'))]
 def flat(x, y): return 0 * x
@@ -66,7 +66,7 @@ def face():
 def sneeze():   # the old days: he wakes, sneezes, and town number two leaves
     G = town(); r = RG(9); H_ = [(cottage(0, 0, 0, 0, w, rf, s=1.5, seed=i, pil=False), r.uniform(-1, 1, 3), r.uniform(0, .5)) for i, (w, rf) in enumerate((('#f6e3c0', '#3f7fd0'), ('#ffd1c4', '#d8503f'), ('#fff3a8', '#4a9a6a'), ('#d6ecf7', '#8a5ac0'), ('#e6dcf8', '#e0912f')))]; tr = [(puff(0, 0, 0, 1.4, '#57b44a', i), r.uniform(-1, 1, 3), r.uniform(0, .5)) for i in range(8)]; D = [(Doll(**CROWD[i], face='loud'), r.uniform(-1, 1, 3), r.uniform(0, .4)) for i in range(4)]; F = Fluff((0, -42, 6), (6, 12, 6), 90, .12, 4, (0, -16, 1)); c = shot(((-.7, -54, 1.8), (0, -20, 13)), ((-.5, -56.0, 2.0), (0, -20, 12.4)), (24, 22)); m = blob(3.3, .7, 2.6, T('#4a1416', rough=.6), (0, -14.75, 10.2), .9, G.hd); blob(1.9, .5, .9, T('#e4606a', rough=.4), (0, -.35, -1.4), 1, m)
     def up(u, k):
-        w = seg(u, 0, .75); b = seg(u, .85, 1.0); q = max(0, u - .85) * .8; G.lid(.95 * ss(u, 0, .3) * (1 - ss(u, .7, .85))); G.hd.location = (0, 1.8 * eio(w) - 5.2 * eo(b) * math.exp(-q * 1.2), .8 * w); G.hd.rotation_euler = (-.16 * eio(w) + .30 * eo(b) * math.exp(-q * 1.0), 0, 0); m.scale = (1, 1, .35 + .65 * w); F.up(u * (.05 + b) if q else u * .05)
+        tb = TM['sneezed'] - T0['sneeze'] + .06; w = seg(u, tb - 1.0, tb - .08); b = seg(u, tb, tb + .15); q = max(0, u - tb) * .8; G.lid(.95 * ss(u, .1, .5) * (1 - ss(u, tb - .2, tb - .05))); G.hd.location = (0, 1.8 * eio(w) - 5.2 * eo(b) * math.exp(-q * 1.2), .8 * w); G.hd.rotation_euler = (-.16 * eio(w) + .30 * eo(b) * math.exp(-q * 1.0), 0, 0); m.scale = (1, 1, .35 + .65 * w); F.up(u * (.05 + b) if q else u * .05)
         for L, sp in ((H_, 1), (tr, 1.2), (D, 1.3)):
             for o, v, d in L: o = getattr(o, 'root', o); f = max(0, q - d * .5); sg_ = 1 if v[0] > 0 else -1; o.location = (sg_ * (3.0 + 4 * abs(v[0])) + sg_ * f * (1.2 + 4 * abs(v[0])), -31 + v[1] * 3 - f * 19 * sp, .1 + 10 * f * (1.25 + .8 * v[2]) - 3.0 * f * f); o.rotation_euler = (f * 3 * v[1], f * 4 * v[2], v[0] + f * 3)
         j = .22 * math.exp(-q * 1.6) * (q > 0); c(u, k); SC_().camera.location += Vector((j * math.sin(u * 61), 0, j * math.sin(u * 47)))
@@ -111,7 +111,7 @@ def babies():
     def up(u, k):
         move(wv, W(u)); e.location = (0, 0, .12 * math.sin(u * 1.7)); e.rotation_euler = (.05 * math.sin(u * 1.3), .06 * math.sin(u * 1.7 + 1), 0)
         for i, (d, (x, y)) in enumerate(zip(B_, X_)):
-            v = u * 9 + i * 1.9; d.pose(arm=((2.3 + .4 * math.sin(v), .25), (2.3 + .4 * math.cos(v), .25)), fore=((.3, 0), (.3, 0)), leg=(1.35, 1.35), head=(-.22 + .10 * math.sin(v * .7), .12 * math.sin(v * .5), 0), up=.02 * math.sin(v)); d.root.location = (x, y, .72); d.root.rotation_euler = (0, 0, .25 * math.sin(i * 2.3)); d.body.location.z = .16
+            v = u * 9 + i * 1.9; d.pose(arm=((2.7 + .3 * math.sin(v), -.60), (2.7 + .3 * math.cos(v), -.60)), fore=((.1, 0), (.1, 0)), leg=(1.35, 1.35), head=(-.22 + .10 * math.sin(v * .7), .12 * math.sin(v * .5), 0), up=.02 * math.sin(v)); d.root.location = (x, y, .72); d.root.rotation_euler = (0, 0, .25 * math.sin(i * 2.3)); d.body.location.z = .16
             for j, o in enumerate(td[i]): f = (u * 1.8 + j / 4 + i * .13) % 1; g = 1 if j % 2 else -1; o.location = (g * (.075 + .22 * f), -.17 - .05 * f, .19 + .28 * f - .62 * f * f)
         c(u, k)
     return up
@@ -123,7 +123,7 @@ def plate():
     for i in range(6): q = dish(); q.location = (1.5, 1.75, 1.0 + i * .035)
     [cyl(.09, .20, T(c_, rough=.3, coat=.6), (x, 1.72, 1.09)) for x, c_ in ((-1.7, '#e2506a'), (-1.4, '#ffc22e'), (-1.1, '#4a9a6a'))]; [blob(.17, .13, .30, T('#ffffff', rough=.9, coat=0), (x, 1.36, .25), .6) for x in (-1.7, 2.2)]; board([('SILENCE', '#d8322a')], (-1.4, 2.06, 0), 0, 1.0, .4, sz=.26).location.z = .95; a = area((-1.2, -2.2, 3.6), (0, 0, .8), 1.6, 160, '#fff0d8'); area((.2, 1.6, 2.5), (0, 0, .8), 1.2, 60, '#cfe8ff')
     U = Doll(**UNCLE, face='scared'); U.say('o'); K = Doll(**KID | {'face': 'scared'}); K.say('o'); K.root.scale = (.82,) * 3; d = dish(); F = Fluff((0, 0, 1.3), (1.6, 1.4, 1.2), 26, .024, 11); c = shot(((-.25, -3.3, .55), (.05, 0, 1.0)), ((.05, -2.5, .40), (.05, 0, .82)), (27, 27))
-    def up(u, k): q = eio(seg(u, .25, 1.2)); U.pose(arm=((1.25 + .25 * q, .10), (1.25 + .25 * q, .10)), fore=((.55, .1), (.55, .1)), head=(.10 + .30 * q, 0, -.05), body=(.10 * q, 0, 0)); U.at(.42, .35, 0, -.12); K.pose(arm=((2.2 * q, -.25), (2.2 * q, -.25)), fore=((.9 * q, .5 * q), (.9 * q, .5 * q)), head=(.1, 0, .35)); K.at(-.72, .55, 0, .35); d.location = (.20, -.42, lerp(1.10, .34, seg(u, .25, 2.2) ** 1.3)); d.rotation_euler = (.9 + 1.5 * q, .4 + 1.2 * q, 0); F.up(u); c(u, k, tuple(d.location), 4)
+    def up(u, k): q = eio(seg(u, .15, .9)); U.pose(arm=((1.25 + .25 * q, .10), (1.25 + .25 * q, .10)), fore=((.55, .1), (.55, .1)), head=(.10 + .30 * q, 0, -.05), body=(.10 * q, 0, 0)); U.at(.52, .35, 0, -.12); K.pose(arm=((2.2 * q, -.25), (2.2 * q, -.25)), fore=((.9 * q, .5 * q), (.9 * q, .5 * q)), head=(.1, 0, .35)); K.at(-.72, .55, 0, .35); d.location = (-.02, -.45, lerp(1.02, .16, seg(u, .10, 1.5) ** 1.5)); d.rotation_euler = (.9 + 1.5 * q, .4 + 1.2 * q, 0); F.up(u); c(u, k, tuple(d.location), 4)
     return up
 def moon_set():
     start(sund=(-.6, -.7, .5), zen='#05060f', hor='#0a0d20', cloud=0, power=5.); world('#070918', '#04050c', .6); m = M('moon'); n = m.new('TexNoise', i_Scale=.7, i_Detail=6.); m.l.new(m.new('TexCoord').outputs['Object'], n.inputs[0]); m.l.new(m.mix(m.rng(n.outputs[0], .35, .65), C('#a9a69c'), C('#dedacb')), m.b.inputs['Base Color']); m.set(Roughness=.95); r = RG(6); K = r.normal(size=(60, 3)); K /= np.linalg.norm(K, axis=1)[:, None]; K = np.r_[K, [[.12, -.45, .88], [-.35, -.30, .89], [.42, -.62, .66], [-.2, -.75, .63]]]; q = r.uniform(.05, .20, 64); u = np.linspace(0, np.pi, 260)[:, None]; w = np.linspace(0, 2 * np.pi, 420, endpoint=False)[None]; D = np.stack([np.sin(u) * np.cos(w), np.sin(u) * np.sin(w), np.cos(u) * np.ones_like(w)], -1); h = np.zeros(D.shape[:2])
@@ -156,7 +156,7 @@ def fair():   # the street at night with lanterns strung across
     for j, y in enumerate(np.arange(-49, -30, 3.1)):
         P = np.array([(x, y, 4.3 - 1.0 * (1 - (x / 4.4) ** 2)) for x in np.linspace(-4.4, 4.4, 24)]); curve(P, .012, T('#17120f'), None, 24)
         for i, x in enumerate(np.linspace(-3.8, 3.8, 9)): B_.append(ball(.13, T(cs[(i + j) % 6], em=3.2), (x, y, 4.3 - 1.0 * (1 - (x / 4.4) ** 2) - .16), 14))
-    [point((x, y, 2.9), 42, c_, .5) for x, y, c_ in ((-1.8, -47, '#ffb46a'), (1.9, -45, '#ff9a8a'), (-1.6, -40, '#9ad0ff'), (1.6, -36, '#ffd08a'))]; [ball(r.uniform(.1, .28), T('#ffffff', em=2.5), (r.uniform(-120, 120), 150, r.uniform(10, 150)), 8) for _ in range(160)]; area((-4, -56, 10), (0, -20, 15), 8, 7000, '#ffc89a'); area((-3, -52.5, 5), (0, -46, .8), 2.4, 34, '#fff4ea'); return G
+    [point((x, y, 2.9), 26, c_, .5) for x, y, c_ in ((-1.8, -47, '#ffb46a'), (1.9, -45, '#ff9a8a'), (-1.6, -40, '#9ad0ff'), (1.6, -36, '#ffd08a'))]; [ball(r.uniform(.1, .28), T('#ffffff', em=2.5), (r.uniform(-120, 120), 150, r.uniform(10, 150)), 8) for _ in range(160)]; area((-4, -56, 10), (0, -20, 15), 8, 7000, '#ffc89a'); area((-3, -52.5, 5), (0, -46, .8), 2.4, 20, '#f4f6ff'); return G
 def night():
     G = fair(); m = T('#ffffff', em=2.2); Z = []
     for i, (n, q) in enumerate((('Z', 1.6), ('Z', 2.4), ('Z', 3.4))): o = text3d(n, q * 1.9, m, (0, 0, 0), (np.pi / 2, 0, 0)); o.data.extrude = .22; o.data.bevel_depth = .06; Z.append(o)
@@ -171,7 +171,25 @@ def party():
     G = fair(); D = [Doll(**CROWD[i % 6], face='loud') for i in (0, 1, 2, 3, 4, 5, 3, 0)]; [d.say('yell') for d in D]; X = [(-1.7, -46.5), (-.55, -47.2), (.65, -46.8), (1.75, -46.2), (-1.2, -44.6), (.1, -44.8), (1.2, -44.2), (2.6, -45.2)]; F = confetti((0, -47, 1.8)); c = shot(((-.5, -51.6, .55), (0, -46, 1.45)), ((.4, -50.8, .6), (0, -46, 1.45)), (25, 25))
     def up(u, k):
         G.breathe(u, 3, 2.4)
-        for i, (d, (x, y)) in enumerate(zip(D, X)): v = u * 8.5 + i * 1.3; j = abs(math.sin(v)); d.pose(arm=((2.6 + .3 * math.sin(v), .25), (2.6 - .3 * math.sin(v), .25)), fore=((.3, 0), (.3, 0)), leg=(.35 * j, .35 * j), shin=(.7 * j, .7 * j), head=(-.12, .1 * math.sin(v * .5), 0)); d.at(x, y, .09 + .26 * j, .25 * math.sin(i))
+        for i, (d, (x, y)) in enumerate(zip(D, X)): v = u * 8.5 + i * 1.3; j = abs(math.sin(v)); d.pose(arm=((2.7 + .25 * math.sin(v), -.62), (2.7 - .25 * math.sin(v), -.62)), fore=((.3, 0), (.3, 0)), leg=(.35 * j, .35 * j), shin=(.7 * j, .7 * j), head=(-.12, .1 * math.sin(v * .5), 0)); d.at(x, y, .09 + .26 * j, .25 * math.sin(i))
+        [f.up(u) for f in F]; c(u, k)
+    return up
+def chest():   # everything loud lives in one box until dark
+    G = fair(); wd = tex('chw', paint('chw', lambda n: _boards(n, '#7a4c2a', '#a8703f', 5, 11)), .8, .6, .5, .01, dirt=.2); g_ = T('#e8b93a', metallic=.9, rough=.22); y = -46.9; [rbox(z_, m_, l_, bev=.12) for z_, m_, l_ in (((1.7, .08, .72), wd, (0, y - .46, .46)), ((1.7, .08, .72), wd, (0, y + .46, .46)), ((.08, .92, .72), wd, (-.81, y, .46)), ((.08, .92, .72), wd, (.81, y, .46)), ((1.7, .92, .08), wd, (0, y, .14)))]; [rbox((.10, .96 if 0 else .11, .80), g_, (x, y - .47, .46), bev=.2) for x in (-.80, .80)]; rbox((1.74, .10, .07), g_, (0, y - .48, .82), bev=.2); rbox((1.0, .03, .34), T('#fff6df', rough=.7), (0, y - .515, .47), bev=.3); text3d('NOISE', .27, T('#d8322a', rough=.5), (0, y - .54, .47), (np.pi / 2, 0, 0))
+    lid = empty((0, y + .46, .84)); c_ = np.linspace(0, np.pi, 18); [setattr(o, 'parent', lid) for o in [mesh('lid', [(x, -.46 + .46 * math.cos(a), .34 * math.sin(a)) for x in (-.85, .85) for a in c_], [(i, i + 1, 19 + i, 18 + i) for i in range(17)] + [tuple(range(18)), tuple(range(35, 17, -1))], wd, False)] + [curve([(x, -.46 + .48 * math.cos(a), .36 * math.sin(a)) for a in c_], .045, g_, None, 24) for x in (-.80, 0, .80)]]
+    point((0, y, .75), 14, '#ffd98a', .1); r = RG(5); cs = ['#ff5a7a', '#5ad0ff', '#ffd23c', '#8aff7a', '#d08aff']; IT = []
+    for i in range(22):
+        e = empty(); k = i % 4
+        if k == 0: lathe('tr', [(.022, -.34), (.022, .10), (.035, .20), (.075, .29), (.135, .34), (.13, .345), (.06, .29), (.001, .20)], g_, 28).parent = e; curve([(0, 0, -.12), (.10, 0, -.10), (.10, 0, .06), (0, 0, .08)], .018, g_, e, 16)
+        elif k == 1: lathe('bl', [(.001, .16), (.05, .155), (.08, .10), (.095, .0), (.14, -.07), (.13, -.075), (.001, -.05)], g_, 28).parent = e; ball(.03, T('#17120f'), (0, 0, -.08), 12).parent = e; cyl(.02, .12, T('#8a5a34'), (0, 0, .21)).parent = e
+        elif k == 2: m = T(cs[i % 5], rough=.25, coat=.8); blob(.13, .13, .16, m, (0, 0, 0), 1, e); cap((0, 0, -.15), (0, 0, -.18), .02, .03, m, e); curve([(0, 0, -.18), (.03, 0, -.28), (-.02, 0, -.40)], .005, T('#ffffff'), e, 10)
+        else: cyl(.13, .13, T(cs[(i + 2) % 5], rough=.3), (0, 0, 0)).parent = e; [setattr(cyl(.135, .02, T('#fff8ee'), (0, 0, z_)), 'parent', e) for z_ in (-.065, .065)]
+        IT.append((e, r.uniform(-1, 1, 3), .10 + .035 * i, k))
+    D = Doll(**CROWD[0], face='loud'); D.say('yell'); D2 = Doll(**CROWD[4], face='loud'); D2.say('yell'); F = confetti((0, -47, 1.7), 50, 11, (1.8, 1.4, 1.6)); c = shot(((-.7, -50.2, 1.35), (0, -46.9, 1.20)), ((.25, -49.5, 1.45), (0, -46.9, 1.35)), (26, 26))
+    def up(u, k):
+        G.breathe(u, 3, 2.4); q = eo(seg(u, .05, .35)); lid.rotation_euler = (-1.9 * q + .15 * math.sin(u * 20) * math.exp(-u * 3), 0, 0)
+        for e, v, d, n in IT: f = max(0, u - d); e.location = (v[0] * (.25 + .75 * f), y + v[1] * .25 - .25 * f, .50 + (3.4 + .9 * v[2]) * f - (1.3 if n == 2 else 2.6) * f * f); e.rotation_euler = (f * 5 * v[1] * (n != 2), f * 6 * v[0] * (n != 2) + .2 * v[2], v[2] * 3); e.scale = (1.25 * min(1, .3 + f * 6),) * 3
+        for d, x, ph in ((D, -1.32, 0), (D2, 1.32, 1)): v = u * 9 + ph; d.pose(arm=((2.75, -.6), (2.75, -.6)), head=(-.15, 0, 0)); d.at(x, y + .35, .09 + .16 * abs(math.sin(v)), .25 if x < 0 else -.25)
         [f.up(u) for f in F]; c(u, k)
     return up
 def drums():
@@ -183,7 +201,7 @@ def popcorn():
     def kern(): e = empty(); [setattr(blob(q, q, q * .9, pm, tuple(r.normal(0, .028, 3)), .9, None, 8, 10), 'parent', e) for q in (.036, .032, .034, .028)]; blob(.016, .016, .014, pm2, (0, 0, -.03), 1, e, 6, 8); return e
     [setattr(kern(), 'location', (r.uniform(-.55, .55), y + r.uniform(-.33, .33), .92 + .22 * r.random() ** 2)) for _ in range(150)]; P = [(kern(), r.uniform(-1, 1, 3), r.random()) for _ in range(70)]; c = shot(((.6, -49.7, 1.05), (.05, -46.9, 1.38)), ((.1, -49.2, 1.1), (.05, -46.9, 1.42)), (27, 27))
     def up(u, k):
-        D.pose(arm=((2.6 + .3 * math.sin(u * 11), .2), (2.6 - .3 * math.sin(u * 11), .2)), fore=((.2, 0), (.2, 0)), head=(-.1, 0, .1 * math.sin(u * 6))); D.at(-.0, -46.15, .34, 0)
+        D.pose(arm=((2.8 + .25 * math.sin(u * 11), -.55), (2.8 - .25 * math.sin(u * 11), -.55)), fore=((.1, 0), (.1, 0)), head=(-.1, 0, .1 * math.sin(u * 6))); D.at(-.0, -46.15, .34, 0)
         for o, q, a in P: f = (u / .95 + a) % 1; o.location = (q[0] * (.3 + 1.1 * f), y - .1 + q[1] * .3 - .75 * f * abs(q[1]), 1.75 + (2.5 + q[2]) * f * 1.1 - 3.3 * f * f); o.rotation_euler = (f * 9 + a, f * 7 * q[0], 0); o.scale = (1.35,) * 3
         G.breathe(u, 3, 2.4); c(u, k)
     return up
@@ -225,9 +243,10 @@ def pov():
         F.location = p; F.rotation_euler = (.2, .3 * math.sin(u * 7), 1.0 * math.sin(u * 3)); [setattr(w, 'rotation_euler', (0, g * (.4 + .7 * math.sin(u * 90)), 0)) for w, g in zip(W_, (-1, 1))]; fl.up(u)
     return up
 def eye():   # the fly has landed; the eye opens
-    G, z = nose_set(); K = Doll(**KID | {'face': 'scared'}); K.say('o'); hold(swatter(.9), K, 'R', 1.75); F, W_ = fly(4.2); p, n = G.sg(-.9, -40, 18.6, (0, 1, 0)); F.parent = G.hd; F.location = p + Vector((0, -.46, .22)); F.rotation_euler = (1.15, 0, .15); c = shot(((-1.5, -30.6, z + .60), (-.2, -20, z + 4.2)), ((-.4, -45.5, z + 3.4), (0, -20, z + 6.3)), (22, 34), .010, .30, .54); fl = Fluff((0, -27, z + 2), (2.4, 2, 2.4), 30, .035, 16)
+    a = TM['fly'] - T0['eye']; z_ = TM['flyend'] - T0['eye'] + .10
+    G, z = nose_set(); K = Doll(**KID | {'face': 'scared'}); K.say('o'); hold(swatter(.9), K, 'R', 1.75); F, W_ = fly(4.2); p, n = G.sg(-.9, -40, 18.6, (0, 1, 0)); F.parent = G.hd; F.location = p + Vector((0, -.46, .22)); F.rotation_euler = (1.15, 0, .15); c = shot(((-1.5, -30.6, z + .60), (-.2, -20, z + 4.2)), ((-.4, -45.5, z + 3.4), (0, -20, z + 6.3)), (22, 34), .010, .42, .62); fl = Fluff((0, -27, z + 2), (2.4, 2, 2.4), 30, .035, 16)
     def up(u, k):
-        G.breathe(u, 1.0 if u < 1.6 else .1, 3.0); G.lid(0, 0); q = 1.0 * eo(seg(u, 2.0, 2.25)); G.lid(.75 * q, 1.05 * q); K.pose(arm=((.60, .08), (0, .1 + .3 * q)), fore=((1.25, .05), (.1, 0)), head=(-.28 * q, 0, lerp(.5 * math.sin(u * 3.2), 2.6, eio(seg(u, 1.0, 1.5))))); K.at(-.55, -26.9, z, .1); [setattr(w, 'rotation_euler', (0, g * (.15 + .12 * math.sin(u * 23)), 0)) for w, g in zip(W_, (-1, 1))]; fl.up(u); c(u, k)
+        G.breathe(u, 1 - .95 * ss(u, .5, 1.3), 3.0); q = eo(seg(u, z_, z_ + .22)); q -= .8 * pulse(u, z_ + .72, .07); G.lid(.85 * q, .95 * q); F.location = p + Vector((0, -.46, .22)) + Vector((.5, -1.6, 1.8)) * (1 - eio(seg(u, 0, .45))); K.pose(arm=((.60, .08), (0, .1 + .3 * q)), fore=((1.25, .05), (.1, 0)), head=(-.30 * ss(u, z_ + .25, z_ + .6), 0, lerp(.55 * math.sin(u * 4.2), 2.6, eio(seg(u, z_ + .25, z_ + .6))))); K.at(-.55, -26.9, z, .1); [setattr(w, 'rotation_euler', (0, g * (.15 + .12 * math.sin(u * (70 if u < .45 else 9))) , 0)) for w, g in zip(W_, (-1, 1))]; fl.up(u); c(u, k)
     return up
 def _knitp(n):   # fat stitches in stripes
     y, x = np.mgrid[0:n, 0:n] / n; k = 16; u, v = x * k % 1, (y * k + .0) % 1; s = np.abs(u - .5) * 2; h = np.clip(1 - np.abs(((v + s * .55) % 1) - .5) * 2, 0, 1) ** .7 * np.clip(1.15 - np.abs(s - .5) * 1.6, 0, 1); b = (np.floor(y * 4) % 4).astype(int); P = np.array([hexc(c) for c in ('#d8503f', '#fff3dc', '#3f7fd0', '#ffc22e')]); return P[b] * (.55 + .5 * h[..., None]), h
