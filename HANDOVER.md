@@ -1,7 +1,7 @@
 # HANDOVER: read this first (written 21 Dec 2026, updated the same night)
 
 > **28 Dec 2026, afternoon:** the user picked a new style (blocky 3D "In this town..." shorts, `series/this-town/`). Ep 1 (sleeping giant) was approved ("Ok make it"): voice (`voice.py`), timing, sound (`sound.py`) and kit are done,
-> the full render is running (`cd series/inside-3d; render3d.py ../this-town/ep1-giant run <shot names>`, it carries on where it stopped). Then `series/this-town/finish.py ep1-giant`, checks, copy to `videos/2026-12-29-town-giant/`, push, send.
+> the full video is rendered, checked, sent and in `videos/2026-12-29-town-giant/` (posts Tue 29 Dec 20:00). Next in this style, if its numbers are good: the town with one toilet (5,000 people, one queue), then the town with 1,000 words for life. A full render takes about 2 h 40 min here: start `run` again when the 2 h shell limit stops it.
 > The seabed POV stays on hold. The user's sister ordered a gaming PC (Ryzen 7 5700X, RTX 5060 Ti, 16 GB RAM, 1 TB, Windows 11): good for Blender Cycles on the graphics card. Rough guess 15-40 min for a video that takes 2.5 h here, not tested. It is the sister's PC, so ask before planning on it.
 
 This file hands the project to a new chat. **Read `CLAUDE.md` next: it holds the rules and it wins over this file if they disagree.**

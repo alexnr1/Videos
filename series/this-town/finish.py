@@ -21,6 +21,6 @@ def subs():
 if __name__ == '__main__':
     if len(sys.argv) > 2: [frame(round(float(t) * FPS)).save(f'build/test_{float(t):05.2f}.png') for t in sys.argv[3:]]; sys.exit()
     miss = [i for i in range(NF) if not os.path.exists(f'build/f/{i:05d}.png')]; assert not miss, ('frames missing', len(miss), miss[:5]); subs()
-    p = sp.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-i', 'build/mix.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '224k', '-t', str(END), '-movflags', '+faststart', 'build/final.mp4'], stdin=sp.PIPE)
+    p = sp.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-i', 'build/mix.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000', '-c:v', 'libx264', '-crf', '19', '-maxrate', '11M', '-bufsize', '22M', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '224k', '-t', str(END), '-movflags', '+faststart', 'build/final.mp4'], stdin=sp.PIPE)
     with Pool(4) as P: [p.stdin.write(b) for b in P.imap(raw, range(NF), 8)]
     p.stdin.close(); p.wait(); print('done', NF)

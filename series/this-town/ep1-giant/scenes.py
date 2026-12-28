@@ -1,7 +1,7 @@
 """In this town, nobody is allowed to make a sound: the hill they live on is a sleeping giant."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); from town3d import *; from home3d import _boards, _brick, _check; import town3d as T3
 import json; TM = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'timing.json')))   # made by voice.py
-CAPY = dict(dog=.745, gran=.80, shoes=.80, fight=.80)   # shots whose captions sit lower than usual, clear of a sign or a face
+CAPY = dict(dog=.745, gran=.80, shoes=.80, fight=.80, crater=.72, babies=.76, plate=.80, drums=.80, job=.74, eye=.71)   # shots whose captions sit lower than usual, clear of a sign or a face
 CUT = [(n, a, (TM['shots'] + [[0, TM['end']]])[i + 1][1]) for i, (n, a) in enumerate(TM['shots'])]; T0 = {n: a for n, a, _ in CUT}
 KID = dict(skin='#f0b88c', top='#ffc22e', leg='#2f5fb8', hair='#6a3b1f', style='spike', sock=('#ffffff', '#e23b3b'), face='flat', print_='Zz')
 CROWD = [dict(skin='#8a5434', top='#e2506a', leg='#3a3f5c', hair='#1c1512', style='bun', sock=('#fff3a8', '#3f9a42')), dict(skin='#f3c6a0', top='#3f9a7a', leg='#5a4632', hair='#c9c5bc', style='side', beard='#d8d4ca', sock=('#5b7fe0', '#ffffff')), dict(skin='#e0a070', top='#8a5ac0', leg='#2a2e44', hair='#20140e', style='long', sock=('#ff9d3c', '#ffffff')), dict(skin='#6e4028', top='#2f8ad6', leg='#e8e2d4', hair='#14100e', style='mop', hat='cap', sock=('#e23b3b', '#ffd23c')), dict(skin='#f0b88c', top='#e8e2d4', leg='#b0503c', hair='#e0a03c', style='long', sock=('#b06be0', '#ffffff')), dict(skin='#c98a5c', top='#d8503f', leg='#33415c', hair='#3a2418', style='mop', hat='night', sock=('#3f9a42', '#ffffff'))]
