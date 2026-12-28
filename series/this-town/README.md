@@ -15,7 +15,7 @@ Full breakdown of the format: `references/README.md`, reference J.
 - AI label: YouTube No, TikTok No, Instagram Yes (cartoon look, AI voice).
 
 ## Making an episode, in order
-1. One ElevenLabs take of the whole script ("Johnny Kid - Serious and Calm Narrator", `8JVbfL6oEdmuxKn5DK2C`, about 430 credits) saved as `voice.mp3`.
+1. One ElevenLabs take of the whole script ("Adam", see the voice note below, about 430 credits) saved as `voice.mp3`.
 2. `voice.py`: makes the voice younger (up 4 semitones), tightens the pauses, checks every word, writes `timing.json` (words and shot starts). `scenes.py` reads its shot lengths from there.
 3. `sound.py`: all music and effects in code, one sound per joke, and the mix.
 4. Look at each shot at its start, middle and end, then the full render (about 6 s a frame, 2.5 hours, delete `build/f` first).
@@ -25,4 +25,6 @@ Full breakdown of the format: `references/README.md`, reference J.
 
 **The voice everyone uses (looked up 28 Dec 2026):** no creator has confirmed it; the usual answer is ElevenLabs stock voice **Adam** (`pNInz6obpgDQGcFmaJgB`) sped up like a tape so it also goes higher.
 Measured against the reference recording: Adam at 1.2x is the closest (0.76, the reference against itself 0.87), Chris (`iP95p4xoKVk53GoZ742B`) 0.70, our Johnny Kid 0.64. The reference talks at 226-263 words a minute, little silence.
-Recipe: `asetrate=48000*1.2,aresample=48000`, then short pauses. Test takes and the script are in `voices/` (92 credits each; about 679 credits left until 14 Jan, a full script is about 430).
+Recipe: `asetrate=48000*1.2,aresample=48000`, then short pauses. **The user picked Adam (28 Dec): use it for every town video.** Ep 1 has it: `ep1-giant/voice_adam.py` fits a new recording to a finished
+picture (phrase by phrase) and moves the captions, so no new render is needed. For a new episode, record Adam first, let `voice.py` make the timing from it (no slowing down, 226+ words a minute) and build the picture on that.
+Credits left: about 345 until 14 Jan (a full script is about 430), so the next one needs a shorter script, a free voice, or to wait.
