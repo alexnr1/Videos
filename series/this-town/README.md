@@ -20,3 +20,5 @@ Full breakdown of the format: `references/README.md`, reference J.
 3. `sound.py`: all music and effects in code, one sound per joke, and the mix.
 4. Look at each shot at its start, middle and end, then the full render (about 6 s a frame, 2.5 hours, delete `build/f` first).
 5. `finish.py <ep>`: captions, sharpening, sound, subtitles.
+
+**Frame rate:** this style is made at 60 fps (user, 28 Dec 2026): `FPS=60 render3d.py ../this-town/<ep> run <shot>` writes `build/f60`, then `FPS=60 finish.py <ep>`. 24 fps looked laggy on fast camera moves.

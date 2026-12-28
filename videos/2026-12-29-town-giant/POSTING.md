@@ -1,6 +1,6 @@
 # In this town, nobody is allowed to make a sound (9:16, 1:02)
 
-**Post this file:** `town-giant-9x16.mp4` on all three main accounts, Now It's You (main YouTube channel, not You'd Never Last).
+**Post this file:** `town-giant-60fps-9x16.mp4` (the smooth 60 fps one) on all three main accounts, Now It's You (main YouTube channel, not You'd Never Last).
 
 **AI question when posting:** YouTube No, TikTok No, Instagram Yes (AI voice).
 **YouTube "made for kids":** No.
