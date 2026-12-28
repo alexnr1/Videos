@@ -22,3 +22,7 @@ Full breakdown of the format: `references/README.md`, reference J.
 5. `finish.py <ep>`: captions, sharpening, sound, subtitles.
 
 **Frame rate:** this style is made at 60 fps (user, 28 Dec 2026): `FPS=60 render3d.py ../this-town/<ep> run <shot>` writes `build/f60`, then `FPS=60 finish.py <ep>`. 24 fps looked laggy on fast camera moves.
+
+**The voice everyone uses (looked up 28 Dec 2026):** no creator has confirmed it; the usual answer is ElevenLabs stock voice **Adam** (`pNInz6obpgDQGcFmaJgB`) sped up like a tape so it also goes higher.
+Measured against the reference recording: Adam at 1.2x is the closest (0.76, the reference against itself 0.87), Chris (`iP95p4xoKVk53GoZ742B`) 0.70, our Johnny Kid 0.64. The reference talks at 226-263 words a minute, little silence.
+Recipe: `asetrate=48000*1.2,aresample=48000`, then short pauses. Test takes and the script are in `voices/` (92 credits each; about 679 credits left until 14 Jan, a full script is about 430).
