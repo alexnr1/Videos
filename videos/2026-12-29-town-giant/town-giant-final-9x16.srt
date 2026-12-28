@@ -3,19 +3,19 @@
 In this town, nobody is allowed to make
 
 2
-00:00:02,500 --> 00:00:03,460
+00:00:02,500 --> 00:00:03,420
 a sound.
 
 3
-00:00:03,545 --> 00:00:06,380
+00:00:03,545 --> 00:00:06,180
 Because the hill we live on is not a hill.
 
 4
-00:00:06,420 --> 00:00:07,500
+00:00:06,420 --> 00:00:07,360
 It's a giant.
 
 5
-00:00:07,695 --> 00:00:08,640
+00:00:07,695 --> 00:00:08,620
 He's asleep.
 
 6
@@ -23,7 +23,7 @@ He's asleep.
 The last time he woke up, he sneezed.
 
 7
-00:00:11,315 --> 00:00:13,100
+00:00:11,315 --> 00:00:13,040
 We used to have two towns.
 
 8
@@ -31,35 +31,35 @@ We used to have two towns.
 My name's Otis.
 
 9
-00:00:14,440 --> 00:00:15,240
+00:00:14,440 --> 00:00:15,220
 I'm eleven.
 
 10
-00:00:15,325 --> 00:00:17,080
+00:00:15,325 --> 00:00:16,920
 I've never heard my own voice.
 
 11
-00:00:17,150 --> 00:00:18,220
+00:00:17,150 --> 00:00:18,160
 This is a guess.
 
 12
-00:00:18,320 --> 00:00:19,900
+00:00:18,320 --> 00:00:19,840
 Shoes are illegal.
 
 13
-00:00:19,960 --> 00:00:21,800
+00:00:19,960 --> 00:00:21,760
 The dog barks in writing.
 
 14
-00:00:21,850 --> 00:00:23,760
+00:00:21,850 --> 00:00:23,620
 Our church bell is a sock.
 
 15
-00:00:23,810 --> 00:00:26,060
+00:00:23,810 --> 00:00:25,620
 And babies live on a boat until they're
 
 16
-00:00:26,060 --> 00:00:26,560
+00:00:25,620 --> 00:00:26,300
 four.
 
 17
@@ -67,7 +67,7 @@ four.
 My uncle dropped a plate once.
 
 18
-00:00:28,125 --> 00:00:30,085
+00:00:28,125 --> 00:00:29,800
 He lives on the moon now.
 
 19
@@ -75,11 +75,11 @@ He lives on the moon now.
 He loves it.
 
 20
-00:00:31,125 --> 00:00:33,020
+00:00:31,125 --> 00:00:32,940
 He drops plates all day.
 
 21
-00:00:33,020 --> 00:00:35,320
+00:00:33,020 --> 00:00:35,200
 But at night, the giant snores.
 
 22
@@ -87,7 +87,7 @@ But at night, the giant snores.
 And while he snores, nobody can hear us.
 
 23
-00:00:38,425 --> 00:00:40,190
+00:00:38,425 --> 00:00:40,060
 So we save it all up.
 
 24
@@ -95,15 +95,15 @@ So we save it all up.
 Drums.
 
 25
-00:00:41,040 --> 00:00:41,880
+00:00:41,040 --> 00:00:41,900
 Popcorn.
 
 26
-00:00:41,955 --> 00:00:44,040
+00:00:41,955 --> 00:00:43,820
 My mum and dad have been saving one argument
 
 27
-00:00:44,040 --> 00:00:45,480
+00:00:43,820 --> 00:00:45,220
 since 2019.
 
 28
@@ -111,7 +111,7 @@ since 2019.
 My gran is knitting a hat for his toe.
 
 29
-00:00:48,090 --> 00:00:49,800
+00:00:48,090 --> 00:00:49,700
 It took her thirty years.
 
 30
@@ -119,15 +119,15 @@ It took her thirty years.
 He's got nine more.
 
 31
-00:00:51,370 --> 00:00:52,100
+00:00:51,370 --> 00:00:52,120
 And me?
 
 32
-00:00:52,125 --> 00:00:54,480
+00:00:52,125 --> 00:00:54,440
 I've got the most important job in town.
 
 33
-00:00:54,505 --> 00:00:56,680
+00:00:54,505 --> 00:00:56,620
 I keep one fly off his nose.
 
 34
@@ -135,9 +135,9 @@ I keep one fly off his nose.
 I've never lost it.
 
 35
-00:00:57,990 --> 00:00:59,120
+00:00:57,990 --> 00:00:59,180
 Not once.
 
 36
-00:00:59,755 --> 00:01:00,680
+00:00:59,755 --> 00:01:00,660
 Where's the fly?
