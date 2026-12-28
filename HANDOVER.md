@@ -2,7 +2,7 @@
 
 > **28 Dec 2026, afternoon:** the user picked a new style (blocky 3D "In this town..." shorts, `series/this-town/`). Ep 1 (sleeping giant) was approved ("Ok make it"): voice (`voice.py`), timing, sound (`sound.py`) and kit are done,
 > the full render is running (`cd series/inside-3d; render3d.py ../this-town/ep1-giant run <shot names>`, it carries on where it stopped). Then `series/this-town/finish.py ep1-giant`, checks, copy to `videos/2026-12-29-town-giant/`, push, send.
-> The seabed POV stays on hold. The user's sister has ordered a PC: ask which graphics card it has before planning anything on it.
+> The seabed POV stays on hold. The user's sister ordered a gaming PC (Ryzen 7 5700X, RTX 5060 Ti, 16 GB RAM, 1 TB, Windows 11): good for Blender Cycles on the graphics card. Rough guess 15-40 min for a video that takes 2.5 h here, not tested. It is the sister's PC, so ask before planning on it.
 
 This file hands the project to a new chat. **Read `CLAUDE.md` next: it holds the rules and it wins over this file if they disagree.**
 Your job in the new chat: keep shipping 2 good videos a day, and improve the system (workflow, quality, speed) by fixing
