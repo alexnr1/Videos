@@ -219,3 +219,9 @@ Also include:
 - **Repo and environment:** don't change environment settings or the repo setup unless the user asks.
 - **Monetisation:** keep each video distinct (no templated re-uploads), use cartoon visuals, tell real events factually,
   and add Sources lists for survival or health tips.
+
+## 28 Dec 2026 (midday): seabed film + clips channel
+- **Seabed POV** (`series/pov-3d/ep4-seabed/`): the "sea disappeared, door in the seabed" film from the user's prompt. Test pictures sent; waiting for the OK. Then: record 3 lines
+  (old man "Why are you walking TOWARDS it?", girl "Quick.", girl whisper "It's not the water we hide from."), save loudness envelopes as `build/man.npy`, `quick.npy`, `water.npy`, delete `build/f`
+  (the renderer keeps existing frames, so old test frames would end up in the film), render `all` (about 4 h), then `episode.json`, `sound.py`, finish and checks. Still to write: SCRIPT.md, episode.json, sound.py.
+- **Clips channel** (`channel/clips/CHANNEL.md`, `series/clips/`): first video done, `videos/2026-12-29-clip-tanker/`. Needs new accounts and a name.

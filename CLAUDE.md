@@ -163,6 +163,11 @@ User's notes after ep 1: more build-up before it happens, more first-person mome
 **Blocks** (`series/blocks/`, new 27 Dec 2026, on test): our own block-world physics videos ("Which mob survives?") for their **own accounts, "Last Mob Alive"** (`channel/last-mob-alive/PROFILES.md`, user 27 Dec), never on Now It's You. Read its README first.
 Own textures, mobs and names only, never the Minecraft name or logo as if official; every mob gets a different ending; renders in about 5 minutes. AI label: YouTube No, TikTok No, Instagram Yes.
 
+**Clips** (`series/clips/`, new 28 Dec 2026): real rescue stories cut from public-domain US Coast Guard footage, with our own narration, map and captions, for their **own new accounts** (`channel/clips/CHANNEL.md`, read it first).
+We pick the stories. Only footage marked public domain on its source page; never other people's clips.
+
+**Style is a free choice** (user, 28 Dec 2026): "Doesn't have to be ours ... use the best style/format": use whatever format performs best for the idea, not only our own looks. Never copy another creator's shots, characters or story.
+
 ## Extra video skills (added Dec 2026, in `.claude/skills/`)
 Project skills that load in every session from this repo. Our rules above still win: no Pollinations, paid image/video
 generation only with the user's OK, voice from ElevenLabs/Chatterbox, test frames first.
