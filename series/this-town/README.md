@@ -13,3 +13,10 @@ Full breakdown of the format: `references/README.md`, reference J.
 - Own characters, own jokes, own world every time. Never the Roblox name or logo, never the reference's story, town, animals or lines.
 - Every episode needs a different rule, a different giant thing and a different ending.
 - AI label: YouTube No, TikTok No, Instagram Yes (cartoon look, AI voice).
+
+## Making an episode, in order
+1. One ElevenLabs take of the whole script ("Johnny Kid - Serious and Calm Narrator", `8JVbfL6oEdmuxKn5DK2C`, about 430 credits) saved as `voice.mp3`.
+2. `voice.py`: makes the voice younger (up 4 semitones), tightens the pauses, checks every word, writes `timing.json` (words and shot starts). `scenes.py` reads its shot lengths from there.
+3. `sound.py`: all music and effects in code, one sound per joke, and the mix.
+4. Look at each shot at its start, middle and end, then the full render (about 6 s a frame, 2.5 hours, delete `build/f` first).
+5. `finish.py <ep>`: captions, sharpening, sound, subtitles.

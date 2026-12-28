@@ -1,7 +1,7 @@
 # HANDOVER: read this first (written 21 Dec 2026, updated the same night)
 
-> **28 Dec 2026, afternoon:** the user picked a new style (blocky 3D "In this town..." shorts, `series/this-town/`). Ep 1 (sleeping giant) has its script and all 27 shots built;
-> test pictures were sent, **wait for the user's OK**, then: narrator voice (one ElevenLabs take per line, about 900 characters), retime `SHOTS`, sound in code, captions with `cap.py`, full render, checks, kit.
+> **28 Dec 2026, afternoon:** the user picked a new style (blocky 3D "In this town..." shorts, `series/this-town/`). Ep 1 (sleeping giant) was approved ("Ok make it"): voice (`voice.py`), timing, sound (`sound.py`) and kit are done,
+> the full render is running (`cd series/inside-3d; render3d.py ../this-town/ep1-giant run <shot names>`, it carries on where it stopped). Then `series/this-town/finish.py ep1-giant`, checks, copy to `videos/2026-12-29-town-giant/`, push, send.
 > The seabed POV stays on hold. The user's sister has ordered a PC: ask which graphics card it has before planning anything on it.
 
 This file hands the project to a new chat. **Read `CLAUDE.md` next: it holds the rules and it wins over this file if they disagree.**
