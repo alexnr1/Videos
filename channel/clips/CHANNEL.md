@@ -1,4 +1,5 @@
 # Clips channel (new accounts, name not picked yet) - real rescues, 28 Dec 2026
+**PARKED 28 Dec 2026** (user: focus on our own videos for now). One finished clip is kept in `videos/2026-12-29-clip-tanker/`, not scheduled.
 **Niche:** real rescue and survival stories told over real footage. We pick the story; the user only posts.
 **Why not random viral clips:** CCTV, bodycam and news clips belong to someone. Reposting them gets strikes, and YouTube does not pay for reused content without real added value.
 **What we use:** US government footage marked PUBLIC DOMAIN on its own dvidshub.net page (Coast Guard first). Check the label on every video.

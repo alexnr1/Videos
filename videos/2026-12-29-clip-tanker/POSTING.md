@@ -1,4 +1,5 @@
 # The plane found them but couldn't save them (45 s) - NEW clips channel only, never Now It's You
+**PARKED: do not schedule until the user restarts the clips channel.**
 Schedule: as soon as the new accounts exist, 12:00 UK (Schedule option: YouTube = Visibility > Schedule, TikTok = Schedule video on the post page, Instagram = Advanced settings / More options > Schedule).
 AI label: the footage is real, only the narrator voice is AI. YouTube No, TikTok No, Instagram Yes. Made for kids: No.
 

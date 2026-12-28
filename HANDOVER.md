@@ -224,4 +224,5 @@ Also include:
 - **Seabed POV** (`series/pov-3d/ep4-seabed/`): the "sea disappeared, door in the seabed" film from the user's prompt. Test pictures sent; waiting for the OK. Then: record 3 lines
   (old man "Why are you walking TOWARDS it?", girl "Quick.", girl whisper "It's not the water we hide from."), save loudness envelopes as `build/man.npy`, `quick.npy`, `water.npy`, delete `build/f`
   (the renderer keeps existing frames, so old test frames would end up in the film), render `all` (about 4 h), then `episode.json`, `sound.py`, finish and checks. Still to write: SCRIPT.md, episode.json, sound.py.
-- **Clips channel** (`channel/clips/CHANNEL.md`, `series/clips/`): first video done, `videos/2026-12-29-clip-tanker/`. Needs new accounts and a name.
+- **PARKED (user, 28 Dec): clips channel** (`channel/clips/CHANNEL.md`, `series/clips/`): first video done, `videos/2026-12-29-clip-tanker/`. Needs new accounts and a name.
+- The user is looking for a style close to our current POV one and has seen a video or two: wait for them to send it, study it, then decide the look of the seabed film. Its render has NOT been approved yet.
