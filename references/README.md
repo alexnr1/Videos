@@ -22,3 +22,14 @@ Make our own art, names and stories; copy the format and pacing only.
 `A/intro.jpg` = the cell-wall reel landing on El Silbón (first 8 s); `A/end.jpg` = the twist and the next episode's reel.
 
 **Note on L (28 Dec):** another account copied it shot for shot: 23.6K views on its part 1, 6.9K on its part 2. Take the format (parts, a vote, short captions), never the shots.
+
+## J. "In this town..." blocky 3D story shorts (sent by the user 28 Dec 2026, no copy kept in the repo)
+
+About 54 s. A page with roughly 80k followers from 60 posts, most of them this one format, many above a million views.
+- **Premise in the first second:** "In this town..." + one absurd rule or giant object everybody's life turns round.
+- **One joke per sentence, and you see every sentence:** about 25 cuts of 1-3 s, each showing exactly the line being said.
+- **Order:** the rule, the prize or danger, one person who took it too far, the narrator's name, how the town works, things escalate, a cheat, the family member who is best at it, "and me?", a tiny deadpan last line that loops.
+- **Look:** blocky plastic people, small printed faces, shiny moulded hair, bright blue sky, lumpy clouds, soft sun, bits always flying about, low wide camera close to the people.
+- **Captions:** one word at a time, rounded, lime, thick black edge, a little below the middle.
+- **Voice:** a calm young narrator, dry, never shouting.
+Ours: `series/this-town/`.

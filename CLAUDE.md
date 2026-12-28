@@ -166,6 +166,9 @@ Own textures, mobs and names only, never the Minecraft name or logo as if offici
 **Clips** (`series/clips/`, 28 Dec 2026, **PARKED by the user the same day: "we just focus on our videos for now"; don't offer or make more until asked**): real rescue stories cut from public-domain US Coast Guard footage, with our own narration, map and captions, for their **own new accounts** (`channel/clips/CHANNEL.md`, read it first).
 We pick the stories. Only footage marked public domain on its source page; never other people's clips.
 
+**In this town** (`series/this-town/`, new 28 Dec 2026, on test): blocky toy-3D story shorts with a deadpan kid narrator, one absurd rule per town, one visible joke per sentence, one-word lime captions
+(user: "exactly like how everyone's is, same format and style, we just change the idea"). For Now It's You. Read its README first. Own characters and stories only, never the Roblox name or logo.
+
 **Style is a free choice** (user, 28 Dec 2026): "Doesn't have to be ours ... use the best style/format": use whatever format performs best for the idea, not only our own looks. Never copy another creator's shots, characters or story.
 
 ## Extra video skills (added Dec 2026, in `.claude/skills/`)
