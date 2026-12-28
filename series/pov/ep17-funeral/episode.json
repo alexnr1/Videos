@@ -1,1 +1,1 @@
-{"slug": "pov-funeral", "title": "POV: YOU WAKE UP AT YOUR OWN FUNERAL", "js": ["../lib.js", "build/people.js", "../real3.js", "world.js", "story.js"], "fps": 30, "clips": [], "key": [], "silence_ok": []}
+{"slug": "pov-funeral", "title": "POV: YOU WAKE UP AT YOUR OWN FUNERAL", "js": ["../lib.js", "../shots.js", "build/people.js", "build/dog.js", "../real3.js", "../real/dog3.js", "build/say.js", "world.js", "stage.js", "story.js"], "fps": 30, "clips": [], "key": [], "silence_ok": []}

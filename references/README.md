@@ -20,3 +20,5 @@ Make our own art, names and stories; copy the format and pacing only.
 | L (notes only) | Buried-alive story in three parts (inked 3D people, POV + cut-away of the ground) | 1:12-1:18 each | 1.8K, then 37.6K (1,634 comments, 3,182 shares), then 15.6K | **Format of `series/pov/ep17-funeral`.** Every part stops on "1 or 2, comment", and the next one opens on what people chose. Beats every 2-4 s; three camera kinds (your eyes, your scared face very close, the ground sliced open); one or two caption words at a time in the speaker's colour; ends the second the danger lands. Our own story, names and twist only. |
 
 `A/intro.jpg` = the cell-wall reel landing on El Silbón (first 8 s); `A/end.jpg` = the twist and the next episode's reel.
+
+**Note on L (28 Dec):** another account copied it shot for shot: 23.6K views on its part 1, 6.9K on its part 2. Take the format (parts, a vote, short captions), never the shots.

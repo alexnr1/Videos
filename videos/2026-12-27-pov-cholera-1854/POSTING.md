@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pov-cholera-1854-cover.png`
 
-**Schedule:** Mon 28 Dec, 20:00 (swapped with the gravedigger).
+**Schedule:** Thu 31 Dec, 12:00 UK (moved from Mon 28 Dec; the funeral goes then).
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube

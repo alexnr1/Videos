@@ -1,30 +1,167 @@
 [
- {
-  "id": "HOOK",
-  "dur": 4,
-  "place": "",
-  "clock": "",
-  "fear": 0,
-  "nohud": 1,
-  "hook": 1,
-  "cap": "POV: You wake up at|*your own funeral.*"
- },
- {
-  "id": "WHISPER",
-  "dur": 4,
-  "place": "",
-  "clock": "",
-  "fear": 0,
-  "nohud": 1,
-  "cap": "\"You always had|the better life. *My turn.*\""
- },
- {
-  "id": "CUT",
-  "dur": 4,
-  "place": "",
-  "clock": "",
-  "fear": 0,
-  "nohud": 1,
-  "cap": "Nobody knows|you're *awake.*"
- }
+{
+"id": "HOOK",
+"dur": 4.3,
+"hook": 1,
+"cap": "POV: you wake up at|*your own funeral*",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1
+},
+{
+"id": "NOTME",
+"dur": 1.9,
+"cap": "",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1
+},
+{
+"id": "TWIN",
+"dur": 4.5,
+"cap": "",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1
+},
+{
+"id": "STUCK",
+"dur": 2.2,
+"cap": "",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1
+},
+{
+"id": "WRONG",
+"dur": 3.6,
+"cap": "",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1
+},
+{
+"id": "NOTNOW",
+"dur": 1.9,
+"cap": "",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1
+},
+{
+"id": "DOG",
+"dur": 4.6,
+"cap": "",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1
+},
+{
+"id": "WHISPER",
+"dur": 4.7,
+"cap": "",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1
+},
+{
+"id": "LID",
+"dur": 3.0,
+"cap": "",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1
+},
+{
+"id": "LOWER",
+"dur": 3.5,
+"cap": "Everyone is crying.|*Except him.*",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1,
+"cy": 1450
+},
+{
+"id": "SOIL",
+"dur": 2.9,
+"cap": "",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1
+},
+{
+"id": "FINGER",
+"dur": 2.8,
+"cap": "One *finger.*",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1
+},
+{
+"id": "NOTE",
+"dur": 5.7,
+"cap": "",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1
+},
+{
+"id": "LEAVE",
+"dur": 3.8,
+"cap": "",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1
+},
+{
+"id": "DIG",
+"dur": 2.6,
+"cap": "Someone *stayed.*",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1,
+"cy": 1235
+},
+{
+"id": "DADDY",
+"dur": 3.7,
+"cap": "",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1
+},
+{
+"id": "STEPS",
+"dur": 3.7,
+"cap": "",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1
+},
+{
+"id": "CHOICE",
+"dur": 4.8,
+"cap": "",
+"place": "",
+"clock": "",
+"fear": 0,
+"nohud": 1
+}
 ]

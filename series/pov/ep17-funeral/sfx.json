@@ -1,0 +1,581 @@
+[
+{
+"f": "rain",
+"ss": 0,
+"at": "HOOK",
+"gain": 0.4,
+"len": 30.6,
+"out": 0.1,
+"loop": true
+},
+{
+"f": "crow",
+"ss": 0,
+"at": "TWIN+1.2",
+"gain": 0.35,
+"len": 2.3,
+"out": 0.1
+},
+{
+"f": "crow",
+"ss": 0,
+"at": "LOWER+.3",
+"gain": 0.4,
+"len": 2.3,
+"out": 0.1
+},
+{
+"f": "growl",
+"ss": 0,
+"at": "DOG+0",
+"gain": 1.5,
+"len": 1.0,
+"out": 0.3
+},
+{
+"f": "growl",
+"ss": 2.1,
+"at": "DOG+3.0",
+"gain": 0.5,
+"len": 1.2,
+"out": 0.3
+},
+{
+"f": "lid",
+"ss": 0,
+"at": "LID+0",
+"gain": 1.3,
+"len": 3.0,
+"out": 0.3
+},
+{
+"f": "under",
+"ss": 0,
+"at": "LID+1",
+"gain": 0.8,
+"len": 2.0,
+"out": 0.1,
+"loop": true
+},
+{
+"f": "scared",
+"ss": 0,
+"at": "LID+1.2",
+"gain": 0.55,
+"len": 1.75,
+"out": 0.2
+},
+{
+"f": "rain",
+"ss": 0,
+"at": "LOWER",
+"gain": 0.5,
+"len": 3.5,
+"out": 0.1,
+"loop": true
+},
+{
+"f": "rope",
+"ss": 0,
+"at": "LOWER+.05",
+"gain": 0.9,
+"len": 1.5,
+"out": 0.1
+},
+{
+"f": "rope",
+"ss": 0,
+"at": "LOWER+1.2",
+"gain": 0.7,
+"len": 1.5,
+"out": 0.1
+},
+{
+"f": "under",
+"ss": 0,
+"at": "SOIL",
+"gain": 0.9,
+"len": 11.4,
+"out": 0.1,
+"loop": true
+},
+{
+"f": "thud1",
+"ss": 0,
+"at": "SOIL+0.12",
+"gain": 1.25,
+"len": 1.5,
+"out": 0.3
+},
+{
+"f": "thud2",
+"ss": 0,
+"at": "SOIL+0.75",
+"gain": 1.19,
+"len": 1.5,
+"out": 0.3
+},
+{
+"f": "thud1",
+"ss": 0,
+"at": "SOIL+1.35",
+"gain": 1.13,
+"len": 1.5,
+"out": 0.3
+},
+{
+"f": "thud2",
+"ss": 0,
+"at": "SOIL+1.8",
+"gain": 1.07,
+"len": 1.5,
+"out": 0.3
+},
+{
+"f": "thud1",
+"ss": 0,
+"at": "SOIL+2.2",
+"gain": 1.01,
+"len": 1.5,
+"out": 0.3
+},
+{
+"f": "thud2",
+"ss": 0,
+"at": "SOIL+2.55",
+"gain": 0.95,
+"len": 1.5,
+"out": 0.3
+},
+{
+"f": "scared",
+"ss": 0,
+"at": "SOIL+.2",
+"gain": 0.35,
+"len": 2.6,
+"out": 0.2
+},
+{
+"f": "scared",
+"ss": 0,
+"at": "FINGER+0",
+"gain": 0.6,
+"len": 2.7,
+"out": 0.2
+},
+{
+"f": "fist",
+"ss": 0,
+"at": "FINGER+1.62",
+"gain": 1.3,
+"len": 0.6,
+"out": 0.1
+},
+{
+"f": "fist",
+"ss": 0,
+"at": "FINGER+1.95",
+"gain": 1.3,
+"len": 0.6,
+"out": 0.1
+},
+{
+"f": "fist",
+"ss": 0,
+"at": "FINGER+2.25",
+"gain": 1.3,
+"len": 0.6,
+"out": 0.1
+},
+{
+"f": "fist",
+"ss": 0,
+"at": "FINGER+2.52",
+"gain": 1.3,
+"len": 0.6,
+"out": 0.1
+},
+{
+"f": "zippo",
+"ss": 0,
+"at": "NOTE+.0",
+"gain": 0.9,
+"len": 5.6,
+"out": 0.2
+},
+{
+"f": "paper",
+"ss": 0,
+"at": "NOTE+.72",
+"gain": 0.75,
+"len": 0.8,
+"out": 0.1
+},
+{
+"f": "scared",
+"ss": 0,
+"at": "NOTE+.4",
+"gain": 0.28,
+"len": 5.2,
+"out": 0.3
+},
+{
+"f": "rain2",
+"ss": 0,
+"at": "LEAVE",
+"gain": 0.75,
+"len": 6.4,
+"out": 0.2,
+"loop": true
+},
+{
+"f": "fist",
+"ss": 0,
+"at": "LEAVE+0.6",
+"gain": 0.5,
+"len": 0.5,
+"out": 0.1,
+"lp": 600
+},
+{
+"f": "fist",
+"ss": 0,
+"at": "LEAVE+0.95",
+"gain": 0.5,
+"len": 0.5,
+"out": 0.1,
+"lp": 600
+},
+{
+"f": "fist",
+"ss": 0,
+"at": "LEAVE+1.3",
+"gain": 0.5,
+"len": 0.5,
+"out": 0.1,
+"lp": 600
+},
+{
+"f": "fist",
+"ss": 0,
+"at": "LEAVE+1.65",
+"gain": 0.5,
+"len": 0.5,
+"out": 0.1,
+"lp": 600
+},
+{
+"f": "fist",
+"ss": 0,
+"at": "LEAVE+2.0",
+"gain": 0.5,
+"len": 0.5,
+"out": 0.1,
+"lp": 600
+},
+{
+"f": "fist",
+"ss": 0,
+"at": "LEAVE+2.35",
+"gain": 0.5,
+"len": 0.5,
+"out": 0.1,
+"lp": 600
+},
+{
+"f": "fist",
+"ss": 0,
+"at": "LEAVE+2.7",
+"gain": 0.5,
+"len": 0.5,
+"out": 0.1,
+"lp": 600
+},
+{
+"f": "fist",
+"ss": 0,
+"at": "LEAVE+3.05",
+"gain": 0.5,
+"len": 0.5,
+"out": 0.1,
+"lp": 600
+},
+{
+"f": "dig",
+"ss": 0,
+"at": "DIG+.0",
+"gain": 1.0,
+"len": 2.55,
+"out": 0.1
+},
+{
+"f": "pant",
+"ss": 0,
+"at": "DIG+.1",
+"gain": 0.5,
+"len": 2.4,
+"out": 0.1
+},
+{
+"f": "rain2",
+"ss": 0,
+"at": "DADDY",
+"gain": 0.6,
+"len": 1.25,
+"out": 0.1
+},
+{
+"f": "pant",
+"ss": 0,
+"at": "DADDY+0",
+"gain": 0.3,
+"len": 1.2,
+"out": 0.1
+},
+{
+"f": "under",
+"ss": 0,
+"at": "DADDY+1.25",
+"gain": 0.8,
+"len": 2.45,
+"out": 0.1,
+"loop": true
+},
+{
+"f": "digin",
+"ss": 0,
+"at": "DADDY+1.25",
+"gain": 0.45,
+"len": 0.8,
+"out": 0.4
+},
+{
+"f": "scared",
+"ss": 0,
+"at": "DADDY+1.4",
+"gain": 0.32,
+"len": 2.2,
+"out": 0.2
+},
+{
+"f": "rain2",
+"ss": 0,
+"at": "STEPS",
+"gain": 0.75,
+"len": 3.7,
+"out": 0.1,
+"loop": true
+},
+{
+"f": "step",
+"ss": 0,
+"at": "STEPS+0.15",
+"gain": 1.2,
+"len": 0.7,
+"out": 0.1
+},
+{
+"f": "step",
+"ss": 0,
+"at": "STEPS+0.6",
+"gain": 1.4,
+"len": 0.7,
+"out": 0.1
+},
+{
+"f": "step",
+"ss": 0,
+"at": "STEPS+1.05",
+"gain": 1.6,
+"len": 0.7,
+"out": 0.1
+},
+{
+"f": "spade",
+"ss": 0,
+"at": "STEPS+1.12",
+"gain": 0.9,
+"len": 0.6,
+"out": 0.1
+},
+{
+"f": "growl",
+"ss": 0,
+"at": "STEPS+2.95",
+"gain": 0.7,
+"len": 0.75,
+"out": 0.2
+},
+{
+"f": "under",
+"ss": 0,
+"at": "CHOICE",
+"gain": 0.9,
+"len": 4.8,
+"out": 0.1,
+"loop": true
+},
+{
+"f": "scared",
+"ss": 0,
+"at": "CHOICE+.15",
+"gain": 0.5,
+"len": 4.2,
+"out": 0.3
+},
+{
+"f": "step",
+"ss": 0,
+"at": "CHOICE+.05",
+"gain": 0.9,
+"len": 0.6,
+"out": 0.1,
+"lp": 500
+},
+{
+"f": "step",
+"ss": 0,
+"at": "CHOICE+3.4",
+"gain": 1.0,
+"len": 0.6,
+"out": 0.1,
+"lp": 500
+},
+{
+"f": "thud1",
+"ss": 0,
+"at": "CHOICE+4.45",
+"gain": 1.2,
+"len": 1.2,
+"out": 0.2
+},
+{
+"f": "v_mum",
+"ss": 0.8,
+"at": "HOOK+0.45",
+"gain": 2.6,
+"len": 3.03,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_ben",
+"ss": 0.08,
+"at": "NOTME+0.22",
+"gain": 1.9,
+"len": 1.35,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_ben",
+"ss": 2.7,
+"at": "TWIN+0.1",
+"gain": 1.9,
+"len": 4.1,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_ben",
+"ss": 7.6,
+"at": "STUCK+0.55",
+"gain": 1.9,
+"len": 1.4,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_lily",
+"ss": 0.047,
+"at": "WRONG+0.0",
+"gain": 1.7,
+"len": 3.302,
+"out": 0.06,
+"voice": true,
+"rate": 1.06
+},
+{
+"f": "v_adam",
+"ss": 0.06,
+"at": "NOTNOW+0.15",
+"gain": 1.7,
+"len": 1.35,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_wife",
+"ss": 0.15,
+"at": "DOG+0.8",
+"gain": 2.4,
+"len": 3.6,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_adam",
+"ss": 2.45,
+"at": "WHISPER+0.6",
+"gain": 2.2,
+"len": 3.75,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_pan",
+"ss": 0.1,
+"at": "LID+0.62",
+"gain": 1.7,
+"len": 2.35,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_pan",
+"ss": 3.45,
+"at": "SOIL+0.1",
+"gain": 1.7,
+"len": 2.7,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_ben",
+"ss": 9.95,
+"at": "NOTE+1.2",
+"gain": 1.9,
+"len": 4.32,
+"out": 0.06,
+"voice": true
+},
+{
+"f": "v_pan",
+"ss": 7.6,
+"at": "LEAVE+0.55",
+"gain": 2.2,
+"len": 2.6,
+"out": 0.06,
+"voice": true,
+"lp": 2300
+},
+{
+"f": "v_lily",
+"ss": 4.67,
+"at": "DADDY+0.2",
+"gain": 1.9,
+"len": 3.028,
+"out": 0.06,
+"voice": true,
+"rate": 1.06
+},
+{
+"f": "v_adam",
+"ss": 7.15,
+"at": "STEPS+1.15",
+"gain": 1.9,
+"len": 2.21,
+"out": 0.06,
+"voice": true
+}
+]

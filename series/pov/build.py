@@ -8,6 +8,7 @@ for b in B: cue[b['id']] = round(t, 4); t += round(b['dur'] * F) / F
 T = {'SIZE': [1080, 1920], 'NAME': EP['slug'] + '-9x16', 'END': t, 'FRAMES': round(t * F), 'FPS': F, 'CUE': cue, 'WT': {}, 'SPAN': {}, 'PIECES': [], 'CAPS': [], 'SUBS': []}
 json.dump(T, open(f'{D}/build/timing.json', 'w'))
 ts = lambda x, c=',': '%02d:%02d:%02d%s%03d' % (x // 3600, x % 3600 // 60, x % 60, c, round(x % 1 * 1000) % 1000); L = [(cue[b['id']] + .05, cue[b['id']] + b['dur'] - .05, re.sub(r'[*|]', lambda m: ' ' if m[0] == '|' else '', b['cap'])) for b in B]
+SUB = f'{D}/build/subs.json'; L = [tuple(x) for x in json.loads(R(SUB))] if os.path.exists(SUB) else L   # spoken episodes write their own subtitle list (ep17-funeral/voices.py)
 open(f"{D}/build/{EP['slug']}.srt", 'w').write('\n'.join(f'{i + 1}\n{ts(a)} --> {ts(b)}\n{c}\n' for i, (a, b, c) in enumerate(L))); open(f"{D}/build/{EP['slug']}.vtt", 'w').write('WEBVTT\n\n' + '\n'.join(f"{ts(a, '.')} --> {ts(b, '.')}\n{c}\n" for a, b, c in L))
 th = R(f'{N}/three/build/three.module.min.js'); i = th.rindex('export{'); pairs = [p.strip().split(' as ') for p in th[i + 7:th.rindex('}')].split(',')]
 th = '(function(){' + th[:i] + 'window.THREE={' + ','.join(f'{p[-1]}:{p[0]}' for p in pairs) + '};})();'
