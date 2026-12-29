@@ -118,6 +118,7 @@ class Board:   # the count: a frame on legs with one big card that drops over th
     def flip(s, k):   # 0 = old number, 1 = new card has swung down over it
         k = 1 - (1 - k) ** 2 if k < 1 else 1; s.c[1].rotation_euler = (-(PI * .98) * (1 - k), 0, 0); vis(s.c[1], k > .001)
 def crate(x, y, s=.55): return rbox((1.0, .8, s), wood('b', ('#4a3020', '#7a5232')), (x, y, s / 2), bev=.04)
+def nm(i): n = 2 + (i * 7) % 38; return 36 if n == 23 else n   # nobody shares a number: 23 is Mister Pim's
 def crowd(n=22, face='scared', power=0, boyat=(2.12, 0), seed=1, cols=9, mumat=True, folk=None, y0=0.):   # rows facing south; the boy at the right end, next to his mum
     r = RG(seed); D = []; k = 0; j = 0
     while len(D) < n:
@@ -126,7 +127,7 @@ def crowd(n=22, face='scared', power=0, boyat=(2.12, 0), seed=1, cols=9, mumat=T
             x = (i - (cols - 1) / 2) * 1.06 + (.5 if j % 2 else 0) + r.uniform(-.06, .06); y = y0 + j * 1.15 + r.uniform(-.08, .08)
             if j == 0 and abs(x - boyat[0]) < .5: continue
             q = len(D); f = face if isinstance(face, str) else face[q % len(face)]; mu = mumat and j == 0 and 0 < boyat[0] - x < 1.3; pm = j == 0 and i == 2
-            d = mum() if mu else person(PIM, 23, '#8a5ac0', face='scared') if pm else person(q * 3 + j, 2 + (q * 7) % 38, face=f); d.at(x, y, 0, 0); d.nm = 'mum' if mu else 'pim' if pm else ''; D.append(d)
+            d = mum() if mu else person(PIM, 23, '#8a5ac0', face='scared') if pm else person(q * 3 + j, nm(q), face=f); d.at(x, y, 0, 0); d.nm = 'mum' if mu else 'pim' if pm else ''; D.append(d)
         j += 1
     return D
 def key(p, t, pw, col=WARM, s=1.2): return area(p, t, s, pw, col)
@@ -281,7 +282,7 @@ def outside():   # the other side
 # --- the second count --------------------------------------------------------------------------------------------------------
 def row(power=0):   # one long line: ... 35 36 37 38 39 40 41 and the boy
     F = square(front=False); D = []; sp = 1.05
-    for i in range(12): n = 41 - (11 - i); d = mum('loud') if n == 41 else person(PIM, n, '#8a5ac0', face='scared') if n == 38 else person([1, 4, 2, 0, 3, 7, 5, 6, 1, 0, 2, 5][i], n, face='loud'); d.say('line'); d.at((i - 10) * sp, 0, 0, 0); D.append(d)
+    for i in range(12): n = 41 - (11 - i); d = mum('loud') if n == 41 else person([1, 4, 2, 0, 3, 7, 1, 6, 5, 0, 2, 5][i], n, face='loud'); d.say('line'); d.at((i - 10) * sp, 0, 0, 0); D.append(d)
     B_ = [person(i * 3 + 2, 3 + i * 2, face='scared') for i in range(12)]; [d.at((i - 9.6) * sp, 1.5 + .2 * (i % 2), 0, 0) for i, d in enumerate(B_)]; K = boy(); K.at(2 * sp, 0, 0); [point((x, -.8, .8), 9, WARM, .15) for x in (-7.5, -5.4, -3.2, -1.1, 1.0)]; key((-1, -4, 3.4), (0, 0, 1), 70, '#8fa8ff', 2.); return F, D, B_, K
 def line():
     F, D, B_, K = row(); Bd = Breath(D); [point((x, -.8, .8), 9, WARM, .15) for x in (-9.6,)]
@@ -304,7 +305,7 @@ def turn():   # silence
 def ringset():
     F = square(); K = boy(); K.at(0, 0, 0); D = []
     for q, n, o in ((1.5, 9, .35), (2.6, 15, .1)):
-        for i, a in enumerate(np.linspace(0, 2 * PI, n, endpoint=False) + o): j = len(D); d = mum() if j == 2 else dad('scared') if j == 1 else person(PIM, 38, '#8a5ac0', face='scared') if j == 5 else person(j * 3, 3 + (j * 7) % 36, face='scared'); d.a, d.q = a, q; d.say('o' if j % 3 else 'line'); D.append(d)
+        for i, a in enumerate(np.linspace(0, 2 * PI, n, endpoint=False) + o): j = len(D); d = mum() if j == 2 else dad('scared') if j == 1 else person(PIM, 23, '#8a5ac0', face='scared') if j == 5 else person(j * 3, nm(j), face='scared'); d.a, d.q = a, q; d.say('o' if j % 3 else 'line'); D.append(d)
     [point((x, y, 1.0), 9, WARM, .2) for x, y in ((1.5, 1), (-1.5, 1), (-1.6, -1), (1.6, -1))]; return F, K, D
 def place_(D, r): [d.at(r(d) * math.cos(d.a), r(d) * math.sin(d.a), 0, math.atan2(-math.cos(d.a), math.sin(d.a))) for d in D]
 def nobody():

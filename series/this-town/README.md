@@ -36,4 +36,5 @@ Credits left: about 345 until 14 Jan (a full script is about 430), so ep 2 used 
 - `scenes.py` has its own night kit: `thouse` (crooked timber houses), `tower`, `Fog`, `Breath`, `lantern`, `Board` (flip card), `bedset`, `hallway`, `kitchen`, `crowd`.
 - `voice.py` builds the timing from the one take with a pause for each line (`PL`), plus the townspeople's numbers from the free voices (`people/`).
 - `STEP=2` in `render3d.py` renders every other frame first (a complete 30 fps video to check), then run again for the rest. About 6 s a frame.
-
+- Everybody has their own number (`nm()`): 23 is always Mister Pim, 1 Dad, 41 Mum, 36 the bearded man. Viewers hunt for clues, so check numbers before a render.
+- `render60.sh <shots>` renders in two passes; after the 2 h shell limit start it again, it carries on.
