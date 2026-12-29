@@ -8,18 +8,21 @@ Live on YouTube (@nowitsyoutv) and TikTok since 23 Dec; Instagram still had the 
 **@ everywhere:** `nowitsyoutv` (looked free on YouTube and TikTok on 23 Dec; Instagram could not be checked, so try it there FIRST). If taken: `nowitsyoustories`, on all three.
 **Files:** `profile-picture.png` (all three), `youtube-banner.png`. Redraw: `series/brand/now-its-you/` (`pfp.sh`, `banner.mjs`).
 
+**Business email (made 29 Dec 2026, for the bios):** nowitsyoutv@gmail.com. On YouTube it goes in Studio > Customisation > Profile > Contact info. It is only for messages: the channels stay on their own Google accounts.
+
 ## TikTok bio
 ```
 POV: it's happening to you 👀
 What would you do?
-New one every day
+📩 nowitsyoutv@gmail.com
 ```
 
 ## Instagram bio
 ```
 POV: it's happening to you 👀
-Stories, history & horror. What would you do?
+Stories, history & horror
 New one every day
+📩 nowitsyoutv@gmail.com
 ```
 
 ## YouTube description
