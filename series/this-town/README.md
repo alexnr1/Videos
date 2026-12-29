@@ -27,4 +27,13 @@ Full breakdown of the format: `references/README.md`, reference J.
 Measured against the reference recording: Adam at 1.2x is the closest (0.76, the reference against itself 0.87), Chris (`iP95p4xoKVk53GoZ742B`) 0.70, our Johnny Kid 0.64. The reference talks at 226-263 words a minute, little silence.
 Recipe: `asetrate=48000*1.2,aresample=48000`, then short pauses. **The user picked Adam (28 Dec): use it for every town video.** Ep 1 has it: `ep1-giant/voice_adam.py` fits a new recording to a finished
 picture (phrase by phrase) and moves the captions, so no new render is needed. For a new episode, record Adam first, let `voice.py` make the timing from it (no slowing down, 226+ words a minute) and build the picture on that.
-Credits left: about 345 until 14 Jan (a full script is about 430), so the next one needs a shorter script, a free voice, or to wait.
+Credits left: about 345 until 14 Jan (a full script is about 430), so ep 2 used a 640-letter script (320 credits). About 25 left until 14 Jan: the next town video needs a free voice or has to wait.
+
+## Ep 2: the counting town (`ep2-count/`, 29 Dec 2026), a scary one
+41 people are counted at nine every night, then there are 42. The boy telling it is the extra one and never works it out.
+- Clues to keep right if anything is re-rendered: everybody has a number on the chest, a lantern and foggy breath, **he has none of the three**; no plate; not in the family photo; the drawing.
+- Scary version of the format: a slower voice (about 120 words in 62 s), silence where the joke would be, the number that goes wrong, last 8 s without words.
+- `scenes.py` has its own night kit: `thouse` (crooked timber houses), `tower`, `Fog`, `Breath`, `lantern`, `Board` (flip card), `bedset`, `hallway`, `kitchen`, `crowd`.
+- `voice.py` builds the timing from the one take with a pause for each line (`PL`), plus the townspeople's numbers from the free voices (`people/`).
+- `STEP=2` in `render3d.py` renders every other frame first (a complete 30 fps video to check), then run again for the rest. About 6 s a frame.
+
