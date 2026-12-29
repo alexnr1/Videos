@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pov-first-penicillin-1941-cover.png`
 
-**Schedule:** Wed 30 Dec, 20:00.
+**Schedule:** Sat 2 Jan, 12:00 UK.
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube
@@ -24,11 +24,11 @@ The mouldy melon: https://en.wikipedia.org/wiki/History_of_penicillin
 
 ## TikTok
 **Title:** POV: it's 1941 and a scratch is killing you 💉
-they got the medicine back from WHERE 😭 Follow: tomorrow you get bitten on New Year's Eve 🧟
+they got the medicine back from WHERE 😭 Follow: tonight we go back to 1796 💉
 #pov #history #medicine #truestory #fyp
 
 ## Instagram
-True story. The cure ran out, so they went and got it back 🚲💛 Follow: tomorrow you get bitten on New Year's Eve 🧟
+True story. The cure ran out, so they went and got it back 🚲💛 Follow: tonight we go back to 1796 💉
 #pov #history #truestory #medicine #reels
 
 **Poll:** The medicine only worked on mice so far. You...
