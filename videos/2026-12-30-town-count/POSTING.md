@@ -9,7 +9,7 @@
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube
-**Title:** There are 41 people in this town. Last night there were 42 😳 #shorts
+**Title:** There are 41 people in this town. On Monday we counted 42 😳 #shorts
 
 **Description:**
 The extra one looks just like us. A made-up scary story.
