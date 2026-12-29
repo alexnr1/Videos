@@ -33,3 +33,17 @@ About 54 s. A page with roughly 80k followers from 60 posts, most of them this o
 - **Captions:** one word at a time, rounded, lime, thick black edge, a little below the middle.
 - **Voice:** a calm young narrator, dry, never shouting.
 Ours: `series/this-town/`.
+
+## M. Scary "In this town..." story (sent by the user 29 Dec 2026, no copy kept in the repo)
+
+1:52 long, about 2.5M views, 120K likes, 9K sends, 8K saves, on a new account with 8 posts and about 1.5K followers. Its other posts sit between 28K and 167K, so the story did it, not the account or the posting speed.
+Same blocky look as J, but **a horror mystery instead of a list of jokes**. The user: "its so good".
+- **Hook:** the rule plus the monster already in frame in second one.
+- **A number that gets worse:** something is measured again and again (days of the week, steps, distance), so you can feel it coming.
+- **A wrong answer everybody believes**, then two small clues you can see (a count that comes out wrong, something that no longer needs doing).
+- **The twist explains every clue at once** in two short sentences, then the danger turns out to have been a distraction.
+- **Ends in silence:** the last 7 seconds have no words, only the thing at the window. No goodbye.
+- **Look:** dark blue night against warm windows, big glowing moon, blur on fast camera moves, soft backgrounds, knitted and wooden textures, very round scared eyes. Plain white one-word captions.
+- Take the shape (rule, count, wrong answer, clues, twist, silence), never its town, monster, houses, names or twist.
+- **Our idea for it:** "Every night at nine, we count everybody. There are always 41. Last night there were 42." The extra one looks like us and doesn't know it. Clues: no plate for the narrator, the dog growls, the lock on the bedroom door is on the outside. It's the narrator.
+
