@@ -22,6 +22,6 @@ else:   # run scene|all; key t t t = the same final frames, but only at those ti
         for i in range(round(a * FPS), round(b * FPS)):
             p = f'{ep}/build/{FD}/{i:05d}.png'
             if KEY is not None and i not in KEY: continue
-            if os.path.exists(p): continue
+            if os.path.exists(p) or i % int(os.environ.get('STEP', 1)): continue   # STEP=2: every other frame first, the rest later
             up(i / FPS); w = f'{ep}/build/w_{n}.png'; s.render.filepath = w; quiet(lambda: bpy.ops.render.render(write_still=True)); os.replace(w, p); KEY is not None and print(i / FPS, time.strftime('%H:%M:%S'), flush=True)   # only whole frames get a number
         print('done', n, time.strftime('%H:%M:%S'), flush=True)
