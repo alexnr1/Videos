@@ -360,3 +360,4 @@ def _wrap(n, f):
     def mk(): g = f(); return lambda t: g(t - a, seg(t, a, b))
     return mk
 SC = {n: _wrap(n, globals()[{'mum': 'mum_'}.get(n, n)]) for n, _, _ in CUT}
+CAPY = dict(count=.72, board=.735, flip=.755)   # captions clear of the faces and the big numbers
