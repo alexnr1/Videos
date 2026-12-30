@@ -1,5 +1,9 @@
 """st.py <outdir> <half> name[:frac] ...  quick stills. frac default .55"""
-import sys, os, time, traceback; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.abspath(__file__)) + '/../../inside-3d']; import bpy, kit3d; kit3d.TEX = ''; import scenes; from render3d_q import quiet
+import sys, os, time, traceback; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.abspath(__file__)) + '/../../inside-3d']; import bpy, kit3d; kit3d.TEX = ''; import scenes
+def quiet(f):
+    sys.stdout.flush(); o = os.dup(1); n = os.open(os.devnull, 1); os.dup2(n, 1)
+    try: f()
+    finally: sys.stdout.flush(); os.dup2(o, 1); os.close(n)
 out = sys.argv[1]; os.makedirs(out, exist_ok=True); H = int(sys.argv[2]); cur = None
 for q in sys.argv[3:]:
     n, _, f = q.partition(':'); a, b = next((a, b) for m, a, b in scenes.CUT if m == n)

@@ -5,7 +5,7 @@
 **AI question when posting:** YouTube No, TikTok No, Instagram Yes (AI voice).
 **YouTube "made for kids":** No.
 
-**Schedule:** Sun 3 Jan, 12:00 UK (moved from Wed 30 Dec: the speed bump video took that slot).
+**Schedule:** Mon 4 Jan, 20:00 UK (moved from Wed 30 Dec).
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube

@@ -18,7 +18,7 @@ else:   # run scene|all; key t t t = the same final frames, but only at those ti
         if KEY is not None:
             if not any(round(a * FPS) <= k < round(b * FPS) for k in KEY): continue
         elif sys.argv[3] not in ('all', n): continue
-        s = kit3d.reset((720, 1280), 5); s.cycles.denoising_prefilter, s.cycles.denoising_quality, s.cycles.use_light_tree = 'FAST', 'BALANCED', False; up = scenes.SC[n]()
+        s = kit3d.reset((720, 1280), int(os.environ.get('SPP', 5))); s.cycles.denoising_prefilter, s.cycles.denoising_quality, s.cycles.use_light_tree = 'FAST', 'BALANCED', False; up = scenes.SC[n](); s.world.cycles.sampling_method = 'NONE' if os.environ.get('SPP') else s.world.cycles.sampling_method
         for i in range(round(a * FPS), round(b * FPS)):
             p = f'{ep}/build/{FD}/{i:05d}.png'
             if KEY is not None and i not in KEY: continue

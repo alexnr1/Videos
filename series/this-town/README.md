@@ -52,3 +52,12 @@ A town where people look like whatever their parents drew. Notes on the craft on
 - About 185 words a minute, calm voice, short plain sentences ("One sheet of paper. One night. No second try."), a new picture every 1.5 to 3 s, one or two words on screen.
 - Look: soft daylight, real cloth and wood textures on blocky toys, big shiny eyes, close-ups of hands doing things. The first picture is a pencil touching paper.
 - **For our next town story:** one kid, one person they love, one thing they want, a weakness told early, one secret left open. Jokes only in the first 15 seconds.
+
+## Ep 3: the cat town (`ep3-cat/`, 30 Dec 2026), the bright 3D look the user asked for
+A funny one: the user sent a page of giant fluffy animals over tiny toy towns and said "i mean this". Bright, shiny, saturated 3D, **no ink lines**.
+- `cat3d.py`: one furry cat (`sit`, `stand`, `curl`) with real hair strands, eyes that follow, lids, ears, paws that reach a point, tail. Coat is cached in `build/cache`. Copy `furry()` for another animal.
+- `world.py`: the whole town on one map (bowl, hall, school, church, water tower, lighthouse, post office), people with bells on their collars, clouds, forest. Houses block low cameras: use `clear=[((x, y), radius)]`.
+- `scenes.py`: 50 shots, `S0[name]()` gives `up(seconds, 0-1)`; `st.py <outdir> <height> name:.3,.9` renders quick stills by shot name, `sheet.py` joins them.
+- `render60.sh`: SPP=3 looks the same as 5 and takes half the time (about 6 s a frame, 8 hours in all on 4 cores).
+- Voices are free (Chatterbox); sound in code (`sound.py`) apart from one real meow (ElevenLabs, `build/meow.wav`).
+- The joke pays off with early facts: the bowl, the lighthouse that is off, "nobody moves a sleeping cat, that's the law".
