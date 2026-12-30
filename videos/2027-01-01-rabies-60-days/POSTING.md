@@ -38,8 +38,9 @@ Sources
 1. Rabies Short > Edit > **Related video** > pick this one. Same on the Bitten Short.
 2. End screen: a video in the gold box (the rabies 1885 one if YouTube lets you pick it, if not "Best for viewer"), Subscribe in the red circle.
 
-## Instagram (only if you want: Story with the thumbnail and a link)
-**Text:** You ignored a bat bite. You have 60 days. Full video on YouTube, link in bio.
+## Instagram Story
+**File:** `rabies-story-9x16.mp4` (11 s). AI label: Yes.
+**Link button:** sticker icon > Link > paste the YouTube link > Customize sticker text: `Watch on YouTube`. Put it under the red arrow.
 **Poll:** Two tiny dots on your finger. Do you...
 1. Tell someone tonight
 2. Google it
