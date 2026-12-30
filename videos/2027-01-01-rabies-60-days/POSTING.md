@@ -3,7 +3,7 @@
 **Channel:** Now It's You (the MAIN YouTube channel). Not on You'd Never Last, not on TikTok.
 **File:** `rabies-60-days-16x9.mp4` · **Thumbnail:** `rabies-60-days-thumbnail.png` · upload the `.srt` too.
 **AI question:** YouTube No, Instagram Yes. **Made for kids:** No.
-**Schedule:** Fri 1 Jan, 12:00 UK (New Year's Day, people are at home). YouTube Studio > Visibility > Schedule.
+**Schedule:** Wed 30 Dec, 20:00 UK (user: "Im posting it today"; was Fri 1 Jan 12:00). YouTube Studio > Visibility > Schedule.
 
 ## YouTube
 **Title:** You Ignored a Bat Bite for 60 Days
