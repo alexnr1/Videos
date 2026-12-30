@@ -1,0 +1,18 @@
+{
+ "slug": "pov-smile",
+ "title": "POV: IT'S 1894 AND YOU CAN'T STOP SMILING",
+ "js": [
+  "../lib.js",
+  "../shots.js",
+  "world.js",
+  "story.js"
+ ],
+ "fps": 30,
+ "clips": [],
+ "key": [],
+ "silence_ok": [],
+ "meter": {
+  "name": "MOUTH OPENS",
+  "sub": ""
+ }
+}

@@ -1,0 +1,186 @@
+[
+ {
+  "id": "HOOK",
+  "dur": 3.4,
+  "place": "Devon, England",
+  "clock": "14 November 1894",
+  "fear": 0,
+  "cap": "POV: You're 7. It's 1894.|You *can't stop smiling.*|It's killing you.",
+  "hook": 1
+ },
+ {
+  "id": "MUM",
+  "dur": 2.3,
+  "place": "Devon, England",
+  "clock": "14 November 1894",
+  "fear": 0,
+  "cap": "Mum thinks|you're *being silly.*"
+ },
+ {
+  "id": "SPOON",
+  "dur": 2.6,
+  "place": "Devon, England",
+  "clock": "15 November",
+  "fear": 0,
+  "cap": "Your teeth|*won't open.*"
+ },
+ {
+  "id": "DAD",
+  "dur": 2.4,
+  "place": "Devon, England",
+  "clock": "15 November",
+  "fear": 0,
+  "cap": "Dad says|*it isn't funny.*"
+ },
+ {
+  "id": "DOC",
+  "dur": 3.1,
+  "place": "Devon, England",
+  "clock": "16 November",
+  "fear": 0,
+  "cap": "The doctor looks...|and *stops smiling.*",
+  "blink": true
+ },
+ {
+  "id": "NAME",
+  "dur": 2.6,
+  "place": "Devon, England",
+  "clock": "16 November",
+  "fear": 0,
+  "cap": "It's *lockjaw.*|Your face is only the start."
+ },
+ {
+  "id": "EMBER",
+  "dur": 2.4,
+  "place": "2 weeks earlier",
+  "clock": "2 November",
+  "fear": 0,
+  "cap": "All from|*one tiny burn.*"
+ },
+ {
+  "id": "GERM",
+  "dur": 2.2,
+  "place": "2 weeks earlier",
+  "clock": "2 November",
+  "fear": 0,
+  "cap": "Something in the dirt|*got in.*"
+ },
+ {
+  "id": "QUIET",
+  "dur": 3.3,
+  "place": "Devon, England",
+  "clock": "17 November",
+  "fear": 0,
+  "cap": "One rule:|*no noise.*",
+  "blink": true
+ },
+ {
+  "id": "BRO",
+  "dur": 2.8,
+  "place": "Devon, England",
+  "clock": "20 November",
+  "fear": 0,
+  "cap": "Your brother|*learns to whisper.*"
+ },
+ {
+  "id": "CUP",
+  "dur": 2.6,
+  "place": "Devon, England",
+  "clock": "20 November",
+  "fear": 0,
+  "cap": "Then he|*drops the cup.*"
+ },
+ {
+  "id": "FIT",
+  "dur": 3.0,
+  "place": "Devon, England",
+  "clock": "20 November",
+  "fear": 0,
+  "cap": "Every muscle|*pulls at once.*"
+ },
+ {
+  "id": "NEEDLE",
+  "dur": 3.2,
+  "place": "Devon, England",
+  "clock": "21 November, 8 PM",
+  "fear": 0,
+  "cap": "A brand new medicine.|*It might not work.*",
+  "blink": true
+ },
+ {
+  "id": "NIGHT",
+  "dur": 3.6,
+  "place": "Devon, England",
+  "clock": "21 November",
+  "fear": 0,
+  "cap": "First, it gets worse.|*Once every hour.*"
+ },
+ {
+  "id": "HAND",
+  "dur": 3.8,
+  "place": "Devon, England",
+  "clock": "22 November",
+  "fear": 0,
+  "cap": "So he just|*holds your hand.*"
+ },
+ {
+  "id": "CALM",
+  "dur": 3.0,
+  "place": "Devon, England",
+  "clock": "23 November",
+  "fear": 0,
+  "cap": "That night,|*nothing happens.*",
+  "blink": true
+ },
+ {
+  "id": "EMPTY",
+  "dur": 2.6,
+  "place": "Devon, England",
+  "clock": "26 November",
+  "fear": 0,
+  "cap": "Then the medicine|*runs out.*",
+  "blink": true
+ },
+ {
+  "id": "WAIT",
+  "dur": 3.6,
+  "place": "Devon, England",
+  "clock": "30 November",
+  "fear": 0,
+  "cap": "Five days.|*All you can do is wait.*"
+ },
+ {
+  "id": "BOTTLE",
+  "dur": 2.8,
+  "place": "Devon, England",
+  "clock": "1 December",
+  "fear": 0,
+  "cap": "He found|*one more bottle.*"
+ },
+ {
+  "id": "WEEK",
+  "dur": 3.0,
+  "place": "Devon, England",
+  "clock": "8 December",
+  "fear": 0,
+  "cap": "A week later,|*the spoon goes in.*",
+  "blink": true
+ },
+ {
+  "id": "OFF",
+  "dur": 2.6,
+  "place": "Devon, England",
+  "clock": "December 1894",
+  "fear": 0,
+  "cap": "And one morning|you *stop smiling.*"
+ },
+ {
+  "id": "END",
+  "dur": 3.4,
+  "place": "Devon, England",
+  "clock": "December 1894",
+  "fear": 0,
+  "cap": "Then you smile again.|This time, *on purpose.*",
+  "nometer": true
+ }
+]
