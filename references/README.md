@@ -47,3 +47,10 @@ Same blocky look as J, but **a horror mystery instead of a list of jokes**. The 
 - Take the shape (rule, count, wrong answer, clues, twist, silence), never its town, monster, houses, names or twist.
 - **Our idea for it:** "Every night at nine, we count everybody. There are always 41. Last night there were 42." The extra one looks like us and doesn't know it. Clues: no plate for the narrator, the dog growls, the lock on the bedroom door is on the outside. It's the narrator.
 
+## N. First-person "what if" simulations (screenshot sent by the user 30 Dec 2026, no copy kept)
+
+A page about 6 days old with 27K followers and 19 posts; most of the clips we could see sat between 30K and 1.2M views (the user says one reached 20M). The user: "we should be able to make them rlly good".
+- **One silly question** (a bump, a loop, a seesaw, a fall), first person, your own hands and feet in frame, bright toy-like suburb, blue sky.
+- **It gets bigger and bigger**, with the number on screen: two short tilted lines, white on top, yellow below, thick black edge.
+- No story to follow and hardly any words, so it works in every language.
+- Take the format; the user says scenarios are free to use. Never the page's name, mascot or exact shots. Ours: `series/what-if/`.

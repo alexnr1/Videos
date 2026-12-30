@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""three.js + our realistic people (../pov/real3.js, lit normally instead of inked) + kit.js + the episode's film.js -> build/ep.html. usage: build.py <episode dir>"""
+import base64, json, os, re, subprocess, sys
+P = os.path.dirname(os.path.abspath(__file__)); D = os.path.abspath(sys.argv[1]); N = f'{P}/../../work/pov/node_modules'; R = lambda p: open(p).read(); b = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
+th = R(f'{N}/three/build/three.module.min.js'); i = th.rindex('export{'); pairs = [p.strip().split(' as ') for p in th[i + 7:th.rindex('}')].split(',')]; th = '(function(){' + th[:i] + 'window.THREE={' + ','.join(f'{p[-1]}:{p[0]}' for p in pairs) + '};})();'
+r = R(f'{P}/../pov/real3.js'); L = r.split('\n'); a = next(k for k, l in enumerate(L) if l.startswith('const M3 =')); real = L[1] + '\n' + L[2] + '\n' + '\n'.join(L[a:])
+real = real.replace('new THREE.MeshToonMaterial({ map: T, gradientMap: GRAD2,', 'new THREE.MeshStandardMaterial({ map: T, roughness: q.kind === "body" ? .62 : .85,').replace('m.layers.set(1)', '0').replace("m.layers.set(2); m.userData.nm = skinInk(o.ink ?? .35); AINK.push(m);", '').replace('m.layers.set(2); m.userData.nm = ainkMat(T); AINK.push(m);', '').replace("'tongue', 'body'].includes", "'tongue'].includes")
+assert 'Toon' not in real and 'AINK' not in real
+js = 'var IMAGES = {};\n' + '\n'.join([R(D + '/build/people.js'), R(P + '/kit.js').replace('/*REAL*/', real), R(D + '/film.js')]); open(D + '/build/all.js', 'w').write(js); subprocess.run(['node', '--check', D + '/build/all.js'], check=True)
+open(D + '/build/ep.html', 'w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{{font-family:AB;src:url(data:font/woff2;base64,{b(f"{N}/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2")})}}</style></head><body style="margin:0;background:#000"><script>{th}</script><script>{js}</script></body></html>'); print('page', round(os.path.getsize(D + '/build/ep.html') / 1e6, 1), 'MB')
