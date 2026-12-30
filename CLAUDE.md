@@ -154,7 +154,7 @@ Use its kit for new POV episodes: inked 3D, your own hands in frame, no narrator
 **They do NOT have to be true** (user, 23 Dec 2026): made-up stories are welcome. Only call a video true, or put real names and dates in it, when it is researched and sourced; a made-up one never claims to be real.
 
 **Stay on the drawn POV (user, 30 Dec 2026: "we should try and stay to the one like rabies with that format"):** on TikTok the hatch, funeral, zombies and giant town all stopped at 215-326 views while drawn POVs get 600-4,100 (rabies 52K, 370K on Instagram).
-New videos for Now It's You are drawn POVs about a danger to your body that everyone knows, coming at your face in frame one. Pov-3D, realistic-ink and town videos are paused; the finished counting town is on hold.
+New videos for Now It's You are drawn POVs about a danger to your body that everyone knows, coming at your face in frame one. Pov-3D and realistic-ink are paused. **Town videos stay on test:** the giant town got 215 on TikTok but 1.1k and 1.7k on Instagram and YouTube in about half a day; decide after the counting town (30 Dec 20:00).
 
 **Inside 3D** (`series/inside-3d/`, new 26 Dec 2026, on test): realistic 3D body shorts rendered in Blender Cycles from code, calm ElevenLabs narrator, sounds in code,
 main accounts. Read its README before making one (a render takes about 3 hours). First one: two magnets, Sun 27 Dec 12:00; decide on more after its numbers.

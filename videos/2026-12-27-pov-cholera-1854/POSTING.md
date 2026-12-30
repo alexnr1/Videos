@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pov-cholera-1854-cover.png`
 
-**Schedule:** Wed 30 Dec, 20:00 UK.
+**Schedule:** Thu 31 Dec, 12:00 UK.
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube
@@ -25,11 +25,11 @@ WHO on cholera: https://www.who.int/news-room/fact-sheets/detail/cholera
 
 ## TikTok
 **Title:** POV: it's 1854 and the water is killing your whole street 💧
-you know nothing, doctor snow 😭 Follow: tomorrow the doctor gives you smallpox 💉
+you know nothing, doctor snow 😭 Follow: tonight somebody bites you at midnight 🧟
 #pov #history #johnsnow #truestory #fyp
 
 ## Instagram
-True story, 1854. What started it is on screen in the first second 👀💧 Follow: tomorrow the doctor gives you smallpox 💉
+True story, 1854. What started it is on screen in the first second 👀💧 Follow: tonight somebody bites you at midnight 🧟
 #pov #history #johnsnow #truestory #reels
 
 **Poll:** It's 1854. Your neighbour hands you the water. You say...
