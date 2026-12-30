@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `shadow-town-cover.png`
 
-**Schedule:** Sun 3 Jan, 12:00 UK (the counting town moves to Mon 4 Jan, 20:00).
+**Schedule:** today, Wed 30 Dec, 20:00 UK (speed bumps moves to Thu 31 Dec 12:00, 1,000 words to Sun 3 Jan 12:00, counting town to Mon 4 Jan 20:00).
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube

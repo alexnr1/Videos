@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `1000-words-cover.png`
 
-**Schedule:** Thu 31 Dec, 12:00 UK (cholera moves to Mon 4 Jan, 12:00).
+**Schedule:** Sun 3 Jan, 12:00 UK (moved from Thu 31 Dec, so two town videos don't run back to back).
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube

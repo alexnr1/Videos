@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `speed-bump-cover.png`
 
-**Schedule:** Wed 30 Dec, 20:00 UK (the counting town moves to Sun 3 Jan, 12:00).
+**Schedule:** Thu 31 Dec, 12:00 UK (the counting town moves to Sun 3 Jan, 12:00).
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube
