@@ -175,6 +175,7 @@ We pick the stories. Only footage marked public domain on its source page; never
 **In this town** (`series/this-town/`, new 28 Dec 2026, on test): blocky toy-3D story shorts with a deadpan kid narrator, one absurd rule per town, one visible joke per sentence, one-word lime captions
 (user: "exactly like how everyone's is, same format and style, we just change the idea"). For Now It's You. Read its README first. Own characters and stories only, never the Roblox name or logo.
 **Town stories, two looks on test (30 Dec 2026):** `series/pov/ep19-1000-words/` tells one in the drawn first-person look. The user loves the 1.9M sad town story they sent: next blocky one is one kid, one person they love, one secret (`series/this-town/README.md`), not a joke list.
+**The town standard (user, 30 Dec 2026: "this is what we have to get from now on"):** read `references/README.md` section Q before any town video, and build it with the ink-toy people kit `series/pov/town.js` (first one: `series/pov/ep20-shadows/`).
 **Frame rate** (user, 28 Dec 2026): toy 3D and block videos are 60 fps; drawn POVs 30; realistic ones 24 to 30.
 
 **Style is a free choice** (user, 28 Dec 2026): "Doesn't have to be ours ... use the best style/format": use whatever format performs best for the idea, not only our own looks. Never copy another creator's shots, characters or story.
