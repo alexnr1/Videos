@@ -5,7 +5,7 @@
 **AI question when posting:** YouTube No, TikTok No, Instagram Yes (AI voice).
 **YouTube "made for kids":** No.
 
-**Schedule:** Wed 30 Dec, 20:00 UK (Penicillin moves to Sat 2 Jan, 12:00).
+**Schedule:** on hold (30 Dec: the giant town got 215 TikTok views in its first 11 hours; look again at its numbers before posting this one).
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube

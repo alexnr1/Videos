@@ -25,13 +25,13 @@ Patients who could squeeze a hand: https://pubmed.ncbi.nlm.nih.gov/27984262/
 ## TikTok
 **Title:** POV: you wake up during your operation and nobody knows 😶
 they're talking about CHIPS 😭
-Follow: tonight a town counts everybody and there's one too many 😳
+Follow: tonight one glass of water kills a whole street 💧
 #pov #hospital #surgery #storytime #fyp
 
 ## Instagram
 One finger. That's all you can move ☝️ Send this to someone who hates hospitals.
 Made up, and in real life very, very rare.
-Follow: tonight a town counts everybody and there's one too many 😳
+Follow: tonight one glass of water kills a whole street 💧
 #pov #hospital #surgery #storytime #reels
 
 **Poll:** You can move ONE finger. You...

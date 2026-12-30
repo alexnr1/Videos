@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pov-smallpox-1796-cover.png`
 
-**Schedule:** Sat 2 Jan, 20:00 (moved: the bee sting POV took 26 Dec).
+**Schedule:** Thu 31 Dec, 12:00 UK.
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube
