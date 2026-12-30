@@ -33,7 +33,7 @@ L = [
  ('i5', .7, "In two thousand and four, in Wisconsin, doctors put a girl with rabies into a deep sleep, and waited. She lived.", 'V'), ('i6', .5, "They have tried it many times since. It almost never works.", 'V'),
  ('i7', .7, "So Mum holds your hand. The same hand I came in through.", 'V'), ('i8', .8, "And I win.", 'V'),
  # 9 the rewind
- ('j1', 2.6, "Wait. What are you doing?", 'V'), ('j2', .5, "No. No, no, no. Not back there.", 'V'), ('j3', 1.6, "Should we tell Mum?", 'M'), ('j4', .5, "Say it's fine. Go on. Say it's fine.", 'V'), ('j6', 1.6, "Oh no.", 'V'),
+ ('j1', 1.85, "Wait. What are you doing?", 'V'), ('j2', .5, "No. No, no, no. Not back there.", 'V'), ('j3', 1.6, "Should we tell Mum?", 'M'), ('j4', .5, "Say it's fine. Go on. Say it's fine.", 'V'), ('j6', 1.6, "Oh no.", 'V'),
  # 10 you win
  ('k1', .8, "She washes it. With soap. For fifteen whole minutes.", 'V'), ('k2', .5, "Then, a doctor. One needle around the bite. And one in your arm.", 'V'), ('k3', .5, "Day three, another one. Day seven. Day fourteen.", 'V'),
  ('k4', .6, "And now, your guards know exactly what I look like.", 'V'), ('k5', 1.2, "I never even got out of your finger.", 'V'),
