@@ -1,0 +1,37 @@
+"""The cat town. Lines: (id, gap before it in seconds, who, text). N = the kid telling it, D = Dad, G = Grandma."""
+L = [
+ ('a1', .10, 'N', "In this town, nobody owns a cat."),
+ ('a2', .18, 'N', "The cat owns us."),
+ ('b1', .30, 'N', "She sleeps twenty hours a day. The other four are the problem."),
+ ('b2', .30, 'N', "At five in the morning, she wants breakfast."),
+ ('b3', 1.25, 'N', "So four thousand people fill the bowl. It used to be our stadium."),
+ ('b4', .30, 'N', "And she must never see the bottom of the bowl."),
+ ('b5', .32, 'N', "Dad scratches her ear with a rake. He's allergic."),
+ ('b6', .95, 'N', "When she purrs, everything falls off the shelves. We don't own plates anymore."),
+ ('b7', .30, 'N', "The town hall is shaped like a box. So the mayor works from home."),
+ ('b8', .30, 'N', "And if she falls asleep on your car, you walk. Nobody moves a sleeping cat. That's the law."),
+ ('b9', .35, 'N', "My grandma runs the lighthouse. The light's been off since the incident. She won't say what happened."),
+ ('c1', .50, 'N', "Then on Tuesday, the fish truck broke down."),
+ ('c2', .35, 'N', "And she saw the bottom."),
+ ('c3', 1.10, 'N', "It was still mostly full."),
+ ('c4', .50, 'N', "First, the water tower. She looked right at us."),
+ ('c5', .55, 'D', "No. No! Don't you dare."),
+ ('c6', 1.55, 'N', "She dared."),
+ ('c7', .45, 'N', "Then the church. Then the bus. Then she looked at the lighthouse."),
+ ('c8', .40, 'N', "Grandma was still in it."),
+ ('d1', .35, 'N', "So I ran up all two hundred steps, and I turned on the light."),
+ ('d2', .60, 'N', "And that's when I found out what the incident was."),
+ ('d3', 1.00, 'N', "Her eyes went black. Her bum started to wiggle."),
+ ('d4', 1.00, 'N', "She chased it over the hills, round the lake, and through the post office."),
+ ('d5', .55, 'N', "Then she got sleepy. So I had to pick a spot."),
+ ('d6', .40, 'G', "Left a bit."),
+ ('e1', .90, 'N', "She fell asleep on the school."),
+ ('e2', .55, 'N', "And nobody moves a sleeping cat."),
+ ('e3', .35, 'N', "That's the law."),
+]
+# shots: (name, line id, word number in that line, seconds to shift)
+SHOTS = [('hook', 'a1', 0, 0), ('owns', 'a2', 0, 0), ('sleeps', 'b1', 0, 0), ('eye', 'b1', 5, 0), ('dawn', 'b2', 0, 0), ('meow', 'b2', 99, .10), ('fill', 'b3', 0, 0), ('stadium', 'b3', 7, 0), ('never', 'b4', 0, 0), ('rake', 'b5', 0, 0), ('sneeze', 'b5', 7, 0),
+ ('shelf', 'b6', 0, 0), ('plates', 'b6', 8, 0), ('box', 'b7', 0, 0), ('mayor', 'b7', 8, 0), ('car', 'b8', 0, 0), ('law', 'b8', 10, 0), ('light', 'b9', 0, 0), ('grandma', 'b9', 5, 0), ('secret', 'b9', 13, 0), ('truck', 'c1', 0, 0), ('bottom', 'c2', 0, 0), ('stare', 'c2', 99, .05), ('mostly', 'c3', 0, 0),
+ ('tower', 'c4', 0, 0), ('looks', 'c4', 4, 0), ('dadno', 'c5', 0, 0), ('nudge', 'c5', 2, 0), ('falls', 'c5', 99, .0), ('dared', 'c6', 0, 0), ('churchf', 'c7', 0, 0), ('bus', 'c7', 3, 0), ('turns', 'c7', 6, 0), ('still', 'c8', 0, 0), ('stairs', 'd1', 0, 0), ('lever', 'd1', 8, 0), ('dot', 'd1', 99, .12), ('found', 'd2', 2, 0),
+ ('black', 'd3', 0, 0), ('wiggle', 'd3', 4, 0), ('hills', 'd4', 0, 0), ('lake', 'd4', 6, -.38), ('postoff', 'd4', 9, .10), ('sleepy', 'd5', 0, 0), ('pick', 'd5', 4, 0), ('leftbit', 'd6', 0, -.15), ('onto', 'd6', 99, .05), ('school', 'e1', 0, 0), ('nobody', 'e2', 0, 0), ('end', 'e3', 0, 0)]
+TAIL = 1.5
