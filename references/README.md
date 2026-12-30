@@ -54,3 +54,19 @@ A page about 6 days old with 27K followers and 19 posts; most of the clips we co
 - **It gets bigger and bigger**, with the number on screen: two short tilted lines, white on top, yellow below, thick black edge.
 - No story to follow and hardly any words, so it works in every language.
 - Take the format; the user says scenarios are free to use. Never the page's name, mascot or exact shots. Ours: `series/what-if/`.
+
+## O. A sad "In this town..." story (recording sent by the user 30 Dec 2026, no copy kept)
+
+1.9M views on a page's first video, 1.7K followers from 2 posts. The user: "its so good". One kid, his mum, one thing he wants, a weakness told early, a secret left open, and it stops on the worst second.
+Full notes: `series/this-town/README.md`.
+
+## P. How the biggest "In this town..." page makes them (its own sales page, read 30 Dec 2026)
+
+The people behind the page from reference J sell a $29.99 course. Their public page says how it is done, so there is nothing to buy: **Claude writes Blender scenes, and Blender renders them on their own computer**
+(needs a 2018 or newer computer with 8 GB; one lesson shows a render still going at 1:30 at night). That is the same method as `series/this-town/town3d.py`. Their numbers (their claim, not checked): started 11 Nov 2026, 235M views in under 7 weeks.
+What they do that we should copy as a way of working:
+- **Draw the main character as a picture first**, then build it in 3D. Same hero in every video.
+- **Worlds are never empty**: check a still of every place, fill what is empty, thin out what is crowded.
+- **A short test clip before the full render.** Fix only what is wrong.
+- Scripts of 60 to 90 seconds or longer. Their 15M-view one is 2:16 long; people watched 36 seconds on average and 30% finished it.
+- They reuse a big box of ready places, faces, moves, outfits and props. **On the PC, build our own box** (Blender with the graphics card): 8 places, 20 faces, 30 moves, so a new town story is mostly story.

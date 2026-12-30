@@ -1,0 +1,171 @@
+{
+ "slug": "1000-words",
+ "title": "In this town, you get 1,000 words for life",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "tail": 1.0,
+ "js": [
+  "../lib.js",
+  "../shots.js",
+  "../ep4-30-seconds/world.js",
+  "world.js",
+  "hud.js",
+  "story.js"
+ ],
+ "clips": [
+  {
+   "id": "h1",
+   "gap": 0.25,
+   "text": "In this town, you get a thousand words. For your whole life."
+  },
+  {
+   "id": "h2",
+   "gap": 0.18,
+   "text": "I'm eleven. I have three left."
+  },
+  {
+   "id": "h3",
+   "gap": 0.18,
+   "text": "That's my best friend. And that's a bus."
+  },
+  {
+   "id": "h4",
+   "gap": 0.22,
+   "text": "Don't worry. Thinking is free."
+  },
+  {
+   "id": "a1",
+   "gap": 0.45,
+   "text": "When you're born, the doctor gives you a counter."
+  },
+  {
+   "id": "a2",
+   "gap": 0.16,
+   "text": "My first word was Mum. She cried. It wasn't the good kind."
+  },
+  {
+   "id": "a3",
+   "gap": 0.18,
+   "text": "My second word was why. I said it four hundred times."
+  },
+  {
+   "id": "a4",
+   "gap": 0.85,
+   "text": "Dad answered every one. Dad has a whiteboard now."
+  },
+  {
+   "id": "b1",
+   "gap": 0.45,
+   "text": "At school, nobody answers the teacher. The teacher doesn't ask."
+  },
+  {
+   "id": "b2",
+   "gap": 0.4,
+   "text": "At football, the crowd goes wild. This is wild."
+  },
+  {
+   "id": "b3",
+   "gap": 0.55,
+   "text": "At weddings, you just say yep."
+  },
+  {
+   "id": "b4",
+   "gap": 0.95,
+   "text": "Rich people buy their words. He bought forty thousand. He mostly talks about parking."
+  },
+  {
+   "id": "b5",
+   "gap": 0.4,
+   "text": "My gran sold hers. It's a very nice sofa."
+  },
+  {
+   "id": "b6",
+   "gap": 0.55,
+   "text": "And um counts as a word. I found that out in the school play."
+  },
+  {
+   "id": "c1",
+   "gap": 2.5,
+   "text": "This is Pip. Pip has never said one word. Nobody knows why."
+  },
+  {
+   "id": "c2",
+   "gap": 0.45,
+   "text": "I told Pip about a dream I had. It was a long dream. It had a lot of horses."
+  },
+  {
+   "id": "d1",
+   "gap": 0.75,
+   "text": "So. Three left. And the bus."
+  },
+  {
+   "id": "d2",
+   "gap": 0.22,
+   "text": "I can't get there in time. I tried waving. She waved back."
+  },
+  {
+   "id": "d3",
+   "gap": 0.45,
+   "text": "So I spent them."
+  },
+  {
+   "id": "d4",
+   "gap": 0.3,
+   "text": "Pip! Bus! Move!"
+  },
+  {
+   "id": "e1",
+   "gap": 2.4,
+   "text": "And Pip, who has never said a word in her whole life, looked at me, and said"
+  },
+  {
+   "id": "e2",
+   "gap": 0.75,
+   "text": "That's my bus."
+  },
+  {
+   "id": "e3",
+   "gap": 1.5,
+   "text": "I have a lot to say about that."
+  }
+ ],
+ "who": {
+  "h1": "N",
+  "h2": "N",
+  "h3": "N",
+  "h4": "N",
+  "a1": "N",
+  "a2": "N",
+  "a3": "N",
+  "a4": "N",
+  "b1": "N",
+  "b2": "N",
+  "b3": "N",
+  "b4": "N",
+  "b5": "N",
+  "b6": "N",
+  "c1": "N",
+  "c2": "N",
+  "d1": "N",
+  "d2": "N",
+  "d3": "N",
+  "d4": "K",
+  "e1": "N",
+  "e2": "P",
+  "e3": "N"
+ },
+ "key": [],
+ "silence_ok": [],
+ "whisper_ok": [
+  "mum",
+  "Mum",
+  "Pip",
+  "pip",
+  "yep",
+  "um",
+  "hers"
+ ]
+}

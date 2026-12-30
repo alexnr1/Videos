@@ -38,3 +38,14 @@ Credits left: about 345 until 14 Jan (a full script is about 430), so ep 2 used 
 - `STEP=2` in `render3d.py` renders every other frame first (a complete 30 fps video to check), then run again for the rest. About 6 s a frame.
 - Everybody has their own number (`nm()`): 23 is always Mister Pim, 1 Dad, 41 Mum, 36 the bearded man. Viewers hunt for clues, so check numbers before a render.
 - `render60.sh <shots>` renders in two passes; after the 2 h shell limit start it again, it carries on.
+
+## What the best one we have seen does (user's reel, 30 Dec 2026: 1.9M views on a brand-new page's first video)
+A town where people look like whatever their parents drew. Notes on the craft only: never use its rule, people, town, objects or ending.
+- **It is a sad story, not a joke list.** The rule gets 9 seconds, the rich get 8, and from 0:18 it is all one boy, his mum and one thing he wants.
+- **The rule is really about love.** The boy is laughed at because of something his mum did as well as she could. Everybody watching has felt that.
+- **One small mystery is planted and never explained** (something the mum always hides). It is the reason for the comments and for the second video.
+- **The rule's weak point is told early, as a boring fact** (0:07), and then it causes the disaster at 0:58. Clue first, payoff at the end.
+- **He gets what he wants, and it hurts the person he did it for.** Then it all goes wrong in front of everyone, and it stops on the worst second.
+- About 185 words a minute, calm voice, short plain sentences ("One sheet of paper. One night. No second try."), a new picture every 1.5 to 3 s, one or two words on screen.
+- Look: soft daylight, real cloth and wood textures on blocky toys, big shiny eyes, close-ups of hands doing things. The first picture is a pencil touching paper.
+- **For our next town story:** one kid, one person they love, one thing they want, a weakness told early, one secret left open. Jokes only in the first 15 seconds.
