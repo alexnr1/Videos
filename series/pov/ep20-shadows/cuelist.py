@@ -1,0 +1,4 @@
+"""Named moments. Every spoken line id is also a cue (0.06 s before the line starts)."""
+from script import L
+CUES = {x[0]: x[0] + '-0.06' for x in L}; CUES['a1'] = 'a1-%.2f' % L[0][1]
+CUES.update({'HAPPY': 'a1:in#2-0.05', 'UP': 'a2:it-0.06', 'WALKS': 'a2:walks-0.06', 'FRI': 'b1:he-0.06', 'MIST': 'b2:he-0.06', 'STILL': "b3:it's-0.06", 'WORK': 'b4:mom-0.06', 'SHOES': 'c1:when-0.06', 'SIGH': 'c3.end+0.05', 'SING': 'c4:my-0.06', 'STAGE': 'c4:on#1-0.1', 'OUT': 'd2:then-0.1', 'MARCH': 'd4:in-0.08', 'BIRTH': 'd5:my-0.06', 'GOT': 'e1:when#2-0.06', 'ALONE': 'e1.end+0.35', 'NEVER': 'e2:so-0.06', 'FLOOR': 'e3:sitting-0.35', 'NEXTTO': 'e3:next-0.06', 'STILLS': 'e4:it#2-0.06', 'SONG': 'e4.end+0.5', 'HUG': 'e7.end+0.45', 'CRIBIN': 'e7.end+1.35', 'RIDE': 'f1:i-0.06', 'HELD': 'f1:she-0.06', 'LAST': 'f4.end+0.45'})

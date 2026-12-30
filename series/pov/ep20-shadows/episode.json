@@ -1,0 +1,197 @@
+{
+ "slug": "shadow-town",
+ "title": "In this town, your shadow stays where you were happiest",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "tail": 3.6,
+ "js": [
+  "../lib.js",
+  "../shots.js",
+  "../town.js",
+  "lips.js",
+  "cast.js",
+  "world.js",
+  "hud.js",
+  "story.js"
+ ],
+ "clips": [
+  {
+   "id": "a1",
+   "gap": 0.2,
+   "text": "In this town, your shadow stays in the place you were happiest."
+  },
+  {
+   "id": "a2",
+   "gap": 0.22,
+   "text": "If you get happier somewhere else, it gets up, and walks there."
+  },
+  {
+   "id": "b1",
+   "gap": 0.35,
+   "text": "Mister Boone's is at the old dance hall. He visits it on Fridays."
+  },
+  {
+   "id": "b2",
+   "gap": 0.75,
+   "text": "The mayor's is outside the ice cream shop. He says there's been a mistake."
+  },
+  {
+   "id": "b3",
+   "gap": 0.45,
+   "text": "My teacher's is at the train station. It's still waving."
+  },
+  {
+   "id": "b4",
+   "gap": 0.8,
+   "text": "Mine's on the big hill, where I learned to ride my bike. Mom had to work."
+  },
+  {
+   "id": "b5",
+   "gap": 0.6,
+   "text": "And my mom lost hers."
+  },
+  {
+   "id": "c1",
+   "gap": 0.6,
+   "text": "That's what she says. When people ask, she looks at her shoes."
+  },
+  {
+   "id": "c2",
+   "gap": 0.55,
+   "text": "So for her birthday, I went to find it."
+  },
+  {
+   "id": "c3",
+   "gap": 0.3,
+   "text": "I looked everywhere a person could be happy."
+  },
+  {
+   "id": "c4",
+   "gap": 1.05,
+   "text": "Then I found a poster, under her bed. My mom used to sing. On a real stage."
+  },
+  {
+   "id": "d1",
+   "gap": 0.6,
+   "text": "The man at the theater remembered her."
+  },
+  {
+   "id": "d2",
+   "gap": 0.35,
+   "text": "Her shadow stood right there, for years. Then one night, it walked out."
+  },
+  {
+   "id": "d3",
+   "gap": 0.55,
+   "text": "When?"
+  },
+  {
+   "id": "d4",
+   "gap": 0.75,
+   "text": "Nine years ago. In March."
+  },
+  {
+   "id": "d5",
+   "gap": 1.1,
+   "text": "I'm nine. My birthday's in March."
+  },
+  {
+   "id": "e1",
+   "gap": 1.3,
+   "text": "So that's when she stopped being happy. When she got me."
+  },
+  {
+   "id": "e2",
+   "gap": 1.6,
+   "text": "I took the poster up to the attic, so she'd never have to look at it."
+  },
+  {
+   "id": "e3",
+   "gap": 0.8,
+   "text": "And somebody was already there. Sitting on the floor, next to my old crib."
+  },
+  {
+   "id": "e4",
+   "gap": 1.35,
+   "text": "It was Mom's shadow. It was still singing."
+  },
+  {
+   "id": "e5",
+   "gap": 2.3,
+   "text": "You weren't supposed to find that."
+  },
+  {
+   "id": "e6",
+   "gap": 0.7,
+   "text": "You said you lost it."
+  },
+  {
+   "id": "e7",
+   "gap": 1.1,
+   "text": "I didn't want you to feel bad for growing up."
+  },
+  {
+   "id": "f1",
+   "gap": 2.6,
+   "text": "On Sunday, Mom didn't go to work. I can ride by myself now. She held my bike anyway."
+  },
+  {
+   "id": "f2",
+   "gap": 1.1,
+   "text": "On Monday, the crib was empty."
+  },
+  {
+   "id": "f3",
+   "gap": 0.55,
+   "text": "Huh. I lost it again."
+  },
+  {
+   "id": "f4",
+   "gap": 0.75,
+   "text": "But I knew where to look."
+  }
+ ],
+ "who": {
+  "a1": "N",
+  "a2": "N",
+  "b1": "N",
+  "b2": "N",
+  "b3": "N",
+  "b4": "N",
+  "b5": "N",
+  "c1": "N",
+  "c2": "N",
+  "c3": "N",
+  "c4": "N",
+  "d1": "N",
+  "d2": "M",
+  "d3": "N",
+  "d4": "M",
+  "d5": "N",
+  "e1": "N",
+  "e2": "N",
+  "e3": "N",
+  "e4": "N",
+  "e5": "W",
+  "e6": "N",
+  "e7": "W",
+  "f1": "N",
+  "f2": "N",
+  "f3": "W",
+  "f4": "N"
+ },
+ "key": [],
+ "silence_ok": [],
+ "whisper_ok": [
+  "mister",
+  "Mister",
+  "Boone's",
+  "Huh",
+  "huh",
+  "Mom",
+  "mom"
+ ]
+}
