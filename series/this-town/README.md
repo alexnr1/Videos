@@ -1,5 +1,8 @@
 # In this town... (new format, 28 Dec 2026, on test)
 
+> **Read `references/README.md` section Q first: that is the level every town video has to reach (user, 30 Dec 2026).**
+> New town videos use the ink-toy look: `series/pov/town.js` (blocky people with acting faces) on the POV drawing engine. First one: `series/pov/ep20-shadows/`.
+
 The user's pick from a reel they sent ("same format and style we just change the idea"). Blocky toy people in a bright 3D world, one absurd
 rule a whole town lives by, a calm kid narrator, a new shot every 1-3 seconds, **one joke per sentence and you see every joke**.
 Full breakdown of the format: `references/README.md`, reference J.

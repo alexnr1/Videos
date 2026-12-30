@@ -70,3 +70,25 @@ What they do that we should copy as a way of working:
 - **A short test clip before the full render.** Fix only what is wrong.
 - Scripts of 60 to 90 seconds or longer. Their 15M-view one is 2:16 long; people watched 36 seconds on average and 30% finished it.
 - They reuse a big box of ready places, faces, moves, outfits and props. **On the PC, build our own box** (Blender with the graphics card): 8 places, 20 faces, 30 moves, so a new town story is mostly story.
+
+## Q. THE STANDARD for town videos (two recordings the user sent 30 Dec 2026: "this is what we have to get from now on"; no copies kept)
+
+Watched frame by frame. **Craft only: never use their rules, towns, animals, objects, people or endings.**
+
+**1) The giant-animal town (2:16, 2.6M views, drawn-looking 3D like a game):**
+- **Frame one is one huge impossible thing, already moving**, with the rule spoken over it. By 0:02 the camera has dived from the whole animal to the thousands of tiny people on it. That dive (giant to tiny and back) comes back about 15 times: it is the signature.
+- A new picture about every 2 s (60 or so in total). Always big, small, face, big. Never two of the same size in a row.
+- Thousands of the same small object, each a slightly different shade and tilt, so crowds look real.
+- Every family joke in the first 40 s is a tool used later (the dad who can't see colours, the far-away gran, the uncle in the worst place, the eyes that look two ways).
+- 0:43 danger. 1:10 the rule fails. 1:26 the "useless" one saves everybody. 1:55 win. **Last line is a joke made from a fact told at 0:36.** It stops there.
+- Bright saturated colours, blue sky, white puffy clouds, soft fog on far hills so everything has depth.
+
+**2) The sad town, second video (1:33, toys with ink lines):**
+- **Look:** blocky toy people in soft light with thin black ink lines, pencil strokes on the skin, corduroy and knitted clothes with stitches, hair made of thick carved locks, **huge glossy eyes** (dark ring, coloured ring, big white dot, small white dot, light at the bottom).
+- **The faces do the acting:** blink, look away, look back, brows up in the middle, a mouth that changes. One face fills the screen for about a third of the video.
+- One clear action in each shot (a hand goes up, a hand is pulled down, a scarf comes off). The camera only drifts slowly in. Shots last 1.5 to 3 s.
+- Silence of 1 to 2 s after the lines that hurt. Rain and a soft piano, nothing else.
+- Captions: 2 or 3 words, white with **one yellow word**, thick black edge, two thirds of the way down.
+- A clue the viewer saw but didn't understand explains everything at 0:55. The hero says sorry in one short line. A "flaw" from the start does something lovely in the last picture. The last picture has no words.
+
+**What ours were missing:** faces big enough to act, eyes with life, texture on every surface, the giant-to-tiny camera, a story that pays off its own jokes. **Every town video now has to have all five.**
