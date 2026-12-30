@@ -1,0 +1,408 @@
+{
+ "slug": "rabies-60-days",
+ "title": "60 Days Before Rabies Reaches Your Brain",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "tail": 7.5,
+ "js": [
+  "../lib.js",
+  "../shots.js",
+  "../ep16-awake/world.js",
+  "inside.js",
+  "world.js",
+  "hud.js",
+  "story1.js",
+  "story2.js"
+ ],
+ "clips": [
+  {
+   "id": "h1",
+   "gap": 0.5,
+   "text": "This bat is about to bite you. And you won't feel a thing."
+  },
+  {
+   "id": "h2",
+   "gap": 0.5,
+   "text": "That's how I get in."
+  },
+  {
+   "id": "h3",
+   "gap": 0.5,
+   "text": "I'm rabies. And once I reach your brain, almost nobody on Earth can save you."
+  },
+  {
+   "id": "h4",
+   "gap": 0.5,
+   "text": "But I'm slow. I need sixty days. So you have sixty days, to stop me."
+  },
+  {
+   "id": "a1",
+   "gap": 2.2,
+   "text": "Night one. It's hot, so you left the window open."
+  },
+  {
+   "id": "a2",
+   "gap": 0.7,
+   "text": "Is that a bat?"
+  },
+  {
+   "id": "a3",
+   "gap": 0.4,
+   "text": "You wave a towel. It flies out. You both laugh."
+  },
+  {
+   "id": "a4",
+   "gap": 0.9,
+   "text": "And then you see this. Two tiny dots. They don't even hurt."
+  },
+  {
+   "id": "a5",
+   "gap": 0.6,
+   "text": "Should we tell Mum?"
+  },
+  {
+   "id": "a6",
+   "gap": 0.6,
+   "text": "That is the most important question of your life."
+  },
+  {
+   "id": "a7",
+   "gap": 0.5,
+   "text": "And you say, no, it's fine. Go back to bed."
+  },
+  {
+   "id": "a8",
+   "gap": 0.9,
+   "text": "Thank you."
+  },
+  {
+   "id": "b1",
+   "gap": 3.1,
+   "text": "Day five. This is me. I look like a bullet. And I'm in your finger."
+  },
+  {
+   "id": "b2",
+   "gap": 0.5,
+   "text": "I sit in the muscle, and I make copies of myself. Very quietly. Your guards walk straight past me."
+  },
+  {
+   "id": "b3",
+   "gap": 0.5,
+   "text": "You have no fever. No pain. Even the dots are gone."
+  },
+  {
+   "id": "b4",
+   "gap": 0.6,
+   "text": "Right now, a few injections would finish me. So please, don't look me up."
+  },
+  {
+   "id": "c1",
+   "gap": 2.2,
+   "text": "Day nineteen. There's a poster at your school."
+  },
+  {
+   "id": "c2",
+   "gap": 0.8,
+   "text": "Been touched by a bat? Tell someone today. You look right at it."
+  },
+  {
+   "id": "c3",
+   "gap": 0.7,
+   "text": "And then the bell rings. I love that bell."
+  },
+  {
+   "id": "d1",
+   "gap": 2.2,
+   "text": "Day thirty one. I found a nerve. Think of it as a railway line, with only one stop."
+  },
+  {
+   "id": "d2",
+   "gap": 0.5,
+   "text": "I climb a few centimetres a day. Your wrist. Your elbow. Your shoulder."
+  },
+  {
+   "id": "e1",
+   "gap": 2.2,
+   "text": "Day forty four. It's on the news. A bat with rabies, two streets from your house."
+  },
+  {
+   "id": "e2",
+   "gap": 0.5,
+   "text": "Mia looks at you."
+  },
+  {
+   "id": "e3",
+   "gap": 0.4,
+   "text": "Tell her."
+  },
+  {
+   "id": "e4",
+   "gap": 0.5,
+   "text": "One sentence, and I lose. You still have time."
+  },
+  {
+   "id": "e5",
+   "gap": 0.7,
+   "text": "You change the channel."
+  },
+  {
+   "id": "f1",
+   "gap": 2.2,
+   "text": "Day fifty eight. Your finger starts to tingle. Exactly where the dots were."
+  },
+  {
+   "id": "f2",
+   "gap": 0.5,
+   "text": "You're hot. Your head hurts. Everyone says it's just the flu."
+  },
+  {
+   "id": "f3",
+   "gap": 0.7,
+   "text": "It's not the flu. And now, it's too late."
+  },
+  {
+   "id": "g1",
+   "gap": 2.4,
+   "text": "Day sixty. Hello, brain."
+  },
+  {
+   "id": "g2",
+   "gap": 0.8,
+   "text": "Look at all these lights. And I only need a few switches."
+  },
+  {
+   "id": "g3",
+   "gap": 0.6,
+   "text": "First, I turn off sleep."
+  },
+  {
+   "id": "g4",
+   "gap": 0.8,
+   "text": "Then, I make the shadows move."
+  },
+  {
+   "id": "g5",
+   "gap": 1.3,
+   "text": "Then I go to your mouth. Because that's how I get out. I'm in your spit now."
+  },
+  {
+   "id": "g6",
+   "gap": 0.5,
+   "text": "Just one sip, love."
+  },
+  {
+   "id": "g7",
+   "gap": 0.5,
+   "text": "And if you try to drink, your throat slams shut."
+  },
+  {
+   "id": "g8",
+   "gap": 0.9,
+   "text": "Now even the sound of water scares you. Even the wind."
+  },
+  {
+   "id": "i1",
+   "gap": 2.2,
+   "text": "Day sixty two. Mia finally tells them. The bat. The towel. The two dots."
+  },
+  {
+   "id": "i2",
+   "gap": 0.5,
+   "text": "When was this?"
+  },
+  {
+   "id": "i3",
+   "gap": 0.4,
+   "text": "Two months ago."
+  },
+  {
+   "id": "i4",
+   "gap": 0.7,
+   "text": "The doctor goes very quiet."
+  },
+  {
+   "id": "i5",
+   "gap": 0.7,
+   "text": "In two thousand and four, in Wisconsin, doctors put a girl with rabies into a deep sleep, and waited. She lived."
+  },
+  {
+   "id": "i6",
+   "gap": 0.5,
+   "text": "They have tried it many times since. It almost never works."
+  },
+  {
+   "id": "i7",
+   "gap": 0.7,
+   "text": "So Mum holds your hand. The same hand I came in through."
+  },
+  {
+   "id": "i8",
+   "gap": 0.8,
+   "text": "And I win."
+  },
+  {
+   "id": "j1",
+   "gap": 2.6,
+   "text": "Wait. What are you doing?"
+  },
+  {
+   "id": "j2",
+   "gap": 0.5,
+   "text": "No. No, no, no. Not back there."
+  },
+  {
+   "id": "j3",
+   "gap": 1.6,
+   "text": "Should we tell Mum?"
+  },
+  {
+   "id": "j4",
+   "gap": 0.5,
+   "text": "Say it's fine. Go on. Say it's fine."
+  },
+  {
+   "id": "j6",
+   "gap": 1.6,
+   "text": "Oh no."
+  },
+  {
+   "id": "k1",
+   "gap": 0.8,
+   "text": "She washes it. With soap. For fifteen whole minutes."
+  },
+  {
+   "id": "k2",
+   "gap": 0.5,
+   "text": "Then, a doctor. One needle around the bite. And one in your arm."
+  },
+  {
+   "id": "k3",
+   "gap": 0.5,
+   "text": "Day three, another one. Day seven. Day fourteen."
+  },
+  {
+   "id": "k4",
+   "gap": 0.6,
+   "text": "And now, your guards know exactly what I look like."
+  },
+  {
+   "id": "k5",
+   "gap": 1.2,
+   "text": "I never even got out of your finger."
+  },
+  {
+   "id": "l1",
+   "gap": 1.8,
+   "text": "Day sixty. This was supposed to be my day. And you're drinking a glass of water."
+  },
+  {
+   "id": "l2",
+   "gap": 0.6,
+   "text": "Well done. You beat me with one word."
+  },
+  {
+   "id": "l3",
+   "gap": 0.8,
+   "text": "But somewhere in the world, I still win, about every twelve minutes."
+  },
+  {
+   "id": "l4",
+   "gap": 0.7,
+   "text": "So if you ever wake up, and there's a bat in your room..."
+  },
+  {
+   "id": "l5",
+   "gap": 0.9,
+   "text": "just say it's fine."
+  },
+  {
+   "id": "m1",
+   "gap": 1.4,
+   "text": "The most famous boy who ever beat me was nine years old. His story is right here."
+  }
+ ],
+ "who": {
+  "h1": "V",
+  "h2": "V",
+  "h3": "V",
+  "h4": "V",
+  "a1": "V",
+  "a2": "M",
+  "a3": "V",
+  "a4": "V",
+  "a5": "M",
+  "a6": "V",
+  "a7": "V",
+  "a8": "V",
+  "b1": "V",
+  "b2": "V",
+  "b3": "V",
+  "b4": "V",
+  "c1": "V",
+  "c2": "V",
+  "c3": "V",
+  "d1": "V",
+  "d2": "V",
+  "e1": "V",
+  "e2": "V",
+  "e3": "M",
+  "e4": "V",
+  "e5": "V",
+  "f1": "V",
+  "f2": "V",
+  "f3": "V",
+  "g1": "V",
+  "g2": "V",
+  "g3": "V",
+  "g4": "V",
+  "g5": "V",
+  "g6": "U",
+  "g7": "V",
+  "g8": "V",
+  "i1": "V",
+  "i2": "O",
+  "i3": "M",
+  "i4": "V",
+  "i5": "V",
+  "i6": "V",
+  "i7": "V",
+  "i8": "V",
+  "j1": "V",
+  "j2": "V",
+  "j3": "M",
+  "j4": "V",
+  "j6": "V",
+  "k1": "V",
+  "k2": "V",
+  "k3": "V",
+  "k4": "V",
+  "k5": "V",
+  "l1": "V",
+  "l2": "V",
+  "l3": "V",
+  "l4": "V",
+  "l5": "V",
+  "m1": "V"
+ },
+ "key": [],
+ "silence_ok": [],
+ "whisper_ok": [
+  "mum",
+  "Mum",
+  "sixty",
+  "nineteen",
+  "thirty",
+  "forty",
+  "fifty",
+  "two",
+  "Mia",
+  "fifteen",
+  "twelve",
+  "four",
+  "spit",
+  "centimetres"
+ ]
+}
