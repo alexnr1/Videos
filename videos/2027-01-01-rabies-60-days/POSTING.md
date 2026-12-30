@@ -26,7 +26,7 @@ A tiny bite. No pain. "It's fine." Rabies tells you, day by day, what happens ne
 The story is made up. The rabies facts are real. If a bat has touched you, or was in your room while you slept, wash any bite with soap for 15 minutes and see a doctor the same day, even if you feel fine.
 
 Sources
-- CDC, symptoms: https://www.cdc.gov/rabies/symptoms/index.html
+- CDC, rabies overview: https://www.cdc.gov/rabies/hcp/clinical-overview/index.html
 - CDC, bats: https://www.cdc.gov/rabies/prevention/bats.html
 - WHO: https://www.who.int/news-room/fact-sheets/detail/rabies
 - MSD Manual: https://www.msdmanuals.com/home/brain-spinal-cord-and-nerve-disorders/brain-infections/rabies
