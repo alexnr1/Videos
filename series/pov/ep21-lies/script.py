@@ -26,5 +26,5 @@ L = [
  ('g4', 2.4, 'N', "I didn't shrink."),
 ]
 if __name__ == '__main__':
-    json.dump({"slug": "lies-town", "title": "In this town, every lie makes you one centimeter shorter", "size": [1080, 1920], "fps": 30, "tail": 5.2, "js": ["font.js", "../lib.js", "../shots.js", "../town.js", "lips.js", "cast.js", "world.js", "hud.js", "story.js"], "clips": [{"id": i, "gap": g, "text": t} for i, g, w, t in L], "who": {i: w for i, g, w, t in L}, "key": [], "silence_ok": [], "whisper_ok": ["Mom", "mom", "161", "a"]}, open('episode.json', 'w'), indent=1)
+    json.dump({"slug": "lies-town", "title": "In this town, every lie makes you one centimeter shorter", "size": [1080, 1920], "fps": 30, "tail": 5.9, "js": ["font.js", "../lib.js", "../shots.js", "../town.js", "lips.js", "cast.js", "world.js", "hud.js", "story.js"], "clips": [{"id": i, "gap": g, "text": t} for i, g, w, t in L], "who": {i: w for i, g, w, t in L}, "key": [], "silence_ok": [], "whisper_ok": ["Mom", "mom", "161", "a"]}, open('episode.json', 'w'), indent=1)
     if os.path.exists('cuelist.py'): from cuelist import CUES; json.dump(CUES, open('cues.json', 'w'), indent=0)
