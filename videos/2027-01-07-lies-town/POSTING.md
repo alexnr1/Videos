@@ -1,4 +1,4 @@
-# In this town, every lie makes you one centimeter shorter (9:16)
+# In this town, every lie makes you one centimeter shorter (9:16, 1:11)
 
 **Post this file:** `lies-town-9x16.mp4` on all three main accounts, Now It's You (main YouTube channel, not You'd Never Last).
 
