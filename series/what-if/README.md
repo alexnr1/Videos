@@ -18,5 +18,11 @@ the car, town, people, jokes, ending and sound are always our own (no mascot, na
 - One person in every scene (the bump worker with the sign) and a last joke: after 300 m, a 5 cm bump sends you into the sea, where he holds up SLOW DOWN.
 - Two depth passes (world, then cabin) stop far roads from flickering.
 
+**Numbers (31 Dec, posted 12:00):** in under two hours 18K on Instagram and 2K+ on TikTok, where the last six videos had stayed under 500. Comments are about the car's suspension and the duck: he is the mascot of this series, give him a small gag every time.
+
+## Ep 2: potholes (`ep2-pothole/`, kit `videos/2027-01-01-pothole/`)
+- Goal from the user: people should feel it in their stomach. So: a silent pause at the edge, then real free fall (wind from nothing to a roar, a low note that slides down with you, everything loose floats).
+- The film is split up: `path.js` (ride and timing, test with `phys2.mjs`), `street.js` (town with holes cut in it), `under.js` (rock layers, caves, the other side of the world), `../car.js` (the shared car cabin; use it again), `film.js`. `episode.json` `parts` lists the extra files.
+
 ## Next ideas
 A slide that gets longer, a swing that gets higher, a lift that never stops going down, a trampoline that doubles every bounce, a wave that doubles. Change the place, the joke and the ending each time.

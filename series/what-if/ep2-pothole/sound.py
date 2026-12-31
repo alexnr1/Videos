@@ -30,7 +30,7 @@ def glass(d=.9):
     return o
 whoosh = lambda d=.5, lo=300, hi=4000: bp(nz(d), lo, hi) * np.sin(np.pi * tl(d) / d) ** 2
 
-def drop(d, f0=150, f1=34): x = tl(d); return np.sin(2 * np.pi * np.cumsum(f1 + (f0 - f1) * np.exp(-x / d * 3.2)) / SR) * np.clip(x / .06, 0, 1) * np.clip((d - x) / .12, 0, 1)
+def drop(d, f0=210, f1=52): x = tl(d); p = 2 * np.pi * np.cumsum(f1 + (f0 - f1) * np.exp(-x / d * 3.0)) / SR; return .40 * (np.sin(p) + .55 * np.sin(2 * p) + .30 * np.sin(3 * p)) * np.clip(x / .06, 0, 1) * np.clip((d - x) / .12, 0, 1)
 rev = lambda s, d=1.6, m=.35: (lambda ir: np.pad(s, (0, len(ir) - 1)) + m * fftconvolve(s, ir))(nz(d) * np.exp(-tl(d) * 3.6 / d) / 32)
 def drip(f=1300): x = tl(.12); return np.sin(2 * np.pi * np.cumsum(f * (1 + .5 * x / .12)) / SR) * np.exp(-x * 45)
 def heli(d): x = tl(d); return (lp(nz(d), 500) * (np.maximum(0, np.sin(2 * np.pi * 13 * x)) ** 4) * 1.6 + bp(nz(d), 700, 2500) * .10) * np.sin(np.pi * x / d)
