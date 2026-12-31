@@ -1,4 +1,4 @@
-# Ep 1: The pet you forgot in 2006 (30 to 40 s, one take)
+# Ep 2: The pet you forgot in 2006 (30 to 40 s, one take)
 
 **Secret:** the toy still works after 20 years because somebody never stopped changing its battery.
 **Clue in frame one:** a brand new pack of coin batteries in the old, dusty drawer.
