@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pothole-cover.png`
 
-**Schedule:** Fri 1 Jan, 20:00 UK (the cat town moves to Sat 2 Jan 20:00, smallpox to Tue 5 Jan 12:00).
+**Schedule:** Fri 1 Jan, 12:00 UK, 24 hours after the speed bumps (Pompeii moves to 20:00, the cat town to Sat 2 Jan 20:00, smallpox to Tue 5 Jan 12:00).
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube
