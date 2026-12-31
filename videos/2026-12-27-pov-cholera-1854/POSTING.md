@@ -25,11 +25,11 @@ WHO on cholera: https://www.who.int/news-room/fact-sheets/detail/cholera
 
 ## TikTok
 **Title:** POV: it's 1854 and the water is killing your whole street 💧
-you know nothing, doctor snow 😭 Follow: tonight somebody bites you at midnight 🧟
+you know nothing, doctor snow 😭 Follow: tonight you open a cursed tomb 👁️
 #pov #history #johnsnow #truestory #fyp
 
 ## Instagram
-True story, 1854. What started it is on screen in the first second 👀💧 Follow: tonight somebody bites you at midnight 🧟
+True story, 1854. What started it is on screen in the first second 👀💧 Follow: tonight you open a cursed tomb 👁️
 #pov #history #johnsnow #truestory #reels
 
 **Poll:** It's 1854. Your neighbour hands you the water. You say...

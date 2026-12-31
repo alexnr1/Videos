@@ -24,11 +24,11 @@ The bakery with 81 loaves: https://pompeiiinpictures.com/pompeiiinpictures/R7/7%
 
 ## TikTok
 **Title:** POV: you're in Pompeii and you have 18 hours 🌋
-would you go back for the dog? 🐕 Follow: tonight you open a cursed tomb 👁️
+would you go back for the dog? 🐕 Follow: a swing that never stops going higher, tonight at 20:00 🦆
 #pov #history #pompeii #dog #fyp
 
 ## Instagram
-The bread is real. They found it still in the oven 🍞🌋 Follow: tonight you open a cursed tomb 👁️
+The bread is real. They found it still in the oven 🍞🌋 Follow: a swing that never stops going higher, tonight at 20:00 🦆
 #pov #history #pompeii #storytime #reels
 
 **Poll:** The mountain explodes. You go back for...
