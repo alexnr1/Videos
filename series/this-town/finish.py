@@ -15,12 +15,12 @@ def subs():
     S, c = [], []
     for w, a, b in W:
         c.append((w, a, b))
-        if w[-1] in '.?!' or len(' '.join(x[0] for x in c)) > 36: S.append((c[0][1], c[-1][2], ' '.join(x[0] for x in c))); c = []
+        if w[-1] in '.?!' or len(' '.join(x[0] for x in c)) > 44: S.append((c[0][1], c[-1][2], ' '.join(x[0] for x in c))); c = []
     S = [(a, min(b + .4, S[i + 1][0] if i + 1 < len(S) else END), x) for i, (a, b, x) in enumerate(S)]; f = lambda t, s: f'{int(t // 3600):02d}:{int(t // 60 % 60):02d}:{int(t % 60):02d}{s}{int(round(t % 1 * 1000)) % 1000:03d}'
     open('build/final.srt', 'w').write('\n'.join(f'{i + 1}\n{f(a, ",")} --> {f(b, ",")}\n{x}\n' for i, (a, b, x) in enumerate(S))); open('build/final.vtt', 'w').write('WEBVTT\n\n' + '\n'.join(f'{f(a, ".")} --> {f(b, ".")}\n{x}\n' for a, b, x in S))
 if __name__ == '__main__':
     if len(sys.argv) > 2: [frame(round(float(t) * FPS)).save(f'build/test_{float(t):05.2f}.png') for t in sys.argv[3:]]; sys.exit()
     miss = [i for i in range(NF) if not os.path.exists(f'build/{FD}/{i:05d}.png')]; assert not miss, ('frames missing', len(miss), miss[:5]); subs()
-    p = sp.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-i', 'build/mix.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000', '-c:v', 'libx264', '-crf', '19', '-maxrate', '11M', '-bufsize', '22M', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '224k', '-t', str(END), '-movflags', '+faststart', 'build/final.mp4'], stdin=sp.PIPE)
+    p = sp.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-i', 'build/mix.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000', '-c:v', 'libx264', '-crf', '19', '-maxrate', f'{min(11000, int(88e3 * 8 / END) - 224)}k', '-bufsize', '18M', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '224k', '-t', str(END), '-movflags', '+faststart', 'build/final.mp4'], stdin=sp.PIPE)
     with Pool(4) as P: [p.stdin.write(b) for b in P.imap(raw, range(NF), 8)]
     p.stdin.close(); p.wait(); print('done', NF)

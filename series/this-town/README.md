@@ -61,3 +61,4 @@ A funny one: the user sent a page of giant fluffy animals over tiny toy towns an
 - `render60.sh`: SPP=3 looks the same as 5 and takes half the time (about 6 s a frame, 8 hours in all on 4 cores).
 - Voices are free (Chatterbox); sound in code (`sound.py`) apart from one real meow (ElevenLabs, `build/meow.wav`).
 - The joke pays off with early facts: the bowl, the lighthouse that is off, "nobody moves a sleeping cat, that's the law".
+- Lessons from the finish: check caption spots against signs and faces (`CAPY` per shot); `finish.py` now keeps the file under 95 MB by itself; from high up a grey seam shows where sea meets sky (lake shot, painted out by hand), so give the sea a far edge the colour of the horizon next time.

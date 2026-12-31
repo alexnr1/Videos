@@ -1,7 +1,7 @@
 """In this town, nobody owns a cat. The cat owns us. Every shot is f() -> up(u, k): u = seconds into the shot, k = 0..1."""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from world import *
 TM = json.load(open(H3 + '/timing.json')); CUT = [(n, a, (TM['shots'] + [[0, TM['end']]])[i + 1][1]) for i, (n, a) in enumerate(TM['shots'])]; T0 = {n: a for n, a, _ in CUT}; LN = TM['lines']
-CAPY = dict(never=.80, law=.82, secret=.72, grandma=.78, truck=.80, stadium=.80, mayor=.80, plates=.80, box=.80, dawn=.82, leftbit=.80, end=.80, dadno=.80, nudge=.80, pick=.80, nobody=.80, rake=.80, shelf=.82, car=.80, school=.80)
+CAPY = dict(never=.565, still=.74, law=.82, secret=.72, grandma=.78, truck=.80, stadium=.80, mayor=.80, plates=.80, box=.80, dawn=.82, leftbit=.80, end=.80, dadno=.80, nudge=.80, pick=.80, nobody=.80, rake=.80, shelf=.82, car=.80, school=.80)
 V = Vector; sin, cos, pi = math.sin, math.cos, math.pi
 def shot(e0, e1, lens=(30, 30), sway=.010, a=0., b=1., e=eio):   # camera from (place, target) to (place, target)
     def f(u, k, foc=None, fs=2.4, j=(0, 0)): q = e(seg(k, a, b)); p, g = V(e0[0]).lerp(V(e1[0]), q), V(e0[1]).lerp(V(e1[1]), q); d = (g - p).length; s = V((j[0], 0, j[1])); cam(p + hh(u, sway) + s, g + hh(u, sway * d / 12, 3) + s, lerp(lens[0], lens[1], q), focus=foc, f=fs)
