@@ -29,10 +29,14 @@ she was 7. this really happened 😳
 Follow for the next one 👀
 #pov #history #truestory #scary #fyp
 
+**Pinned comment:** Could you stay silent for 3 weeks? 🤫 Follow, tomorrow at 12:00 you only have 3 words left
+
 ## Instagram
 True case, 1894: a girl in Devon who couldn't stop smiling 😬
 Follow for the next one 👀
 #pov #history #truestory #scary #reels
+
+**Pinned comment:** Could you stay silent for 3 weeks? 🤫 Follow, tomorrow at 12:00 you only have 3 words left
 
 **Poll:** One noise and it starts again. Who in your house drops the cup?
 1. Me, first day 😭

@@ -29,9 +29,13 @@ Did the curse kill anyone? https://pmc.ncbi.nlm.nih.gov/articles/PMC139048
 wait for who comes back for his ring 😭 Follow for a new one every day
 #pov #history #tutankhamun #egypt #fyp
 
+**Pinned comment:** Curse or bad luck? 👇 If you don't follow, he comes back for his ring 💍
+
 ## Instagram
 The curse was fake. What they found in his cupboard wasn't 👀 Follow for a new one every day
 #pov #history #tutankhamun #egypt #reels
+
+**Pinned comment:** Curse or bad luck? 👇 If you don't follow, he comes back for his ring 💍
 
 **Poll:** You find 18 gold treasures in your uncle's cupboard. You...
 1. Give them back 🏺

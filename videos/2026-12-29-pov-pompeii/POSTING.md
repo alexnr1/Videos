@@ -27,9 +27,13 @@ The bakery with 81 loaves: https://pompeiiinpictures.com/pompeiiinpictures/R7/7%
 would you go back for the dog? 🐕 Follow: a swing that never stops going higher, tonight at 20:00 🦆
 #pov #history #pompeii #dog #fyp
 
+**Pinned comment:** Dog or bread? Choose carefully 🐕🍞 Follow, there's a new one tonight at 20:00
+
 ## Instagram
 The bread is real. They found it still in the oven 🍞🌋 Follow: a swing that never stops going higher, tonight at 20:00 🦆
 #pov #history #pompeii #storytime #reels
+
+**Pinned comment:** Dog or bread? Choose carefully 🐕🍞 Follow, there's a new one tonight at 20:00
 
 **Poll:** The mountain explodes. You go back for...
 1. The dog 🐕

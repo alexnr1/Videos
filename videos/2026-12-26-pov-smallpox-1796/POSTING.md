@@ -29,10 +29,14 @@ you were 8. this really happened 😳
 Follow: tomorrow you can't stop smiling 😬
 #pov #history #smallpox #truestory #fyp
 
+**Pinned comment:** Would you let him do it? 💉 Follow, tonight at 20:00 one person too many turns up in town
+
 ## Instagram
 True story, 1796. Watch the start again after the end 👀💉
 Follow: tomorrow you can't stop smiling 😬
 #pov #history #smallpox #truestory #reels
+
+**Pinned comment:** Would you let him do it? 💉 Follow, tonight at 20:00 one person too many turns up in town
 
 **Poll:** It's 1796. The doctor wants to test it on you. You say...
 1. Do it 💉

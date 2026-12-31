@@ -27,9 +27,13 @@ The mouldy melon: https://en.wikipedia.org/wiki/History_of_penicillin
 they got the medicine back from WHERE 😭
 #pov #history #medicine #truestory #fyp
 
+**Pinned comment:** Would you take it first? 🐭 Follow, tonight at 20:00 every lie makes you shorter
+
 ## Instagram
 True story. The cure ran out, so they went and got it back 🚲💛
 #pov #history #truestory #medicine #reels
+
+**Pinned comment:** Would you take it first? 🐭 Follow, tonight at 20:00 every lie makes you shorter
 
 **Poll:** The medicine only worked on mice so far. You...
 1. Give it to me 💉

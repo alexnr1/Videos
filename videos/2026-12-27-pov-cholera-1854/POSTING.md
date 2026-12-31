@@ -28,9 +28,13 @@ WHO on cholera: https://www.who.int/news-room/fact-sheets/detail/cholera
 you know nothing, doctor snow 😭 Follow: tonight you open a cursed tomb 👁️
 #pov #history #johnsnow #truestory #fyp
 
+**Pinned comment:** Did you spot what started it? It's there in the first second 👀 Follow, a new one tonight at 20:00
+
 ## Instagram
 True story, 1854. What started it is on screen in the first second 👀💧 Follow: tonight you open a cursed tomb 👁️
 #pov #history #johnsnow #truestory #reels
+
+**Pinned comment:** Did you spot what started it? It's there in the first second 👀 Follow, a new one tonight at 20:00
 
 **Poll:** It's 1854. Your neighbour hands you the water. You say...
 1. Cheers 💧

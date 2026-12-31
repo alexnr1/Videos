@@ -80,6 +80,7 @@ with a one-line reminder of where the Schedule option is on YouTube, TikTok and 
 one quick line and hashtags; Instagram is mainly the poll.
 Every kit also includes an **Instagram comment poll** (question + 4 options, pinned): options that make people
 reply with their own pick or argue (e.g. "MY month got robbed") work best.
+**Pinned comment on TikTok and Instagram too, every post** (user, 31 Dec 2026): a reason to reply plus a reason to follow (what comes next, or a joke from the video), different every time, never a bare "follow for more".
 
 **Exception: explainers** (long 16:9 videos such as Black Hole and Earth, and their Shorts) go on **YouTube, and maybe Instagram, never TikTok**. Their kit is YouTube (long video and Short) plus Instagram text and poll, with no TikTok text.
 

@@ -23,9 +23,13 @@ She must never see the bottom of the bowl.
 she saw the bottom of the bowl 💀
 #inthistown #cat #animation #catsoftiktok #fyp
 
+**Pinned comment:** Follow or she sees the bottom of the bowl 🐈 Tomorrow at 20:00: a swing that never stops going higher
+
 ## Instagram
 In this town, nobody owns a cat. The cat owns us. And she must never see the bottom of the bowl.
 #inthistown #cat #animation #funny #reels
+
+**Pinned comment:** Follow or she sees the bottom of the bowl 🐈 Tomorrow at 20:00: a swing that never stops going higher
 
 **Poll:** What does she knock off the cliff first?
 1. The school 🏫

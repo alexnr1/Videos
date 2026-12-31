@@ -22,9 +22,13 @@ The extra one looks just like us. A made-up scary story.
 when did you know who it was?
 #scarystories #storytime #animation #fyp
 
+**Pinned comment:** Count the people again 👀 Follow, or you're number 42
+
 ## Instagram
 41 people. 41 numbers. 41 lanterns. Now watch it again. 😳
 #scarystories #animation #storytime #reels
+
+**Pinned comment:** Count the people again 👀 Follow, or you're number 42
 
 **Poll:** When did you know?
 1. When the dog growled 🐕

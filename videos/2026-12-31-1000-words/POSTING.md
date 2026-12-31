@@ -23,9 +23,13 @@ I'm eleven. I have three left.
 i have three left 😭
 #inthistown #storytime #animation #pov #fyp
 
+**Pinned comment:** Use your last 3 words here 👇 ("follow this page" is exactly 3 😌)
+
 ## Instagram
 In this town, you only get 1,000 words for your whole life. I have three left.
 #inthistown #story #animation #pov #reels
+
+**Pinned comment:** Use your last 3 words here 👇 ("follow this page" is exactly 3 😌)
 
 **Poll:** 1,000 words for your whole life. When do you run out?
 1. Before I'm 5 👶

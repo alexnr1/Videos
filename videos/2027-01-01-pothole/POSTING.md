@@ -23,10 +23,14 @@ From 5 cm to straight through the Earth. Tell me when you feel it in your stomac
 tell me when you feel it 😭
 #simulation #whatif #pov #car #fyp
 
+**Pinned comment:** Follow or the duck finds your car 🦆 Which one did you feel in your stomach?
+
 ## Instagram
 Potholes, but they keep getting deeper 😳
 Tell me when you feel it in your stomach 😭
 #simulation #whatif #pov #cars #reels
+
+**Pinned comment:** Follow or the duck finds your car 🦆 Which one did you feel in your stomach?
 
 **Poll:** Which one did you feel in your stomach?
 1. 10 metres 😬

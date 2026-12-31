@@ -23,9 +23,13 @@ My grandpa is the smallest man in town. I found out why.
 my grandpa is the smallest man here and I found out why 🥺
 #inthistown #storytime #animation #grandpa #fyp
 
+**Pinned comment:** Tell one lie in the comments and lose a centimeter 📏 Follow for the next town
+
 ## Instagram
 In this town, every lie makes you one centimeter shorter. My grandpa is the smallest man here.
 #inthistown #story #animation #grandpa #reels
+
+**Pinned comment:** Tell one lie in the comments and lose a centimeter 📏 Follow for the next town
 
 **Poll:** How tall would you be in this town?
 1. Same height, I never lie 😇

@@ -23,10 +23,14 @@ From 1 metre to space. And who keeps asking "higher?" 👀
 who is pushing me 😭
 #simulation #whatif #pov #swing #fyp
 
+**Pinned comment:** Who worked out who was pushing? 👀 Follow and tell us what should keep getting bigger next 🦆
+
 ## Instagram
 A swing, but it keeps going higher 😳
 When did you work out who was pushing? 👀
 #simulation #whatif #pov #swing #reels
+
+**Pinned comment:** Who worked out who was pushing? 👀 Follow and tell us what should keep getting bigger next 🦆
 
 **Poll:** When would you jump off?
 1. 10 metres, bye 👋
