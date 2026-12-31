@@ -1,0 +1,171 @@
+{
+ "slug": "lies-town",
+ "title": "In this town, every lie makes you one centimeter shorter",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "tail": 5.2,
+ "js": [
+  "font.js",
+  "../lib.js",
+  "../shots.js",
+  "../town.js",
+  "lips.js",
+  "cast.js",
+  "world.js",
+  "hud.js",
+  "story.js"
+ ],
+ "clips": [
+  {
+   "id": "a1",
+   "gap": 0.15,
+   "text": "In this town, every lie makes you one centimeter shorter."
+  },
+  {
+   "id": "b1",
+   "gap": 0.45,
+   "text": "The mayor needs a ladder to get into bed."
+  },
+  {
+   "id": "b2",
+   "gap": 0.3,
+   "text": "The man who sells used cars lives in a teacup."
+  },
+  {
+   "id": "b3",
+   "gap": 0.35,
+   "text": "And nobody ever likes your haircut."
+  },
+  {
+   "id": "c1",
+   "gap": 0.7,
+   "text": "My grandpa is the smallest man in town."
+  },
+  {
+   "id": "c2",
+   "gap": 0.45,
+   "text": "The kids at school say he must be the biggest liar who ever lived."
+  },
+  {
+   "id": "c3",
+   "gap": 0.45,
+   "text": "I asked him what he lied about."
+  },
+  {
+   "id": "c4",
+   "gap": 0.55,
+   "text": "Eat your toast."
+  },
+  {
+   "id": "c5",
+   "gap": 0.75,
+   "text": "So I stopped carrying him on my shoulder. I put him in my pocket."
+  },
+  {
+   "id": "d1",
+   "gap": 0.8,
+   "text": "The best day was Sunday. On Sunday, I got a letter from my mom."
+  },
+  {
+   "id": "d2",
+   "gap": 0.35,
+   "text": "She's on a ship, very far away. She always ends it the same way."
+  },
+  {
+   "id": "d3",
+   "gap": 0.4,
+   "text": "Home soon, little bear."
+  },
+  {
+   "id": "d4",
+   "gap": 0.9,
+   "text": "And every Monday, Grandpa was a little harder to find."
+  },
+  {
+   "id": "e1",
+   "gap": 0.95,
+   "text": "Then one Sunday, there was no letter."
+  },
+  {
+   "id": "e2",
+   "gap": 0.7,
+   "text": "I went to ask Grandpa."
+  },
+  {
+   "id": "e3",
+   "gap": 0.6,
+   "text": "He was asleep on his desk. Next to a pen that was taller than he was."
+  },
+  {
+   "id": "e4",
+   "gap": 1.0,
+   "text": "Home soon, little..."
+  },
+  {
+   "id": "f1",
+   "gap": 2.2,
+   "text": "A hundred and sixty-one letters."
+  },
+  {
+   "id": "f2",
+   "gap": 1.1,
+   "text": "A hundred and sixty-one centimeters."
+  },
+  {
+   "id": "g1",
+   "gap": 2.2,
+   "text": "On Monday, I didn't put him in my pocket. I held him up, as high as I could."
+  },
+  {
+   "id": "g2",
+   "gap": 0.7,
+   "text": "This is my grandpa. He's the biggest man in this town."
+  },
+  {
+   "id": "g3",
+   "gap": 0.8,
+   "text": "Everybody looked at my feet."
+  },
+  {
+   "id": "g4",
+   "gap": 2.4,
+   "text": "I didn't shrink."
+  }
+ ],
+ "who": {
+  "a1": "N",
+  "b1": "N",
+  "b2": "N",
+  "b3": "N",
+  "c1": "N",
+  "c2": "N",
+  "c3": "N",
+  "c4": "G",
+  "c5": "N",
+  "d1": "N",
+  "d2": "N",
+  "d3": "N",
+  "d4": "N",
+  "e1": "N",
+  "e2": "N",
+  "e3": "N",
+  "e4": "N",
+  "f1": "N",
+  "f2": "N",
+  "g1": "N",
+  "g2": "N",
+  "g3": "N",
+  "g4": "N"
+ },
+ "key": [],
+ "silence_ok": [],
+ "whisper_ok": [
+  "Mom",
+  "mom",
+  "161",
+  "a"
+ ]
+}
