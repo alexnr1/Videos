@@ -92,3 +92,10 @@ Watched frame by frame. **Craft only: never use their rules, towns, animals, obj
 - A clue the viewer saw but didn't understand explains everything at 0:55. The hero says sorry in one short line. A "flaw" from the start does something lovely in the last picture. The last picture has no words.
 
 **What ours were missing:** faces big enough to act, eyes with life, texture on every surface, the giant-to-tiny camera, a story that pays off its own jokes. **Every town video now has to have all five.**
+
+## R. "Old games made real" (two recordings sent 31 Dec 2026, 80.2M and 19.3M views on Instagram, 44 to 46 s, AI video)
+- One long take in first person, no cuts. Your hands and voice; the characters never speak, they only react.
+- 80.2M: starts with "Whoa, whoa, whoa, hey, don't", a puzzle you solve with your own hand, then the talk turns to playing on one keyboard with your brother, who moved away. Last line: you should call him. Description tells people to send it to the one they played with.
+- 19.3M: a doll shrinks back from your empty hands, thinks you came to hurt it, and you put a plaster on it and say sorry.
+- Small white captions, one word at a time. Natural sound, quiet voice, slow camera.
+- Why it works: danger in second one, one small kind act, then it is about a real person in your life. We use that recipe with our own characters, places and words: `series/forgotten-toys/`.

@@ -1,0 +1,19 @@
+# Forgotten toys (AI video test, started 1 Jan 2027)
+
+The user wants to test the "old games made real" look (reference R in `references/README.md`: 80.2M and 19.3M views on Instagram).
+Clips come from **CapCut / Dreamina, Seedance 2.6** on the user's phone (offer Pro + Basic, £2.19 for one month, renews at £30.99: cancel at once).
+We write the story and every prompt, check the pictures and clips, and add voice, sound, music and captions here for free.
+
+- **Own characters only.** No real game or toy characters, names or logos, no red-sunset signature look, none of the reference's lines.
+- **Looks real, so the AI label is Yes on every app.**
+- Credits: Dreamina lists 37 a second at 720p for 2.6, 14 for 2.6 Flash, Basic 1,575 a month (about 42 s). What CapCut charges is not confirmed: check the number before every generation.
+- Order: 2 pictures (character, first frame) -> check -> clips one at a time, each starting from the last frame of the one before (send the clip here, take the frame with ffmpeg) -> edit.
+
+## The recipe (from the reference)
+1. One take, no cuts, 44 to 46 s. First person, your hands.
+2. **You talk, the character never does.** It only reacts. So no lip sync: the voice is recorded separately.
+3. First second is already trouble: "whoa, hey, don't".
+4. One small problem that your hand solves.
+5. Halfway the talk turns from the toy to a real person in your life. That is what people share.
+6. Quiet last line, no music swell, no goodbye. Description tells you who to send it to.
+7. One small white word at a time.
