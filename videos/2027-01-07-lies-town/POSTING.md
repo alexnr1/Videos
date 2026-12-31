@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `lies-town-cover.png`
 
-**Schedule:** Thu 7 Jan 2027, 20:00 UK.
+**Schedule:** Sun 3 Jan, 20:00 UK.
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube

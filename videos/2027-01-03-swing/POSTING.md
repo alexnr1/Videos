@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `swing-cover.png`
 
-**Schedule:** Sun 3 Jan, 20:00 UK ("You can't stop smiling" moves to Wed 6 Jan 20:00).
+**Schedule:** Sat 2 Jan, 20:00 UK.
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube

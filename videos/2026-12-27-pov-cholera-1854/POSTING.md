@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pov-cholera-1854-cover.png`
 
-**Schedule:** Thu 31 Dec, 12:00 UK.
+**Schedule:** Mon 4 Jan, 12:00 UK.
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube

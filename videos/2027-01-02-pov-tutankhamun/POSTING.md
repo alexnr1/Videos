@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pov-tutankhamun-1922-cover.png`
 
-**Schedule:** Tue 5 Jan, 20:00 UK (the cat town took Fri 1 Jan).
+**Schedule:** Mon 4 Jan, 20:00 UK.
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube

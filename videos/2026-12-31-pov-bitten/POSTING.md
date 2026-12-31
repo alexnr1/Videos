@@ -22,11 +22,11 @@ You have until midnight. Watch it twice: the clues are there from the first seco
 
 ## TikTok
 **Title:** POV: you got bitten on New Year's Eve 🧟
-watch it again, the clues were there the WHOLE time 😭 Follow: tomorrow it's Pompeii 🌋
+watch it again, the clues were there the WHOLE time 😭 Follow: potholes tomorrow at 12:00 🦆
 #pov #zombie #newyearseve #plottwist #fyp
 
 ## Instagram
-Watch it twice. The clues were there from the start 🎆 Follow: tomorrow it's Pompeii 🌋
+Watch it twice. The clues were there from the start 🎆 Follow: potholes tomorrow at 12:00 🦆
 #pov #zombie #newyearseve #plottwist #reels
 
 **Poll:** When did you work it out?

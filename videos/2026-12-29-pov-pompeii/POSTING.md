@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pov-pompeii-79-cover.png`
 
-**Schedule:** Fri 1 Jan, 20:00 UK (swapped with the potholes, which go at 12:00).
+**Schedule:** Sat 2 Jan, 12:00 UK.
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube

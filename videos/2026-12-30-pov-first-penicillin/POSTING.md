@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pov-first-penicillin-1941-cover.png`
 
-**Schedule:** Sat 2 Jan, 12:00 UK.
+**Schedule:** Sun 3 Jan, 12:00 UK.
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube
