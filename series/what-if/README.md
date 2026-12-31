@@ -18,7 +18,7 @@ the car, town, people, jokes, ending and sound are always our own (no mascot, na
 - One person in every scene (the bump worker with the sign) and a last joke: after 300 m, a 5 cm bump sends you into the sea, where he holds up SLOW DOWN.
 - Two depth passes (world, then cabin) stop far roads from flickering.
 
-**Numbers (31 Dec, posted 12:00):** 171K on Instagram and 86.5K on TikTok after about four hours (18K and 2K+ in the first two), where the last six videos had stayed under 500. Comments are about the car's suspension and the duck: he is the mascot of this series, give him a small gag every time.
+**Numbers (31 Dec, posted 12:00):** 376K on Instagram and 125.5K on TikTok by 18:41 (18K and 2K+ in the first two hours, 171K and 86.5K after four), where the last six videos had stayed under 500. Comments are about the car's suspension and the duck: he is the mascot of this series, give him a small gag every time.
 
 ## Ep 2: potholes (`ep2-pothole/`, kit `videos/2027-01-01-pothole/`)
 - Goal from the user: people should feel it in their stomach. So: a silent pause at the edge, then real free fall (wind from nothing to a roar, a low note that slides down with you, everything loose floats).
