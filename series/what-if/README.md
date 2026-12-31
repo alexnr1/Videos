@@ -18,7 +18,7 @@ the car, town, people, jokes, ending and sound are always our own (no mascot, na
 - One person in every scene (the bump worker with the sign) and a last joke: after 300 m, a 5 cm bump sends you into the sea, where he holds up SLOW DOWN.
 - Two depth passes (world, then cabin) stop far roads from flickering.
 
-**Numbers (31 Dec, posted 12:00):** in under two hours 18K on Instagram and 2K+ on TikTok, where the last six videos had stayed under 500. Comments are about the car's suspension and the duck: he is the mascot of this series, give him a small gag every time.
+**Numbers (31 Dec, posted 12:00):** 171K on Instagram and 86.5K on TikTok after about four hours (18K and 2K+ in the first two), where the last six videos had stayed under 500. Comments are about the car's suspension and the duck: he is the mascot of this series, give him a small gag every time.
 
 ## Ep 2: potholes (`ep2-pothole/`, kit `videos/2027-01-01-pothole/`)
 - Goal from the user: people should feel it in their stomach. So: a silent pause at the edge, then real free fall (wind from nothing to a roar, a low note that slides down with you, everything loose floats).
@@ -29,6 +29,8 @@ the car, town, people, jokes, ending and sound are always our own (no mascot, na
 - At the front the body leans less than the rope (`rb` in `film.js`), or the horizon hides behind your legs. At the top of the back swing the view widens, that is the stomach feeling.
 - A mystery runs through it: a voice asks "Higher?" every time, her shadow is there in frame one, and the last seconds show who it is. Do this again: a question at the start that only the end answers.
 - `shots.sh <ep> <name> t1 t2 ...` = build + stills in 3 browsers + sheet; `proxy.sh <ep> from to step <name>` = movement check; `vocheck.py` = word check of the voice.
+- **Two faults only the finished film showed:** flat ground layers blinked (polygonOffset is not reliable here), and the zoom snapped when it followed the speed. Fix, copy it: `PAINT()` / `PAINTM()` paint the ground layers in a fixed order (renderOrder, no polygonOffset), and `FVS` smooths the zoom over the whole film.
+- `blink.py <mp4> 60` finds blinks, jumps and repeated frames. Run it on every segment before sending; clouds, cuts and titles are fine, look at anything else.
 
 ## Next ideas
 A slide that gets longer, a lift that never stops going down, a trampoline that doubles every bounce, a wave that doubles. Change the place, the joke and the ending each time.
