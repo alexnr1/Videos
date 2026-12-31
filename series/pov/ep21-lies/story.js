@@ -15,7 +15,7 @@ const popr = (t, T) => { const k = clamp((t - T) / .16); return t < T ? 0 : sin(
 
 // the photo: a real picture of the day, taken by the same camera. It hangs in the kitchen and the hall, and comes back full size at the end
 const photoScene = (t, k = 0) => { LT.qua(); sunBox(9); eye(t, [.12, lerp(1.7, 1.75, k), lerp(4.55, 3.9, k)], [0, lerp(1.32, 1.42, k), 0], 44, { sway: .4 }); focus(0, 0, 0); atq(GPA, { yaw: -6, still: 1, L: [-.34, 1.3, .22], R: [.34, 1.3, .22], cL: .8, cR: .8, hp: -4, face: { sq: 1, m: 'smile' } }); atq(KID, { s: .78, y: 1.12, z: -.17, yaw: -6, still: 1, dn: .02, feet: [[-.34, .2, .42, .4], [.34, .2, .42, .4]], L: [-.62, 1.0, .1], R: [.62, 1.02, .1], hr: 7, face: { sq: 1, m: 'grin', op: .8 } }); render3(t); };
-const snapPhoto = () => { Object.values(WD).forEach(g => { g.visible = false; }); Object.values(SKY).forEach(g => { g.visible = false; }); photoScene(0, .5); const cv = C.canvas; onC(PHOTO.image.getContext('2d'), () => { C.drawImage(cv, 0, 210, 1080, 1350, 0, 0, 640, 800); C.fillStyle = 'rgba(220,160,80,.16)'; C.fillRect(0, 0, 640, 800); }); PHOTO.needsUpdate = true; };
+const snapPhoto = () => { Object.values(WD).forEach(g => { g.visible = false; }); Object.values(SKY).forEach(g => { g.visible = false; }); PEOPLE.forEach(P => { P.g.visible = false; }); THINGS.forEach(g => { g.visible = false; }); photoScene(0, .5); const cv = C.canvas; onC(PHOTO.image.getContext('2d'), () => { C.drawImage(cv, 0, 210, 1080, 1350, 0, 0, 640, 800); C.fillStyle = 'rgba(220,160,80,.16)'; C.fillRect(0, 0, 640, 800); }); PHOTO.needsUpdate = true; };
 
 // 1. HOOK: he talks, he shrinks. The ruler next to him says how much
 const POPT = [...Array(12)].map((_, i) => .2 + 1.32 * ((i + .4) / 12) ** .85);
