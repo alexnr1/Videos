@@ -24,5 +24,11 @@ the car, town, people, jokes, ending and sound are always our own (no mascot, na
 - Goal from the user: people should feel it in their stomach. So: a silent pause at the edge, then real free fall (wind from nothing to a roar, a low note that slides down with you, everything loose floats).
 - The film is split up: `path.js` (ride and timing, test with `phys2.mjs`), `street.js` (town with holes cut in it), `under.js` (rock layers, caves, the other side of the world), `../car.js` (the shared car cabin; use it again), `film.js`. `episode.json` `parts` lists the extra files.
 
+## Ep 3: a swing that gets higher (`ep3-swing/`, kit `videos/2027-01-03-swing/`)
+- `path.js`: every pass is a pendulum arc and the rope gets longer on the way back (`node phys3.mjs ep3-swing 1` prints it). `town.js`: town, park, playground, city centre, harbour. `air.js`: balloon, plane, ray-traced planet (1 km to deep space), astronaut, and `duckG` (any size of our duck; `big` = mum). `cues.py`: voice times tied to the path.
+- At the front the body leans less than the rope (`rb` in `film.js`), or the horizon hides behind your legs. At the top of the back swing the view widens, that is the stomach feeling.
+- A mystery runs through it: a voice asks "Higher?" every time, her shadow is there in frame one, and the last seconds show who it is. Do this again: a question at the start that only the end answers.
+- `shots.sh <ep> <name> t1 t2 ...` = build + stills in 3 browsers + sheet; `proxy.sh <ep> from to step <name>` = movement check; `vocheck.py` = word check of the voice.
+
 ## Next ideas
-A slide that gets longer, a swing that gets higher, a lift that never stops going down, a trampoline that doubles every bounce, a wave that doubles. Change the place, the joke and the ending each time.
+A slide that gets longer, a lift that never stops going down, a trampoline that doubles every bounce, a wave that doubles. Change the place, the joke and the ending each time.

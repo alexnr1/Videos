@@ -166,7 +166,7 @@ User's notes after ep 1: more build-up before it happens, more first-person mome
 **What if** (`series/what-if/`, new 30 Dec 2026, on test): first-person simulations where one silly thing keeps getting bigger (reference N). Fast three.js, real car physics, 60 fps, for Now It's You. Read its README first.
 Popular scenarios are fine (user: "there is no copying ... its gotta be a good one"); car, town, jokes and ending are always ours. AI label: YouTube No, TikTok No, Instagram Yes (AI voice).
 
-**What if works** (31 Dec 2026): the speed bumps got 41.2K on TikTok in under three hours and 18K on Instagram in under two, while the TikToks around it sit at 229-349. Keep going with it, one every few days, never two in a row; the duck in the red helmet is its mascot. User: people must "feel it" in their stomach.
+**What if works** (31 Dec 2026): the speed bumps got 171K on Instagram and 86.5K on TikTok in about four hours, while the TikToks around it sit at 229-351. Keep going with it, one every few days, never two in a row; the duck in the red helmet is its mascot. User: people must "feel it" in their stomach.
 
 **Blocks** (`series/blocks/`, new 27 Dec 2026, on test): our own block-world physics videos ("Which mob survives?") for their **own accounts, "Last Mob Alive"** (`channel/last-mob-alive/PROFILES.md`, user 27 Dec), never on Now It's You. Read its README first.
 Own textures, mobs and names only, never the Minecraft name or logo as if official; every mob gets a different ending; renders in about 5 minutes. AI label: YouTube No, TikTok No, Instagram Yes.

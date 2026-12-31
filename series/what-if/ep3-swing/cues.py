@@ -1,0 +1,4 @@
+"""the voice cues, tied to the swing's own events -> vo.json"""
+import json; I = json.load(open('build/info.json')); q = I['LV']; E = I['EV']; b = [x['back'] for x in q]; F = [x['front'] for x in q]
+V = [('a1', .25, 1), ('h1', b[1] - .05, .95), ('a2', b[1] + .50, 1), ('h1', b[2] - .03, .95), ('a3', F[2] + .02, 1), ('h5', b[3] - .02, .95), ('a4', I['TSHOE'] + .16, 1.1), ('h4', b[4] - .02, .95), ('m1', F[4] + .85, .9), ('a5', F[4] + 1.92, .95), ('h1', b[5], 1), ('a6', q[5]['drop'] + .12, 1.15), ('a7', F[5] + .28, 1), ('h4', b[6], 1), ('a8', F[6] + .55, 1), ('h2', b[7], 1), ('a9', q[7]['drop'] - .08, 1.15), ('a10', F[7] + 1.35, .85), ('a11', F[7] + 3.85, .85), ('a12', q[7]['ret'] + .12, 1.05), ('a13', E['land'] + .10, .95), ('a14', E['land'] + 1.86, 1), ('h1', E['ask'], 1.2), ('a15', E['push'] - .02, 1.3)]
+json.dump([[a, round(t, 2), g] for a, t, g in V], open('vo.json', 'w')); print(I['END'], V[-6:])
