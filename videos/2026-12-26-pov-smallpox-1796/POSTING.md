@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `pov-smallpox-1796-cover.png`
 
-**Schedule:** Sat 2 Jan, 20:00 UK.
+**Schedule:** Tue 5 Jan, 12:00 UK.
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube

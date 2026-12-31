@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `cat-town-cover.png`
 
-**Schedule:** Fri 1 Jan, 20:00 UK (Tutankhamun moves to Tue 5 Jan, 20:00).
+**Schedule:** Sat 2 Jan, 20:00 UK (the potholes take Fri 1 Jan 20:00).
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube
