@@ -7,7 +7,7 @@ We write the story and every prompt, check the pictures and clips, and add voice
 - **Things everybody already knows** (user, 1 Jan 2027: "we have to use the good ones"), but only ones that aren't one company's character: the train-track running game seen in first person (ep 1), the snake game (ep 2), the pocket pet (ep 3), minesweeper. Our own design, place and story; no brand names or logos.
 - No red-sunset signature look and none of the reference's lines (Instagram is testing a tool that spots copied words in AI remakes).
 - **Looks real, so the AI label is Yes on every app.**
-- Credits: Dreamina lists 37 a second at 720p for 2.6, 14 for 2.6 Flash, Basic 1,575 a month (about 42 s). What CapCut charges is not confirmed: check the number before every generation.
+- Credits: Dreamina lists 37 a second at 720p for 2.6, 14 for 2.6 Flash, Basic 1,575 a month (about 42 s). **CapCut really charges 144 for a 10 s clip at 720p (14.4 a second) and 0 for pictures** (1 Jan 2027), so 1,200 credits is 8 clips.
 - Order: 2 pictures (character, first frame) -> check -> clips one at a time, each starting from the last frame of the one before (send the clip here, take the frame with ffmpeg) -> edit.
 
 - **Characters look like game characters (big head, chunky, bright), the world and your hands look real.** A realistic character is not recognised.
