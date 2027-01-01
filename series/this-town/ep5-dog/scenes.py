@@ -1,7 +1,7 @@
 """In this town, we live on a dog. Every shot is f() -> up(u, k): u = seconds into the shot, k = 0..1. Camera places are metres from the dog's feet (rig(None)), or in the town / ear / tail group."""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from place import *; import re as _re
 TM = json.load(open(HD + '/timing.json')); CUT = [(n, a, (TM['shots'] + [[0, TM['end']]])[i + 1][1]) for i, (n, a) in enumerate(TM['shots'])]; T0 = {n: a for n, a, _ in CUT}; LN = TM['lines']
-CAPY = dict(hook=.80, end=.80)
+CAPY = dict(hook=0.78, street=0.78, wide=0.78, nowhere=0.78, hold=0.78, shake=0.78, shaket=0.78, scratch=0.78, land=0.78, sign=0.78, never=0.78, rule=0.84, terry=0.78, rent=0.78, ear=0.70, night=0.82, words=0.78, whisper=0.83, laugh=0.78, answer=0.82, why=0.78, promised=0.82, dark=0.82, chair=0.78, nobody=0.82, paw=0.78, still=0.78, lay=0.78, cold=0.78, bells=0.84, shout=0.78, push=0.78, climb=0.78, table=0.78, under=0.78, flip=0.78, tag=0.84, reads=0.84, alone=0.78, lost=0.78, lamp=0.78, said=0.82, eye=0.78, rise=0.78, step=0.78, ran=0.78, hills=0.78, sea=0.78, all=0.78, far=0.78, house=0.78, porch=0.86, lady=0.78, sip=0.78, twitch=0.78, wagt=0.78, wag=0.78, hug=0.78, end=0.78)
 _s = open(HD + '/../ep3-cat/scenes.py').read(); [exec(_re.search(r'^def ' + f + r'\(.*?(?=^def |^class |^[a-z_]+ = )', _s, _re.M | _re.S)[0], globals()) for f in ('quake', 'mouths', 'room')]
 def rig(P, par, K, sway=.0025, e=eio):   # camera through keys (k, place, target, lens) in a group's own metres; par 'root' follows the dog's feet, None = the world
     def f(u, k, j=(0, 0), foc=None, fs=2.8):
@@ -32,7 +32,7 @@ def wide():
     def up(u, k): P.go(u, 1.7, .55); P.d.mouth(.3); c(u, k)
     return up
 def nowhere():
-    P = Place(); c = rig(P, P.tn, ((0, (.9, -25.5, 3.0), (.35, -16, 3.5), 27), (1, (.7, -24.3, 3.0), (.3, -16, 3.45), 27))); m = actor(MAYOR, 'flat', 1.9, P.tn); m.at(-1.5, -17.6, GZ, .15); e = empty((1.9, -16.4, GZ), P.tn); hold(cyl(.13, 5.4, '#9a6234' and T('#9a6234', rough=.7), (0, 0, 2.7)), e)
+    P = Place(); c = rig(P, P.tn, ((0, (.6, -26.3, 3.0), (.3, -16, 3.4), 26), (1, (.5, -25.0, 3.0), (.3, -16, 3.35), 26))); m = actor(MAYOR, 'flat', 1.9, P.tn); m.at(-1.1, -17.6, GZ, .15); e = empty((1.75, -16.0, GZ), P.tn); hold(point((-1, -24, 6.5), 2600, '#fff0d8', 1.5), P.tn); hold(cyl(.13, 5.4, '#9a6234' and T('#9a6234', rough=.7), (0, 0, 2.7)), e)
     for i, (t, a, z, col) in enumerate((('SOMEWHERE', .10, 4.9, '#ffd23c'), ('ELSEWHERE', -.14, 3.95, '#7ad0f0'), ('NOT SURE', .06, 3.0, '#ff9ab0'))): q = empty((0, -.16, z), e); q.rotation_euler = (0, a, .18 * (-1) ** i); hold(B_((3.0, .14, .78), col, (0, 0, 0), .08), q); hold(word(t, .46, '#2a1a10', (0, -.10, -.0), deep=.01), q)
     mp = empty(); hold(B_((.62, .02, .44), '#fff6df', (0, 0, 0), .02), mp); hold(curve([(-.22, -.016, -.1), (-.1, -.016, .1), (.05, -.016, -.05), (.2, -.016, .12)], .012, T('#e23b3b'), mp), mp); hold(word('?', .2, '#2f6fd6', (.18, -.02, -.1), deep=.002), mp); mp.parent = m.body; mp.location = (0, -.40, .30); mp.rotation_euler = (-.5, 0, 0)
     def up(u, k): P.go(u, 1.7, .8); h = .35 * sin(u * 3.4); m.pose(arm=((.95, -.10), (.95, -.10)), fore=((.55, -.2), (.55, -.2)), head=(.28 if u < .75 else -.05, .25 * ss(u, .8, 1.), h * (u < .75))); mp.rotation_euler = (-.5, pi * ss(u, .25, .6), 0); act(m, u); c(u, k)
@@ -222,7 +222,7 @@ def under():
     return up
 def tagroom(): y, t, leg, hg = kitchen('grey'); [vis(q, False) for q in list(leg) + list(hg.children_recursive)]; area((-3, -6, 5), (0, 0, 2.5), 3, 420, '#ffe2a8'); return y, t
 def flip():
-    y, t = tagroom(); K = actor(KID, 'flat', 1.9); c = rig(None, None, ((0, (.6, -9.4, 3.7), (0, .8, 2.9), 27), (1, (.3, -8.4, 3.3), (0, .8, 3.0), 27))); D = puffs(12, (0, .9, .2), 3.6, .30, '#f6e6c8', up=.8)
+    y, t = tagroom(); K = actor(KID, 'flat', 1.9); c = rig(None, None, ((0, (.6, -9.4, 3.7), (0, .8, 2.9), 27), (1, (.3, -8.4, 3.3), (0, .8, 3.0), 27))); D = puffs(12, (0, .9, .2), 3.0, .10, '#f6e6c8', up=.5)
     def up(u, k): q = 1.02 * seg(u, .12, .55) ** 2 - .02 * math.exp(-max(0, u - .55) * 6) * (u > .55); a = -pi / 2 * min(1.02, q); t.location = (0, 1.1 + .6 * q, lerp(2.0, 2.75, q)); t.rotation_euler = (a * -1 * -1, 0, 0); K.at(-3.3, .2, .02, .9); K.pose(arm=((1.7 + .8 * q, .1), (1.7 + .8 * q, .1)), leg=(-.3, .3), body=(.15 * (1 - q), 0, 0), head=(-.1, 0, .2)); act(K, u, .3); D(u - .55); c(u, k, quake(u, .55, .07, .15))
     return up
 def tag():
