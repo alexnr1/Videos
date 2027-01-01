@@ -4,7 +4,7 @@ The user wants to test the "old games made real" look (reference R in `reference
 Clips come from **CapCut / Dreamina, Seedance 2.6** on the user's phone (offer Pro + Basic, £2.19 for one month, renews at £30.99: cancel at once).
 We write the story and every prompt, check the pictures and clips, and add voice, sound, music and captions here for free.
 
-- **Things everybody already knows** (user, 1 Jan 2027: "we have to use the good ones"), but only ones that aren't one company's character: the snake game (ep 1), minesweeper, a stick man from a school book, the pocket pet (ep 2). Our own design, place and story; no brand names or logos.
+- **Things everybody already knows** (user, 1 Jan 2027: "we have to use the good ones"), but only ones that aren't one company's character: the train-track running game seen in first person (ep 1), the snake game (ep 2), the pocket pet (ep 3), minesweeper. Our own design, place and story; no brand names or logos.
 - No red-sunset signature look and none of the reference's lines (Instagram is testing a tool that spots copied words in AI remakes).
 - **Looks real, so the AI label is Yes on every app.**
 - Credits: Dreamina lists 37 a second at 720p for 2.6, 14 for 2.6 Flash, Basic 1,575 a month (about 42 s). What CapCut charges is not confirmed: check the number before every generation.

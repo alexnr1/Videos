@@ -181,7 +181,7 @@ We pick the stories. Only footage marked public domain on its source page; never
 **The town standard (user, 30 Dec 2026: "this is what we have to get from now on"):** read `references/README.md` section Q before any town video, and build it with the ink-toy people kit `series/pov/town.js` (first one: `series/pov/ep20-shadows/`).
 **Frame rate** (user, 28 Dec 2026): toy 3D and block videos are 60 fps; drawn POVs 30; realistic ones 24 to 30.
 
-**Forgotten toys** (`series/forgotten-toys/`, 1 Jan 2027, one test): AI video clips the user makes on their phone (CapCut, Seedance 2.6) from our prompts; we add voice, sound and captions. This is the one exception to "no AI video", at the user's own wish. Things everybody knows (the snake game first), but no company's character, AI label Yes on every app. Read its README first.
+**Forgotten toys** (`series/forgotten-toys/`, 1 Jan 2027, one test): AI video clips the user makes on their phone (CapCut, Seedance 2.6) from our prompts; we add voice, sound and captions. This is the one exception to "no AI video", at the user's own wish. Games everybody knows (the train-track runner first), but no company's character, AI label Yes on every app. Read its README first.
 
 **Style is a free choice** (user, 28 Dec 2026): "Doesn't have to be ours ... use the best style/format": use whatever format performs best for the idea, not only our own looks. Never copy another creator's shots, characters or story.
 

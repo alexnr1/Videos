@@ -1,4 +1,4 @@
-# Ep 1: The snake from your old phone (30 s, one take, three 10 s clips)
+# Ep 2: The snake from your old phone (30 s, one take, three 10 s clips)
 
 User, 1 Jan 2027: "we have to use the good ones" (characters everybody already knows). Everybody knows the snake game, and it is a kind of game many companies have made since the 1970s, not one company's character. No phone brand, no brand name, our own snake design and place.
 
