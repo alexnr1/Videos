@@ -269,7 +269,7 @@ def runshot(K, sea=False, ph=0., T_=.62, moonp=MOON, par='root', cam_=None):
         return up
     return f
 ran = runshot(((0, (-150, -560, 74), (0, -90, 128), 28), (1, (-120, -500, 64), (0, -90, 132), 28)))
-hills = runshot(((0, (560, -250, 92), (0, -60, 118), 26), (1, (540, -230, 96), (0, -60, 120), 26)), ph=.3)
+hills = runshot(((0, (-620, -330, 88), (0, -20, 112), 27), (1, (-590, -350, 92), (0, -20, 114), 27)), ph=.3)
 sea = runshot(((0, (-300, -520, 76), (0, -70, 118), 26), (1, (-270, -480, 74), (0, -70, 120), 26)), True, .15)
 def all_():
     P = Place('night', moonp=(900, 5200, 1500), lit=True, gp=False); D, L = rope_line(P); K = D[0]; flatcap(K); hold(point((0, -8, 6), 800, '#ffcf98', 1.), P.tn); c = rig(P, P.tn, ((0, (-.2, -10.4, 2.6), (-2.3, -1, 2.9), 26), (1, (-.3, -9.0, 2.6), (-2.4, -1, 2.9), 26))); hats = [put(m_cap(), 0, 0, 0, 0, 1.8, P.tn) for _ in range(4)]; cr = Folk(P.tn, np.c_[RG(3).uniform(-2.2, 2.2, 34), RG(4).uniform(5, 40, 34), np.full(34, GZ)], 0, 1.7, ('cheer',), 'loud', hop=.5, sp=17); F = Fluff((0, 0, 4), (9, 16, 6), 120, .10, 3, (0, 22, .5), '#ffe9a0')
