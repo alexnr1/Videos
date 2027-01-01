@@ -21,3 +21,4 @@ We write the story and every prompt, check the pictures and clips, and add voice
 6. Quiet last line, no music swell, no goodbye. Description tells you who to send it to.
 7. One small white word at a time.
 8. **A soft, slow song plays quietly under the voice in both references** (checked in the sound, 1 Jan 2027). The user wants the popular one: deliver our video without music and let the user add that sound inside each app when posting (original sound loud, song around 15 to 20%), so it's licensed there and sits on that sound's page. Never mix the song into our file.
+   **The song (user found it on Instagram, 1 Jan 2027): search `emptiness 7 weeks & 3 days`** (the slow "liminal" version). The saved Instagram clip of it is only 15 s, so pick the full song, or repeat it. Same song for every episode.
