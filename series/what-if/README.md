@@ -38,3 +38,5 @@ A slide that gets longer, a lift that never stops going down, a trampoline that 
 **Numbers, 1 Jan 2027, 10:16 (22 h after posting):** speed bumps 903K Instagram, 204.1K TikTok, 13K YouTube (our Shorts there usually stop around 1K; 256 subscribers). Followers only went 356 to 441 on Instagram and 3,123 to 3,164 on TikTok since 18:41 the day before, so the profile and pinned comment matter. Bitten (posted about 21:00): 4,521 TikTok, 6,467 Instagram, while the operation, giant and shadow towns sit at 265 to 327 on TikTok.
 
 **1 Jan, 13:26:** speed bumps hit 1M on Instagram (463 followers, new bio is live). Potholes, posted 12:00: 1,716 on Instagram after about 1 h 25, and 94 likes and 8 comments on TikTok by 13:30.
+
+**1 Jan, 19:18:** potholes after 7 h: 62.8K TikTok, 9,583 Instagram. Speed bumps: 254K TikTok, 1.1M Instagram. Bitten 4,815 / 7,190. Followers 3,201 TikTok, 499 Instagram. So the format works twice on TikTok; the towns and the operation still sit at 289 to 360 there.
