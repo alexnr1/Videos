@@ -10,6 +10,8 @@ We write the story and every prompt, check the pictures and clips, and add voice
 - Credits: Dreamina lists 37 a second at 720p for 2.6, 14 for 2.6 Flash, Basic 1,575 a month (about 42 s). What CapCut charges is not confirmed: check the number before every generation.
 - Order: 2 pictures (character, first frame) -> check -> clips one at a time, each starting from the last frame of the one before (send the clip here, take the frame with ffmpeg) -> edit.
 
+- **Characters look like game characters (big head, chunky, bright), the world and your hands look real.** A realistic character is not recognised.
+
 ## The recipe (from the reference)
 1. One take, no cuts, 44 to 46 s. First person, your hands.
 2. **You talk, the character never does.** It only reacts. So no lip sync: the voice is recorded separately.
