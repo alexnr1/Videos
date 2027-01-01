@@ -6,7 +6,7 @@
 **YouTube "made for kids":** No.
 **Cover:** `cat-town-cover.png`
 
-**Schedule:** Fri 1 Jan, 20:00 UK.
+**Schedule:** Wed 6 Jan, 12:00 UK (moved from Fri 1 Jan: the train guard goes there).
 Where: YouTube Studio > Visibility > Schedule. TikTok (web upload) > Schedule video. Instagram > Advanced settings > Schedule.
 
 ## YouTube
@@ -23,13 +23,13 @@ She must never see the bottom of the bowl.
 she saw the bottom of the bowl 💀
 #inthistown #cat #animation #catsoftiktok #fyp
 
-**Pinned comment:** Follow or she sees the bottom of the bowl 🐈 Tomorrow at 20:00: a swing that never stops going higher
+**Pinned comment:** Follow or she sees the bottom of the bowl 🐈 Tonight at 20:00: you can't stop smiling
 
 ## Instagram
 In this town, nobody owns a cat. The cat owns us. And she must never see the bottom of the bowl.
 #inthistown #cat #animation #funny #reels
 
-**Pinned comment:** Follow or she sees the bottom of the bowl 🐈 Tomorrow at 20:00: a swing that never stops going higher
+**Pinned comment:** Follow or she sees the bottom of the bowl 🐈 Tonight at 20:00: you can't stop smiling
 
 **Poll:** What does she knock off the cliff first?
 1. The school 🏫
