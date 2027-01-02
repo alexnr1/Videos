@@ -1,0 +1,4 @@
+// node tris.mjs <episode> t...: which objects carry the triangles
+import { open } from '../midnight-breach/engine/browser.mjs'; import path from 'path';
+const [d, ...ts] = process.argv.slice(2), { b, p } = await open(path.resolve(d));
+for (const t of ts) console.log(t, await p.evaluate(t => { FRAME(t); const o = []; SC.children.forEach((c, i) => { if (!c.visible) return; let n = 0, k = 0; c.traverseVisible(m => { if (m.isMesh) { k++; n += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3 * (m.count || 1); } }); o.push([Math.round(n), k, i, c.count || 0, c.castShadow, c.material ? c.material.type + (c.material.color ? '#' + c.material.color.getHexString() : '') : 'group', c === STAND ? 'STAND' : CARS.findIndex(v => v.g === c)]); }); o.sort((a, b) => b[0] - a[0]); return o.slice(0, 14).map(x => x.join(' ')).join('\n') + '\nsum ' + o.reduce((a, x) => a + x[0], 0); }, +t)); await b.close();

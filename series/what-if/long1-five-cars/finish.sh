@@ -1,0 +1,4 @@
+#!/bin/bash
+# finish.sh: the sharp pieces in build/seg + build/final.wav -> videos/2027-01-03-five-cars/five-cars-16x9.mp4, H.265 two-pass so 6:44 at 60 fps stays sharp under 95 MB
+cd "$(dirname "$0")"; O=/home/user/Videos/videos/2027-01-03-five-cars/five-cars-16x9.mp4; ls build/seg/s[0-9]*.mp4 | grep -v tmp | sed "s#^#file '$PWD/#; s#\$#'#" > build/list.txt
+ffmpeg -y -v error -f concat -safe 0 -i build/list.txt -an -c:v libx265 -preset ${P:-fast} -b:v 1620k -x265-params "pass=1:stats=build/x265.log:log-level=error:aq-mode=3" -f null /dev/null && ffmpeg -y -v error -f concat -safe 0 -i build/list.txt -i build/final.wav -map 0:v -map 1:a -c:v libx265 -preset ${P:-fast} -b:v 1620k -maxrate 6000k -bufsize 9000k -x265-params "pass=2:stats=build/x265.log:log-level=error:aq-mode=3:keyint=120" -pix_fmt yuv420p -tag:v hvc1 -c:a aac -b:a 192k -t 404 -movflags +faststart $O; ls -l $O
