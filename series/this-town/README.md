@@ -62,3 +62,11 @@ A funny one: the user sent a page of giant fluffy animals over tiny toy towns an
 - Voices are free (Chatterbox); sound in code (`sound.py`) apart from one real meow (ElevenLabs, `build/meow.wav`).
 - The joke pays off with early facts: the bowl, the lighthouse that is off, "nobody moves a sleeping cat, that's the law".
 - Lessons from the finish: check caption spots against signs and faces (`CAPY` per shot); `finish.py` now keeps the file under 95 MB by itself; from high up a grey seam shows where sea meets sky (lake shot, painted out by hand), so give the sea a far edge the colour of the horizon next time.
+
+## Ep 5: the dog town (`ep5-dog/`, 1-2 Jan 2027), the animal look with a strong story
+The user's ask: "one of those animals ones where they live on it and it has a strong story". Biscuit, a dog the size of a mountain, has walked for sixty years; her collar tag turns out to be Grandpa's gold table.
+- `dog3d.py`: one furry dog (`stand`, `lie`, `walk`, `neck`, `look`, `eyes`, `ears`, `mouth`, `wag`, `paw`). `place.py`: the town on her back, the ear house, the tail, day and night.
+- Early facts that pay off: the round gold table, the lamp in the ear, "nobody builds on the tail", "almost home, girl".
+- Same render as ep 3: `render60.sh` (about 6 s a frame, 8 hours, start it again after each 2 h limit), then `FPS=60 finish.py ep5-dog`.
+- Needs about 7 GB for the frames: delete an older episode's `build/f60` first (only once its video is pushed).
+- Lesson: check the emotional shot at full size before the long render. The first hug had her turned away and washed pink; both faces turned a little to the camera, closer, with half the light, fixed it.
