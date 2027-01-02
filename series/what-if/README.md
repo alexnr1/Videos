@@ -40,3 +40,5 @@ A slide that gets longer, a lift that never stops going down, a trampoline that 
 **1 Jan, 13:26:** speed bumps hit 1M on Instagram (463 followers, new bio is live). Potholes, posted 12:00: 1,716 on Instagram after about 1 h 25, and 94 likes and 8 comments on TikTok by 13:30.
 
 **1 Jan, 19:18:** potholes after 7 h: 62.8K TikTok, 9,583 Instagram. Speed bumps: 254K TikTok, 1.1M Instagram. Bitten 4,815 / 7,190. Followers 3,201 TikTok, 499 Instagram. So the format works twice on TikTok; the towns and the operation still sit at 289 to 360 there.
+
+**2 Jan, 10:10:** YouTube pushed it too: speed bumps 122K there (13K a day earlier, our YouTube record), potholes 18K. TikTok 274.5K and 90.6K. YouTube subscribers 256 to 348 in a day, TikTok followers 3,212. Bitten: 4,881 TikTok, 2.8K YouTube. The AI-clip train guard (1 Jan, posted about 21:40): 251 TikTok, 74 YouTube, about 10K Instagram.
