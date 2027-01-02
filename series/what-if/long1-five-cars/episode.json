@@ -1,0 +1,1 @@
+{"slug": "five-cars", "fps": 60, "max_mb": 420, "size": [1920, 1080], "parts": ["build/vo.js", "cars.js", "cars2.js", "phys.js", "world.js", "play.js"], "film": "film.js", "font_first": 1}

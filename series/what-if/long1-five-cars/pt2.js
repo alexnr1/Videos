@@ -1,0 +1,10 @@
+const PI=Math.PI,sin=Math.sin,cos=Math.cos,abs=Math.abs,min=Math.min,max=Math.max,floor=Math.floor,clamp=(x,a=0,b=1)=>min(b,max(a,x)),lerp=(a,b,k)=>a+(b-a)*k;
+eval(require('fs').readFileSync(__dirname+'/phys.js','utf8').replace(/const (BD|bump|run) /g,'var $1 '));
+const show=(n,D,zc,ts)=>{const w=D.when(e=>e[0]>zc);console.log(n,'cross',w.toFixed(2),ts.map(t=>{const e=D.at(w+t);return t+':z'+e[0].toFixed(1)+' y'+e[1].toFixed(1)+' th'+e[2].toFixed(2)}).join(' | '))};
+const TH=(V,a)=>(t,s)=>[s.vz<V?a:0,0,0];
+for(const V of [15,18,21]) show('dave4 v'+V,run('dave',bump(4,11),{z0:-48,v:()=>null,v0:2,T:10,level:25,damp:8,push:TH(V,16)}),0,[-1.5,-1,-.5,0,.5,1,1.5,2,2.5,3,3.5]);
+show('dave2',run('dave',bump(.5,2.6),{z0:-40,v:()=>null,v0:3,T:7,level:30,damp:8,push:TH(12,12)}),-1.4,[-1,0,.4,.8,1.2,1.6,2,2.5,3]);
+show('bus2',run('bus',bump(.5,2.6),{z0:-50,v:()=>17,T:8,level:3}),-3.9,[0,.2,.4,.6,.8,1,1.3]);
+show('mon4',run('mon',bump(4,11),{z0:-60,v:()=>19,T:8,level:3}),-4,[0,.5,1,1.5,2,2.5,3]);
+show('mon5',run('mon',bump(12,32),{z0:-95,v:()=>21,T:14,level:3,pow:1.3}),-6,[-1,0,.5,1,1.5,2,2.5,3]);
+const P=(q,s)=>s.z>-2.05&&s.vz>.15?[-s.vz*5.6,s.z<1.5?4:0,s.z<.4?-s.vz*2.3:0]:[0,0,0];show('crash',run('chad',bump(.1,.55),{z0:-75,v:()=>30,v0:26,T:8,level:0,damp:.4,brake:.6,push:P}),-2.05,[0,.1,.2,.3,.5,.8,1.2,2]);
