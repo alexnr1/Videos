@@ -42,3 +42,9 @@ A slide that gets longer, a lift that never stops going down, a trampoline that 
 **1 Jan, 19:18:** potholes after 7 h: 62.8K TikTok, 9,583 Instagram. Speed bumps: 254K TikTok, 1.1M Instagram. Bitten 4,815 / 7,190. Followers 3,201 TikTok, 499 Instagram. So the format works twice on TikTok; the towns and the operation still sit at 289 to 360 there.
 
 **2 Jan, 10:10:** YouTube pushed it too: speed bumps 122K there (13K a day earlier, our YouTube record), potholes 18K. TikTok 274.5K and 90.6K. YouTube subscribers 256 to 348 in a day, TikTok followers 3,212. Bitten: 4,881 TikTok, 2.8K YouTube. The AI-clip train guard (1 Jan, posted about 21:40): 251 TikTok, 74 YouTube, about 10K Instagram.
+
+## Long video plan (2 Jan 2027, proposed, waiting for the user's yes)
+User: "long form ... we rlly have to think what the videos are gonna be like". Main channel Studio on 2 Jan: 1,860 watch hours in 28 days, 1.0K of them from the speed bumps Short (Shorts-feed hours don't count towards ads).
+Proof the subject works long: BeamNG Nation's "Cars vs Massive Speed Bumps" had about 152M views in three years; BeamNG-Destruction's long videos average about 10.5 minutes (sportskeeda.com, vidiq.com).
+Idea: **"5 cars vs the speed bump that keeps getting BIGGER"**, 16:9, 6-8 min, Now It's You (that is where the speed-bump viewers are), set as "Related video" on the speed bumps and pothole Shorts.
+A knock-out with characters, not random crashes: five silly cars and drivers, one goes out each round, a winner nobody expects, the duck as the judge. Free local voice, sounds in code.
